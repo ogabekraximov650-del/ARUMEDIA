@@ -1146,7 +1146,11 @@ def cmd_sql(q):
 
 def cmd_sqlall(raw):
     # So'rovlalar ro'yxati (JSON massiv) — ketma-ket bajariladi; har biri alohida sqlq (sqlq ';' ni rad etadi).
+    # sqlq LIMIT talab qiladi: LIMIT bo'lmasa avtomatik qo'shiladi (HTTP 400 bo'lmasin).
     for i, q in enumerate(json.loads(raw)):
+        q = q.strip().rstrip(";")
+        if "limit" not in q.lower():
+            q += " LIMIT 100"
         d = bridge("sqlq", {"q": q})
         print(f"[{i}] {json.dumps(d, ensure_ascii=False)[:2500]}")
 
