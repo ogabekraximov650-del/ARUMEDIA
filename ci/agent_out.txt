@@ -1,7 +1,29 @@
--rw-r--r-- 1 runner runner 5120 Dec 13 06:53 tool/agent/tg_session.session
-== qidiruv 'Sirli sarguzasht': 1 natija
-  slug=one-piece-sirli-sarguzasht | nom=One Piece: Sirli sarguzasht  | yil=? | tur=? | id=None
-== qidiruv 'One Piece sirli': 0 natija
-== qidiruv 'One Piece': 2 natija
-  slug=one-piece | nom=One Piece | yil=? | tur=? | id=None
-  slug=one-piece-sirli-sarguzasht | nom=One Piece: Sirli sarguzasht  | yil=? | tur=? | id=None
+-rw-r--r-- 1 runner runner 5120 Dec 13 06:56 tool/agent/tg_session.session
+  nomzod: slug=one-piece-sirli-sarguzasht | nom=One Piece: Sirli sarguzasht 
+tanlandi: one-piece-sirli-sarguzasht
+F: {"nomi": "One Piece: Sirli sarguzasht", "tavsif": "Luffi va uning “nakamalari” Anabara bandargohiga yetib keladi. Mahalli", "davlat": "Yaponiya", "studiya": "Toei Animation", "rejissyor": "Kounosuke Uda", "janrlar": "Syonen, Ekshen, Sarguzasht, Fantaziya", "yili": "2003", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749392013029-24900476.jpg"}
+== bridge sqlq -> HTTP 200
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1797144984082.jpg (59511 bayt): {"key": "952aeedf923c4e66bef77b0145e726bef0895073d7944ce18bd4aeea15acf400", "ok": true, "size": 59511}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge vdsmall -> HTTP 200
+vdsmall season_1797144987165.jpg (59511 bayt): {"key": "67a4d2f0b037412d9b7740f85103424b637ca8fd350e48d5b6899fa3e72306ab", "ok": true, "size": 59511}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+yangi bo'lim: bolim_id=2
+== bridge season -> HTTP 200
+season: {"anime_id": 5, "bolim_id": 2, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 2}
+variant: 1080p, 5193 kbit/s
+== bridge queue -> HTTP 200
+queue: {"episode": 1, "id": 1421, "kick": "⏳ GitHub Actions ishga tushmoqda — biroz kuting.", "ok": true, "quality": "", "target": "5/2/1"}
+== bridge sqlq -> HTTP 200
+anime_db: [{"id": 5, "name": "One Piece", "photo_url": "anime_1797059156683.jpg", "translator_id": 1}]
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"bolim_id": 2, "davlat": "Yaponiya", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "One Piece: Sirli sarguzasht", "photo": "season_1797144987165.jpg", "season_id": 2, "studio": "Toei Animation", "tavsif_len": 763, "turi": "Film", "yili": "2003"}]
+== bridge sqlq -> HTTP 200
+jobs: [{"id": 1421, "state": "queued", "target": "5/2/1"}, {"id": 1420, "state": "queued", "target": "7/1/220"}, {"id": 1419, "state": "queued", "target": "7/1/219"}]
