@@ -22,7 +22,7 @@ ADAPTER = "ai_brain/adapter"
 MARK = "ai_brain/trained.json"
 GEN = "tool/ai/data/uz.jsonl"
 MAXLEN = int(os.environ.get("AI_MAXLEN", "256"))
-MAX_STEPS = int(os.environ.get("AI_MAX_STEPS", "400"))
+MAX_STEPS = int(os.environ.get("AI_MAX_STEPS", "600"))
 LR = float(os.environ.get("AI_LR", "5e-4"))
 
 
@@ -153,11 +153,11 @@ def main():
         return 0
     print(f"namunalar: {len(ds)}", flush=True)
 
-    steps = min(MAX_STEPS, max(40, 8 * max(1, len(new))))
+    steps = min(MAX_STEPS, max(200, 2 * len(ds)))
     args = TrainingArguments(
         output_dir="tool/ai/out", max_steps=steps,
         per_device_train_batch_size=4, gradient_accumulation_steps=2,
-        learning_rate=LR, logging_steps=10, save_strategy="no",
+        learning_rate=LR, logging_steps=25, save_strategy="no",
         report_to=[], use_cpu=True, dataloader_num_workers=0, warmup_steps=10,
     )
     tr = Trainer(model=model, args=args, train_dataset=ds,
@@ -177,6 +177,7 @@ def main():
         ids = tok(p, return_tensors="pt")
         with torch.no_grad():
             out = model.generate(**ids, max_new_tokens=48, do_sample=False,
+                                 repetition_penalty=1.3, no_repeat_ngram_size=4,
                                  pad_token_id=tok.pad_token_id)
         got = tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True)
         print(f"\n>> {r['savol']}\n   kutildi: {r['javob'].strip()[:80]}\n   javob:   {got.strip()[:120]}",
