@@ -20,6 +20,8 @@ import urllib.request
 TOKEN = (os.environ.get("TG_TOKEN") or "").strip()
 API = f"https://api.telegram.org/bot{TOKEN}"
 MEM = "ai_brain/mem.jsonl"
+BRAIN = "brain/target/release/brain"
+TRAIN = "ai_brain/trained.json"
 STATE = "ci/ai_bot_state.json"
 MAX_MIN = int(os.environ.get("AI_MAX_MIN", "320"))
 UA = "ARU-bot/1.0"
@@ -82,6 +84,34 @@ def add_mem(savol, javob, manba="suhbat"):
     return row
 
 
+def brain_run(args, timeout=900):
+    if not os.path.exists(BRAIN):
+        return None
+    try:
+        out = subprocess.run([BRAIN] + args, capture_output=True, text=True, timeout=timeout)
+        txt = (out.stdout or "").strip()
+        if out.returncode != 0:
+            print("brain xato:", (out.stderr or "")[:400], flush=True)
+            return None
+        return txt or None
+    except Exception as e:  # noqa: BLE001
+        print("brain ishlamadi:", e, flush=True)
+        return None
+
+
+def brain_answer(savol):
+    txt = brain_run(["ask", savol], timeout=180)
+    if not txt:
+        return None
+    line = txt.strip().splitlines()[0].strip()
+    if len(line) < 3:
+        return None
+    good = sum(1 for c in line if c.isalnum() or c in " .,!?-'")
+    if good / max(1, len(line)) < 0.75:
+        return None
+    return line
+
+
 def find(savol):
     """Eng o'xshash yozuv (so'z ustma-ustligi bo'yicha)."""
     a = set(norm(savol).split())
@@ -106,7 +136,8 @@ def commit(force=False):
         return
     _last_commit = time.time()
     try:
-        subprocess.run(["git", "add", "-f", MEM, STATE], check=False)
+        subprocess.run(["git", "add", "-f", MEM, STATE, TRAIN,
+                        "ai_brain/brain.bin"], check=False)
         if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
             _dirty = 0
             return
@@ -176,7 +207,15 @@ def handle(m):
     if pairs:
         for q, a in pairs:
             add_mem(q, a, "blok")
-        send(chat, f"✅ {len(pairs)} juftlik o'rganildi (jami {len(MEMORY)}).")
+        send(chat, f"🧠 {len(pairs)} juftlik yozildi (jami {len(MEMORY)}). O'qitish boshlandi...")
+        steps = max(400, min(2400, 120 * len(pairs)))
+        log = brain_run(["trainpairs", str(steps)], timeout=1500)
+        tail = ""
+        if log:
+            for ln in log.splitlines():
+                if "o'qitildi" in ln or "miyya:" in ln:
+                    tail += "\n" + ln
+            send(chat, f"✅ Og'irliklar yangilandi.{tail}")
         commit(force=True)
         return
 
@@ -187,8 +226,10 @@ def handle(m):
                    "• /stat — xotira hajmi.")
         return
     if low == "/stat":
-        send(chat, f"🧠 Xotirada {len(MEMORY)} yozuv.\n"
-                   f"Fayl: {MEM} ({os.path.getsize(MEM) if os.path.exists(MEM) else 0} bayt)")
+        bsz = os.path.getsize("ai_brain/brain.bin") if os.path.exists("ai_brain/brain.bin") else 0
+        send(chat, f"🧠 Xotirada {len(MEMORY)} juftlik.\n"
+                   f"Og'irliklar: {bsz} bayt (ai_brain/brain.bin)\n"
+                   f"Xotira fayli: {os.path.getsize(MEM) if os.path.exists(MEM) else 0} bayt")
         return
     if low.startswith("/unut"):
         send(chat, "O'chirish hozircha qo'lda: ai_brain/mem.jsonl dan olib tashlanadi.")
@@ -198,7 +239,13 @@ def handle(m):
     if p:
         PENDING.pop(chat, None)
         add_mem(p["savol"], text, "suhbat")
-        send(chat, f"✅ O'rgandim (#{len(MEMORY)}): «{p['savol'][:40]}» → «{text[:60]}»")
+        log = brain_run(["trainpairs", "600"], timeout=900)
+        tail = ""
+        if log:
+            for ln in log.splitlines():
+                if "o'qitildi" in ln:
+                    tail = "\n" + ln
+        send(chat, f"✅ O'rgandim (#{len(MEMORY)}): «{p['savol'][:40]}» → «{text[:60]}»{tail}")
         commit()
         return
 
@@ -210,6 +257,11 @@ def handle(m):
     hit = find(text)
     if hit:
         send(chat, hit["javob"][:4000] + "\n\n— xotiradan 🧠")
+        return
+
+    gen = brain_answer(text)
+    if gen:
+        send(chat, gen[:4000] + "\n\n— miyyadan (og'irlik) 🧠")
         return
 
     PENDING[chat] = {"savol": text}

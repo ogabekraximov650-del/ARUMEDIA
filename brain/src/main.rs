@@ -72,8 +72,46 @@ fn act_bwd(x: f32) -> f32 {
     }
 }
 
+fn nthreads() -> usize {
+    static N: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *N.get_or_init(|| {
+        std::env::var("BRN_THREADS")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or_else(|| {
+                std::thread::available_parallelism()
+                    .map(|v| v.get())
+                    .unwrap_or(1)
+            })
+    })
+}
+
 fn linear(x: &[f32], m: usize, k: usize, wt: &[f32], n: usize) -> Vec<f32> {
     let mut out = vec![0.0f32; m * n];
+    let nt = nthreads().min(m);
+    if nt > 1 && m * k * n >= 300_000 {
+        let rows = (m + nt - 1) / nt;
+        std::thread::scope(|sc| {
+            for (ci, chunk) in out.chunks_mut(rows * n).enumerate() {
+                let xc = &x[ci * rows * k..];
+                let mrows = chunk.len() / n;
+                sc.spawn(move || {
+                    for i in 0..mrows {
+                        let xi = &xc[i * k..i * k + k];
+                        for j in 0..n {
+                            let wj = &wt[j * k..j * k + k];
+                            let mut acc = 0.0f32;
+                            for t in 0..k {
+                                acc += xi[t] * wj[t];
+                            }
+                            chunk[i * n + j] = acc;
+                        }
+                    }
+                });
+            }
+        });
+        return out;
+    }
     for i in 0..m {
         let xi = &x[i * k..i * k + k];
         for j in 0..n {
@@ -90,6 +128,32 @@ fn linear(x: &[f32], m: usize, k: usize, wt: &[f32], n: usize) -> Vec<f32> {
 
 fn linear_dx(dout: &[f32], m: usize, k: usize, wt: &[f32], n: usize) -> Vec<f32> {
     let mut dx = vec![0.0f32; m * k];
+    let nt = nthreads().min(m);
+    if nt > 1 && m * k * n >= 300_000 {
+        let rows = (m + nt - 1) / nt;
+        std::thread::scope(|sc| {
+            for (ci, chunk) in dx.chunks_mut(rows * k).enumerate() {
+                let dc = &dout[ci * rows * n..];
+                let mrows = chunk.len() / k;
+                sc.spawn(move || {
+                    for i in 0..mrows {
+                        for j in 0..n {
+                            let g = dc[i * n + j];
+                            if g == 0.0 {
+                                continue;
+                            }
+                            let wj = &wt[j * k..j * k + k];
+                            let dxi = &mut chunk[i * k..i * k + k];
+                            for t in 0..k {
+                                dxi[t] += g * wj[t];
+                            }
+                        }
+                    }
+                });
+            }
+        });
+        return dx;
+    }
     for i in 0..m {
         for j in 0..n {
             let g = dout[i * n + j];
@@ -107,6 +171,32 @@ fn linear_dx(dout: &[f32], m: usize, k: usize, wt: &[f32], n: usize) -> Vec<f32>
 }
 
 fn linear_dw(x: &[f32], dout: &[f32], m: usize, k: usize, n: usize, dwt: &mut [f32]) {
+    let nt = nthreads().min(n);
+    if nt > 1 && m * k * n >= 300_000 {
+        let cols = (n + nt - 1) / nt;
+        std::thread::scope(|sc| {
+            for (cj, chunk) in dwt.chunks_mut(cols * k).enumerate() {
+                let ncols = chunk.len() / k;
+                sc.spawn(move || {
+                    for i in 0..m {
+                        let xi = &x[i * k..i * k + k];
+                        for jj in 0..ncols {
+                            let j = cj * cols + jj;
+                            let g = dout[i * n + j];
+                            if g == 0.0 {
+                                continue;
+                            }
+                            let wj = &mut chunk[jj * k..jj * k + k];
+                            for t in 0..k {
+                                wj[t] += g * xi[t];
+                            }
+                        }
+                    }
+                });
+            }
+        });
+        return;
+    }
     for i in 0..m {
         for j in 0..n {
             let g = dout[i * n + j];
@@ -342,8 +432,12 @@ struct Cache {
     loss: f32,
 }
 
+const IGN: usize = usize::MAX;
+
 fn forward(c: &Cfg, p: &P, x: &[usize], y: &[usize]) -> Cache {
-    let (l, d, v, hd) = (c.l, c.d, c.v, c.hd);
+    let l = x.len();
+    let (d, v, hd) = (c.d, c.v, c.hd);
+    assert!(l <= c.l, "kontekst c.l dan uzun");
     let mut h = vec![0.0f32; l * d];
     for i in 0..l {
         for t in 0..d {
@@ -419,7 +513,9 @@ fn forward(c: &Cfg, p: &P, x: &[usize], y: &[usize]) -> Cache {
         for j in 0..v {
             probs[i * v + j] /= sum;
         }
-        loss += -(probs[i * v + y[i]].max(1e-9)).ln();
+        if y[i] != IGN {
+            loss += -(probs[i * v + y[i]].max(1e-9)).ln();
+        }
     }
     Cache {
         x: x.to_vec(),
@@ -444,11 +540,15 @@ fn forward(c: &Cfg, p: &P, x: &[usize], y: &[usize]) -> Cache {
 }
 
 fn backward(c: &Cfg, p: &P, cache: &Cache, y: &[usize]) -> P {
-    let (l, d, v, hd) = (c.l, c.d, c.v, c.hd);
+    let l = cache.x.len();
+    let (d, v, hd) = (c.d, c.v, c.hd);
     let mut g = P::zeros(c);
     let mut dlogits = vec![0.0f32; l * v];
     let inv = 1.0 / l as f32;
     for i in 0..l {
+        if y[i] == IGN {
+            continue;
+        }
         for j in 0..v {
             let mut d_ = cache.probs[i * v + j];
             if j == y[i] {
@@ -730,6 +830,114 @@ fn gradcheck() {
     );
 }
 
+
+fn read_pairs(path: &str) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    if let Ok(t) = fs::read_to_string(path) {
+        for ln in t.lines() {
+            let ln = ln.trim();
+            if ln.is_empty() {
+                continue;
+            }
+            if let Ok(v) = serde_less_parse(ln) {
+                out.push(v);
+            }
+        }
+    }
+    out
+}
+
+fn serde_less_parse(ln: &str) -> Result<(String, String), ()> {
+    let get = |key: &str| -> Option<String> {
+        let k = format!("\"{}\"", key);
+        let i = ln.find(&k)? + k.len();
+        let rest = &ln[i..];
+        let c = rest.find(':')? + 1;
+        let rest = &rest[c..];
+        let q0 = rest.find('"')? + 1;
+        let rest = &rest[q0..];
+        let mut out = String::new();
+        let mut esc = false;
+        for ch in rest.chars() {
+            if esc {
+                out.push(match ch {
+                    'n' => '\n',
+                    't' => ' ',
+                    other => other,
+                });
+                esc = false;
+            } else if ch == '\\' {
+                esc = true;
+            } else if ch == '"' {
+                break;
+            } else {
+                out.push(ch);
+            }
+        }
+        Some(out)
+    };
+    let s = get("savol").ok_or(())?;
+    let j = get("javob").ok_or(())?;
+    Ok((s, j))
+}
+
+fn enc_pair(vb: &Vocab, q: &str, a: &str, l: usize) -> (Vec<usize>, Vec<usize>) {
+    let prompt = format!("### Savol:\n{}\n\n### Javob:\n", q.trim());
+    let mut ids: Vec<usize> = prompt.chars().map(|ch| vb.id(ch)).collect();
+    let plen = ids.len();
+    for ch in a.trim().chars().chain(std::iter::once('\n')) {
+        ids.push(vb.id(ch));
+    }
+    if ids.len() > l {
+        ids.truncate(l);
+    }
+    let n = ids.len();
+    if n < 2 {
+        return (vec![0usize], vec![IGN]);
+    }
+    let x: Vec<usize> = ids[..n - 1].to_vec();
+    let mut y = vec![IGN; n - 1];
+    for i in 0..n - 1 {
+        if i + 1 >= plen {
+            y[i] = ids[i + 1];
+        }
+    }
+    (x, y)
+}
+
+fn ask(c: &Cfg, p: &P, vb: &Vocab, q: &str, n: usize) -> String {
+    let prompt = format!("### Savol:\n{}\n\n### Javob:\n", q.trim());
+    let mut ids: Vec<usize> = prompt.chars().map(|ch| vb.id(ch)).collect();
+    let mut r = Rng::new(4242);
+    let mut out = String::new();
+    for _ in 0..n {
+        let start = ids.len().saturating_sub(c.l);
+        let ctx: Vec<usize> = ids[start..].to_vec();
+        let y = ctx.clone();
+        let cache = forward(c, p, &ctx, &y);
+        let row = (ctx.len() - 1) * c.v;
+        let mut acc = r.f() * 0.0;
+        let mut pick = 0usize;
+        let mut best = f32::NEG_INFINITY;
+        for j in 0..c.v {
+            let pr = cache.probs[row + j];
+            if pr > best {
+                best = pr;
+                pick = j;
+            }
+            acc += pr;
+        }
+        let _ = acc;
+        ids.push(pick);
+        let ch = vb.chars[pick];
+        if ch == '\n' {
+            break;
+        }
+        out.push(ch);
+    }
+    out
+}
+
 fn save(path: &str, c: &Cfg, p: &P, vb: &Vocab) {
     let mut buf: Vec<u8> = Vec::new();
     buf.extend_from_slice(b"BRN1");
@@ -899,6 +1107,104 @@ fn main() {
                 let g = generate(&c, &p, &vb, prompt, 120, 0.8);
                 println!("\n>> {} ...\n{}", prompt, g.replace('\n', " "));
             }
+        }
+        "trainpairs" => {
+            let steps: usize = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(600);
+            let pairs = read_pairs("ai_brain/mem.jsonl");
+            let mut done = 0usize;
+            if let Ok(t) = fs::read_to_string("ai_brain/trained.json") {
+                if let Some(i) = t.find("\"done\"") {
+                    let rest = &t[i + 6..];
+                    let d: String = rest.chars().filter(|c| c.is_ascii_digit()).collect();
+                    done = d.parse().unwrap_or(0);
+                }
+            }
+            let fresh: Vec<(String, String)> = if done < pairs.len() {
+                pairs[done..].to_vec()
+            } else {
+                Vec::new()
+            };
+            let text = fs::read_to_string("brain/data/uz.txt").unwrap_or_default();
+            let (c, mut p, vb) = if std::path::Path::new("ai_brain/brain.bin").exists() {
+                load("ai_brain/brain.bin")
+            } else {
+                let vb = Vocab::from_text(if text.is_empty() { "salom" } else { &text });
+                let c = Cfg {
+                    v: vb.chars.len(),
+                    d: 128,
+                    l: 128,
+                    hd: 512,
+                };
+                let mut r = Rng::new(11);
+                let pp = P::init(&c, &mut r);
+                (c, pp, vb)
+            };
+            let ids: Vec<usize> = text.chars().map(|ch| vb.id(ch)).collect();
+            let split = (ids.len() as f32 * 0.95) as usize;
+            let mut m = P::zeros(&c);
+            let mut vv = P::zeros(&c);
+            let mut r = Rng::new(31);
+            println!(
+                "miyya: {} parametr, xotirada {} juftlik, yangi {}, qadam {}",
+                p.len(),
+                pairs.len(),
+                fresh.len(),
+                steps
+            );
+            let t0 = Instant::now();
+            let mut tok = 0usize;
+            for step in 1..=steps {
+                let (x, y) = if !fresh.is_empty() && step % 2 == 1 {
+                    let (q, an) = &fresh[(step / 2) % fresh.len()];
+                    let (x, y) = enc_pair(&vb, q, an, c.l);
+                    (x, y)
+                } else if ids.len() > c.l + 2 {
+                    sample_window(&mut r, &ids, c.l, 0)
+                } else {
+                    let (q, an) = &fresh[step % fresh.len().max(1)];
+                    enc_pair(&vb, q, an, c.l)
+                };
+                let cache = forward(&c, &p, &x, &y);
+                let g = backward(&c, &p, &cache, &y);
+                let lr = 2e-3f32 * (0.4 + 0.6 * (1.0 - step as f32 / steps as f32));
+                adam(&mut p, &g, &mut m, &mut vv, lr, step as f32);
+                tok += x.len();
+            }
+            let sec = t0.elapsed().as_secs_f64();
+            println!(
+                "o'qitildi: {:.1} s, {:.0} tok/s, {:.1} ms/qadam",
+                sec,
+                tok as f64 / sec,
+                sec * 1000.0 / steps as f64
+            );
+            save("ai_brain/brain.bin", &c, &p, &vb);
+            let mark = format!(
+                "{{\"done\": {}, \"steps\": {}, \"at\": {}}}",
+                pairs.len(),
+                steps,
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_secs())
+                    .unwrap_or(0)
+            );
+            fs::write("ai_brain/trained.json", mark).unwrap();
+            if !fresh.is_empty() {
+                for (q, an) in fresh.iter().take(2) {
+                    println!(
+                        "\n>> {}\n   kutildi: {}\n   javob:   {}",
+                        q,
+                        an,
+                        ask(&c, &p, &vb, q, 80)
+                    );
+                }
+            }
+            println!("(val loss {:.3})", eval_loss(&c, &p, &ids, split, 4, &mut r));
+        }
+        "ask" => {
+            let (c, p, vb) = load("ai_brain/brain.bin");
+            let q = a[2..].join(" ");
+            let n: usize = 160;
+            println!("{}", ask(&c, &p, &vb, &q, n));
         }
         "gen" => {
             let (c, p, vb) = load("brain/brain.bin");

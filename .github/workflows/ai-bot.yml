@@ -40,6 +40,17 @@ jobs:
           if [ -z "$TG_TOKEN" ]; then echo "token ochilmadi"; exit 1; fi
           echo "::add-mask::$TG_TOKEN"
           echo "TG_TOKEN=$TG_TOKEN" >> "$GITHUB_ENV"
+      - name: Rust yadro (brain)
+        run: |
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+            . "$HOME/.cargo/env"
+          fi
+          cd brain
+          RUSTFLAGS="-C target-cpu=native" cargo build --release
+          cd ..
+          ls -la brain/target/release/brain
+          ./brain/target/release/brain gradcheck | tail -1
       - name: Git sozlash
         run: |
           git config user.name "ai-bot"
