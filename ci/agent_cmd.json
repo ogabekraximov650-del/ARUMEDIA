@@ -1,1 +1,1 @@
-{"mode": "sql", "arg1": "SELECT id,name,yili FROM anime_db LIMIT 20", "ts": 310}
+{"mode": "unqueue", "arg1": "7/1/1-220", "ts": 311}

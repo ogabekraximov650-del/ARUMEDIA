@@ -651,14 +651,16 @@ def cmd_addseries(jwt, q, year, count):
         return str(y)[:4]
 
     want = (year or "")[:4]
-    it = None
-    if want:
+    want_slug = re.sub(r"[^a-z0-9]+", "-", ((q or "").lower())).strip("-")
+    it = next((x for x in items if (x.get("slug") or "") == want_slug), None)
+    if it is None and want:
         it = next((x for x in items if _iy(x) == want), None)
     if it is None:
-        it = next((x for x in items if str(x.get("kind") or x.get("type") or "").lower()
-                   .startswith(("series", "serial", "tv"))), items[0])
-        if want:
-            print(f"OGOHLANTIRISH: {want} yilga mos serial yo'q, olindi {_iy(it)} ({it.get('slug')})")
+        series = [x for x in items
+                  if str(x.get("kind") or x.get("type") or "").lower().startswith(("series", "serial", "tv"))] or items
+        it = sorted(series, key=lambda x: len(x.get("slug") or ""))[0]
+        print(f"OGOHLANTIRISH: aniq moslik yo'q, eng qisqa slug olindi: {it.get('slug')}"
+              + (f" (siz so'radingiz: {want_slug})" if want_slug else ""))
     print(f"tanlandi: {it.get('name') or it.get('title')} | {_iy(it)} | {it.get('slug')}")
     slug = it.get("slug")
     det = (anibla(f"series/{enc(slug)}", jwt).get("data") or {})
