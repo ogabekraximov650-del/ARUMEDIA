@@ -1,0 +1,72 @@
+name: Repo ko'chirish (mirror)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Yangi repo (owner/name), masalan: yangiaccount/ARUMEDIA"
+        required: true
+      copy_secrets:
+        description: "Secrets ham ko'chirilsinmi (ENCODE_TOKEN)"
+        required: false
+        default: "true"
+      force:
+        description: "Mavjud repo ustiga yozilsinmi (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Ko'chirish (barcha branch + tag + tarix)
+        env:
+          MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          TARGET: ${{ inputs.target }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          if [ -z "$MIRROR_TOKEN" ]; then
+            echo "::error::MIRROR_TOKEN secret yo'q — PAT qo'shing (repo + workflow scope)"
+            exit 1
+          fi
+          url="https://x-access-token:${MIRROR_TOKEN}@github.com/${TARGET}.git"
+          git remote add mirror "$url"
+          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' || true
+          if [ "$FORCE" = "true" ]; then
+            git push mirror '+refs/remotes/origin/*:refs/heads/*' --force
+            git push mirror '--tags' --force || true
+          else
+            git push mirror 'refs/remotes/origin/*:refs/heads/*'
+            git push mirror '--tags' || true
+          fi
+          echo "✅ kod ko'chirildi: $TARGET"
+          curl -s -H "Authorization: Bearer $MIRROR_TOKEN" \
+            "https://api.github.com/repos/${TARGET}" | head -20 | grep -E '"full_name"|"default_branch"|"private"' || true
+
+      - name: Secrets ko'chirish
+        if: ${{ inputs.copy_secrets == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          TARGET: ${{ inputs.target }}
+          ENCODE: ${{ secrets.ENCODE_TOKEN }}
+        run: |
+          if [ -z "$ENCODE" ]; then echo "ENCODE_TOKEN yo'q — o'tkazib yuborildi"; exit 0; fi
+          printf '%s' "$ENCODE" | gh secret set ENCODE_TOKEN --repo "$TARGET" >/dev/null
+          echo "✅ ENCODE_TOKEN ko'chirildi"
+          gh secret list --repo "$TARGET" || true
+
+      - name: Bot ishga tushsin (yangi repoda)
+        env:
+          GH_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          gh workflow list --repo "$TARGET" || true
+          echo "Yangi repoda Actions yoqilganini tekshiring: Settings → Actions → General"
