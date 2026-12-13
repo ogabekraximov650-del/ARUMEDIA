@@ -1879,12 +1879,74 @@ def cmd_sinfo(jwt, slug):
         return
 
 
+def _queue_series(jwt, slug, aid, sid, total_want):
+    """AniBla serial qismlarini MAVJUD bo'limga navbatga qo'yadi (anime yaratmaydi)."""
+    ss = anibla(f"seasons/{enc(slug)}")
+    seasons = ss.get("data", [])
+    if isinstance(seasons, dict):
+        seasons = seasons.get("rows", [])
+    num_map = {}
+    for so in seasons or []:
+        sl = so.get("slug")
+        eps = anibla(f"episodes/{enc(slug)}/{enc(sl)}?view=compact")
+        epr = eps.get("data", [])
+        if isinstance(epr, dict):
+            epr = epr.get("rows", [])
+        got = 0
+        for e in epr:
+            n = e.get("number") or e.get("episode_number")
+            if n is None:
+                try:
+                    n = int(str(e.get("slug", "")).strip("-epq"))
+                except ValueError:
+                    continue
+            n = int(n)
+            if n not in num_map:
+                num_map[n] = (sl, e.get("slug"))
+                got += 1
+        print(f"  fasl '{sl}': {len(epr)} qism (yangi {got})")
+    if not num_map:
+        raise SystemExit("AniBla'da qism topilmadi")
+    nums = sorted(num_map)
+    print(f"jami {len(nums)} qism, 1..{nums[-1]}")
+    if total_want:
+        nums = [n for n in nums if n <= total_want]
+    ok_n = 0
+    t0 = time.time()
+    for i, n in enumerate(nums, 1):
+        if time.time() - t0 > 4200:
+            print(f"VAQT TUGADI — {n}-qismdan davom ettirish kerak ({ok_n} qo'yildi)")
+            break
+        sl, es = num_map[n]
+        try:
+            ep = anibla(f"episodes/{enc(slug)}/{enc(sl)}/{enc(es)}", jwt)
+            master = _master((ep.get("data") or {}).get("video", ""))
+        except Exception as x:  # noqa: BLE001
+            print(f"#{n}: xato {x!r}")
+            continue
+        if not master:
+            print(f"#{n}: video yo'q")
+            continue
+        d = bridge("queue", {"target": f"{aid}/{sid}/{n}", "url": master})
+        if d.get("ok"):
+            ok_n += 1
+            if ok_n % 25 == 0 or i == len(nums):
+                print(f"  ... {ok_n} qism navbatga ({n}-qism, {int(time.time() - t0)} s)")
+        else:
+            print(f"#{n}: XATO {json.dumps(d, ensure_ascii=False)[:160]}")
+    print(f"TAYYOR: {ok_n} qism navbatga qo'yildi")
+    d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id={aid} LIMIT 1"})
+    print("bazadagi qismlar:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
+
+
 def cmd_addseason(jwt, slug, target):
     # Yangi bo'lim: AniBla serial detailidan ma'lumotlarni O'ZI oladi,
     # posterni yuklab vd omborga (season_<ms>.jpg) qo'yadi, bridge `season`
     # akti bilan yangi bo'lim yaratadi. target: "anime_id/bolim_id/yosh".
     import base64
-    aid, bid, yosh = (int(x) for x in target.split("/")[:3])
+    tparts = target.split("/")
+    aid, bid, yosh = (int(x) for x in tparts[:3])
+    want = int(tparts[3]) if len(tparts) > 3 and tparts[3].strip().isdigit() else 0
     det = (anibla(f"series/{enc(slug)}", jwt).get("data") or {})
     if not det:
         raise SystemExit("serial detail bo'sh")
@@ -1942,6 +2004,9 @@ def cmd_addseason(jwt, slug, target):
     print("yosh13:", json.dumps(d, ensure_ascii=False)[:200])
     d = bridge("sqlq", {"q": "SELECT anime_id,season_id,nomi,yosh FROM season_db WHERE anime_id=13 LIMIT 5"})
     print("anime13:", json.dumps(d.get("rows"), ensure_ascii=False)[:300])
+    if want and os.environ.get("MODE", "") == "addseason":
+        print(f"== qismlar navbatga: {slug} -> {aid}/{sid} (oxirgi {want})")
+        _queue_series(jwt, slug, aid, int(sid), want)
 
 
 def cmd_chk(aid, nums):
