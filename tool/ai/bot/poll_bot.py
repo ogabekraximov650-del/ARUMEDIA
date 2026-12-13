@@ -6,6 +6,7 @@ O'qitish: S:/J: bloklar `ai_brain/pairs.jsonl` ga yoziladi va darhol
 `brain trainpairs` bilan og'irliklarga o'rgatiladi (gradient, Adam).
 """
 
+import html as html_lib
 import json
 import os
 import re
@@ -135,13 +136,113 @@ def add_pairs(pairs):
                                ensure_ascii=False) + "\n")
 
 
+KNOWN = {"keys": [], "at": 0.0}
+
+
+def _grams(s):
+    s = norm(s)
+    return {s[i:i + 3] for i in range(max(1, len(s) - 2))}
+
+
+def load_keys():
+    keys = []
+    if os.path.exists(PAIRS):
+        with open(PAIRS, encoding="utf-8") as f:
+            for ln in f:
+                ln = ln.strip()
+                if not ln:
+                    continue
+                try:
+                    r = json.loads(ln)
+                except Exception:  # noqa: BLE001
+                    continue
+                q = (r.get("savol") or "").strip()
+                if q:
+                    keys.append(_grams(q))
+    KNOWN["keys"] = keys
+    KNOWN["at"] = os.path.getmtime(PAIRS) if os.path.exists(PAIRS) else 0.0
+    return keys
+
+
+def known_score(savol):
+    keys = KNOWN["keys"]
+    if not keys or (os.path.exists(PAIRS) and os.path.getmtime(PAIRS) != KNOWN["at"]):
+        keys = load_keys()
+    g = _grams(savol)
+    if not g or not keys:
+        return 0.0
+    best = 0.0
+    for kg in keys:
+        sc = len(g & kg) / len(g | kg)
+        if sc > best:
+            best = sc
+    return best
+
+
+def _get(url, timeout=25):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "ARUmiya-bot/1.0 (Uzbek AI bot; contact: github.com/ogabekraximov650-del)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "ignore")
+
+
+def wiki_answer(q):
+    base = "https://uz.wikipedia.org/w/api.php"
+    try:
+        j = json.loads(_get(base + "?action=query&format=json&list=search&srlimit=1&srsearch="
+                            + urllib.parse.quote(q)))
+        hits = (j.get("query") or {}).get("search") or []
+        if not hits:
+            return None
+        title = hits[0]["title"]
+        j2 = json.loads(_get(base + "?action=query&format=json&prop=extracts&exintro=1"
+                             "&explaintext=1&redirects=1&titles=" + urllib.parse.quote(title)))
+        for _, pg in ((j2.get("query") or {}).get("pages") or {}).items():
+            ex = (pg.get("extract") or "").strip()
+            if ex:
+                first = ex.split("\n")[0].strip()
+                if len(first) > 20:
+                    return first[:280]
+    except Exception as e:  # noqa: BLE001
+        print("wiki xato:", e, flush=True)
+    return None
+
+
+def ddg_answer(q):
+    try:
+        h = _get("https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(q))
+        m = re.search(r'result__snippet[^>]*>(.*?)</a>', h, re.S)
+        if not m:
+            return None
+        txt = html_lib.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))
+        txt = re.sub(r"\s+", " ", txt).strip()
+        return txt[:280] if len(txt) > 20 else None
+    except Exception as e:  # noqa: BLE001
+        print("ddg xato:", e, flush=True)
+    return None
+
+
+def web_search(q):
+    return wiki_answer(q) or ddg_answer(q)
+
+
 def brain_answer(savol):
     if not os.path.exists(BRAIN_BIN):
         return None
     txt = brain_run(["ask", savol], timeout=240)
     if not txt:
         return None
-    line = txt.strip().splitlines()[0].strip()
+    conf = 1.0
+    lines = [ln for ln in txt.strip().splitlines() if ln.strip()]
+    if lines and lines[-1].startswith("@@conf="):
+        try:
+            conf = float(lines[-1].split("=")[1])
+        except Exception:  # noqa: BLE001
+            conf = 1.0
+        lines = lines[:-1]
+    if conf < 0.55:
+        return None
+    line = lines[0].strip() if lines else ""
     if len(line) < 2:
         return None
     good = sum(1 for c in line if c.isalnum() or c in " .,!?-'ʻ")
@@ -241,11 +342,26 @@ def handle(m):
     if not os.path.exists(BRAIN_BIN):
         send(chat, "Miyya hali bo'sh. `/train` yuborib savol-javob bloklarini o'qiting.")
         return
-    ans = brain_answer(text)
-    if ans:
-        send(chat, ans + "\n\n— miyyadan 🧠")
-    else:
-        send(chat, "Bunga hali javob topa olmadim. `/train` da o'rgating.")
+    sc = known_score(text)
+    if sc >= 0.30:
+        ans = brain_answer(text)
+        if ans:
+            send(chat, ans + "\n\n— miyyadan 🧠")
+            return
+    send(chat, "🔎 Bilmayman — internetdan izlayapman...")
+    info = web_search(text)
+    if not info:
+        send(chat, "Internetdan ham topa olmadim. `/train` yuborib o'rgating:\n"
+                   f"S: {text[:60]}\nJ: javob")
+        return
+    add_pairs([(text, info)])
+    send(chat, f"🌐 Topdim va o'rgandim:\n{info}\n\n"
+               f"_(manba: web; og'irliklarga yozilmoqda)_")
+    log = brain_run(["trainpairs", "900"], timeout=1200) or ""
+    keep = [ln for ln in log.splitlines() if "o'qitildi" in ln or "yangi juftlik" in ln]
+    if keep:
+        send(chat, "✅ " + keep[0])
+    commit(force=True)
 
 
 def main():
@@ -267,6 +383,11 @@ def main():
             MODES[int(k)] = v
         except Exception:  # noqa: BLE001
             pass
+    subprocess.run(["git", "fetch", "-q", "origin", "main"], check=False)
+    for f in (PAIRS, TRAIN, BRAIN_BIN):
+        subprocess.run(["git", "checkout", "FETCH_HEAD", "--", f], check=False)
+    print(f"miyya yangilandi: juftlik={count_pairs()}", flush=True)
+    load_keys()
     t0 = time.time()
     me = http("getMe")
     print("bot:", (me.get("result") or {}).get("username"), flush=True)

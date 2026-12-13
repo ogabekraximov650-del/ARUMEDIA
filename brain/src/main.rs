@@ -831,6 +831,22 @@ fn gradcheck() {
 }
 
 
+fn augment(pairs: &[(String, String)]) -> Vec<(String, String)> {
+    let mut out: Vec<(String, String)> = Vec::with_capacity(pairs.len() * 2);
+    for (q, a) in pairs {
+        out.push((q.clone(), a.clone()));
+        let t: String = q
+            .trim()
+            .trim_end_matches(|c: char| c.is_ascii_punctuation() || c == '’' || c == '‘' || c == 'ʻ')
+            .trim()
+            .to_string();
+        if !t.is_empty() && t != q.trim() {
+            out.push((t, a.clone()));
+        }
+    }
+    out
+}
+
 fn dedupe(pairs: Vec<(String, String)>) -> Vec<(String, String)> {
     let mut seen: Vec<(String, String)> = Vec::new();
     for (q, a) in pairs.into_iter().rev() {
@@ -938,11 +954,13 @@ fn enc_pair(vb: &Vocab, q: &str, a: &str, l: usize) -> (Vec<usize>, Vec<usize>) 
     (x, y)
 }
 
-fn ask(c: &Cfg, p: &P, vb: &Vocab, q: &str, n: usize) -> String {
+fn ask(c: &Cfg, p: &P, vb: &Vocab, q: &str, n: usize) -> (String, f32) {
     let prompt = format!("### Savol:\n{}\n\n### Javob:\n", q.trim());
     let mut ids: Vec<usize> = prompt.chars().map(|ch| vb.id(ch)).collect();
     let mut r = Rng::new(4242);
     let mut out = String::new();
+    let mut lp = 0.0f32;
+    let mut cnt = 0.0f32;
     for _ in 0..n {
         let start = ids.len().saturating_sub(c.l);
         let ctx: Vec<usize> = ids[start..].to_vec();
@@ -967,8 +985,28 @@ fn ask(c: &Cfg, p: &P, vb: &Vocab, q: &str, n: usize) -> String {
             break;
         }
         out.push(ch);
+        lp += best.max(1e-9).ln();
+        cnt += 1.0;
     }
-    out
+    let conf = if cnt > 0.0 { (lp / cnt).exp() } else { 0.0 };
+    (out, conf)
+}
+
+fn ask_best(c: &Cfg, p: &P, vb: &Vocab, q: &str, n: usize) -> (String, f32) {
+    let (mut best, mut bc) = ask(c, p, vb, q, n);
+    let stripped: String = q
+        .trim()
+        .trim_end_matches(|ch: char| ch.is_ascii_punctuation() || ch == '’' || ch == '‘' || ch == 'ʻ')
+        .trim()
+        .to_string();
+    if !stripped.is_empty() && stripped != q.trim() {
+        let (t2, c2) = ask(c, p, vb, &stripped, n);
+        if c2 > bc {
+            best = t2;
+            bc = c2;
+        }
+    }
+    (best, bc)
 }
 
 fn save(path: &str, c: &Cfg, p: &P, vb: &Vocab) {
@@ -1149,10 +1187,11 @@ fn main() {
                 done = 0;
             }
             let fresh: Vec<(String, String)> = if done < pairs.len() {
-                pairs[done..].to_vec()
+                dedupe(augment(&pairs[done..]))
             } else {
                 Vec::new()
             };
+            let pairs = dedupe(augment(&pairs));
             if fresh.is_empty() && std::path::Path::new("ai_brain/brain.bin").exists() {
                 println!(
                     "yangi juftlik yo'q (jami {}, o'qilgan {}) — o'qitish shart emas",
@@ -1244,7 +1283,7 @@ fn main() {
                         "\n>> {}\n   kutildi: {}\n   javob:   {}",
                         q,
                         an,
-                        ask(&c, &p, &vb, q, 80)
+                        ask_best(&c, &p, &vb, q, 80).0
                     );
                 }
             }
@@ -1258,7 +1297,8 @@ fn main() {
             let (c, p, vb) = load("ai_brain/brain.bin");
             let q = a[2..].join(" ");
             let n: usize = 160;
-            println!("{}", ask(&c, &p, &vb, &q, n));
+            let (t, cf) = ask_best(&c, &p, &vb, &q, n);
+            println!("{}\n@@conf={:.3}", t, cf);
         }
         "gen" => {
             let (c, p, vb) = load("brain/brain.bin");
