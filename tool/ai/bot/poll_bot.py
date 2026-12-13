@@ -190,6 +190,26 @@ def handle(m):
         send(chat, "💬 Javob berish rejimi (miyyadan).")
         save_state()
         return
+    if low.startswith("/retrain"):
+        n = 0
+        if os.path.exists(PAIRS):
+            with open(PAIRS, encoding="utf-8") as f:
+                n = sum(1 for ln in f if ln.strip())
+        if not n:
+            send(chat, "O'qitish ma'lumoti yo'q.")
+            return
+        os.makedirs("ai_brain", exist_ok=True)
+        json.dump({"done": 0}, open(TRAIN, "w"))
+        if os.path.exists(BRAIN_BIN):
+            os.remove(BRAIN_BIN)
+        steps = max(1200, min(8000, 70 * n))
+        send(chat, f"♻️ Noldan o'qitish: {n} juftlik, {steps} qadam...")
+        log = brain_run(["trainpairs", str(steps)], timeout=2400) or ""
+        keep = [ln for ln in log.splitlines()
+                if "miyya:" in ln or "o'qitildi" in ln or "javob:" in ln]
+        send(chat, "✅ Tayyor.\n" + "\n".join(keep[:8]))
+        commit(force=True)
+        return
     if low == "/stat":
         bsz = os.path.getsize(BRAIN_BIN) if os.path.exists(BRAIN_BIN) else 0
         tr = "yo'q"

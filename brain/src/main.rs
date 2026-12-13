@@ -831,6 +831,26 @@ fn gradcheck() {
 }
 
 
+fn read_done() -> usize {
+    if let Ok(t) = fs::read_to_string("ai_brain/trained.json") {
+        if let Some(i) = t.find("\"done\"") {
+            let rest = &t[i + 6..];
+            let mut s = String::new();
+            let mut started = false;
+            for ch in rest.chars() {
+                if ch.is_ascii_digit() {
+                    s.push(ch);
+                    started = true;
+                } else if started {
+                    break;
+                }
+            }
+            return s.parse().unwrap_or(0);
+        }
+    }
+    0
+}
+
 fn read_pairs(path: &str) -> Vec<(String, String)> {
     let mut out = Vec::new();
     if let Ok(t) = fs::read_to_string(path) {
@@ -1111,19 +1131,23 @@ fn main() {
         "trainpairs" => {
             let steps: usize = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(600);
             let pairs = read_pairs("ai_brain/pairs.jsonl");
-            let mut done = 0usize;
-            if let Ok(t) = fs::read_to_string("ai_brain/trained.json") {
-                if let Some(i) = t.find("\"done\"") {
-                    let rest = &t[i + 6..];
-                    let d: String = rest.chars().filter(|c| c.is_ascii_digit()).collect();
-                    done = d.parse().unwrap_or(0);
-                }
+            let mut done = read_done();
+            if done > pairs.len() {
+                done = 0;
             }
             let fresh: Vec<(String, String)> = if done < pairs.len() {
                 pairs[done..].to_vec()
             } else {
                 Vec::new()
             };
+            if fresh.is_empty() && std::path::Path::new("ai_brain/brain.bin").exists() {
+                println!(
+                    "yangi juftlik yo'q (jami {}, o'qilgan {}) — o'qitish shart emas",
+                    pairs.len(),
+                    done
+                );
+                return;
+            }
             let text = fs::read_to_string("brain/data/uz.txt").unwrap_or_default();
             let (c, mut p, vb) = if std::path::Path::new("ai_brain/brain.bin").exists() {
                 load("ai_brain/brain.bin")
@@ -1154,10 +1178,13 @@ fn main() {
             let t0 = Instant::now();
             let mut tok = 0usize;
             for step in 1..=steps {
-                let (x, y) = if !fresh.is_empty() && step % 2 == 1 {
-                    let (q, an) = &fresh[(step / 2) % fresh.len()];
-                    let (x, y) = enc_pair(&vb, q, an, c.l);
-                    (x, y)
+                let pick = step % 10;
+                let (x, y) = if pick < 5 {
+                    let (q, an) = &fresh[step % fresh.len().max(1)];
+                    enc_pair(&vb, q, an, c.l)
+                } else if pick < 8 && !pairs.is_empty() {
+                    let (q, an) = &pairs[r.range(pairs.len())];
+                    enc_pair(&vb, q, an, c.l)
                 } else if ids.len() > c.l + 2 {
                     sample_window(&mut r, &ids, c.l, 0)
                 } else {
