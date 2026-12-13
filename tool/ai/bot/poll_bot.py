@@ -204,15 +204,18 @@ def handle(m):
                    f"Rejim: {MODES.get(chat, 'answer')}")
         return
 
-    if MODES.get(chat, "answer") == "train":
-        pairs = parse_pairs(text)
-        if not pairs:
-            send(chat, "Blok topilmadi. Format:\nS: savol\nJ: javob")
-            return
+    # S:/J: blok HAR QANDAY rejimda o'qitishga ketadi (rejim shart emas)
+    pairs = parse_pairs(text)
+    if pairs:
         try:
             train(chat, pairs)
         except Exception as e:  # noqa: BLE001
             send(chat, f"o'qitishda xato: {str(e)[:200]}")
+        return
+
+    if MODES.get(chat, "answer") == "train":
+        send(chat, "Blok topilmadi. Format:\nS: savol\nJ: javob\n\n"
+                   "(S: bilan boshlanadigan matn o'qitishga ketadi)")
         return
 
     if not os.path.exists(BRAIN_BIN):
