@@ -1,75 +1,17 @@
--rw-r--r-- 1 runner runner 5120 Dec 13 12:43 tool/agent/tg_session.session
-AniBla'da 329 qism topildi
-variant: 1080p, 6179 kbit/s
-== bridge queue -> HTTP 200
-#58: {"episode": 58, "id": 1889, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/58"}
-variant: 1080p, 4957 kbit/s
-== bridge queue -> HTTP 200
-#59: {"episode": 59, "id": 1890, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/59"}
-variant: 1080p, 5584 kbit/s
-== bridge queue -> HTTP 200
-#60: {"dup": true, "episode": 60, "id": 1887, "ok": true}
-variant: 1080p, 4989 kbit/s
-== bridge queue -> HTTP 200
-#61: {"dup": true, "episode": 61, "id": 1888, "ok": true}
-variant: 1080p, 5362 kbit/s
-== bridge queue -> HTTP 200
-#62: {"episode": 62, "id": 1891, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/62"}
-variant: 1080p, 4744 kbit/s
-== bridge queue -> HTTP 200
-#63: {"episode": 63, "id": 1892, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/63"}
-variant: 1080p, 4774 kbit/s
-== bridge queue -> HTTP 200
-#64: {"episode": 64, "id": 1893, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/64"}
-variant: 1080p, 4606 kbit/s
-== bridge queue -> HTTP 200
-#65: {"episode": 65, "id": 1894, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/65"}
-variant: 1080p, 5084 kbit/s
-== bridge queue -> HTTP 200
-#66: {"episode": 66, "id": 1895, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/66"}
-variant: 720p, 3052 kbit/s
-== bridge queue -> HTTP 200
-#106: {"episode": 106, "id": 1896, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/106"}
-variant: 720p, 3059 kbit/s
-== bridge queue -> HTTP 200
-#107: {"episode": 107, "id": 1897, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/107"}
-variant: 720p, 2427 kbit/s
-== bridge queue -> HTTP 200
-#108: {"episode": 108, "id": 1898, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/108"}
-variant: 720p, 2733 kbit/s
-== bridge queue -> HTTP 200
-#109: {"episode": 109, "id": 1899, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/109"}
-variant: 720p, 2881 kbit/s
-== bridge queue -> HTTP 200
-#110: {"episode": 110, "id": 1900, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/110"}
-variant: 720p, 2750 kbit/s
-== bridge queue -> HTTP 200
-#111: {"episode": 111, "id": 1901, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/111"}
-variant: 720p, 2869 kbit/s
-== bridge queue -> HTTP 200
-#112: {"episode": 112, "id": 1902, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/112"}
-variant: 720p, 2627 kbit/s
-== bridge queue -> HTTP 200
-#113: {"episode": 113, "id": 1903, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/113"}
-variant: 720p, 3116 kbit/s
-== bridge queue -> HTTP 200
-#114: {"episode": 114, "id": 1904, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/114"}
-variant: 720p, 2893 kbit/s
-== bridge queue -> HTTP 200
-#115: {"episode": 115, "id": 1905, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/115"}
-variant: 720p, 3213 kbit/s
-== bridge queue -> HTTP 200
-#116: {"episode": 116, "id": 1906, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/116"}
-variant: 720p, 3079 kbit/s
-== bridge queue -> HTTP 200
-#117: {"episode": 117, "id": 1907, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/117"}
-variant: 720p, 3024 kbit/s
-== bridge queue -> HTTP 200
-#118: {"episode": 118, "id": 1908, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/118"}
-variant: 720p, 3210 kbit/s
-== bridge queue -> HTTP 200
-#119: {"episode": 119, "id": 1909, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/119"}
-variant: 720p, 3204 kbit/s
-== bridge queue -> HTTP 200
-#120: {"episode": 120, "id": 1910, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/120"}
-TAYYOR: 24/24 qism qayta navbatga qo'yildi
+-rw-r--r-- 1 runner runner 5120 Dec 13 12:46 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"n": 69}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"n": 260}]}
+== bridge sqlq -> HTTP 200
+[2] {"ok": true, "rows": [{"n": 268}]}
+== bridge sqlq -> HTTP 200
+[3] {"ok": true, "rows": [{"epizod_number": 58, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 59, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 60, "ovlen": 0, "q1080": 0, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 61, "ovlen": 0, "q1080": 0, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 62, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 63, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 64, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 65, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 66, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}]}
+== bridge sqlq -> HTTP 200
+[4] {"ok": true, "rows": [{"epizod_number": 106, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 107, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 108, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 109, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 110, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 111, "ovlen": 0, "q1080": 0, "q360": 1}]}
+== bridge sqlq -> HTTP 200
+[5] {"ok": true, "rows": [{"n": 574}]}
+== bridge sqlq -> HTTP 200
+[6] {"ok": true, "rows": [{"n": 1}]}
+== bridge sqlq -> HTTP 200
+[7] {"ok": true, "rows": [{"n": 367}]}
