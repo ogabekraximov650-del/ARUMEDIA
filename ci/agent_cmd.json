@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT epizod_number FROM epizod_db WHERE anime_id=5 AND (url_360p IS NULL OR url_360p='') LIMIT 100\", \"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id=5 AND (url_360p IS NULL OR url_360p='') LIMIT 1\", \"SELECT COUNT(*) AS n FROM anibla_jobs WHERE state='done' LIMIT 1\", \"SELECT COUNT(*) AS n FROM anibla_jobs WHERE state='error' LIMIT 1\", \"SELECT COUNT(*) AS n FROM encode_jobs WHERE state='running' LIMIT 1\"]", "ts": 330}
+{"mode": "unqueue", "arg1": "5/1/1-66,5/1/72,5/1/92-120", "ts": 331}
