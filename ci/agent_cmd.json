@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT epizod_number FROM epizod_db WHERE anime_id=5 AND (origin_video IS NULL OR origin_video='') LIMIT 100\"]", "ts": 327}
+{"mode": "qeps", "arg1": "5/1/58,59,60,61,62,63,64,65,66,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120", "arg2": "one-piece", "ts": 328}
