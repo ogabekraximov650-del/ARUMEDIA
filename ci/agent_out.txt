@@ -1,2 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 13 06:52 tool/agent/tg_session.session
-== qidiruv 'One Piece Sirli sarguzasht': 0 natija
+-rw-r--r-- 1 runner runner 5120 Dec 13 06:53 tool/agent/tg_session.session
+== qidiruv 'Sirli sarguzasht': 1 natija
+  slug=one-piece-sirli-sarguzasht | nom=One Piece: Sirli sarguzasht  | yil=? | tur=? | id=None
+== qidiruv 'One Piece sirli': 0 natija
+== qidiruv 'One Piece': 2 natija
+  slug=one-piece | nom=One Piece | yil=? | tur=? | id=None
+  slug=one-piece-sirli-sarguzasht | nom=One Piece: Sirli sarguzasht  | yil=? | tur=? | id=None
