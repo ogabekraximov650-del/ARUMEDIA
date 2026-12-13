@@ -152,7 +152,7 @@ def brain_answer(savol):
 
 def train(chat, pairs):
     add_pairs(pairs)
-    steps = max(400, min(3000, 140 * len(pairs)))
+    steps = max(600, min(6000, 60 * len(pairs)))
     send(chat, f"🧠 {len(pairs)} juftlik qabul qilindi (jami {count_pairs()}). "
                f"{steps} qadam o'qitilmoqda...")
     log = brain_run(["trainpairs", str(steps)], timeout=1800) or ""
@@ -202,7 +202,7 @@ def handle(m):
         json.dump({"done": 0}, open(TRAIN, "w"))
         if os.path.exists(BRAIN_BIN):
             os.remove(BRAIN_BIN)
-        steps = max(1200, min(8000, 70 * n))
+        steps = max(1200, min(12000, 60 * n))
         send(chat, f"♻️ Noldan o'qitish: {n} juftlik, {steps} qadam...")
         log = brain_run(["trainpairs", str(steps)], timeout=2400) or ""
         keep = [ln for ln in log.splitlines()

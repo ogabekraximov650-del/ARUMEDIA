@@ -831,6 +831,19 @@ fn gradcheck() {
 }
 
 
+fn dedupe(pairs: Vec<(String, String)>) -> Vec<(String, String)> {
+    let mut seen: Vec<(String, String)> = Vec::new();
+    for (q, a) in pairs.into_iter().rev() {
+        let k = q.trim().to_lowercase();
+        if seen.iter().any(|(qq, _)| qq.trim().to_lowercase() == k) {
+            continue;
+        }
+        seen.push((q, a));
+    }
+    seen.reverse();
+    seen
+}
+
 fn read_done() -> usize {
     if let Ok(t) = fs::read_to_string("ai_brain/trained.json") {
         if let Some(i) = t.find("\"done\"") {
@@ -1130,7 +1143,7 @@ fn main() {
         }
         "trainpairs" => {
             let steps: usize = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(600);
-            let pairs = read_pairs("ai_brain/pairs.jsonl");
+            let pairs = dedupe(read_pairs("ai_brain/pairs.jsonl"));
             let mut done = read_done();
             if done > pairs.len() {
                 done = 0;
@@ -1155,9 +1168,9 @@ fn main() {
                 let vb = Vocab::from_text(if text.is_empty() { "salom" } else { &text });
                 let c = Cfg {
                     v: vb.chars.len(),
-                    d: 128,
-                    l: 128,
-                    hd: 512,
+                    d: 160,
+                    l: 192,
+                    hd: 640,
                 };
                 let mut r = Rng::new(11);
                 let pp = P::init(&c, &mut r);
@@ -1167,6 +1180,16 @@ fn main() {
             let split = (ids.len() as f32 * 0.95) as usize;
             let mut m = P::zeros(&c);
             let mut vv = P::zeros(&c);
+            let long = fresh
+                .iter()
+                .filter(|(q, a)| q.chars().count() + a.chars().count() + 24 > c.l)
+                .count();
+            if long > 0 {
+                println!(
+                    "ogohlantirish: {} juftlik kontekstdan uzun ({} belgi), kesiladi",
+                    long, c.l
+                );
+            }
             let mut r = Rng::new(31);
             println!(
                 "miyya: {} parametr, xotirada {} juftlik, yangi {}, qadam {}",
