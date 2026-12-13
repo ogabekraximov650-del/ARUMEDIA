@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT id,name,yili FROM anime_db ORDER BY id LIMIT 50\", \"SELECT target, COUNT(*) AS n FROM anibla_jobs GROUP BY target ORDER BY target LIMIT 50\", \"SELECT id, target, state FROM anibla_jobs ORDER BY id DESC LIMIT 5\"]", "ts": 309}
+{"mode": "sql", "arg1": "SELECT id,name,yili FROM anime_db LIMIT 20", "ts": 310}
