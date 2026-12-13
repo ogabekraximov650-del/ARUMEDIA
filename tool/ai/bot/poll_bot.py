@@ -44,9 +44,14 @@ def http(method, params=None, timeout=70):
         return {"ok": False, "error": str(e)}
 
 
+APOS = {"\u02bb": "'", "\u02bc": "'", "\u2019": "'", "\u2018": "'", "`": "'", "\u00b4": "'"}
+
+
 def norm(s):
-    s = unicodedata.normalize("NFKD", (s or "").lower())
-    s = re.sub(r"[^a-z0-9ʻ' ]+", " ", s)
+    s = (s or "").lower()
+    s = "".join(APOS.get(c, c) for c in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = re.sub(r"[^a-z0-9' ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -276,12 +281,54 @@ def build_query(t):
     return q
 
 
+STOP = {"nima", "qanday", "qanaqa", "nega", "nimaga", "qachon", "qayerda", "qayerga", "kim",
+        "kimsan", "boladi", "bo'ladi", "kerak", "haqida", "aytib", "ber", "tushuntir",
+        "ma'lumot", "malumot", "bera", "olasanmi", "mumkinmi", "bilasanmi", "sen", "siz",
+        "menga", "iltimos", "animesi", "anime", "ekan", "deb", "bilan", "uchun"}
+
+
+def keywords(t):
+    return " ".join(w for w in norm(t).split() if w not in STOP)
+
+
 def looks_like_word(q, info):
     low = info.lower()
     if "—" not in info and " - " not in info:
         return False
     first = low.split("—")[0].split(" - ")[0].strip()
     return first == norm(q) and ("ismi" in low or "so'z" in low or "atama" in low)
+
+
+def good_info(info):
+    if not info or len(info) < 25:
+        return False
+    junk = sum(1 for c in info if not (c.isalnum() or c in " .,!?-'ʻ’()[]:;—–"))
+    return junk / len(info) < 0.15
+
+
+def search_chain(text):
+    tries = []
+    for q in (build_query(text), keywords(text), text.strip(), trim_entity(text)):
+        q = (q or "").strip()
+        if len(q) >= 3 and q.lower() not in [t.lower() for t in tries]:
+            tries.append(q)
+    tried = []
+    for q in tries:
+        tried.append(q)
+        for fn in (wiki_answer, ddg_answer):
+            try:
+                info = fn(q)
+            except Exception as e:  # noqa: BLE001
+                print("search xato:", e, flush=True)
+                info = None
+            if info and good_info(info) and not looks_like_word(q, info):
+                return q, info, tried
+    return None, None, tried
+
+
+def trim_entity(t):
+    words = [w for w in t.split() if w.lower() not in STOP]
+    return " ".join(words[:3])
 
 
 def web_search(q):
@@ -411,28 +458,33 @@ def handle(m):
             send(chat, ans + "\n\n— miyyadan 🧠")
             return
     if is_self_question(text):
-        send(chat, "Bu men haqimdagi savol — hali o'rgatilmaganman. `/retrain` yuboring "
-                   "(profil bilimi qo'shiladi).")
+        added = seed_pairs()
+        send(chat, "📚 Profil bilimimni o'qiyapman...")
+        brain_run(["trainpairs", "1500"], timeout=1800)
+        ans = brain_answer(text)
+        if ans:
+            send(chat, ans + "\n\n— miyyadan 🧠")
+        else:
+            send(chat, "Hali o'rganib bo'lmadim, birozdan keyin qayta so'rang.")
+        commit(force=True)
         return
-    query = build_query(text)
-    if len(query) < 3:
-        send(chat, "Savolingizni aniqroq yozing (mavzu yoki nom bilan), shunda izlab topaman.")
-        return
-    send(chat, f"🔎 Bilmayman — internetdan izlayapman: «{query}»")
-    info = web_search(query) or web_search(text)
-    if info and looks_like_word(query, info):
-        info = None
+
+    send(chat, "🔎 Bilmayman — internetdan izlayapman (bir necha usulda)...")
+    query, info, tried = search_chain(text)
     if not info:
-        send(chat, "Internetdan ham topa olmadim. `/train` yuborib o'rgating:\n"
-                   f"S: {text[:60]}\nJ: javob")
+        send(chat, "Internetdan ham topa olmadim. Urinilgan so'rovlar:\n• "
+                   + "\n• ".join(t[:50] for t in tried[:5]) +
+                   "\n\n`/train` bilan o'rgating:\nS: " + text[:60] + "\nJ: javob")
         return
     add_pairs([(text, info)])
-    send(chat, f"🌐 Topdim va o'rgandim:\n{info}\n\n"
-               f"_(manba: web; og'irliklarga yozilmoqda)_")
-    log = brain_run(["trainpairs", "900"], timeout=1200) or ""
-    keep = [ln for ln in log.splitlines() if "o'qitildi" in ln or "yangi juftlik" in ln]
-    if keep:
-        send(chat, "✅ " + keep[0])
+    send(chat, f"📖 O'qidim (so'rov: «{query}»):\n{info[:400]}\n\n"
+               f"_(og'irliklarga yozilmoqda...)_")
+    brain_run(["trainpairs", "1800"], timeout=1800) or ""
+    ans = brain_answer(text)
+    if ans:
+        send(chat, ans + "\n\n— miyyadan 🧠")
+    else:
+        send(chat, f"Javobim hali shakllanmadi, lekin bilib oldim:\n{info[:400]}")
     commit(force=True)
 
 

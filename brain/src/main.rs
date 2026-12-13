@@ -831,10 +831,27 @@ fn gradcheck() {
 }
 
 
+fn apos_norm(q: &str) -> String {
+    q.chars()
+        .map(|c| match c {
+            '\u{02BB}' | '\u{02BC}' | '\u{2019}' | '\u{2018}' | '`' | '\u{00B4}' => '\'',
+            x => x,
+        })
+        .collect()
+}
+
 fn augment(pairs: &[(String, String)]) -> Vec<(String, String)> {
-    let mut out: Vec<(String, String)> = Vec::with_capacity(pairs.len() * 2);
+    let mut out: Vec<(String, String)> = Vec::with_capacity(pairs.len() * 3);
     for (q, a) in pairs {
         out.push((q.clone(), a.clone()));
+        let ap = apos_norm(q);
+        if ap != *q {
+            out.push((ap.clone(), a.clone()));
+        }
+        let nop: String = q.chars().filter(|c| !matches!(c, '\'' | '\u{02BB}' | '\u{02BC}' | '\u{2019}')).collect();
+        if nop != *q && nop != ap {
+            out.push((nop, a.clone()));
+        }
         let t: String = q
             .trim()
             .trim_end_matches(|c: char| c.is_ascii_punctuation() || c == '’' || c == '‘' || c == 'ʻ')
@@ -961,6 +978,7 @@ fn ask(c: &Cfg, p: &P, vb: &Vocab, q: &str, n: usize) -> (String, f32) {
     let mut out = String::new();
     let mut lp = 0.0f32;
     let mut cnt = 0.0f32;
+    let mut seen: std::collections::HashMap<u64, u8> = std::collections::HashMap::new();
     for _ in 0..n {
         let start = ids.len().saturating_sub(c.l);
         let ctx: Vec<usize> = ids[start..].to_vec();
@@ -968,17 +986,40 @@ fn ask(c: &Cfg, p: &P, vb: &Vocab, q: &str, n: usize) -> (String, f32) {
         let cache = forward(c, p, &ctx, &y);
         let row = (ctx.len() - 1) * c.v;
         let mut acc = r.f() * 0.0;
+        let tail: Vec<usize> = ids.iter().rev().take(2).cloned().collect();
         let mut pick = 0usize;
         let mut best = f32::NEG_INFINITY;
+        let mut alt = 0usize;
+        let mut alt_p = f32::NEG_INFINITY;
         for j in 0..c.v {
             let pr = cache.probs[row + j];
+            acc += pr;
+            let banned = if tail.len() == 2 {
+                let key = (tail[1] as u64) << 40 | (tail[0] as u64) << 20 | j as u64;
+                *seen.get(&key).unwrap_or(&0) >= 2
+            } else {
+                false
+            };
+            if banned {
+                if pr > alt_p {
+                    alt_p = pr;
+                    alt = j;
+                }
+                continue;
+            }
             if pr > best {
                 best = pr;
                 pick = j;
             }
-            acc += pr;
         }
         let _ = acc;
+        if best == f32::NEG_INFINITY {
+            pick = alt;
+        }
+        if tail.len() == 2 {
+            let key = (tail[1] as u64) << 40 | (tail[0] as u64) << 20 | pick as u64;
+            *seen.entry(key).or_insert(0) += 1;
+        }
         ids.push(pick);
         let ch = vb.chars[pick];
         if ch == '\n' {
