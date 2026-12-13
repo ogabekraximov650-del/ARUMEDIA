@@ -1,0 +1,65 @@
+name: AI miyya (og'irliklar)
+
+# UZ: bot yozgan yangi savol-javoblarni ASOSIY MIYYANING OG'IRLIKLARIGA o'rgatadi
+# (yagona model: SmolLM2-135M + to'planuvchi LoRA). CPU'da ishlaydi.
+# Trigger: `ai_brain/mem.jsonl` o'zgarganda (bot commit qiladi), cron, qo'lda.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 */4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'ai_brain/mem.jsonl'
+      - 'tool/ai/brain_train.py'
+      - 'tool/ai/make_data.py'
+      - '.github/workflows/ai-brain-train.yml'
+
+concurrency:
+  group: ai-brain-train
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Kutubxonalar (CPU torch)
+        run: |
+          python -m pip install --upgrade pip -q
+          pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu -q
+          pip install --no-cache-dir transformers peft datasets accelerate -q
+      - name: O'qitish (miyya og'irliklari)
+        run: |
+          set -o pipefail
+          mkdir -p ci
+          python3 tool/ai/make_data.py
+          python3 tool/ai/brain_train.py 2>&1 | tee ci/ai_brain_out.txt
+      - name: Miyyani saqlash (commit)
+        if: always()
+        run: |
+          git config user.name "ai-brain"
+          git config user.email "ai-brain@users.noreply.github.com"
+          git add -f ai_brain/adapter ai_brain/trained.json ci/ai_brain_out.txt 2>/dev/null || true
+          if git diff --cached --quiet; then echo "o'zgarish yo'q"; exit 0; fi
+          git commit -q -m "ai: miyya og'irliklari yangilandi"
+          for i in 1 2 3; do
+            git fetch -q origin main || true
+            git rebase -q origin/main >/dev/null 2>&1 || git rebase --abort || true
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "push bo'lmadi"
