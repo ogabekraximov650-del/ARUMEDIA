@@ -1110,7 +1110,7 @@ fn main() {
         }
         "trainpairs" => {
             let steps: usize = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(600);
-            let pairs = read_pairs("ai_brain/mem.jsonl");
+            let pairs = read_pairs("ai_brain/pairs.jsonl");
             let mut done = 0usize;
             if let Ok(t) = fs::read_to_string("ai_brain/trained.json") {
                 if let Some(i) = t.find("\"done\"") {
@@ -1201,6 +1201,10 @@ fn main() {
             println!("(val loss {:.3})", eval_loss(&c, &p, &ids, split, 4, &mut r));
         }
         "ask" => {
+            if !std::path::Path::new("ai_brain/brain.bin").exists() {
+                println!("miyya hali o'qitilmagan");
+                return;
+            }
             let (c, p, vb) = load("ai_brain/brain.bin");
             let q = a[2..].join(" ");
             let n: usize = 160;
