@@ -12511,11 +12511,11 @@ async fn tg_forget_file(env: &Env, value: &str) {
         partdel::mark_due(env).await;
         let esc: String = name.chars().flat_map(|c| if matches!(c, '%' | '_' | '\\') { vec!['\\', c] } else { vec![c] }).collect();
         let pat = format!("{esc}.p%");
+        // UZ: `origin_src` SAQLANADI — asl video o'chgan bo'lsa kodek saytdan qayta yuklay oladi.
+        // Avval bu yozuv ham o'chirilardi va har qayta kodlash "file_id yaroqsiz" bilan yiqilardi.
         let _ = turso_batch(env, &[
             ("DELETE FROM bot_parts WHERE file_name LIKE ? ESCAPE '\\'", vec![TursoArg::text(&pat)]),
             ("DELETE FROM tg_files WHERE file_name LIKE ? ESCAPE '\\'", vec![TursoArg::text(&pat)]),
-            // Manba yozuvi ham o'chadi: asl video yo'q — qayta yuklash uchun eski raw kerak emas.
-            ("DELETE FROM origin_src WHERE origin=?", vec![TursoArg::text(name)]),
         ]).await;
     }
     let res = turso_exec(env, "SELECT msg_id FROM tg_files WHERE file_name=?",
@@ -12535,10 +12535,7 @@ async fn tg_forget_file(env: &Env, value: &str) {
             let _ = encbot_api(env, "deleteMessage", body).await;
         }
     }
-    let _ = turso_batch(env, &[
-        ("DELETE FROM tg_files WHERE file_name=?", vec![TursoArg::text(name)]),
-        ("DELETE FROM origin_src WHERE origin=?", vec![TursoArg::text(name)]),
-    ]).await;
+    let _ = turso_exec(env, "DELETE FROM tg_files WHERE file_name=?", vec![TursoArg::text(name)]).await;
 }
 
 /// Kanal posti: videoni fayl nomiga bog'laydi.
