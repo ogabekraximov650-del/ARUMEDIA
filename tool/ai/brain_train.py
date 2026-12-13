@@ -14,8 +14,7 @@ import time
 import torch
 from datasets import Dataset
 from peft import LoraConfig, PeftModel, get_peft_model
-from transformers import (AutoModelForCausalLM, AutoTokenizer, DataCollatorForLanguageModeling,
-                          Trainer, TrainingArguments)
+from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments
 
 BASE = os.environ.get("AI_BASE", "HuggingFaceTB/SmolLM2-135M")
 MEM = "ai_brain/mem.jsonl"
@@ -77,6 +76,23 @@ def load_pairs():
     done = int(mark.get("done") or 0)
     rows = read_mem()
     return rows[:done], rows[done:], done
+
+
+class Collator:
+    def __init__(self, pad_id):
+        self.pad_id = pad_id
+
+    def __call__(self, feats):
+        n = max(len(f["input_ids"]) for f in feats)
+        ids, lab, att = [], [], []
+        for f in feats:
+            k = n - len(f["input_ids"])
+            ids.append(list(f["input_ids"]) + [self.pad_id] * k)
+            lab.append(list(f["labels"]) + [-100] * k)
+            att.append(list(f["attention_mask"]) + [0] * k)
+        return {"input_ids": torch.tensor(ids, dtype=torch.long),
+                "labels": torch.tensor(lab, dtype=torch.long),
+                "attention_mask": torch.tensor(att, dtype=torch.long)}
 
 
 def encode(tok, pairs, general):
@@ -145,7 +161,7 @@ def main():
         report_to=[], use_cpu=True, dataloader_num_workers=0, warmup_steps=10,
     )
     tr = Trainer(model=model, args=args, train_dataset=ds,
-                 data_collator=DataCollatorForLanguageModeling(tok, mlm=False))
+                 data_collator=Collator(tok.pad_token_id))
     tr.train()
 
     os.makedirs(ADAPTER, exist_ok=True)
