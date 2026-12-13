@@ -1,10 +1,10 @@
--rw-r--r-- 1 runner runner 5120 Dec 13 06:32 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 13 06:36 tool/agent/tg_session.session
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
 INTERNAL SERVER ERROR
 Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 2529, in <module>
-    cmd_sqlall(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1154, in cmd_sqlall
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 2527, in <module>
+    cmd_sql(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1143, in cmd_sql
     d = bridge("sqlq", {"q": q})
         ^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
