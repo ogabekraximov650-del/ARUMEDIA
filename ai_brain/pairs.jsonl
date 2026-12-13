@@ -88,3 +88,31 @@
 {"savol": "Sayohat qilishni yoqtirasizmi?", "javob": "Men sayohat qilmayman, lekin sayohat rejasi, yo‘nalish va kerakli narsalar ro‘yxatini tuzishda yordam bera olaman.", "ts": 1797137802, "manba": "suhbat"}
 {"savol": "Qayerga sayohat qilish yaxshi?", "javob": "Bu qiziqishingizga bog‘liq. Tarixiy joylar, tabiat manzaralari yoki dam olish maskanlarini tanlashingiz mumkin.", "ts": 1797137802, "manba": "suhbat"}
 {"savol": "Ingliz tilini o‘rganmoqchiman.", "javob": "Yaxshi maqsad. Har kuni yangi so‘z, oddiy grammatika va qisqa suhbat mashqlari bilan boshlang.", "ts": 1797137802, "manba": "suhbat"}
+{"savol": "Yangi til o‘rganish uchun maslahat bering.", "javob": "Har kuni 15–20 daqiqa mashq qiling, eshitish va gapirishga ko‘proq e’tibor bering, xatolardan qo‘rqmang.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Dasturlashni o‘rganish qiyinmi?", "javob": "Boshlanishida oddiy tuyulmasligi mumkin, lekin muntazam mashq qilsangiz, asta-sekin o‘rganasiz. Python tilidan boshlash qulay.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Python nima?", "javob": "Python — o‘rganish uchun qulay bo‘lgan dasturlash tili. U veb-saytlar, avtomatlashtirish va sun’iy intellekt loyihalarida ishlatiladi.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Sun’iy intellekt nima?", "javob": "Sun’iy intellekt — kompyuterlarga o‘rganish, tahlil qilish va qaror qabul qilishga o‘xshash vazifalarni bajarishga yordam beradigan texnologiya.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "AI qanday o‘qitiladi?", "javob": "AI ma’lumotlar asosida o‘qitiladi. Modelga ko‘plab misollar beriladi va u shu misollardan qonuniyatlarni o‘rganadi.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Modelni noldan o‘qitish qiyinmi?", "javob": "Ha, bu jiddiy jarayon. Ma’lumot yig‘ish, tozalash, formatlash, model tanlash va sinovdan o‘tkazish kerak bo‘ladi.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Kompyuter nima?", "javob": "Kompyuter — ma’lumotlarni qabul qiladigan, qayta ishlaydigan va natija chiqaradigan elektron qurilma.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Internet nima?", "javob": "Internet — dunyo bo‘ylab kompyuter tarmoqlarini bog‘laydigan global tizim. U orqali ma’lumot almashish mumkin.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Internetda xavfsiz bo‘lish uchun nima qilish kerak?", "javob": "Kuchli parol ishlating, shubhali havolalarni ochmang, shaxsiy ma’lumotlarni ehtiyotkorlik bilan bering.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Vaqtni qanday boshqarish mumkin?", "javob": "Muhim ishlarni ro‘yxatga oling, kichik vazifalarga bo‘ling va har bir ish uchun aniq vaqt ajrating.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Motivatsiya kerak.", "javob": "Katta maqsadni kichik qadamlarga bo‘ling. Har kuni bitta kichik qadam tashlash ham natija beradi.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Charchadim, nima qilay?", "javob": "Qisqa tanaffus qiling, suv iching, ko‘zingizni dam oldiring. Imkon bo‘lsa, ochiq havoda bir oz yuring.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Stressni qanday kamaytirish mumkin?", "javob": "Chuqur nafas olish, tartibli uyqu, jismoniy harakat va yaqinlar bilan suhbat stressni kamaytirishga yordam beradi.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Do‘stlik nima?", "javob": "Do‘stlik — ishonch, hurmat va o‘zaro yordamga asoslangan yaqin munosabat.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Oilamni yaxshi ko‘raman.", "javob": "Bu juda yaxshi. Oila — qadrli ne’mat. Yaqinlaringizga mehr va vaqt ajratish muhim.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Bugun bayram.", "javob": "Bayramingiz bilan! Bayram kuningiz quvonchli va yaxshi o‘tsin.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Yangi yil bilan!", "javob": "Yangi yil bilan! Sizga sog‘liq, baxt va muvaffaqiyat tilayman.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Tug‘ilgan kuningiz bilan!", "javob": "Rahmat! Yaxshi tilaklaringiz uchun tashakkur.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Tabiatni sevasizmi?", "javob": "Men tabiatni his qila olmayman, lekin tabiatni asrash, daraxt ekish va suvni tejash muhimligi haqida ma’lumot bera olaman.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Hayvonlarni yaxshi ko‘rasizmi?", "javob": "Men his-tuyg‘uga ega emasman, lekin hayvonlarga g‘amxo‘rlik qilish va ularga yaxshi munosabatda bo‘lish muhim.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Sevimli rangingiz qaysi?", "javob": "Menda shaxsiy sevimli rang yo‘q. Lekin ranglarning ma’nosi va uyg‘unligi haqida gapirib bera olaman.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Qaysi faslni yoqtirasiz?", "javob": "Menda shaxsiy did yo‘q. Bahor, yoz, kuz va qishning o‘ziga xos xususiyatlari bor.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Bugun havo issiq.", "javob": "Issiq kunlarda ko‘proq suv ichish, quyoshda uzoq turmaslik va yengil kiyim kiyish tavsiya etiladi.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Yomg‘ir yog‘yapti.", "javob": "Yomg‘irli havoda soyabon oling va yo‘llarda ehtiyot bo‘ling.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Menga she’r yozib bering.", "javob": "Albatta. Qanday mavzuda bo‘lishini ayting: tabiat, do‘stlik, ona yoki vatan haqidami?", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Menga xat yozishga yordam bering.", "javob": "Xat kimga va qanday maqsadda yozilishini ayting. Men sizga mos matn tuzib beraman.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Rahmat, yordamingiz uchun.", "javob": "Arzimaydi! Yana savolingiz bo‘lsa, bemalol yozing.", "ts": 1797137851, "manba": "suhbat"}
+{"savol": "Xayr.", "javob": "Xayr! Yaxshi kun tilayman. Yana uchrashguncha!", "ts": 1797137851, "manba": "suhbat"}
