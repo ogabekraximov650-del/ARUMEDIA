@@ -1129,6 +1129,48 @@ def cmd_tmaprobe(name):
     print("XULOSA:", "vd zanjiri ISHLAYDI" if ok else "vd zanjiri UZILDI — yuqoridagi qadamlardan birida")
 
 
+def cmd_qeps(jwt, target, slug):
+    """AniBla'dan aniq qism(lar)ni qayta navbatga qo'yadi: "aid/sid/n1,n2" + slug."""
+    parts = (target or "").split("/")
+    aid, sid = int(parts[0]), int(parts[1])
+    nums = [int(x) for x in parts[2].replace(",", " ").split()] if len(parts) > 2 else []
+    ss = anibla(f"seasons/{enc(slug)}")
+    seasons = ss.get("data", [])
+    if isinstance(seasons, dict):
+        seasons = seasons.get("rows", [])
+    num_map = {}
+    for so in seasons or []:
+        sl = so.get("slug")
+        eps = anibla(f"episodes/{enc(slug)}/{enc(sl)}?view=compact")
+        epr = eps.get("data", [])
+        if isinstance(epr, dict):
+            epr = epr.get("rows", [])
+        for e in epr:
+            n = e.get("number") or e.get("episode_number")
+            if n is None:
+                continue
+            n = int(n)
+            if n not in num_map:
+                num_map[n] = (sl, e.get("slug"))
+    print(f"AniBla'da {len(num_map)} qism topildi")
+    ok = 0
+    for n in nums:
+        if n not in num_map:
+            print(f"#{n}: AniBla'da yo'q")
+            continue
+        sl, es = num_map[n]
+        ep = anibla(f"episodes/{enc(slug)}/{enc(sl)}/{enc(es)}", jwt)
+        master = _master((ep.get("data") or {}).get("video", ""))
+        if not master:
+            print(f"#{n}: video manzili yo'q")
+            continue
+        d = bridge("queue", {"target": f"{aid}/{sid}/{n}", "url": master})
+        print(f"#{n}: {json.dumps(d, ensure_ascii=False)[:160]}")
+        if d.get("ok"):
+            ok += 1
+    print(f"TAYYOR: {ok}/{len(nums)} qism qayta navbatga qo'yildi")
+
+
 def cmd_requeue(jid):
     # Navbatdan QAYTA ishga qo'yish (panel botdagi `zr:<id>` bilan bir xil):
     # holatini ko'radi -> state='error' bo'lsa queued qiladi -> runner kick.
@@ -2623,6 +2665,8 @@ if __name__ == "__main__":
         cmd_sessprobe(a1)
     elif mode == "tmaprobe":
         cmd_tmaprobe(a1)
+    elif mode == "qeps":
+        cmd_qeps(jwt, a1, a2)
     elif mode == "requeue":
         cmd_requeue(a1)
     elif mode == "sql":
