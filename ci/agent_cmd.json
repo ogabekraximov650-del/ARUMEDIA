@@ -1,1 +1,1 @@
-{"mode": "unqueue", "arg1": "5/1/1-66,5/1/72,5/1/92-120", "ts": 331}
+{"mode": "sqlall", "arg1": "[\"SELECT COUNT(*) AS n FROM anibla_jobs WHERE state='queued' LIMIT 1\", \"SELECT target FROM anibla_jobs WHERE state='queued' LIMIT 40\", \"SELECT COUNT(*) AS n FROM encode_jobs WHERE state='queued' LIMIT 1\"]", "ts": 332}
