@@ -451,8 +451,9 @@ def handle(m):
     if not chat or not text:
         return
     low = norm(text)
+    cmd = re.sub(r"\s+", " ", text.strip().lower())
 
-    if low in ("/start", "start"):
+    if cmd in ("/start", "start"):
         MODES[chat] = "answer"
         send(chat, "Salom! Men ARU miyyasiman — javoblar og'irliklardan olinadi.\n\n"
                    "• Savol yozing — miyyadan javob beraman.\n"
@@ -460,19 +461,19 @@ def handle(m):
                    "• `/stat` — miyya hajmi.")
         save_state()
         return
-    if low in ("/train", "train"):
+    if cmd in ("/train", "train"):
         MODES[chat] = "train"
         send(chat, "📚 O'qitish rejimi YOQILDI.\n\nBlok yuboring:\n"
                    "S: savol\nJ: javob\n\nS: keyingi savol\nJ: keyingi javob\n\n"
                    "Javob berish rejimiga qaytish: `/answer` yoki `/start`.")
         save_state()
         return
-    if low in ("/answer", "answer", "/trainoff", "trainoff"):
+    if cmd in ("/answer", "answer", "/trainoff", "trainoff"):
         MODES[chat] = "answer"
         send(chat, "💬 Javob berish rejimi (miyyadan).")
         save_state()
         return
-    if low.startswith("/retrain"):
+    if cmd.startswith("/retrain"):
         n = 0
         if os.path.exists(PAIRS):
             with open(PAIRS, encoding="utf-8") as f:
@@ -492,7 +493,7 @@ def handle(m):
         send(chat, "✅ Tayyor.\n" + "\n".join(keep[:8]))
         commit(force=True)
         return
-    if low.startswith("/draw") or low.startswith("rasm chiz"):
+    if cmd.startswith("/draw") or cmd.startswith("rasm chiz"):
         if DRAW_USED[0] >= DRAW_MAX:
             send(chat, f"Bu run uchun rasm limiti tugadi ({DRAW_MAX}). Keyingi runda yana ishlaydi.")
             return
@@ -515,7 +516,7 @@ def handle(m):
             send(chat, f"Rasm tayyor ({sec:.0f} s) lekin yuborilmadi: {r.get('error')}")
         return
 
-    if low == "/stat":
+    if cmd == "/stat":
         bsz = os.path.getsize(BRAIN_BIN) if os.path.exists(BRAIN_BIN) else 0
         tr = "yo'q"
         if os.path.exists(TRAIN):
