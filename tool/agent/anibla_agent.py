@@ -1231,7 +1231,7 @@ def cmd_sqlall(raw):
         if "limit" not in q.lower():
             q += " LIMIT 100"
         d = bridge("sqlq", {"q": q})
-        print(f"[{i}] {json.dumps(d, ensure_ascii=False)[:2500]}")
+        print(f"[{i}] {json.dumps(d, ensure_ascii=False)[:8000]}")
 
 
 def cmd_fixanime(aid):
