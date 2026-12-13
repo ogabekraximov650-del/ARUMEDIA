@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT id, name FROM anime_db ORDER BY id LIMIT 30\", \"SELECT anime_id, season_id, nomi, turi, yili, janri FROM season_db ORDER BY anime_id LIMIT 30\", \"SELECT COUNT(*) AS n FROM epizod_db LIMIT 1\"]", "ts": 305}
+{"mode": "addseries", "arg1": "Naruto", "arg2": "2002", "arg3": "220", "ts": 306}

@@ -1867,8 +1867,8 @@ async fn start(env: &Env, chat: i64, status: i64, it: &Item, ep: Option<(&str, &
                     let _ = encbot_api(env, "editMessageText", edit("\u{274C} Anime yoki bo'lim topilmadi (o'chirilgan bo'lishi mumkin).".into())).await;
                     return;
                 }
-                let dup = turso_exec(env, "SELECT id FROM anibla_jobs WHERE url=? AND state IN ('queued','running') LIMIT 1",
-                    vec![TursoArg::text(&v.job_url())]).await.ok().and_then(|r| first_row(&r));
+                let dup = turso_exec(env, "SELECT id FROM anibla_jobs WHERE url=? AND target=? AND state IN ('queued','running') LIMIT 1",
+                    vec![TursoArg::text(&v.job_url()), TursoArg::text(t)]).await.ok().and_then(|r| first_row(&r));
                 if let Some(d) = dup {
                     let _ = encbot_api(env, "editMessageText", edit(format!(
                         "\u{2139}\u{FE0F} Bu video allaqachon navbatda (#{}).", jint(&d, "id")))).await;
@@ -1938,8 +1938,9 @@ async fn start(env: &Env, chat: i64, status: i64, it: &Item, ep: Option<(&str, &
 
     // Bir xil video ikki marta navbatga tushmasin (tugma ikki bosilsa yoki
     // Telegram webhook'ni qayta yuborsa).
-    let dup = turso_exec(env, "SELECT id FROM anibla_jobs WHERE url=? AND state IN ('queued','running') LIMIT 1",
-        vec![TursoArg::text(&v.job_url())]).await.ok().and_then(|r| first_row(&r));
+    let target_key = target.as_ref().map(|(t, _)| t.as_str()).unwrap_or("");
+    let dup = turso_exec(env, "SELECT id FROM anibla_jobs WHERE url=? AND target=? AND state IN ('queued','running') LIMIT 1",
+        vec![TursoArg::text(&v.job_url()), TursoArg::text(target_key)]).await.ok().and_then(|r| first_row(&r));
     if let Some(d) = dup {
         let _ = encbot_api(env, "editMessageText", edit(format!(
             "\u{2139}\u{FE0F} Bu video allaqachon navbatda (#{}).", jint(&d, "id")))).await;
