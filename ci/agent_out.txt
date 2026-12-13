@@ -1,7 +1,2 @@
--rw-r--r-- 1 runner runner 5120 Dec 12 19:16 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"id": 1, "name": "Laputa samoviy saroy"}, {"id": 2, "name": "Mening qo'shnim Totoro"}, {"id": 3, "name": "Yonar qo'ng'izlar qabri"}, {"id": 4, "name": "Kikining eltuv xizmati"}, {"id": 5, "name": "One Piece"}, {"id": 6, "name": "Ruhlar olami"}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"anime_id": 1, "janri": "Bolalar uchun, Fantaziya, Sarguzasht", "nomi": "Laputa samoviy saroy", "season_id": 1, "turi": "Film", "yili": "1986"}, {"anime_id": 2, "janri": "Bolalar uchun, G'ayrioddiy, Sarguzasht", "nomi": "Mening qo'shnim Totoro", "season_id": 1, "turi": "Film", "yili": "1988"}, {"anime_id": 3, "janri": "Drama, Tarixiy", "nomi": "Yonar qo'ng'izlar qabri", "season_id": 1, "turi": "Film", "yili": "1988"}, {"anime_id": 4, "janri": "Bolalar uchun, Drama, Fantaziya, Komediya, Sarguzasht", "nomi": "Kikining eltuv xizmati", "season_id": 1, "turi": "Film", "yili": "1989"}, {"anime_id": 5, "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "One Piece", "season_id": 1, "turi": "TV", "yili": "1999"}, {"anime_id": 6, "janri": "Bolalar uchun, Fantaziya, Sarguzasht", "nomi": "Ruhlar olami", "season_id": 1, "turi": "Film", "yili": "2001"}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"n": 283}]}
+-rw-r--r-- 1 runner runner 5120 Dec 13 06:26 tool/agent/tg_session.session
+noma'lum rejim: sqlq
