@@ -1,17 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Dec 13 12:46 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 13 13:05 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"n": 69}]}
+[0] {"ok": true, "rows": [{"epizod_number": 264}, {"epizod_number": 265}, {"epizod_number": 266}, {"epizod_number": 267}, {"epizod_number": 268}, {"epizod_number": 269}, {"epizod_number": 270}, {"epizod_number": 271}, {"epizod_number": 272}, {"epizod_number": 273}, {"epizod_number": 274}, {"epizod_number": 275}, {"epizod_number": 276}, {"epizod_number": 277}, {"epizod_number": 278}, {"epizod_number": 279}, {"epizod_number": 280}, {"epizod_number": 281}, {"epizod_number": 282}, {"epizod_number": 283}, {"epizod_number": 284}, {"epizod_number": 285}, {"epizod_number": 286}, {"epizod_number": 287}, {"epizod_number": 288}, {"epizod_number": 289}, {"epizod_number": 290}, {"epizod_number": 291}, {"epizod_number": 292}, {"epizod_number": 293}, {"epizod_number": 294}, {"epizod_number": 295}, {"epizod_number": 296}, {"epizod_number": 297}, {"epizod_number": 298}, {"epizod_number": 299}, {"epizod_number": 300}, {"epizod_number": 301}, {"epizod_number": 302}, {"epizod_number": 303}, {"epizod_number": 304}, {"epizod_number": 305}, {"epizod_number": 306}, {"epizod_number": 307}, {"epizod_number": 308}, {"epizod_number": 309}, {"epizod_number": 310}, {"epizod_number": 311}, {"epizod_number": 312}, {"epizod_number": 313}, {"epizod_number": 314}, {"epizod_number": 315}, {"epizod_number": 316}, {"epizod_number": 317}, {"epizod_number": 318}, {"epizod_number": 319}, {"epizod_number": 320}, {"epizod_number": 321}, {"epizod_number": 322}, {"epizod_number": 323}, {"epizod_number": 324}, {"epizod_number": 325}, {"epizod_number": 326}, {"epizod_number": 327}, {"epizod_number": 328}, {"epizod_number": 329}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"n": 260}]}
+[1] {"ok": true, "rows": [{"n": 66}]}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"n": 268}]}
+[2] {"ok": true, "rows": [{"n": 0}]}
 == bridge sqlq -> HTTP 200
-[3] {"ok": true, "rows": [{"epizod_number": 58, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 59, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 60, "ovlen": 0, "q1080": 0, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 61, "ovlen": 0, "q1080": 0, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 62, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 63, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 64, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 65, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 66, "ovlen": 0, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}]}
+[3] {"ok": true, "rows": [{"n": 0}]}
 == bridge sqlq -> HTTP 200
-[4] {"ok": true, "rows": [{"epizod_number": 106, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 107, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 108, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 109, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 110, "ovlen": 0, "q1080": 0, "q360": 1}, {"epizod_number": 111, "ovlen": 0, "q1080": 0, "q360": 1}]}
-== bridge sqlq -> HTTP 200
-[5] {"ok": true, "rows": [{"n": 574}]}
-== bridge sqlq -> HTTP 200
-[6] {"ok": true, "rows": [{"n": 1}]}
-== bridge sqlq -> HTTP 200
-[7] {"ok": true, "rows": [{"n": 367}]}
+[4] {"ok": true, "rows": [{"n": 0}]}
