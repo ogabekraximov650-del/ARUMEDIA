@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT epizod_number FROM epizod_db WHERE anime_id=5 AND (origin_video IS NULL OR origin_video='') LIMIT 60\", \"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id=5 AND (origin_video IS NULL OR origin_video='') LIMIT 1\"]", "ts": 323}
+{"mode": "sqlall", "arg1": "[\"SELECT epizod_number FROM epizod_db WHERE anime_id=5 AND (origin_video IS NULL OR origin_video='') LIMIT 100\"]", "ts": 324}
