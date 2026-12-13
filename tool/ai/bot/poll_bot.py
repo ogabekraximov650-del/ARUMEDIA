@@ -23,6 +23,7 @@ PAIRS = "ai_brain/pairs.jsonl"
 BRAIN_BIN = "ai_brain/brain.bin"
 TRAIN = "ai_brain/trained.json"
 STATE = "ci/ai_bot_state.json"
+BRANCH = os.environ.get("AI_BRANCH", "main")
 BRAIN = "brain/target/release/brain"
 MAX_MIN = int(os.environ.get("AI_MAX_MIN", "320"))
 UA = "ARU-bot/1.0"
@@ -77,10 +78,10 @@ def commit(force=False):
         subprocess.run(["git", "commit", "-q", "-m",
                         f"ai: miyya yangilandi ({count_pairs()} juftlik)"], check=False)
         for _ in range(3):
-            subprocess.run(["git", "fetch", "-q", "origin", "main"], check=False)
+            subprocess.run(["git", "fetch", "-q", "origin", BRANCH], check=False)
             subprocess.run(["git", "rebase", "-q", "origin/main"],
                            check=False, capture_output=True)
-            p = subprocess.run(["git", "push", "-q", "origin", "HEAD:main"], check=False)
+            p = subprocess.run(["git", "push", "-q", "origin", f"HEAD:{BRANCH}"], check=False)
             if p.returncode == 0:
                 break
             time.sleep(4)
@@ -383,7 +384,7 @@ def main():
             MODES[int(k)] = v
         except Exception:  # noqa: BLE001
             pass
-    subprocess.run(["git", "fetch", "-q", "origin", "main"], check=False)
+    subprocess.run(["git", "fetch", "-q", "origin", BRANCH], check=False)
     for f in (PAIRS, TRAIN, BRAIN_BIN):
         subprocess.run(["git", "checkout", "FETCH_HEAD", "--", f], check=False)
     print(f"miyya yangilandi: juftlik={count_pairs()}", flush=True)

@@ -1,0 +1,73 @@
+name: AI botni ikkinchi akkauntga ko'chirish
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Maqsad repo (owner/name); bo'sh — NEW_GH_TOKEN akkauntining avtoencode repo'si"
+        default: ''
+      branch:
+        description: "Yangi repo'dagi branch"
+        default: 'ai-brain'
+  push:
+    branches: [main]
+    paths: ['ci/ai_mirror.json']
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEW_GH_TOKEN: ${{ secrets.NEW_GH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Token va akkauntni aniqlash
+        run: |
+          if [ -z "$NEW_GH_TOKEN" ]; then
+            echo "::error::NEW_GH_TOKEN secret yo'q. Repo Settings → Secrets ga qo'shing (ikkinchi akkauntning PAT, scope: repo+workflow)."
+            exit 1
+          fi
+          LOGIN=$(curl -s -H "Authorization: Bearer $NEW_GH_TOKEN" https://api.github.com/user | python3 -c "import json,sys;print(json.load(sys.stdin).get('login',''))")
+          echo "LOGIN=$LOGIN" >> "$GITHUB_ENV"
+          echo "token akkaunti: $LOGIN"
+          TARGET="${{ inputs.target }}"
+          [ -z "$TARGET" ] && TARGET="$LOGIN/avtoencode"
+          echo "TARGET=$TARGET" >> "$GITHUB_ENV"
+          BR="${{ inputs.branch }}"
+          [ -z "$BR" ] && BR="ai-brain"
+          echo "BR=$BR" >> "$GITHUB_ENV"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $NEW_GH_TOKEN" "https://api.github.com/repos/$TARGET")
+          echo "repo holati: $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::$TARGET topilmadi yoki token ko'rmaydi. Akkauntda repo yarating yoki NEW_GH_TOKEN ni tekshiring."
+            exit 1
+          fi
+
+      - name: AI fayllarini yig'ish
+        env:
+          BR: ${{ env.BR }}
+        run: |
+          python3 tool/ai/mirror_prep.py
+          ls /tmp/out
+          ls /tmp/out/.github/workflows
+
+      - name: Push (branch)
+        run: |
+          set -e
+          cd /tmp/out
+          git init -q -b "$BR"
+          git config user.name "ai-mirror"
+          git config user.email "ai-mirror@users.noreply.github.com"
+          git add -A
+          git commit -q -m "ai: miya-bot (Rust yadro + model) ko'chirildi"
+          git remote add target "https://x-access-token:${NEW_GH_TOKEN}@github.com/${TARGET}.git"
+          git push -f target "$BR"
+          echo "✅ $TARGET ($BR) ga ko'chirildi"
+          curl -s -H "Authorization: Bearer $NEW_GH_TOKEN" \
+            "https://api.github.com/repos/$TARGET/branches/$BR" | head -5
