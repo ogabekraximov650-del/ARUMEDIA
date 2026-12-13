@@ -1,7 +1,12 @@
--rw-r--r-- 1 runner runner 5120 Dec 13 07:01 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"id": 1, "name": "Laputa samoviy saroy"}, {"id": 2, "name": "Mening qo'shnim Totoro"}, {"id": 3, "name": "Yonar qo'ng'izlar qabri"}, {"id": 4, "name": "Kikining eltuv xizmati"}, {"id": 5, "name": "One Piece"}, {"id": 6, "name": "Ruhlar olami"}, {"id": 7, "name": "Naruto"}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"anime_id": 1, "bolim_id": 1, "nomi": "Laputa samoviy saroy", "season_id": 1, "turi": "Film", "yili": "1986"}, {"anime_id": 2, "bolim_id": 1, "nomi": "Mening qo'shnim Totoro", "season_id": 1, "turi": "Film", "yili": "1988"}, {"anime_id": 3, "bolim_id": 1, "nomi": "Yonar qo'ng'izlar qabri", "season_id": 1, "turi": "Film", "yili": "1988"}, {"anime_id": 4, "bolim_id": 1, "nomi": "Kikining eltuv xizmati", "season_id": 1, "turi": "Film", "yili": "1989"}, {"anime_id": 5, "bolim_id": 1, "nomi": "One Piece", "season_id": 1, "turi": "TV", "yili": "1999"}, {"anime_id": 5, "bolim_id": 2, "nomi": "One Piece: Sirli sarguzasht", "season_id": 2, "turi": "Film", "yili": "2003"}, {"anime_id": 6, "bolim_id": 1, "nomi": "Ruhlar olami", "season_id": 1, "turi": "Film", "yili": "2001"}, {"anime_id": 7, "bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"n": 215}]}
+-rw-r--r-- 1 runner runner 5120 Dec 13 07:45 tool/agent/tg_session.session
+AniBla'da 329 qism topildi
+variant: 1080p, 5463 kbit/s
+== bridge queue -> HTTP 200
+#48: {"episode": 48, "id": 1560, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/48"}
+variant: 1080p, 5622 kbit/s
+== bridge queue -> HTTP 200
+#49: {"episode": 49, "id": 1562, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/49"}
+variant: 1080p, 5984 kbit/s
+== bridge queue -> HTTP 200
+#50: {"episode": 50, "id": 1564, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/50"}
+TAYYOR: 3/3 qism qayta navbatga qo'yildi
