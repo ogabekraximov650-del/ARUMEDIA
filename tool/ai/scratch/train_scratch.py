@@ -30,13 +30,18 @@ N_EMBD = int(os.environ.get("AI_EMBD", "192"))
 LR = float(os.environ.get("AI_LR", "3e-3"))
 
 
+UA = ("ARUmediatv-bot/1.0 (from-scratch model training; "
+      "https://github.com/ogabekraximov650-del/ARUGRAM)")
+
+
 def fetch_text():
     os.makedirs(OUT, exist_ok=True)
     if os.path.exists(TXT) and os.path.getsize(TXT) > 100_000:
         print(f"matn bor: {os.path.getsize(TXT)} bayt")
         return
     print("o'zbekcha matn yuklanmoqda (uz.wikipedia dump)...")
-    raw = urllib.request.urlopen(URL, timeout=300).read()
+    req = urllib.request.Request(URL, headers={"User-Agent": UA})
+    raw = urllib.request.urlopen(req, timeout=300).read()
     print(f"yuklandi: {len(raw)} bayt (siqilgan)")
     import bz2
     xml = bz2.decompress(raw).decode("utf-8", errors="replace")

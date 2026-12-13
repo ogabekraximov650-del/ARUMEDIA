@@ -24,6 +24,7 @@ STATE = "ci/ai_bot_state.json"
 MAX_MIN = int(os.environ.get("AI_MAX_MIN", "320"))
 UA = "ARU-bot/1.0"
 PENDING = {}          # chat_id -> {"savol": ...}
+MODES = {}            # chat_id -> "train"
 _dirty = 0
 _last_commit = 0.0
 
@@ -43,6 +44,15 @@ def norm(s):
     s = unicodedata.normalize("NFKD", (s or "").lower())
     s = re.sub(r"[^a-z0-9ʻ'о-я\u0400-\u04ff ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def save_state():
+    try:
+        os.makedirs("ci", exist_ok=True)
+        json.dump({"offset": OFFSET[0], "modes": {str(k): v for k, v in MODES.items()},
+                   "at": int(time.time())}, open(STATE, "w"))
+    except Exception as e:  # noqa: BLE001
+        print("state xato:", e, flush=True)
 
 
 def load_mem():
@@ -120,12 +130,55 @@ def send(chat, text):
     http("sendMessage", {"chat_id": chat, "text": text[:4000]})
 
 
+PAIR_RE = re.compile(r"(?:^|\n)\s*(?:S|s|Savol|savol)\s*[:\-]\s*(.+?)\s*\n\s*(?:J|j|Javob|javob)\s*[:\-]\s*(.+?)(?=\n\s*(?:S|s|Savol|savol)\s*[:\-]|$)", re.S)
+
+
+def parse_pairs(text):
+    """Matndan savol-javob juftliklarini ajratadi (S:/J:, savol|javob, Savol:/Javob:)."""
+    out = []
+    for m in PAIR_RE.finditer(text):
+        q, a = m.group(1).strip(), m.group(2).strip()
+        if q and a:
+            out.append((q, a))
+    if out:
+        return out
+    for ln in text.splitlines():
+        if "|" in ln:
+            q, _, a = ln.partition("|")
+            if q.strip() and a.strip():
+                out.append((q.strip(), a.strip()))
+    return out
+
+
 def handle(m):
     chat = m.get("chat", {}).get("id")
     text = (m.get("text") or "").strip()
     if not chat or not text:
         return
     low = norm(text)
+
+    if low in ("/train", "train"):
+        MODES[chat] = "train"
+        send(chat, "✅ O'qitish rejimi YOQILDI.\n\n"
+                   "• Bitta savol yozing → keyin javobini yuboring (juftlik bo'ladi).\n"
+                   "• Yoki tayyor blokni tashlang: `S: savol` / `J: javob` (ko'p bo'lsa ham).\n"
+                   "• `/stat` — hajm, `/trainoff` — chiqish.")
+        save_state()
+        return
+    if low in ("/trainoff", "trainoff"):
+        MODES.pop(chat, None)
+        send(chat, "O'qitish rejimi o'chirildi.")
+        save_state()
+        return
+
+    # Tayyor savol-javob bloklari bo'lsa — birdan qabul qilamiz
+    pairs = parse_pairs(text)
+    if pairs:
+        for q, a in pairs:
+            add_mem(q, a, "blok")
+        send(chat, f"✅ {len(pairs)} juftlik o'rganildi (jami {len(MEMORY)}).")
+        commit(force=True)
+        return
 
     if low in ("/start", "start"):
         send(chat, "Salom! Men ARU miya-botiman.\n\n"
@@ -147,6 +200,11 @@ def handle(m):
         add_mem(p["savol"], text, "suhbat")
         send(chat, f"✅ O'rgandim (#{len(MEMORY)}): «{p['savol'][:40]}» → «{text[:60]}»")
         commit()
+        return
+
+    if MODES.get(chat) == "train":
+        PENDING[chat] = {"savol": text}
+        send(chat, "📝 Savol qabul qilindi. Endi javobini yuboring.")
         return
 
     hit = find(text)
@@ -173,6 +231,12 @@ def main():
         except Exception:  # noqa: BLE001
             state = {}
     offset = int(state.get("offset") or 0)
+    OFFSET[0] = offset
+    for k, v in (state.get("modes") or {}).items():
+        try:
+            MODES[int(k)] = v
+        except Exception:  # noqa: BLE001
+            pass
     t0 = time.time()
     me = http("getMe")
     print("bot:", (me.get("result") or {}).get("username"), flush=True)
@@ -194,8 +258,8 @@ def main():
                 handle(msg)
             except Exception as e:  # noqa: BLE001
                 print("handle xato:", e, flush=True)
-        os.makedirs("ci", exist_ok=True)
-        json.dump({"offset": offset, "at": int(time.time())}, open(STATE, "w"))
+        OFFSET[0] = offset
+        save_state()
         if _dirty:
             commit()
     commit(force=True)
@@ -204,6 +268,7 @@ def main():
 
 
 MEMORY = []
+OFFSET = [0]
 
 if __name__ == "__main__":
     sys.exit(main())
