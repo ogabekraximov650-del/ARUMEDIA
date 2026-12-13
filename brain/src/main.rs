@@ -1181,21 +1181,22 @@ fn main() {
         }
         "trainpairs" => {
             let steps: usize = a.get(2).and_then(|s| s.parse().ok()).unwrap_or(600);
-            let pairs = dedupe(read_pairs("ai_brain/pairs.jsonl"));
+            let raw = read_pairs("ai_brain/pairs.jsonl");
             let mut done = read_done();
-            if done > pairs.len() {
+            if done > raw.len() {
                 done = 0;
             }
-            let fresh: Vec<(String, String)> = if done < pairs.len() {
-                dedupe(augment(&pairs[done..]))
+            let fresh: Vec<(String, String)> = if done < raw.len() {
+                dedupe(augment(&raw[done..]))
             } else {
                 Vec::new()
             };
-            let pairs = dedupe(augment(&pairs));
+            let pairs = dedupe(augment(&raw));
+            let raw_total = raw.len();
             if fresh.is_empty() && std::path::Path::new("ai_brain/brain.bin").exists() {
                 println!(
                     "yangi juftlik yo'q (jami {}, o'qilgan {}) — o'qitish shart emas",
-                    pairs.len(),
+                    raw_total,
                     done
                 );
                 return;
@@ -1233,7 +1234,7 @@ fn main() {
             println!(
                 "miyya: {} parametr, xotirada {} juftlik, yangi {}, qadam {}",
                 p.len(),
-                pairs.len(),
+                raw_total,
                 fresh.len(),
                 steps
             );
@@ -1269,7 +1270,7 @@ fn main() {
             save("ai_brain/brain.bin", &c, &p, &vb);
             let mark = format!(
                 "{{\"done\": {}, \"steps\": {}, \"at\": {}}}",
-                pairs.len(),
+                raw_total,
                 steps,
                 std::time::SystemTime::now()
                     .duration_since(std::time::UNIX_EPOCH)
