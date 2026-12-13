@@ -646,8 +646,20 @@ def cmd_addseries(jwt, q, year, count):
     for x in items[:10]:
         print(f"  nomzod: {x.get('name') or x.get('title')} | {(x.get('kind') or x.get('type') or '?')} | "
               f"{x.get('year') or (x.get('date') or '')[:4]} | {x.get('slug')}")
-    it = next((x for x in items if str(x.get("kind") or x.get("type") or "").lower()
-               .startswith(("series", "serial", "tv"))), items[0])
+    def _iy(x):
+        y = x.get("year") or (x.get("date") or "")[:4] or ""
+        return str(y)[:4]
+
+    want = (year or "")[:4]
+    it = None
+    if want:
+        it = next((x for x in items if _iy(x) == want), None)
+    if it is None:
+        it = next((x for x in items if str(x.get("kind") or x.get("type") or "").lower()
+                   .startswith(("series", "serial", "tv"))), items[0])
+        if want:
+            print(f"OGOHLANTIRISH: {want} yilga mos serial yo'q, olindi {_iy(it)} ({it.get('slug')})")
+    print(f"tanlandi: {it.get('name') or it.get('title')} | {_iy(it)} | {it.get('slug')}")
     slug = it.get("slug")
     det = (anibla(f"series/{enc(slug)}", jwt).get("data") or {})
     if not det:

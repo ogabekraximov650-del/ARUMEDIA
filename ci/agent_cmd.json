@@ -1,1 +1,1 @@
-{"mode": "addseries", "arg1": "Naruto", "arg2": "2002", "arg3": "220", "ts": 306}
+{"mode": "sqlq", "arg1": "[\"SELECT id,name,yili FROM anime_db ORDER BY id\", \"SELECT target, COUNT(*) AS n FROM anibla_jobs GROUP BY target ORDER BY target\"]", "ts": 307}
