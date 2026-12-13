@@ -772,7 +772,15 @@ def cmd_filmadd(jwt, q, target):
         items = items.get("rows", items.get("data", []))
     if not items:
         raise SystemExit(f"'{q}' topilmadi")
-    it = items[0]
+    for x in items[:8]:
+        uz = x.get("uz") or {}
+        print(f"  nomzod: slug={x.get('slug')} | nom={uz.get('title') or x.get('name')}")
+    want_slug = re.sub(r"[^a-z0-9]+", "-", (q or "").lower()).strip("-")
+    it = next((x for x in items if (x.get("slug") or "") == want_slug), None)
+    if it is None:
+        it = items[0]
+        print(f"OGOHLANTIRISH: slug aniq mos emas ('{want_slug}'), olindi: {it.get('slug')}")
+    print(f"tanlandi: {it.get('slug')}")
     slug = it.get("slug")
     det = (anibla(f"movies/{enc(slug)}", jwt).get("data") or {})
     if not det:
