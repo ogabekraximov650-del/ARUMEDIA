@@ -1146,6 +1146,22 @@ def cmd_sql(q):
     print(json.dumps(d, ensure_ascii=False)[:4000])
 
 
+def cmd_search(q):
+    """AniBla qidiruvi — HECH NARSA qo'shmaydi, faqat nomzodlarni ko'rsatadi."""
+    for cand in [x.strip() for x in (q or "").split("|") if x.strip()]:
+        d = anibla(f"media/mobile?search={enc(cand)}&limit=15&page=1")
+        got = d.get("data", [])
+        if isinstance(got, dict):
+            got = got.get("rows", got.get("data", []))
+        print(f"== qidiruv '{cand}': {len(got)} natija")
+        for x in got:
+            uz = x.get("uz") or {}
+            nm = uz.get("title") or x.get("name") or x.get("title") or "?"
+            yr = x.get("year") or (x.get("date") or "")[:4] or "?"
+            kind = x.get("kind") or x.get("type") or "?"
+            print(f"  slug={x.get('slug')} | nom={nm} | yil={yr} | tur={kind} | id={x.get('id')}")
+
+
 def cmd_sqlall(raw):
     # So'rovlalar ro'yxati (JSON massiv) — ketma-ket bajariladi; har biri alohida sqlq (sqlq ';' ni rad etadi).
     # sqlq LIMIT talab qiladi: LIMIT bo'lmasa avtomatik qo'shiladi (HTTP 400 bo'lmasin).
@@ -2527,6 +2543,8 @@ if __name__ == "__main__":
         cmd_requeue(a1)
     elif mode == "sql":
         cmd_sql(a1)
+    elif mode == "search":
+        cmd_search(a1)
     elif mode == "sqlall":
         cmd_sqlall(a1)
     elif mode == "fixanime":
