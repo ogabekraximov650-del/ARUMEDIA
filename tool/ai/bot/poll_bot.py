@@ -20,6 +20,7 @@ import urllib.request
 TOKEN = (os.environ.get("TG_TOKEN") or "").strip()
 API = f"https://api.telegram.org/bot{TOKEN}"
 PAIRS = "ai_brain/pairs.jsonl"
+SEED = "tool/ai/seed.jsonl"
 BRAIN_BIN = "ai_brain/brain.bin"
 TRAIN = "ai_brain/trained.json"
 STATE = "ci/ai_bot_state.json"
@@ -47,6 +48,37 @@ def norm(s):
     s = unicodedata.normalize("NFKD", (s or "").lower())
     s = re.sub(r"[^a-z0-9ʻ' ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
+
+
+def seed_pairs():
+    if not os.path.exists(SEED):
+        return 0
+    have = set()
+    if os.path.exists(PAIRS):
+        with open(PAIRS, encoding="utf-8") as f:
+            for ln in f:
+                try:
+                    have.add(json.loads(ln)["savol"].strip().lower())
+                except Exception:  # noqa: BLE001
+                    pass
+    added = 0
+    with open(PAIRS, "a", encoding="utf-8") as out:
+        for ln in open(SEED, encoding="utf-8"):
+            ln = ln.strip()
+            if not ln:
+                continue
+            try:
+                r = json.loads(ln)
+            except Exception:  # noqa: BLE001
+                continue
+            if r["savol"].strip().lower() in have:
+                continue
+            r["ts"] = int(time.time())
+            r["manba"] = "profil"
+            out.write(json.dumps(r, ensure_ascii=False) + "\n")
+            have.add(r["savol"].strip().lower())
+            added += 1
+    return added
 
 
 def count_pairs():
@@ -223,6 +255,35 @@ def ddg_answer(q):
     return None
 
 
+ASK_WORDS = (
+    "kimsan", "kim siz", "siz kimsiz", "o'zing", "o‘zing", "o'zingiz", "haqingda",
+    "haqingizda", "isming", "ismingiz", "nima qila", "nimalar qila", "sen kim",
+    "sen nima", "qanday ishlaysan", "qayerda ishlaysan", "seni kim", "odammisan",
+)
+
+
+def is_self_question(t):
+    low = norm(t)
+    return any(w in low for w in ASK_WORDS)
+
+
+def build_query(t):
+    q = norm(t)
+    q = re.sub(r"\b(nima|qanday|qanaqa|nega|nimaga|qachon|qayerda|qayerga|kim|kimsan|"
+               r"bo'ladi|boladi|kerak|haqida|aytib ber|tushuntir|ma'lumot|bera olasanmi|"
+               r"olasanmi|mumkinmi|bilasanmi|sen|siz|menga|iltimos)\b", " ", q)
+    q = re.sub(r"\s+", " ", q).strip(" ?!.,-")
+    return q
+
+
+def looks_like_word(q, info):
+    low = info.lower()
+    if "—" not in info and " - " not in info:
+        return False
+    first = low.split("—")[0].split(" - ")[0].strip()
+    return first == norm(q) and ("ismi" in low or "so'z" in low or "atama" in low)
+
+
 def web_search(q):
     return wiki_answer(q) or ddg_answer(q)
 
@@ -349,8 +410,18 @@ def handle(m):
         if ans:
             send(chat, ans + "\n\n— miyyadan 🧠")
             return
-    send(chat, "🔎 Bilmayman — internetdan izlayapman...")
-    info = web_search(text)
+    if is_self_question(text):
+        send(chat, "Bu men haqimdagi savol — hali o'rgatilmaganman. `/retrain` yuboring "
+                   "(profil bilimi qo'shiladi).")
+        return
+    query = build_query(text)
+    if len(query) < 3:
+        send(chat, "Savolingizni aniqroq yozing (mavzu yoki nom bilan), shunda izlab topaman.")
+        return
+    send(chat, f"🔎 Bilmayman — internetdan izlayapman: «{query}»")
+    info = web_search(query) or web_search(text)
+    if info and looks_like_word(query, info):
+        info = None
     if not info:
         send(chat, "Internetdan ham topa olmadim. `/train` yuborib o'rgating:\n"
                    f"S: {text[:60]}\nJ: javob")
@@ -370,6 +441,7 @@ def main():
     if not TOKEN:
         print("TG_TOKEN yo'q")
         return 1
+    print(f"profil juftliklari qo'shildi: {seed_pairs()}", flush=True)
     print(f"miyya-bot: polling boshlandi, juftlik={count_pairs()}", flush=True)
     state = {}
     if os.path.exists(STATE):
