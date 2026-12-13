@@ -32,6 +32,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Model keshi (HF)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-anime-v1-${{ hashFiles('tool/ai/bot/poll_bot.py') }}
+          restore-keys: hf-anime-v1-
+      - name: Rasm modeli (CPU diffusers)
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch
+          python -m pip install --quiet diffusers transformers accelerate safetensors
+          python -c "import torch, diffusers; print('torch', torch.__version__, 'diffusers', diffusers.__version__)"
       - name: Token (shifrlangan fayldan)
         run: |
           K=$(printf '%s' "$ENCODE_TOKEN" | tr -d '[:space:]')

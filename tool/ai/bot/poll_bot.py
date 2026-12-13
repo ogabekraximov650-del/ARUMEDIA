@@ -7,6 +7,7 @@ O'qitish: S:/J: bloklar `ai_brain/pairs.jsonl` ga yoziladi va darhol
 """
 
 import html as html_lib
+import io
 import json
 import os
 import re
@@ -124,6 +125,77 @@ def commit(force=False):
             time.sleep(4)
     except Exception as e:  # noqa: BLE001
         print("commit xato:", e, flush=True)
+
+
+def send_photo(chat, data, caption=""):
+    boundary = "----aruboundary"
+    body = b""
+    for name, val in (("chat_id", str(chat)), ("caption", caption[:900])):
+        body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n"
+                 f"{val}\r\n").encode()
+    body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; "
+             f"filename=\"aru.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n").encode()
+    body += data + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"{API}/sendPhoto", data=body, headers={
+        "Content-Type": f"multipart/form-data; boundary={boundary}", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return json.loads(r.read().decode())
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": str(e)}
+
+
+PIPE = {"p": None, "err": "", "model": ""}
+
+
+def load_pipe():
+    if PIPE["p"] is not None or PIPE["err"]:
+        return PIPE["p"]
+    try:
+        import torch
+        from diffusers import AutoPipelineForText2Image
+    except Exception as e:  # noqa: BLE001
+        PIPE["err"] = f"paket yo'q: {str(e)[:120]}"
+        return None
+    model = os.environ.get("DRAW_MODEL", "andite/anything-v4.0")
+    try:
+        p = AutoPipelineForText2Image.from_pretrained(
+            model, torch_dtype=torch.float32, safety_checker=None, requires_safety_checker=False)
+        try:
+            from diffusers import LCMScheduler
+            p.scheduler = LCMScheduler.from_config(p.scheduler.config)
+            p.load_lora_weights(os.environ.get("DRAW_LORA", "latent-consistency/lcm-lora-sdv1-5"))
+            p.fuse_lora()
+        except Exception as e:  # noqa: BLE001
+            print("lora xato:", str(e)[:200], flush=True)
+        p.set_progress_bar_config(disable=True)
+        PIPE["p"] = p
+        PIPE["model"] = model
+        print(f"rasm modeli yuklandi: {model}", flush=True)
+    except Exception as e:  # noqa: BLE001
+        PIPE["err"] = str(e)[:250]
+        print("rasm modeli xato:", PIPE["err"], flush=True)
+    return PIPE["p"]
+
+
+def draw_image(prompt, steps=4, size=512, seed=0):
+    p = load_pipe()
+    if p is None:
+        return None, PIPE["err"] or "model yuklanmadi"
+    try:
+        import torch
+        g = torch.Generator().manual_seed(int(seed) if seed else int(time.time()) % 2147483647)
+        out = p(prompt=prompt, num_inference_steps=int(steps), guidance_scale=1.5,
+                width=int(size), height=int(size), generator=g)
+        buf = io.BytesIO()
+        out.images[0].save(buf, format="JPEG", quality=90)
+        return buf.getvalue(), ""
+    except Exception as e:  # noqa: BLE001
+        return None, str(e)[:250]
+
+
+DRAW_MAX = int(os.environ.get("DRAW_MAX", "40"))
+DRAW_USED = [0]
 
 
 def send(chat, text):
@@ -420,6 +492,29 @@ def handle(m):
         send(chat, "✅ Tayyor.\n" + "\n".join(keep[:8]))
         commit(force=True)
         return
+    if low.startswith("/draw") or low.startswith("rasm chiz"):
+        if DRAW_USED[0] >= DRAW_MAX:
+            send(chat, f"Bu run uchun rasm limiti tugadi ({DRAW_MAX}). Keyingi runda yana ishlaydi.")
+            return
+        arg = text.split(maxsplit=1)
+        prompt = arg[1].strip() if len(arg) > 1 else ""
+        if not prompt:
+            send(chat, "Format: `/draw anime qizil sochli qahramon, kech, neon shahar`")
+            return
+        t0 = time.time()
+        send(chat, "🎨 Chizayapman (CPU, ~30-60 s)...")
+        data, err = draw_image(prompt)
+        if not data:
+            send(chat, f"❌ Chiza olmadim: {err}")
+            return
+        DRAW_USED[0] += 1
+        sec = time.time() - t0
+        r = send_photo(chat, data, f"{prompt[:200]}\n\n— ARU miyya · {sec:.0f} s")
+        print(f"rasm: {sec:.0f} s, {len(data)} bayt, ok={r.get('ok')}", flush=True)
+        if not r.get("ok"):
+            send(chat, f"Rasm tayyor ({sec:.0f} s) lekin yuborilmadi: {r.get('error')}")
+        return
+
     if low == "/stat":
         bsz = os.path.getsize(BRAIN_BIN) if os.path.exists(BRAIN_BIN) else 0
         tr = "yo'q"
