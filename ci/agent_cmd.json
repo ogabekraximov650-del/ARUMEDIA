@@ -1,1 +1,1 @@
-{"mode": "sqlq", "arg1": "[\"SELECT id,name,yili FROM anime_db ORDER BY id\", \"SELECT target, COUNT(*) AS n FROM anibla_jobs GROUP BY target ORDER BY target\"]", "ts": 307}
+{"mode": "sqlall", "arg1": "[\"SELECT id,name,yili FROM anime_db ORDER BY id\", \"SELECT target, COUNT(*) AS n FROM anibla_jobs GROUP BY target ORDER BY target\", \"SELECT COUNT(*) AS n FROM anibla_jobs\"]", "ts": 308}
