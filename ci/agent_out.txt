@@ -1,3 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 14 12:21 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 14 12:24 tool/agent/tg_session.session
 == bridge unqueue -> HTTP 200
-{"deleted_targets": ["5/1/59", "5/1/62", "5/1/63", "5/1/64", "5/1/65", "5/1/66", "5/1/106", "5/1/107", "5/1/108", "5/1/109"], "ok": true, "running_left": []}
+{"deleted_targets": [], "ok": true, "running_left": []}
