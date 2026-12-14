@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT j.target AS t, COALESCE(e.url_360p,'') AS u FROM anibla_jobs j LEFT JOIN epizod_db e ON e.anime_id=5 AND e.season_id=1 AND e.epizod_number = CAST(substr(j.target, 5) AS INTEGER) WHERE j.state='queued' AND substr(j.target,1,4)='5/1/' LIMIT 200\"]", "ts": 348}
+{"mode": "unqueue", "arg1": "5/1/59,5/1/62,5/1/63,5/1/64,5/1/65,5/1/66,5/1/106,5/1/107,5/1/108,5/1/109", "ts": 349}
