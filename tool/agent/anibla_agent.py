@@ -1171,6 +1171,41 @@ def cmd_qeps(jwt, target, slug):
     print(f"TAYYOR: {ok}/{len(nums)} qism qayta navbatga qo'yildi")
 
 
+def cmd_wipeseason(aid, sid):
+    """Bitta bo'limni TO'LIQ tozalash: navbat -> baza qatorlari -> kanal fayllari.
+
+    Faqat berilgan anime/bo'limga tegadi (boshqa anime, kanal xabarlari — tegilmaydi).
+    """
+    aid, sid = int(aid), int(sid)
+    pr = f"{aid}/{sid}"
+    print(f"== tozalash: anime={aid} season={sid}")
+    d = bridge("unqueue", {"like": pr + "/%"})
+    print("unqueue:", json.dumps(d, ensure_ascii=False)[:300])
+    for i in range(60):
+        dj = bridge("jobs", {"like": pr + "/%", "limit": 50})
+        rows = dj.get("rows", [])
+        if not rows:
+            print("navbat bo'sh")
+            break
+        print(f"navbatda {len(rows)} ish — 20s kutamiz ({i + 1})")
+        time.sleep(20)
+    total = 0
+    for i in range(500):
+        d = bridge("purge_run", {"anime": aid, "season": sid, "from": 1, "to": 9999, "limit": 20})
+        n = int(d.get("deleted", 0) or 0)
+        total += n
+        if n == 0:
+            break
+        if (i + 1) % 5 == 0:
+            print(f"  ... {total} qism o'chirildi")
+        time.sleep(1)
+    print("purge jami o'chirildi:", total)
+    dq = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id={aid} AND season_id={sid} LIMIT 1"})
+    print("qolgan qism qatorlari:", json.dumps(dq.get("rows"), ensure_ascii=False)[:200])
+    dj = bridge("jobs", {"like": pr + "/%", "limit": 50})
+    print("qolgan ishlar:", len(dj.get("rows", [])))
+
+
 def cmd_requeue(jid):
     # Navbatdan QAYTA ishga qo'yish (panel botdagi `zr:<id>` bilan bir xil):
     # holatini ko'radi -> state='error' bo'lsa queued qiladi -> runner kick.
@@ -2665,6 +2700,8 @@ if __name__ == "__main__":
         cmd_sessprobe(a1)
     elif mode == "tmaprobe":
         cmd_tmaprobe(a1)
+    elif mode == "wipeseason":
+        cmd_wipeseason(a1, a2)
     elif mode == "qeps":
         cmd_qeps(jwt, a1, a2)
     elif mode == "requeue":
