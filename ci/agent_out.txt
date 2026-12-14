@@ -1,5 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 14 09:03 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 14 09:07 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"epizod_number": 44, "l360": 32, "u360": "ep_5_1_48_360p_1797067042734.mp4"}, {"epizod_number": 45, "l360": 32, "u360": "ep_5_1_49_360p_1797067247509.mp4"}, {"epizod_number": 46, "l360": 32, "u360": "ep_5_1_50_360p_1797067401641.mp4"}, {"epizod_number": 47, "l360": 32, "u360": "ep_5_1_51_360p_1797067614478.mp4"}, {"epizod_number": 48, "l360": 0, "u360": ""}, {"epizod_number": 49, "l360": 0, "u360": ""}, {"epizod_number": 50, "l360": 0, "u360": ""}, {"epizod_number": 51, "l360": 32, "u360": "ep_5_1_55_360p_1797068279218.mp4"}, {"epizod_number": 52, "l360": 32, "u360": "ep_5_1_56_360p_1797068432676.mp4"}]}
+[0] {"ok": true, "rows": [{"epizod_number": 1, "u": "ep_5_1_5_360p_1797059316"}, {"epizod_number": 2, "u": "ep_5_1_6_360p_1797059491"}, {"epizod_number": 3, "u": "ep_5_1_7_360p_1797059662"}, {"epizod_number": 4, "u": "ep_5_1_8_360p_1797059873"}, {"epizod_number": 5, "u": "ep_5_1_9_360p_1797060048"}, {"epizod_number": 6, "u": "ep_5_1_10_360p_179706023"}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_number": 44, "l1080": 33, "u1080": "ep_5_1_48_1080p_1797067042734.mp4"}, {"epizod_number": 45, "l1080": 33, "u1080": "ep_5_1_49_1080p_1797067247509.mp4"}, {"epizod_number": 46, "l1080": 33, "u1080": "ep_5_1_50_1080p_1797067401641.mp4"}, {"epizod_number": 47, "l1080": 33, "u1080": "ep_5_1_51_1080p_1797067614478.mp4"}, {"epizod_number": 48, "l1080": 0, "u1080": ""}, {"epizod_number": 49, "l1080": 0, "u1080": ""}, {"epizod_number": 50, "l1080": 0, "u1080": ""}, {"epizod_number": 51, "l1080": 33, "u1080": "ep_5_1_55_1080p_1797068279218.mp4"}, {"epizod_number": 52, "l1080": 33, "u1080": "ep_5_1_56_1080p_1797068432676.mp4"}]}
+[1] {"ok": true, "rows": [{"epizod_number": 100, "u": "ep_5_1_104_360p_17970764"}, {"epizod_number": 101, "u": "ep_5_1_105_360p_17970766"}, {"epizod_number": 102, "u": "ep_5_1_106_360p_17970767"}, {"epizod_number": 103, "u": "ep_5_1_107_360p_17970769"}]}
+== bridge sqlq -> HTTP 200
+[2] {"ok": true, "rows": [{"n": 4}]}
+== bridge sqlq -> HTTP 200
+[3] {"ok": true, "rows": [{"epizod_number": 48}, {"epizod_number": 49}, {"epizod_number": 50}, {"epizod_number": 1}]}
