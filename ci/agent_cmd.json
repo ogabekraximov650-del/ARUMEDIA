@@ -1,1 +1,1 @@
-{"mode": "unqueue", "arg1": "5/1/14-25,5/1/26-37,5/1/38-47", "ts": 350}
+{"mode": "sqlall", "arg1": "[\"SELECT epizod_number FROM epizod_db WHERE anime_id=5 AND COALESCE(url_360p,'')='' AND COALESCE(origin_video,'')<>'' LIMIT 60\", \"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id=5 AND COALESCE(url_360p,'')='' AND COALESCE(origin_video,'')<>'' LIMIT 1\", \"SELECT COUNT(*) AS n FROM anibla_jobs WHERE state='queued' AND substr(target,1,4)='5/1/' LIMIT 1\"]", "ts": 351}
