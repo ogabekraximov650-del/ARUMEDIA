@@ -1,5 +1,82 @@
--rw-r--r-- 1 runner runner 5120 Dec 14 13:02 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 14 13:05 tool/agent/tg_session.session
+== tozalash: anime=5 season=1
+== bridge unqueue -> HTTP 200
+unqueue: {"deleted_targets": ["5/1/49", "5/1/50"], "ok": true, "running_left": []}
+== bridge jobs -> HTTP 200
+navbat bo'sh
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 30 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 59 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 89 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 117 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 146 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 176 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 206 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 235 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 260 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 285 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+  ... 310 qism o'chirildi
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+== bridge purge_run -> HTTP 200
+purge jami o'chirildi: 329
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"n": 329}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"n": 3}]}
+qolgan qism qatorlari: [{"n": 0}]
+== bridge jobs -> HTTP 200
+qolgan ishlar: 0
