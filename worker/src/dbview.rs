@@ -62,13 +62,40 @@ pub(crate) async fn route(req: &Request, env: &Env, path: &str) -> Result<Respon
         return json_resp(&json!({"error": "bunday jadval yo'q"}), 404);
     };
 
-    // Ustunlar: baza endi Postgres (Supabase) — `PRAGMA table_info` o'rniga `information_schema` (jadval nomi yuqorida tekshirilgan, parametr bilan beriladi).
+    // Ustunlar: SQLite (`PRAGMA table_info`) — jadval nomi yuqorida `sqlite_master` dan tekshirilgan va `safe_ident` dan o'tgan.
+    // Postgres (Supabase) bo'lsa `PRAGMA` bo'sh qaytaradi, shunda `information_schema` zaxira yo'li ishlatiladi.
+    let mut cols: Vec<(String, String, bool)> = Vec::new();
+    if let Ok(pr) = turso_exec(env, &format!("PRAGMA table_info(\"{table}\")"), vec![]).await {
+        for row in rows_of(&pr) {
+            let n = row["name"].as_str().unwrap_or("").to_string();
+            if n.is_empty() {
+                continue;
+            }
+            let t = row["type"].as_str().unwrap_or("").to_string();
+            let pk = row["pk"].as_i64().unwrap_or(0) > 0 || row["pk"].as_bool().unwrap_or(false);
+            cols.push((n, if t.is_empty() { "TEXT".to_string() } else { t.to_uppercase() }, pk));
+        }
+    }
     let info = turso_exec(env,
         "SELECT column_name AS name, data_type AS type FROM information_schema.columns WHERE table_schema='arumediatv' AND table_name=? ORDER BY ordinal_position",
-        vec![TursoArg::text(&table)]).await?;
+        vec![TursoArg::text(&table)]).await.unwrap_or(Value::Null);
+    if cols.is_empty() {
+        // Zaxira: `PRAGMA` qo'llanmasa — `SELECT *` javobining `cols` metadatasidan ustunlar olinadi.
+        if let Ok(r) = turso_exec(env, &format!("SELECT * FROM \"{table}\" LIMIT 1"), vec![]).await {
+            if let Some(arr) = r["cols"].as_array() {
+                for c in arr {
+                    if let Some(n) = c.as_str() {
+                        if !n.is_empty() && !cols.iter().any(|(x, _, _)| x == n) {
+                            cols.push((n.to_string(), String::new(), false));
+                        }
+                    }
+                }
+            }
+        }
+    }
     let pkq = turso_exec(env,
         "SELECT kcu.column_name AS name FROM information_schema.table_constraints tc JOIN information_schema.key_column_usage kcu ON kcu.constraint_name=tc.constraint_name AND kcu.table_schema=tc.table_schema AND kcu.table_name=tc.table_name WHERE tc.table_schema='arumediatv' AND tc.table_name=? AND tc.constraint_type='PRIMARY KEY'",
-        vec![TursoArg::text(&table)]).await?;
+        vec![TursoArg::text(&table)]).await.unwrap_or(Value::Null);
     let pks: Vec<String> = rows_of(&pkq).into_iter().filter_map(|r| r["name"].as_str().map(str::to_string)).collect();
     // Postgres turlari SQLite nomlariga (ilova ustun kengligini shu bo'yicha tanlaydi).
     let ty = |t: &str| match t {
@@ -77,14 +104,16 @@ pub(crate) async fn route(req: &Request, env: &Env, path: &str) -> Result<Respon
         "text" | "character varying" | "character" => "TEXT".to_string(),
         o => o.to_uppercase(),
     };
-    let cols: Vec<(String, String, bool)> = rows_of(&info).into_iter()
-        .map(|r| {
-            let n = r["name"].as_str().unwrap_or("").to_string();
-            let pk = pks.contains(&n);
-            (n, ty(r["type"].as_str().unwrap_or("")), pk)
-        })
-        .filter(|(n, _, _)| !n.is_empty())
-        .collect();
+    if cols.is_empty() {
+        cols = rows_of(&info).into_iter()
+            .map(|r| {
+                let n = r["name"].as_str().unwrap_or("").to_string();
+                let pk = pks.contains(&n);
+                (n, ty(r["type"].as_str().unwrap_or("")), pk)
+            })
+            .filter(|(n, _, _)| !n.is_empty())
+            .collect();
+    }
     if cols.is_empty() {
         return json_resp(&json!({"error": "ustunlar topilmadi"}), 404);
     }
