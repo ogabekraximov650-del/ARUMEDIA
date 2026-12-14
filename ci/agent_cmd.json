@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id=5 AND season_id=1 LIMIT 1\", \"SELECT COUNT(*) AS n FROM anibla_jobs WHERE substr(target,1,4)='5/1/' LIMIT 1\"]", "ts": 352}
+{"mode": "wipeseason", "arg1": "5", "arg2": "1", "ts": 353}
