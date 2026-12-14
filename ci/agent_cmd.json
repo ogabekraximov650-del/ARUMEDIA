@@ -1,1 +1,1 @@
-{"mode": "qeps", "arg1": "5/1/48,49,50", "arg2": "one-piece", "ts": 339}
+{"mode": "sqlall", "arg1": "[\"SELECT target FROM anibla_jobs WHERE state='queued' AND substr(target,1,4)='5/1/' LIMIT 200\"]", "ts": 340}
