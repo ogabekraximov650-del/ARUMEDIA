@@ -1,9 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 14 08:39 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 14 09:01 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 [0] {"ok": true, "rows": [{"n": 326}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"n": 109}]}
+[1] {"ok": true, "rows": [{"anime_id": 5, "bolim_id": 1, "created_at": 1797059159579, "davlat": "Yaponiya", "epizod_count": 329, "fav_count": 1, "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "last_ep_at": 1797197782720, "nomi": "One Piece", "photo_url": "anime_1797059156683.jpg", "photo_vd_chunks": null, "photo_vd_ids": null, "photo_vd_key": null, "photo_vd_msgs": null, "photo_vd_name": null, "photo_vd_size": null, "rating_count": 1, "rating_sum": 10, "rejissyor": "Satoshi Ito", "season_id": 1, "studio": "Toei Animation", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif": "Afsonaviy Gol D. Rojer qaroqchilar qiroli edi, u Grand Laynni boshidan oxirigacha suzib o‘tgan yagona qaroqchi edi. 22-yil oldin Rojerning jahon hukumati tomonidan qo‘lga olinishi butun dunyoda o‘zgarishlarga olib keldi. Qaroqchining qatl oldidagi so‘nggi so‘zlari dunyodagi eng katta xazina Van-Pisning joylashuvini ochib berdi. Uni qo‘lga kiritgan odam qaroqchilarning yangi qiroli bo‘ladi va aynan shu voqea Buyuk qaroqchilar davrini boshlab berdi.\nMonki D. Luffi, 17 yoshli yigit, Grand Linega qarshi chiqmoqda. U jamoani yig‘ib, xazina qidirishga tushadi, qiziqarli sarguzashtlarni orzu qiladi va qaroqchi bo‘lish uchun o‘z sabablari bor. Bolalikdagi qahramonlari Qaroqchilar Qirolining izidan borib, Luffy va uning jamoasi dunyoning buyuk xazinasi Van-Pisni qo‘lga kiritish uchun aqldan ozgan sarguzashtlar, kuchli dushmanlar va hamma narsaga qarshi Buyuk dengiz bo‘ylab sayohat qilishadi.", "turi": "TV", "views_total": 1, "watch_ms_total": 139500, "yili": "1999", "yosh": 15}]}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"n": 330}]}
-== bridge sqlq -> HTTP 200
-[3] {"ok": true, "rows": [{"n": 81}]}
+[2] {"ok": true, "rows": [{"n": 109}]}
