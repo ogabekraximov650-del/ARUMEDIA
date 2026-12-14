@@ -1,11 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 13 13:12 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 14 08:39 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"n": 83}]}
+[0] {"ok": true, "rows": [{"n": 326}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"n": 60}]}
+[1] {"ok": true, "rows": [{"n": 109}]}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"n": 393}]}
+[2] {"ok": true, "rows": [{"n": 330}]}
 == bridge sqlq -> HTTP 200
-[3] {"ok": true, "rows": [{"n": 264}]}
-== bridge sqlq -> HTTP 200
-[4] {"ok": true, "rows": [{"n": 0}]}
+[3] {"ok": true, "rows": [{"n": 81}]}
