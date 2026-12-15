@@ -12,6 +12,8 @@ on:
       - 'tool/anibla/creds.enc'
       - 'tool/anibla/botup.enc'
       - 'ci/ENCODE_PAUSE'
+      - 'ci/TG_CHANNEL_ID'
+      - 'ci/VD_CHANNEL_ID'
       - 'ci/AMPLE_DB'
       - 'tool/announce/channel.enc'
       - 'tool/encode/gh_token.enc'
