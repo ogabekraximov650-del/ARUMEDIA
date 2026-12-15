@@ -1171,6 +1171,29 @@ def cmd_qeps(jwt, target, slug):
     print(f"TAYYOR: {ok}/{len(nums)} qism qayta navbatga qo'yildi")
 
 
+def cmd_g2runs(repo, wf):
+    """Ikkinchi akkaunt (GH2) repo'sidagi workflow runlari holati."""
+    tok = os.environ.get("GH2", "")
+    if not tok:
+        raise SystemExit("GH2 token yo'q")
+    repo = repo or os.environ.get("GH2_REPO", "aniraxuzuser/avtoencode")
+    wf = wf or "encode.yml"
+    h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json",
+         "User-Agent": "aru-agent"}
+    c, t = http(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?per_page=5",
+                headers=h)
+    print(f"{repo}/{wf} -> HTTP {c}")
+    try:
+        d = json.loads(t)
+    except Exception:  # noqa: BLE001
+        print(t[:300])
+        return
+    for r in (d.get("workflow_runs") or [])[:5]:
+        print(f"  {r.get('id')} {r.get('status')}/{r.get('conclusion')} {r.get('created_at')} {str(r.get('display_title'))[:60]}")
+    if not (d.get("workflow_runs") or []):
+        print("  runlar yo'q / javob:", json.dumps(d, ensure_ascii=False)[:300])
+
+
 def cmd_first(jwt, spec, slug):
     """Bitta qismni yuklash VA kodlash navbatining ENG BOSHIGA qo'yadi (7/1/110)."""
     a, s, n = (int(x) for x in spec.split("/")[:3])
@@ -2745,6 +2768,8 @@ if __name__ == "__main__":
         cmd_sessprobe(a1)
     elif mode == "tmaprobe":
         cmd_tmaprobe(a1)
+    elif mode == "g2runs":
+        cmd_g2runs(a1, a2)
     elif mode == "first":
         cmd_first(jwt, a1, a2)
     elif mode == "wipeseason":
