@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 07:29 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 15 07:32 tool/agent/tg_session.session
 == birinchi o'ringa: 7/1/110
 == bridge sqlq -> HTTP 200
 yuklash qatorlari: []
@@ -6,7 +6,7 @@ navbatda YO'Q — AniBla'dan qo'shiladi
 AniBla'da 220 qism topildi
 variant: 1080p, 4863 kbit/s
 == bridge queue -> HTTP 200
-#110: {"episode": 110, "id": 2262, "kick": "⏳ GitHub Actions ishga tushmoqda — biroz kuting.", "ok": true, "quality": "", "target": "7/1/110"}
+#110: {"episode": 110, "id": 2263, "kick": "⏳ GitHub Actions ishga tushmoqda — biroz kuting.", "ok": true, "quality": "", "target": "7/1/110"}
 TAYYOR: 1/1 qism qayta navbatga qo'yildi
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
@@ -14,42 +14,13 @@ yuklash -> birinchi: {"ok": true}
 == bridge sqlq -> HTTP 200
 epizod_id: [444]
 == bridge sqlq -> HTTP 200
-encode qatori: [{"done": "", "queued_at": 1797253329048, "state": "queued"}]
+encode navbatining eng kichigi: 1797154395107 -> yangi: 1797154335107
+== bridge sqlq -> HTTP 200
+encode qatori: [{"done": "", "queued_at": 1797319934168, "state": "queued"}]
 == bridge sqlq -> HTTP 200
 encode -> birinchi: {"ok": true}
 == bridge sqlq -> HTTP 200
 navbat boshi: [{"queued_at": 1797254623087, "target": "7/1/110"}, {"queued_at": 1797254683087, "target": "5/1/245"}, {"queued_at": 1797254685795, "target": "5/1/246"}]
 == bridge sqlq -> HTTP 200
-navbat boshi: [{"anime_id": 7, "epizod_id": 398, "queued_at": 1797154395107, "season_id": 1}, {"anime_id": 7, "epizod_id": 399, "queued_at": 1797154600049, "season_id": 1}, {"anime_id": 7, "epizod_id": 400, "queued_at": 1797154777141, "season_id": 1}]
-HTTP 404 https://arumediatv.uzcom.workers.dev/api/bridge
-{"error":"act: anime|season|queue|status|token|peak_search|peak_seasons|peak_episodes|anime_list|empty|unqueue"}
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 2745, in <module>
-    cmd_first(jwt, a1, a2)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1212, in cmd_first
-    print("kick:", json.dumps(bridge("kick", {}), ensure_ascii=False)[:200] if True else "")
-                              ^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
-    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
-    with urllib.request.urlopen(req, timeout=90) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 404: Not Found
+navbat boshi: [{"anime_id": 7, "epizod_id": 444, "queued_at": 1797154335107, "season_id": 1}, {"anime_id": 7, "epizod_id": 398, "queued_at": 1797154395107, "season_id": 1}, {"anime_id": 7, "epizod_id": 399, "queued_at": 1797154600049, "season_id": 1}]
+navbat boshiga qo'yildi
