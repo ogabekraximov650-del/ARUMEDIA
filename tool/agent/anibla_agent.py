@@ -1196,11 +1196,15 @@ def cmd_first(jwt, spec, slug):
                                f"AND epizod_number={n} LIMIT 3"})
     eids = [int(r["epizod_id"]) for r in (de.get("rows") or []) if r.get("epizod_id")]
     print("epizod_id:", eids)
+    dem = bridge("sqlq", {"q": "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' LIMIT 1"})
+    em = int((dem.get("rows") or [{}])[0].get("m") or 0)
+    efirst = (em if em > 0 else now) - 60000
+    print("encode navbatining eng kichigi:", em, "-> yangi:", efirst)
     for eid in eids:
         dq = bridge("sqlq", {"q": f"SELECT queued_at,state,done FROM encode_jobs WHERE anime_id={a} "
                                    f"AND season_id={s} AND epizod_id={eid} LIMIT 2"})
         print("encode qatori:", json.dumps(dq.get("rows"), ensure_ascii=False)[:200])
-        d2 = bridge("sqlq", {"q": f"UPDATE encode_jobs SET queued_at={first}, state='queued', runner='', lease_until=0 "
+        d2 = bridge("sqlq", {"q": f"UPDATE encode_jobs SET queued_at={efirst}, state='queued', runner='', lease_until=0 "
                                    f"WHERE anime_id={a} AND season_id={s} AND epizod_id={eid}"})
         print("encode -> birinchi:", json.dumps(d2, ensure_ascii=False)[:200])
     for q in ("SELECT target,queued_at FROM anibla_jobs WHERE state='queued' "
@@ -1209,7 +1213,7 @@ def cmd_first(jwt, spec, slug):
               "WHERE state='queued' ORDER BY queued_at ASC LIMIT 3"):
         dd = bridge("sqlq", {"q": q})
         print("navbat boshi:", json.dumps(dd.get("rows"), ensure_ascii=False)[:300])
-    print("kick:", json.dumps(bridge("kick", {}), ensure_ascii=False)[:200] if True else "")
+    print("navbat boshiga qo'yildi")
 
 
 def cmd_wipeseason(aid, sid):
