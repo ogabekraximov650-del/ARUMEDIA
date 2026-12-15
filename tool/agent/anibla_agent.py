@@ -1173,7 +1173,8 @@ def cmd_qeps(jwt, target, slug):
 
 WIPE_TABLES = ["comment_likes", "comments_db", "favorites_db", "ratings_db", "watch_history_db",
                "frames_q", "encode_q", "encode_jobs", "epizod_db", "season_janr", "season_voice",
-               "season_db", "anime_db", "anibla_jobs"]
+               "season_db", "anime_db", "anibla_jobs",
+               "origin_src", "bot_parts", "tg_files", "r2_files", "vd_queue"]
 
 
 def cmd_wipeanime(_dummy=""):
