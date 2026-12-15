@@ -1,56 +1,25 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 11:13 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 15 11:32 tool/agent/tg_session.session
+qidiruv 'Laputa samoviy saroy': 1 natija
+anime: Laputa samoviy saroy | slug: laputa-samoviy-saroy
+movies/laputa-samoviy-saroy -> {"nomi": "Laputa samoviy saroy", "tavsif": "XX asr boshlariga to‘g‘ri keladigan muqobil voqelik. Sita is", "davlat": "Yaponiya", "studiya": "Studio Ghibli", "rejissyor": "Hayao Miyazaki", "janrlar": "Sarguzasht, Fantaziya, Bolalar uchun", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1769486465265-870689753.jpg"}
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1797334338667.jpg (53303 bayt): {"key": "d5f0bd6fbc904b429ba1855438f02e7df897da0312f44ff99919ece8d090831e", "ok": true, "size": 53303}
 == bridge sqlq -> HTTP 200
-animelar: [{"id": 1, "name": "Laputa samoviy saroy"}, {"id": 2, "name": "Mening qo'shnim Totoro"}, {"id": 3, "name": "Yonar qo'ng'izlar qabri"}, {"id": 4, "name": "Kikining eltuv xizmati"}, {"id": 5, "name": "One Piece"}, {"id": 6, "name": "Ruhlar olami"}, {"id": 7, "name": "Naruto"}]
-== bridge delanime -> HTTP 200
-  delanime 1 (Laputa samoviy saroy): {"anime_id": 1, "ok": true}
-== bridge delanime -> HTTP 200
-  delanime 2 (Mening qo'shnim Totoro): {"anime_id": 2, "ok": true}
-== bridge delanime -> HTTP 200
-  delanime 3 (Yonar qo'ng'izlar qabri): {"anime_id": 3, "ok": true}
-== bridge delanime -> HTTP 200
-  delanime 4 (Kikining eltuv xizmati): {"anime_id": 4, "ok": true}
-== bridge delanime -> HTTP 200
-  delanime 5 (One Piece): {"anime_id": 5, "ok": true}
-== bridge delanime -> HTTP 200
-  delanime 6 (Ruhlar olami): {"anime_id": 6, "ok": true}
-== bridge delanime -> HTTP 200
-  delanime 7 (Naruto): {"anime_id": 7, "ok": true}
-== keyin ==
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
 == bridge sqlq -> HTTP 200
-  comment_likes: 0
+== bridge anime -> HTTP 200
+anime: {"anime_id": 1, "name": "Laputa samoviy saroy", "ok": true}
 == bridge sqlq -> HTTP 200
-  comments_db: 0
+translator_id: 1
 == bridge sqlq -> HTTP 200
-  favorites_db: 0
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 1, "bolim_id": 1, "janrlar": ["Bolalar uchun", "Fantaziya", "Sarguzasht"], "ok": true, "season_id": 1}
 == bridge sqlq -> HTTP 200
-  ratings_db: 0
+anime_db: [{"id": 1, "name": "Laputa samoviy saroy", "photo_url": "anime_1797334338667.jpg"}]
 == bridge sqlq -> HTTP 200
-  watch_history_db: 0
-== bridge sqlq -> HTTP 200
-  frames_q: 0
-== bridge sqlq -> HTTP 200
-  encode_q: 0
-== bridge sqlq -> HTTP 200
-  encode_jobs: 0
-== bridge sqlq -> HTTP 200
-  epizod_db: 0
-== bridge sqlq -> HTTP 200
-  season_janr: 0
-== bridge sqlq -> HTTP 200
-  season_voice: 0
-== bridge sqlq -> HTTP 200
-  season_db: 0
-== bridge sqlq -> HTTP 200
-  anime_db: 0
-== bridge sqlq -> HTTP 200
-  anibla_jobs: 0
-== bridge sqlq -> HTTP 200
-  origin_src: 3
-== bridge sqlq -> HTTP 200
-  bot_parts: 79
-== bridge sqlq -> HTTP 200
-  tg_files: 84
-== bridge sqlq -> HTTP 200
-  r2_files: 0
-== bridge sqlq -> HTTP 200
-  vd_queue: 1
+TASDIQ: [{"anime_id": 1, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Bolalar uchun, Fantaziya, Sarguzasht", "nomi": "Laputa samoviy saroy", "photo_url": "anime_1797334338667.jpg", "rejissyor": "Hayao Miyazaki", "season_id": 1, "studio": "Studio Ghibli", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 449, "turi": "Film", "yili": "1986", "yosh": 6}]
+variant: 1080p, 5222 kbit/s
+== bridge queue -> HTTP 200
+queue: {"episode": 1, "id": 2268, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "1/1/1"}
