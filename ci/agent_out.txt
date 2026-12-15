@@ -1,3 +1,56 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 11:09 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 15 11:13 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"n": 7}]}
+animelar: [{"id": 1, "name": "Laputa samoviy saroy"}, {"id": 2, "name": "Mening qo'shnim Totoro"}, {"id": 3, "name": "Yonar qo'ng'izlar qabri"}, {"id": 4, "name": "Kikining eltuv xizmati"}, {"id": 5, "name": "One Piece"}, {"id": 6, "name": "Ruhlar olami"}, {"id": 7, "name": "Naruto"}]
+== bridge delanime -> HTTP 200
+  delanime 1 (Laputa samoviy saroy): {"anime_id": 1, "ok": true}
+== bridge delanime -> HTTP 200
+  delanime 2 (Mening qo'shnim Totoro): {"anime_id": 2, "ok": true}
+== bridge delanime -> HTTP 200
+  delanime 3 (Yonar qo'ng'izlar qabri): {"anime_id": 3, "ok": true}
+== bridge delanime -> HTTP 200
+  delanime 4 (Kikining eltuv xizmati): {"anime_id": 4, "ok": true}
+== bridge delanime -> HTTP 200
+  delanime 5 (One Piece): {"anime_id": 5, "ok": true}
+== bridge delanime -> HTTP 200
+  delanime 6 (Ruhlar olami): {"anime_id": 6, "ok": true}
+== bridge delanime -> HTTP 200
+  delanime 7 (Naruto): {"anime_id": 7, "ok": true}
+== keyin ==
+== bridge sqlq -> HTTP 200
+  comment_likes: 0
+== bridge sqlq -> HTTP 200
+  comments_db: 0
+== bridge sqlq -> HTTP 200
+  favorites_db: 0
+== bridge sqlq -> HTTP 200
+  ratings_db: 0
+== bridge sqlq -> HTTP 200
+  watch_history_db: 0
+== bridge sqlq -> HTTP 200
+  frames_q: 0
+== bridge sqlq -> HTTP 200
+  encode_q: 0
+== bridge sqlq -> HTTP 200
+  encode_jobs: 0
+== bridge sqlq -> HTTP 200
+  epizod_db: 0
+== bridge sqlq -> HTTP 200
+  season_janr: 0
+== bridge sqlq -> HTTP 200
+  season_voice: 0
+== bridge sqlq -> HTTP 200
+  season_db: 0
+== bridge sqlq -> HTTP 200
+  anime_db: 0
+== bridge sqlq -> HTTP 200
+  anibla_jobs: 0
+== bridge sqlq -> HTTP 200
+  origin_src: 3
+== bridge sqlq -> HTTP 200
+  bot_parts: 79
+== bridge sqlq -> HTTP 200
+  tg_files: 84
+== bridge sqlq -> HTTP 200
+  r2_files: 0
+== bridge sqlq -> HTTP 200
+  vd_queue: 1
