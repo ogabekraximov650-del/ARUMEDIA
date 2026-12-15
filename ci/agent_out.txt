@@ -1,46 +1,25 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 14:05 tool/agent/tg_session.session
-qidiruv 'One Piece': 2 natija
-  nomzod: None | ? |  | one-piece
-  nomzod: None | ? |  | one-piece-sirli-sarguzasht
-tanlandi: None |  | one-piece
-serial: One Piece | slug: one-piece
-F: {"nomi": "One Piece", "tavsif": "Afsonaviy Gol D. Rojer qaroqchilar qiroli edi, u Grand Laynni boshidan", "davlat": "Yaponiya", "studiya": "Toei Animation", "rejissyor": "Satoshi Ito", "janrlar": "Syonen, Ekshen, Sarguzasht, Fantaziya", "yili": "1999", "holati": "Tugallangan", "yosh": "15", "thumb": "uploads/1747077922956-137186028.jpg"}
+-rw-r--r-- 1 runner runner 5120 Dec 15 14:29 tool/agent/tg_session.session
+qidiruv 'Ruhlar olami': 1 natija
+anime: Ruhlar olami | slug: ruhlar-olami
+movies/ruhlar-olami -> {"nomi": "Ruhlar olami", "tavsif": "10 yoshli Chihiro Ogino ota-onasi bilan Yaponiyaning chekkas", "davlat": "Yaponiya", "studiya": "Studio Ghibli", "rejissyor": "Hayao Miyazaki", "janrlar": "Sarguzasht, Fantaziya, Bolalar uchun", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1749324945961-402544758.jpg"}
 == bridge vdsmall -> HTTP 200
-vdsmall anime_1797343545272.jpg (94707 bayt): {"key": "84a2faeb14fc4b30ab18b0f19c310d2d6384ec5be46843d396552beac6fbe709", "ok": true, "size": 94707}
+vdsmall anime_1797344955955.jpg (49915 bayt): {"key": "15019f15216d4ac8838a3f6cc0c8fdc1bee8b46e6b4b44abb27bba5de09816ce", "ok": true, "size": 49915}
 == bridge sqlq -> HTTP 200
 vd_queue: ready
 ombor: bayt-bayt to'g'ri
 == bridge sqlq -> HTTP 200
 == bridge anime -> HTTP 200
-anime: {"anime_id": 5, "name": "One Piece", "ok": true}
+anime: {"anime_id": 6, "name": "Ruhlar olami", "ok": true}
+== bridge sqlq -> HTTP 200
+translator_id: 1
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
 == bridge season -> HTTP 200
-season: {"anime_id": 5, "bolim_id": 1, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 1}
-anime #5, bo'lim #1 yaratildi — qismlar yig'ilmoqda
-  fasl '1': 330 qism (yangi 330)
-jami 330 qism, 1..330
-variant: 1080p, 6257 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5557 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6242 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5298 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5665 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5621 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5453 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5448 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6285 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5381 kbit/s
-== bridge queue -> HTTP 200
-  ... 10 qism navbatga (10-qism, 35 s)
-TAYYOR: 10 qism navbatga qo'yildi
+season: {"anime_id": 6, "bolim_id": 1, "janrlar": ["Bolalar uchun", "Fantaziya", "Sarguzasht"], "ok": true, "season_id": 1}
 == bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 5, "bolim_id": 1, "davlat": "Yaponiya", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "One Piece", "photo_url": "anime_1797343545272.jpg", "rejissyor": "Satoshi Ito", "season_id": 1, "studio": "Toei Animation", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 895, "turi": "TV", "yili": "1999", "yosh": 15}]
+anime_db: [{"id": 6, "name": "Ruhlar olami", "photo_url": "anime_1797344955955.jpg"}]
 == bridge sqlq -> HTTP 200
-navbatdagi qismlar: [{"n": 10}]
+TASDIQ: [{"anime_id": 6, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Bolalar uchun, Fantaziya, Sarguzasht", "nomi": "Ruhlar olami", "photo_url": "anime_1797344955955.jpg", "rejissyor": "Hayao Miyazaki", "season_id": 1, "studio": "Studio Ghibli", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 1294, "turi": "Film", "yili": "2001", "yosh": 6}]
+variant: 1080p, 6315 kbit/s
+== bridge queue -> HTTP 200
+queue: {"episode": 1, "id": 2285, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "6/1/1"}
