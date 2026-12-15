@@ -1,7 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 09:58 tool/agent/tg_session.session
-aniraxuzuser/avtoencode/encode.yml -> HTTP 200
-  38339598816 completed/cancelled 2026-10-13T03:00:16Z Avto-kodlash (H.265)
-  38334023200 completed/cancelled 2026-10-13T01:50:13Z Avto-kodlash (H.265)
-  38332409656 completed/success 2026-10-13T01:29:57Z Avto-kodlash (H.265)
-  38329561565 completed/success 2026-10-13T00:54:41Z Avto-kodlash (H.265)
-  38325397979 completed/success 2026-10-13T00:04:16Z Avto-kodlash (H.265)
+-rw-r--r-- 1 runner runner 5120 Dec 15 10:00 tool/agent/tg_session.session
+dispatch aniraxuzuser/avtoencode/encode.yml -> HTTP 204 b''
+  49513769097 queued/None 2026-12-15T10:00:25Z
+  38339598816 completed/cancelled 2026-10-13T03:00:16Z
+  38334023200 completed/cancelled 2026-10-13T01:50:13Z
