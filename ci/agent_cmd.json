@@ -1,1 +1,1 @@
-{"mode": "delanime", "arg1": "1", "arg2": "", "arg3": "", "ts": 373}
+{"mode": "sql", "arg1": "SELECT COUNT(*) AS anime_soni FROM anime_db LIMIT 1", "arg2": "", "arg3": "", "ts": 374}
