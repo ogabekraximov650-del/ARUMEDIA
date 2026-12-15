@@ -1,54 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 15:10 tool/agent/tg_session.session
-qidiruv 'Naruto': 10 natija
-  nomzod: None | ? |  | naruto-bo-ron-yilnomalari
-  nomzod: None | ? |  | naruto
-  nomzod: None | ? |  | naruto-9-ninja-yo-li
-  nomzod: None | ? |  | naruto-8-qonli-zindon
-  nomzod: None | ? |  | naruto-7-yo-qotilgan-qal-a
-  nomzod: None | ? |  | naruto-6-olov-irodasi-merosxo-rlari
-  nomzod: None | ? |  | naruto-5-rishtalar
-  nomzod: None | ? |  | naruto-4-zulmat-podshohligi-tarafdorlari
-  nomzod: None | ? |  | naruto-3-katta-to-polon-mikazuki-orolidagi-hayvonlar-qozg-oloni
-  nomzod: None | ? |  | naruto-2-buyuk-to-qnashuv-yer-ostidagi-hayoliy-boylik
-tanlandi: None |  | naruto
-serial: Naruto | slug: naruto
-F: {"nomi": "Naruto", "tavsif": "Biznikiga hech qanday o'xshash bo'lmagan, zamonaviy va rivojlanayotgan", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hayato Date", "janrlar": "Ekshen, Super kuch, Fantastika, Syonen, Sarguzasht, Drama, Fantaziya, ", "yili": "2002", "holati": "Tugallangan", "yosh": "13", "thumb": "uploads/1748128504090-940684459.jpg"}
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1797347432915.jpg (102329 bayt): {"key": "1cb05220111744f687fe8461274e0b15c424c691ce1047c4add95513620e8310", "ok": true, "size": 102329}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-== bridge anime -> HTTP 200
-anime: {"anime_id": 7, "name": "Naruto", "ok": true}
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 1, "janrlar": ["Drama", "Ekshen", "Fantastika", "Fantaziya", "G'ayrioddiy", "Jang san'ati", "Komediya", "Sarguzasht", "Super kuch", "Syonen", "Triller"], "ok": true, "season_id": 1}
-anime #7, bo'lim #1 yaratildi — qismlar yig'ilmoqda
-  fasl '1': 220 qism (yangi 220)
-jami 220 qism, 1..220
-variant: 1080p, 5368 kbit/s
+-rw-r--r-- 1 runner runner 5120 Dec 15 16:54 tool/agent/tg_session.session
+fasl '1': 220 qism, 11-20 qo'shiladi
+variant: 1080p, 5868 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5145 kbit/s
+#11: navbatga qo'yildi (dup=False)
+variant: 1080p, 6163 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 6111 kbit/s
+#12: navbatga qo'yildi (dup=False)
+variant: 1080p, 5834 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5381 kbit/s
+#13: navbatga qo'yildi (dup=False)
+variant: 1080p, 6029 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5509 kbit/s
+#14: navbatga qo'yildi (dup=False)
+variant: 1080p, 5694 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5371 kbit/s
+#15: navbatga qo'yildi (dup=False)
+variant: 1080p, 6256 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5013 kbit/s
+#16: navbatga qo'yildi (dup=False)
+variant: 1080p, 5773 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 4742 kbit/s
+#17: navbatga qo'yildi (dup=False)
+variant: 1080p, 5943 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5458 kbit/s
+#18: navbatga qo'yildi (dup=False)
+variant: 1080p, 6178 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5722 kbit/s
+#19: navbatga qo'yildi (dup=False)
+variant: 1080p, 5071 kbit/s
 == bridge queue -> HTTP 200
-  ... 10 qism navbatga (10-qism, 41 s)
-TAYYOR: 10 qism navbatga qo'yildi
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 7, "bolim_id": 1, "davlat": "Yaponiya", "janri": "Drama, Ekshen, Fantastika, Fantaziya, G'ayrioddiy, Jang san'ati, Komediya, Sarguzasht, Super kuch, Syonen, Triller", "nomi": "Naruto", "photo_url": "anime_1797347432915.jpg", "rejissyor": "Hayato Date", "season_id": 1, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 1116, "turi": "TV", "yili": "2002", "yosh": 13}]
-== bridge sqlq -> HTTP 200
-navbatdagi qismlar: [{"n": 10}]
+#20: navbatga qo'yildi (dup=False)
+TAYYOR: 10/10
