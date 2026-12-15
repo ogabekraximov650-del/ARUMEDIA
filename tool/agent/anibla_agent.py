@@ -1196,6 +1196,9 @@ def cmd_wipeall(_dummy=""):
     print("== 2) mapwipe ==")
     d = bridge("mapwipe", {"confirm": "WIPE"})
     print("  ", json.dumps(d, ensure_ascii=False)[:400])
+    print("== 2b) wipe files (Telegramda fayli bor hamma yozuv: profil rasmi, support chat, to'plamlar) ==")
+    d = bridge("wipe", {"confirm": "WIPE", "files": True})
+    print("  ", json.dumps(d, ensure_ascii=False)[:600])
     print("== 3) keyin ==")
     for t in WIPE_TABLES:
         dq = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM {t} LIMIT 1"})
