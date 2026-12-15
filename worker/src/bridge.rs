@@ -59,6 +59,7 @@ pub(crate) async fn route(mut req: Request, env: &Env) -> Result<Response> {
         "jobs" => jobs_q(env, &b).await,
         "purge_run" => purge_run(env, &b).await,
         "wipe" => wipe(env, &b).await,
+        "mapwipe" => mapwipe(env, &b).await,
         "tgfiles" => tgfiles(env, &b).await,
         "anime_upd" => anime_upd(env, &b).await,
         "delanime" => delanime(env, &b).await,
@@ -896,6 +897,34 @@ async fn peak_video(env: &Env, b: &Value) -> Result<Response> {
 //     ("phase":"r2", "left">0 bo'lsa qayta chaqirish kerak).
 // EN: one-shot agent wipe of seasons/episodes and every related file (anime entries and
 //     their posters untouched); returns the channel-message delete plan for the session workflow.
+
+/// `mapwipe` — faqat FAYL XARITALARINI tozalash (kanal fayllari egasida qoladi):
+/// asl video manbalari, bo'laklar, R2 ro'yxati, VD navbati. Anime/chat/avatar tegilmaydi.
+async fn mapwipe(env: &Env, b: &Value) -> Result<Response> {
+    if b["confirm"].as_str() != Some("WIPE") {
+        return json_resp(&json!({"error": "tasdiqlash kerak: {\"confirm\":\"WIPE\"}"}), 400);
+    }
+    let mut failed: Vec<String> = Vec::new();
+    for (t, sql) in [
+        ("origin_src", "DELETE FROM origin_src"),
+        ("bot_parts", "DELETE FROM bot_parts"),
+        ("tg_files", "DELETE FROM tg_files"),
+        ("r2_files", "DELETE FROM r2_files"),
+        ("vd_queue", "DELETE FROM vd_queue"),
+        ("vd_mig", "DELETE FROM vd_mig"),
+    ] {
+        if let Err(e) = turso_exec(env, sql, vec![]).await {
+            failed.push(format!("{t}: {e}"));
+        }
+    }
+    let rem = turso_exec(env,
+        "SELECT (SELECT COUNT(*) FROM origin_src) AS a, (SELECT COUNT(*) FROM bot_parts) AS b, \
+                (SELECT COUNT(*) FROM tg_files) AS c, (SELECT COUNT(*) FROM r2_files) AS d, \
+                (SELECT COUNT(*) FROM vd_queue) AS e", vec![]).await
+        .ok().and_then(|r| first_row(&r)).unwrap_or(json!({}));
+    ok(json!({"ok": true, "failed": failed, "remaining": rem}))
+}
+
 async fn wipe(env: &Env, b: &Value) -> Result<Response> {
     if b["confirm"].as_str() != Some("WIPE") {
         return json_resp(&json!({"error": "tasdiqlash kerak: {\"confirm\":\"WIPE\"}"}), 400);

@@ -1177,6 +1177,31 @@ WIPE_TABLES = ["comment_likes", "comments_db", "favorites_db", "ratings_db", "wa
                "origin_src", "bot_parts", "tg_files", "r2_files", "vd_queue"]
 
 
+def cmd_wipeall(_dummy=""):
+    """Baza: anime/bo'lim/qism/sevimli/baho/tarix + navbatlar, keyin fayl xaritalari."""
+    print("== 1) wipe dbonly ==")
+    last = None
+    for i in range(60):
+        d = bridge("wipe", {"confirm": "WIPE", "dbonly": True})
+        s = json.dumps(d, ensure_ascii=False)[:200]
+        ph = d.get("phase", "")
+        print(f"  [{i + 1}] {s}")
+        if ph == "done":
+            break
+        if s == last:
+            print("  o'zgarish yo'q — to'xtadi")
+            break
+        last = s
+        time.sleep(1)
+    print("== 2) mapwipe ==")
+    d = bridge("mapwipe", {"confirm": "WIPE"})
+    print("  ", json.dumps(d, ensure_ascii=False)[:400])
+    print("== 3) keyin ==")
+    for t in WIPE_TABLES:
+        dq = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM {t} LIMIT 1"})
+        print(f"  {t}: {(dq.get('rows') or [{}])[0].get('n')}")
+
+
 def cmd_wipeanime(_dummy=""):
     """Animega tegishli BARCHA jadvallarni tozalash (fayl xaritalari tegilmaydi)."""
     print("== OLDIN ==")
@@ -2836,6 +2861,8 @@ if __name__ == "__main__":
         cmd_sessprobe(a1)
     elif mode == "tmaprobe":
         cmd_tmaprobe(a1)
+    elif mode == "wipeall":
+        cmd_wipeall(a1)
     elif mode == "wipeanime":
         cmd_wipeanime(a1)
     elif mode == "g2all":
