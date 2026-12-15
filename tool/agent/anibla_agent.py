@@ -1171,6 +1171,27 @@ def cmd_qeps(jwt, target, slug):
     print(f"TAYYOR: {ok}/{len(nums)} qism qayta navbatga qo'yildi")
 
 
+def cmd_g2dispatch(repo, wf):
+    """Ikkinchi akkaunt (GH2) repo'sida workflow'ni QO'LDA ishga tushirish."""
+    tok = os.environ.get("GH2", "")
+    if not tok:
+        raise SystemExit("GH2 token yo'q")
+    repo = repo or os.environ.get("GH2_REPO", "aniraxuzuser/avtoencode")
+    wf = wf or "encode.yml"
+    h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json",
+         "User-Agent": "aru-agent", "X-GitHub-Api-Version": "2022-11-28"}
+    c, t = http(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/dispatches",
+                "POST", {"ref": "main"}, h)
+    print(f"dispatch {repo}/{wf} -> HTTP {c} {str(t)[:200]}")
+    c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?per_page=3",
+                  headers=h)
+    try:
+        for r in (json.loads(t2).get("workflow_runs") or [])[:3]:
+            print(f"  {r.get('id')} {r.get('status')}/{r.get('conclusion')} {r.get('created_at')}")
+    except Exception:  # noqa: BLE001
+        print("  runlar:", str(t2)[:200])
+
+
 def cmd_g2runs(repo, wf):
     """Ikkinchi akkaunt (GH2) repo'sidagi workflow runlari holati."""
     tok = os.environ.get("GH2", "")
@@ -2768,6 +2789,8 @@ if __name__ == "__main__":
         cmd_sessprobe(a1)
     elif mode == "tmaprobe":
         cmd_tmaprobe(a1)
+    elif mode == "g2dispatch":
+        cmd_g2dispatch(a1, a2)
     elif mode == "g2runs":
         cmd_g2runs(a1, a2)
     elif mode == "first":
