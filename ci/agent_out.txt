@@ -1,25 +1,54 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 14:29 tool/agent/tg_session.session
-qidiruv 'Ruhlar olami': 1 natija
-anime: Ruhlar olami | slug: ruhlar-olami
-movies/ruhlar-olami -> {"nomi": "Ruhlar olami", "tavsif": "10 yoshli Chihiro Ogino ota-onasi bilan Yaponiyaning chekkas", "davlat": "Yaponiya", "studiya": "Studio Ghibli", "rejissyor": "Hayao Miyazaki", "janrlar": "Sarguzasht, Fantaziya, Bolalar uchun", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1749324945961-402544758.jpg"}
+-rw-r--r-- 1 runner runner 5120 Dec 15 15:10 tool/agent/tg_session.session
+qidiruv 'Naruto': 10 natija
+  nomzod: None | ? |  | naruto-bo-ron-yilnomalari
+  nomzod: None | ? |  | naruto
+  nomzod: None | ? |  | naruto-9-ninja-yo-li
+  nomzod: None | ? |  | naruto-8-qonli-zindon
+  nomzod: None | ? |  | naruto-7-yo-qotilgan-qal-a
+  nomzod: None | ? |  | naruto-6-olov-irodasi-merosxo-rlari
+  nomzod: None | ? |  | naruto-5-rishtalar
+  nomzod: None | ? |  | naruto-4-zulmat-podshohligi-tarafdorlari
+  nomzod: None | ? |  | naruto-3-katta-to-polon-mikazuki-orolidagi-hayvonlar-qozg-oloni
+  nomzod: None | ? |  | naruto-2-buyuk-to-qnashuv-yer-ostidagi-hayoliy-boylik
+tanlandi: None |  | naruto
+serial: Naruto | slug: naruto
+F: {"nomi": "Naruto", "tavsif": "Biznikiga hech qanday o'xshash bo'lmagan, zamonaviy va rivojlanayotgan", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hayato Date", "janrlar": "Ekshen, Super kuch, Fantastika, Syonen, Sarguzasht, Drama, Fantaziya, ", "yili": "2002", "holati": "Tugallangan", "yosh": "13", "thumb": "uploads/1748128504090-940684459.jpg"}
 == bridge vdsmall -> HTTP 200
-vdsmall anime_1797344955955.jpg (49915 bayt): {"key": "15019f15216d4ac8838a3f6cc0c8fdc1bee8b46e6b4b44abb27bba5de09816ce", "ok": true, "size": 49915}
+vdsmall anime_1797347432915.jpg (102329 bayt): {"key": "1cb05220111744f687fe8461274e0b15c424c691ce1047c4add95513620e8310", "ok": true, "size": 102329}
 == bridge sqlq -> HTTP 200
 vd_queue: ready
 ombor: bayt-bayt to'g'ri
 == bridge sqlq -> HTTP 200
 == bridge anime -> HTTP 200
-anime: {"anime_id": 6, "name": "Ruhlar olami", "ok": true}
-== bridge sqlq -> HTTP 200
-translator_id: 1
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
+anime: {"anime_id": 7, "name": "Naruto", "ok": true}
 == bridge season -> HTTP 200
-season: {"anime_id": 6, "bolim_id": 1, "janrlar": ["Bolalar uchun", "Fantaziya", "Sarguzasht"], "ok": true, "season_id": 1}
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 6, "name": "Ruhlar olami", "photo_url": "anime_1797344955955.jpg"}]
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 6, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Bolalar uchun, Fantaziya, Sarguzasht", "nomi": "Ruhlar olami", "photo_url": "anime_1797344955955.jpg", "rejissyor": "Hayao Miyazaki", "season_id": 1, "studio": "Studio Ghibli", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 1294, "turi": "Film", "yili": "2001", "yosh": 6}]
-variant: 1080p, 6315 kbit/s
+season: {"anime_id": 7, "bolim_id": 1, "janrlar": ["Drama", "Ekshen", "Fantastika", "Fantaziya", "G'ayrioddiy", "Jang san'ati", "Komediya", "Sarguzasht", "Super kuch", "Syonen", "Triller"], "ok": true, "season_id": 1}
+anime #7, bo'lim #1 yaratildi — qismlar yig'ilmoqda
+  fasl '1': 220 qism (yangi 220)
+jami 220 qism, 1..220
+variant: 1080p, 5368 kbit/s
 == bridge queue -> HTTP 200
-queue: {"episode": 1, "id": 2285, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "6/1/1"}
+variant: 1080p, 5145 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 6111 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5381 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5509 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5371 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5013 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 4742 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5458 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5722 kbit/s
+== bridge queue -> HTTP 200
+  ... 10 qism navbatga (10-qism, 41 s)
+TAYYOR: 10 qism navbatga qo'yildi
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 7, "bolim_id": 1, "davlat": "Yaponiya", "janri": "Drama, Ekshen, Fantastika, Fantaziya, G'ayrioddiy, Jang san'ati, Komediya, Sarguzasht, Super kuch, Syonen, Triller", "nomi": "Naruto", "photo_url": "anime_1797347432915.jpg", "rejissyor": "Hayato Date", "season_id": 1, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 1116, "turi": "TV", "yili": "2002", "yosh": 13}]
+== bridge sqlq -> HTTP 200
+navbatdagi qismlar: [{"n": 10}]
