@@ -1,26 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 07:32 tool/agent/tg_session.session
-== birinchi o'ringa: 7/1/110
+-rw-r--r-- 1 runner runner 5120 Dec 15 09:55 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-yuklash qatorlari: []
-navbatda YO'Q — AniBla'dan qo'shiladi
-AniBla'da 220 qism topildi
-variant: 1080p, 4863 kbit/s
-== bridge queue -> HTTP 200
-#110: {"episode": 110, "id": 2263, "kick": "⏳ GitHub Actions ishga tushmoqda — biroz kuting.", "ok": true, "quality": "", "target": "7/1/110"}
-TAYYOR: 1/1 qism qayta navbatga qo'yildi
+[0] {"ok": true, "rows": []}
 == bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"epizod_id": 444, "ov": 34, "q1080": 0, "q360": 0}]}
 == bridge sqlq -> HTTP 200
-yuklash -> birinchi: {"ok": true}
+[2] {"ok": true, "rows": [{"attempts": 0, "done": "", "epizod_id": 444, "err": "", "state": "queued"}]}
 == bridge sqlq -> HTTP 200
-epizod_id: [444]
+[3] {"ok": true, "rows": [{"n": 48}]}
 == bridge sqlq -> HTTP 200
-encode navbatining eng kichigi: 1797154395107 -> yangi: 1797154335107
-== bridge sqlq -> HTTP 200
-encode qatori: [{"done": "", "queued_at": 1797319934168, "state": "queued"}]
-== bridge sqlq -> HTTP 200
-encode -> birinchi: {"ok": true}
-== bridge sqlq -> HTTP 200
-navbat boshi: [{"queued_at": 1797254623087, "target": "7/1/110"}, {"queued_at": 1797254683087, "target": "5/1/245"}, {"queued_at": 1797254685795, "target": "5/1/246"}]
-== bridge sqlq -> HTTP 200
-navbat boshi: [{"anime_id": 7, "epizod_id": 444, "queued_at": 1797154335107, "season_id": 1}, {"anime_id": 7, "epizod_id": 398, "queued_at": 1797154395107, "season_id": 1}, {"anime_id": 7, "epizod_id": 399, "queued_at": 1797154600049, "season_id": 1}]
-navbat boshiga qo'yildi
+[4] {"ok": true, "rows": [{"n": 829}]}
