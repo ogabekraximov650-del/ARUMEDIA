@@ -1171,6 +1171,47 @@ def cmd_qeps(jwt, target, slug):
     print(f"TAYYOR: {ok}/{len(nums)} qism qayta navbatga qo'yildi")
 
 
+def cmd_first(jwt, spec, slug):
+    """Bitta qismni yuklash VA kodlash navbatining ENG BOSHIGA qo'yadi (7/1/110)."""
+    a, s, n = (int(x) for x in spec.split("/")[:3])
+    target = f"{a}/{s}/{n}"
+    now = int(time.time() * 1000)
+    print(f"== birinchi o'ringa: {target}")
+    d = bridge("sqlq", {"q": f"SELECT id,state,queued_at FROM anibla_jobs WHERE target='{target}' LIMIT 5"})
+    rows = d.get("rows") or []
+    print("yuklash qatorlari:", json.dumps(rows, ensure_ascii=False)[:300])
+    if not any(r.get("state") in ("queued", "running") for r in rows):
+        print("navbatda YO'Q — AniBla'dan qo'shiladi")
+        if slug:
+            cmd_qeps(jwt, spec, slug)
+        else:
+            print("slug berilmadi (arg2) — qo'sha olmadim")
+    dm = bridge("sqlq", {"q": "SELECT MIN(queued_at) AS m FROM anibla_jobs WHERE state='queued' LIMIT 1"})
+    m = int((dm.get("rows") or [{}])[0].get("m") or 0)
+    first = (m if m > 0 else now) - 60000
+    d1 = bridge("sqlq", {"q": f"UPDATE anibla_jobs SET queued_at={first}, state='queued', lease_until=0, runner='' "
+                               f"WHERE target='{target}' AND state<>'running'"})
+    print("yuklash -> birinchi:", json.dumps(d1, ensure_ascii=False)[:200])
+    de = bridge("sqlq", {"q": f"SELECT epizod_id FROM epizod_db WHERE anime_id={a} AND season_id={s} "
+                               f"AND epizod_number={n} LIMIT 3"})
+    eids = [int(r["epizod_id"]) for r in (de.get("rows") or []) if r.get("epizod_id")]
+    print("epizod_id:", eids)
+    for eid in eids:
+        dq = bridge("sqlq", {"q": f"SELECT queued_at,state,done FROM encode_jobs WHERE anime_id={a} "
+                                   f"AND season_id={s} AND epizod_id={eid} LIMIT 2"})
+        print("encode qatori:", json.dumps(dq.get("rows"), ensure_ascii=False)[:200])
+        d2 = bridge("sqlq", {"q": f"UPDATE encode_jobs SET queued_at={first}, state='queued', runner='', lease_until=0 "
+                                   f"WHERE anime_id={a} AND season_id={s} AND epizod_id={eid}"})
+        print("encode -> birinchi:", json.dumps(d2, ensure_ascii=False)[:200])
+    for q in ("SELECT target,queued_at FROM anibla_jobs WHERE state='queued' "
+              "ORDER BY (target IS NULL OR target='') DESC, queued_at ASC LIMIT 3",
+              "SELECT anime_id,season_id,epizod_id,queued_at FROM encode_jobs "
+              "WHERE state='queued' ORDER BY queued_at ASC LIMIT 3"):
+        dd = bridge("sqlq", {"q": q})
+        print("navbat boshi:", json.dumps(dd.get("rows"), ensure_ascii=False)[:300])
+    print("kick:", json.dumps(bridge("kick", {}), ensure_ascii=False)[:200] if True else "")
+
+
 def cmd_wipeseason(aid, sid):
     """Bitta bo'limni TO'LIQ tozalash: navbat -> baza qatorlari -> kanal fayllari.
 
@@ -2700,6 +2741,8 @@ if __name__ == "__main__":
         cmd_sessprobe(a1)
     elif mode == "tmaprobe":
         cmd_tmaprobe(a1)
+    elif mode == "first":
+        cmd_first(jwt, a1, a2)
     elif mode == "wipeseason":
         cmd_wipeseason(a1, a2)
     elif mode == "qeps":
