@@ -1171,6 +1171,27 @@ def cmd_qeps(jwt, target, slug):
     print(f"TAYYOR: {ok}/{len(nums)} qism qayta navbatga qo'yildi")
 
 
+WIPE_TABLES = ["comment_likes", "comments_db", "favorites_db", "ratings_db", "watch_history_db",
+               "frames_q", "encode_q", "encode_jobs", "epizod_db", "season_janr", "season_voice",
+               "season_db", "anime_db", "anibla_jobs"]
+
+
+def cmd_wipeanime(_dummy=""):
+    """Animega tegishli BARCHA jadvallarni tozalash (fayl xaritalari tegilmaydi)."""
+    print("== OLDIN ==")
+    for t in WIPE_TABLES:
+        d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM {t} LIMIT 1"})
+        print(f"  {t}: {(d.get('rows') or [{}])[0].get('n')}")
+    print("== O'CHIRISH ==")
+    for t in WIPE_TABLES:
+        r = bridge("sqlq", {"q": f"DELETE FROM {t}"})
+        print(f"  DELETE {t}: {json.dumps(r, ensure_ascii=False)[:120]}")
+    print("== KEYIN ==")
+    for t in WIPE_TABLES:
+        d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM {t} LIMIT 1"})
+        print(f"  {t}: {(d.get('rows') or [{}])[0].get('n')}")
+
+
 def cmd_g2all(repo):
     """Ikkinchi akkaunt repo'sidagi BARCHA workflow runlari (nomidan qat'i nazar)."""
     tok = os.environ.get("GH2", "")
@@ -2814,6 +2835,8 @@ if __name__ == "__main__":
         cmd_sessprobe(a1)
     elif mode == "tmaprobe":
         cmd_tmaprobe(a1)
+    elif mode == "wipeanime":
+        cmd_wipeanime(a1)
     elif mode == "g2all":
         cmd_g2all(a1)
     elif mode == "g2dispatch":

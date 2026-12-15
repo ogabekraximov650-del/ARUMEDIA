@@ -1,1 +1,1 @@
-{"mode": "first", "arg1": "7/1/110", "arg2": "naruto", "ts": 363}
+{"mode": "sqlall", "arg1": "[\"SELECT COUNT(*) AS n FROM anime_db LIMIT 1\", \"SELECT COUNT(*) AS n FROM season_db LIMIT 1\", \"SELECT COUNT(*) AS n FROM epizod_db LIMIT 1\", \"SELECT COUNT(*) AS n FROM favorites_db LIMIT 1\", \"SELECT COUNT(*) AS n FROM ratings_db LIMIT 1\", \"SELECT COUNT(*) AS n FROM watch_history_db LIMIT 1\", \"SELECT COUNT(*) AS n FROM comments_db LIMIT 1\", \"SELECT COUNT(*) AS n FROM anibla_jobs LIMIT 1\"]", "ts": 364}
