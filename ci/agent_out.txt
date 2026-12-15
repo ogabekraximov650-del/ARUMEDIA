@@ -1,5 +1,26 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 10:00 tool/agent/tg_session.session
-dispatch aniraxuzuser/avtoencode/encode.yml -> HTTP 204 b''
-  49513769097 queued/None 2026-12-15T10:00:25Z
-  38339598816 completed/cancelled 2026-10-13T03:00:16Z
-  38334023200 completed/cancelled 2026-10-13T01:50:13Z
+-rw-r--r-- 1 runner runner 5120 Dec 15 10:02 tool/agent/tg_session.session
+== birinchi o'ringa: 7/1/110
+== bridge sqlq -> HTTP 200
+yuklash qatorlari: []
+navbatda YO'Q — AniBla'dan qo'shiladi
+AniBla'da 220 qism topildi
+variant: 1080p, 4863 kbit/s
+== bridge queue -> HTTP 200
+#110: {"episode": 110, "id": 2266, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "7/1/110"}
+TAYYOR: 1/1 qism qayta navbatga qo'yildi
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+yuklash -> birinchi: {"ok": true}
+== bridge sqlq -> HTTP 200
+epizod_id: [444]
+== bridge sqlq -> HTTP 200
+encode navbatining eng kichigi: 1797155410057 -> yangi: 1797155350057
+== bridge sqlq -> HTTP 200
+encode qatori: [{"done": "", "queued_at": 1797320096965, "state": "queued"}]
+== bridge sqlq -> HTTP 200
+encode -> birinchi: {"ok": true}
+== bridge sqlq -> HTTP 200
+navbat boshi: [{"queued_at": 1797254779590, "target": "7/1/110"}, {"queued_at": 1797254839590, "target": "5/1/298"}, {"queued_at": 1797254842310, "target": "5/1/299"}]
+== bridge sqlq -> HTTP 200
+navbat boshi: [{"anime_id": 7, "epizod_id": 444, "queued_at": 1797155350057, "season_id": 1}, {"anime_id": 7, "epizod_id": 404, "queued_at": 1797155410057, "season_id": 1}, {"anime_id": 7, "epizod_id": 405, "queued_at": 1797155557353, "season_id": 1}]
+navbat boshiga qo'yildi
