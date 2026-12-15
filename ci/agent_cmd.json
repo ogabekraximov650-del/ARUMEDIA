@@ -1,1 +1,1 @@
-{"mode": "wipeall", "arg1": "", "ts": 367}
+{"mode": "sqlall", "arg1": "[\"SELECT COUNT(*) AS n FROM anime_db LIMIT 1\"]", "ts": 368}
