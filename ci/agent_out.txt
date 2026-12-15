@@ -1,25 +1,25 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 12:25 tool/agent/tg_session.session
-qidiruv 'Laputa samoviy saroy': 1 natija
-anime: Laputa samoviy saroy | slug: laputa-samoviy-saroy
-movies/laputa-samoviy-saroy -> {"nomi": "Laputa samoviy saroy", "tavsif": "XX asr boshlariga to‘g‘ri keladigan muqobil voqelik. Sita is", "davlat": "Yaponiya", "studiya": "Studio Ghibli", "rejissyor": "Hayao Miyazaki", "janrlar": "Sarguzasht, Fantaziya, Bolalar uchun", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1769486465265-870689753.jpg"}
+-rw-r--r-- 1 runner runner 5120 Dec 15 13:12 tool/agent/tg_session.session
+qidiruv 'Mening qo'shnim Totoro': 1 natija
+anime: Mening qo'shnim Totoro | slug: mening-qo-shnim-totoro
+movies/mening-qo-shnim-totoro -> {"nomi": "Mening qo'shnim Totoro", "tavsif": "Filmning bosh qahramonlari ikki opa-singil: 9 yoshli Satsuki", "davlat": "Yaponiya", "studiya": "Studio Ghibli", "rejissyor": "Hayao Miyazaki", "janrlar": "Sarguzasht, G'ayrioddiy, Bolalar uchun", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1749323980303-977472391.jpg"}
 == bridge vdsmall -> HTTP 200
-vdsmall anime_1797337556973.jpg (53303 bayt): {"key": "ed3c94bdb8e643bab427b9423fdbe7e462cbb69b0e5c4f9094f6a8630fd564d9", "ok": true, "size": 53303}
+vdsmall anime_1797340355722.jpg (38421 bayt): {"key": "6e846473a1ea4c8ba66ad5ed6abc56f137f4ab056d5f412cb3f5cd0bf83e22a9", "ok": true, "size": 38421}
 == bridge sqlq -> HTTP 200
 vd_queue: ready
 ombor: bayt-bayt to'g'ri
 == bridge sqlq -> HTTP 200
 == bridge anime -> HTTP 200
-anime: {"anime_id": 1, "name": "Laputa samoviy saroy", "ok": true}
+anime: {"anime_id": 2, "name": "Mening qo'shnim Totoro", "ok": true}
 == bridge sqlq -> HTTP 200
 translator_id: 1
 == bridge sqlq -> HTTP 200
 tarjimon: Anibla.uz Birinchi uz Fandub!
 == bridge season -> HTTP 200
-season: {"anime_id": 1, "bolim_id": 1, "janrlar": ["Bolalar uchun", "Fantaziya", "Sarguzasht"], "ok": true, "season_id": 1}
+season: {"anime_id": 2, "bolim_id": 1, "janrlar": ["Bolalar uchun", "G'ayrioddiy", "Sarguzasht"], "ok": true, "season_id": 1}
 == bridge sqlq -> HTTP 200
-anime_db: [{"id": 1, "name": "Laputa samoviy saroy", "photo_url": "anime_1797337556973.jpg"}]
+anime_db: [{"id": 2, "name": "Mening qo'shnim Totoro", "photo_url": "anime_1797340355722.jpg"}]
 == bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 1, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Bolalar uchun, Fantaziya, Sarguzasht", "nomi": "Laputa samoviy saroy", "photo_url": "anime_1797337556973.jpg", "rejissyor": "Hayao Miyazaki", "season_id": 1, "studio": "Studio Ghibli", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 449, "turi": "Film", "yili": "1986", "yosh": 6}]
-variant: 1080p, 5222 kbit/s
+TASDIQ: [{"anime_id": 2, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Bolalar uchun, G'ayrioddiy, Sarguzasht", "nomi": "Mening qo'shnim Totoro", "photo_url": "anime_1797340355722.jpg", "rejissyor": "Hayao Miyazaki", "season_id": 1, "studio": "Studio Ghibli", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 623, "turi": "Film", "yili": "1988", "yosh": 6}]
+variant: 1080p, 6426 kbit/s
 == bridge queue -> HTTP 200
-queue: {"episode": 1, "id": 2270, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "1/1/1"}
+queue: {"episode": 1, "id": 2272, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "2/1/1"}
