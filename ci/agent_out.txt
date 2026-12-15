@@ -1,11 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 09:55 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": []}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_id": 444, "ov": 34, "q1080": 0, "q360": 0}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"attempts": 0, "done": "", "epizod_id": 444, "err": "", "state": "queued"}]}
-== bridge sqlq -> HTTP 200
-[3] {"ok": true, "rows": [{"n": 48}]}
-== bridge sqlq -> HTTP 200
-[4] {"ok": true, "rows": [{"n": 829}]}
+-rw-r--r-- 1 runner runner 5120 Dec 15 09:58 tool/agent/tg_session.session
+aniraxuzuser/avtoencode/encode.yml -> HTTP 200
+  38339598816 completed/cancelled 2026-10-13T03:00:16Z Avto-kodlash (H.265)
+  38334023200 completed/cancelled 2026-10-13T01:50:13Z Avto-kodlash (H.265)
+  38332409656 completed/success 2026-10-13T01:29:57Z Avto-kodlash (H.265)
+  38329561565 completed/success 2026-10-13T00:54:41Z Avto-kodlash (H.265)
+  38325397979 completed/success 2026-10-13T00:04:16Z Avto-kodlash (H.265)
