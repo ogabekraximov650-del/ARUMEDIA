@@ -1,4 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 11:37 tool/agent/tg_session.session
-== bridge status -> HTTP 200
-#2268 running  urinish=1 | Laputa samoviy saroy / 1-bo'lim: Laputa samoviy saroy · 1-qism | 
--- encode:
+-rw-r--r-- 1 runner runner 5120 Dec 15 11:43 tool/agent/tg_session.session
+== bridge unqueue -> HTTP 200
+{"deleted_targets": [], "ok": true, "running_left": []}
