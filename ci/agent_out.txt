@@ -1,5 +1,25 @@
--rw-r--r-- 1 runner runner 5120 Dec 15 13:14 tool/agent/tg_session.session
-== bridge status -> HTTP 200
-#2272 running  urinish=1 | Mening qo'shnim Totoro / 1-bo'lim: Mening qo'shnim Totoro · 1-qism | 
--- encode:
-  queued | 
+-rw-r--r-- 1 runner runner 5120 Dec 15 13:32 tool/agent/tg_session.session
+qidiruv 'Yonar qo'ng'izlar qabri': 1 natija
+anime: Yonar qo'ng'izlar qabri | slug: yonar-qo-ng-izlar-qabri
+movies/yonar-qo-ng-izlar-qabri -> {"nomi": "Yonar qo'ng'izlar qabri", "tavsif": "Ikkinchi jahon urushining so'nggi kunlarida 14 yoshli Seita ", "davlat": "Yaponiya", "studiya": "Studio Ghibli", "rejissyor": "Hayao Miyazaki", "janrlar": "Drama, Tarixiy", "yili": "", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749325383784-451429783.jpg"}
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1797341561588.jpg (61945 bayt): {"key": "5320805755134a0db47f5699d0511b549e2187c8ea314908813e2e8b5dcdf18c", "ok": true, "size": 61945}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+== bridge anime -> HTTP 200
+anime: {"anime_id": 3, "name": "Yonar qo'ng'izlar qabri", "ok": true}
+== bridge sqlq -> HTTP 200
+translator_id: 1
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 3, "bolim_id": 1, "janrlar": ["Drama", "Tarixiy"], "ok": true, "season_id": 1}
+== bridge sqlq -> HTTP 200
+anime_db: [{"id": 3, "name": "Yonar qo'ng'izlar qabri", "photo_url": "anime_1797341561588.jpg"}]
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 3, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, Tarixiy", "nomi": "Yonar qo'ng'izlar qabri", "photo_url": "anime_1797341561588.jpg", "rejissyor": "Hayao Miyazaki", "season_id": 1, "studio": "Studio Ghibli", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 421, "turi": "Film", "yili": "1988", "yosh": 13}]
+variant: 1080p, 4519 kbit/s
+== bridge queue -> HTTP 200
+queue: {"episode": 1, "id": 2273, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "3/1/1"}
