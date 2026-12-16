@@ -1,1 +1,1 @@
-{"mode": "epstat", "arg1": "7", "arg2": "", "arg3": "", "ts": 394}
+{"mode": "sql", "arg1": "SELECT state, COUNT(*) AS n FROM anibla_jobs WHERE target LIKE '7/1/%' GROUP BY state LIMIT 20", "arg2": "", "arg3": "", "ts": 395}
