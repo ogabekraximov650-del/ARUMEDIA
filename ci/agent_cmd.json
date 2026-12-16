@@ -1,1 +1,1 @@
-{"mode": "first", "arg1": "7/1/15", "arg2": "naruto", "arg3": "", "ts": 403}
+{"mode": "sql", "arg1": "SELECT e.epizod_number, COALESCE(e.url_360p,'')<>'' AS q360, COALESCE(e.url_480p,'')<>'' AS q480, COALESCE(e.url_720p,'')<>'' AS q720, COALESCE(e.url_1080p,'')<>'' AS q1080, e.epizod_id, COALESCE(e.origin_video,'')<>'' AS has_origin FROM epizod_db e WHERE e.anime_id=7 AND e.season_id=1 AND e.epizod_number IN (15,17,18,19,20) ORDER BY e.epizod_number LIMIT 10", "arg2": "", "arg3": "", "ts": 404}
