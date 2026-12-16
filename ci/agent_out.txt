@@ -1,3 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 16 08:34 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-{"ok": true, "rows": []}
+-rw-r--r-- 1 runner runner 5120 Dec 16 11:31 tool/agent/tg_session.session
+fasl '1': 330 qism, 11-20 qo'shiladi
+variant: 1080p, 5994 kbit/s
+== bridge queue -> HTTP 200
+#11: navbatga qo'yildi (dup=False)
+variant: 1080p, 5764 kbit/s
+== bridge queue -> HTTP 200
+#12: navbatga qo'yildi (dup=False)
+variant: 1080p, 5492 kbit/s
+== bridge queue -> HTTP 200
+#13: navbatga qo'yildi (dup=False)
+variant: 1080p, 5991 kbit/s
+== bridge queue -> HTTP 200
+#14: navbatga qo'yildi (dup=False)
+variant: 1080p, 6237 kbit/s
+== bridge queue -> HTTP 200
+#15: navbatga qo'yildi (dup=False)
+variant: 1080p, 5773 kbit/s
+== bridge queue -> HTTP 200
+#16: navbatga qo'yildi (dup=False)
+variant: 1080p, 6277 kbit/s
+== bridge queue -> HTTP 200
+#17: navbatga qo'yildi (dup=False)
+variant: 1080p, 6412 kbit/s
+== bridge queue -> HTTP 200
+#18: navbatga qo'yildi (dup=False)
+variant: 1080p, 6356 kbit/s
+== bridge queue -> HTTP 200
+#19: navbatga qo'yildi (dup=False)
+variant: 1080p, 6428 kbit/s
+== bridge queue -> HTTP 200
+#20: navbatga qo'yildi (dup=False)
+TAYYOR: 10/10
