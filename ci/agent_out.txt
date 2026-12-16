@@ -1,26 +1,26 @@
--rw-r--r-- 1 runner runner 5120 Dec 16 11:42 tool/agent/tg_session.session
-== birinchi o'ringa: 7/1/20
+-rw-r--r-- 1 runner runner 5120 Dec 16 11:47 tool/agent/tg_session.session
+== birinchi o'ringa: 7/1/19
 == bridge sqlq -> HTTP 200
 yuklash qatorlari: []
 navbatda YO'Q — AniBla'dan qo'shiladi
 AniBla'da 220 qism topildi
-variant: 1080p, 5071 kbit/s
+variant: 1080p, 6178 kbit/s
 == bridge queue -> HTTP 200
-#20: {"episode": 20, "id": 2590, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "7/1/20"}
+#19: {"episode": 19, "id": 2591, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "7/1/19"}
 TAYYOR: 1/1 qism qayta navbatga qo'yildi
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 yuklash -> birinchi: {"ok": true}
 == bridge sqlq -> HTTP 200
-epizod_id: [35]
+epizod_id: [34]
 == bridge sqlq -> HTTP 200
 encode navbatining eng kichigi: 1797358850385 -> yangi: 1797358790385
 == bridge sqlq -> HTTP 200
-encode qatori: [{"done": ",360p,", "queued_at": 1797409154445, "state": "queued"}]
+encode qatori: [{"done": ",360p,", "queued_at": 1797408807697, "state": "queued"}]
 == bridge sqlq -> HTTP 200
 encode -> birinchi: {"ok": true}
 == bridge sqlq -> HTTP 200
-navbat boshi: [{"queued_at": 1797420627772, "target": "7/1/20"}, {"queued_at": 1797420687772, "target": "5/1/15"}, {"queued_at": 1797420691397, "target": "5/1/16"}]
+navbat boshi: [{"queued_at": 1797420631397, "target": "7/1/19"}, {"queued_at": 1797420691397, "target": "5/1/16"}, {"queued_at": 1797420694903, "target": "5/1/17"}]
 == bridge sqlq -> HTTP 200
-navbat boshi: [{"anime_id": 7, "epizod_id": 35, "queued_at": 1797358790385, "season_id": 1}, {"anime_id": 7, "epizod_id": 51, "queued_at": 1797358850385, "season_id": 1}, {"anime_id": 7, "epizod_id": 52, "queued_at": 1797359026914, "season_id": 1}]
+navbat boshi: [{"anime_id": 7, "epizod_id": 34, "queued_at": 1797358790385, "season_id": 1}, {"anime_id": 7, "epizod_id": 51, "queued_at": 1797358850385, "season_id": 1}, {"anime_id": 7, "epizod_id": 52, "queued_at": 1797359026914, "season_id": 1}]
 navbat boshiga qo'yildi
