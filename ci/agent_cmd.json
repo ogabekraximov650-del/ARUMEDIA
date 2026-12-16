@@ -1,1 +1,1 @@
-{"mode": "sql", "arg1": "SELECT state, COUNT(*) AS n FROM anibla_jobs WHERE target LIKE '7/1/%' GROUP BY state LIMIT 20", "arg2": "", "arg3": "", "ts": 395}
+{"mode": "batch", "arg1": "one-piece", "arg2": "11-20", "arg3": "5/1", "ts": 396}
