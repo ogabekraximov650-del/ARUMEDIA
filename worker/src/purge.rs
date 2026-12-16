@@ -69,6 +69,8 @@ pub(crate) async fn run_range(env: &Env, a: i64, s: i64, lo: i64, hi: i64, limit
             ("DELETE FROM watch_history_db WHERE anime_id=? AND season_id=? AND epizod_id=?", pk()),
             ("DELETE FROM frames_q WHERE anime_id=? AND season_id=? AND epizod_id=?", pk()),
             ("DELETE FROM announced WHERE anime_id=? AND season_id=? AND epizod_id=?", pk()),
+            ("DELETE FROM encode_redo WHERE anime_id=? AND season_id=? AND ep_number=?",
+             vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(jint(row, "epizod_number"))]),
             ("UPDATE season_db SET epizod_count=(SELECT COUNT(*) FROM epizod_db WHERE anime_id=? AND season_id=?) WHERE anime_id=? AND season_id=?",
              vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(a), TursoArg::int(s)]),
         ]).await;

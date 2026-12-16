@@ -78,6 +78,12 @@ async def main() -> int:
     chan = int(st["channel"])
     active = {int(x) for x in st.get("active", [])}
     log(f"kanal {chan}; hozir kerak bo'lgan bo'laklar: {len(active)}")
+    # Xavfsizlik to'xtatuvi: kodlash navbatida asl videoning bazadagi yozuvlari yo'q (bo'laklar
+    # manzili noma'lum). Bu holatda o'chirish "keraksiz" bo'laklar ORASIDA navbatda turgan videoning
+    # bo'laklari bo'lishi mumkin — hech narsa o'chirmaymiz, keyingi run yana urinadi.
+    unsafe = bool(st.get("unsafe"))
+    if unsafe:
+        log("XAVFSIZLIK: navbatdagi asl videoning tg_files yozuvi yo'q — bu safar bo'laklar o'chirilmadi")
     pyrogram.utils.MIN_CHANNEL_ID = -1009999999999
     api_id = session_api_id() or int(os.environ["TG_API_ID"])
     app = Client(SESSION, api_id=api_id, api_hash=os.environ["TG_API_HASH"], no_updates=True)
@@ -106,7 +112,9 @@ async def main() -> int:
             deleted += await sweep_previews(app, int(st.get("announce_channel") or 0))
         except Exception as ex:  # noqa: BLE001  (e'lon kanalini ko'ra olmasa ham asosiy tozalash ishlayveradi)
             log("preview.mp4 tozalash o'tkazib yuborildi:", ex)
-        if victims and not DRY:
+        if victims and unsafe:
+            log("o'chirish to'xtatildi (unsafe) — hech narsa o'chirilmadi")
+        elif victims and not DRY:
             for i in range(0, len(victims), 100):
                 part = victims[i:i + 100]
                 n = await app.delete_messages(chan, part)

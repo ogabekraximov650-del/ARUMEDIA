@@ -467,7 +467,7 @@ async fn delanime(env: &Env, b: &Value) -> Result<Response> {
     let aid = jint(b, "anime_id");
     if aid <= 0 { return json_resp(&json!({"error": "anime_id kerak"}), 400); }
     for t in ["epizod_db", "season_db", "watch_history_db", "favorites_db", "ratings_db", "comments_db", "reports_db",
-              "encode_jobs", "encode_q", "frames_q", "season_janr", "season_voice"] {
+              "encode_jobs", "encode_q", "frames_q", "season_janr", "season_voice", "encode_redo"] {
         let _ = turso_exec(env, &format!("DELETE FROM {t} WHERE anime_id=?"), vec![TursoArg::int(aid)]).await;
     }
     let _ = turso_exec(env, "DELETE FROM anibla_jobs WHERE (target LIKE ?1 OR caption LIKE ?1)", vec![TursoArg::text(&format!("{aid}/%"))]).await;
