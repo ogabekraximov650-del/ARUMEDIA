@@ -1,3 +1,22 @@
--rw-r--r-- 1 runner runner 5120 Dec 16 14:49 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 16 15:00 tool/agent/tg_session.session
+== birinchi o'ringa: 7/1/20
 == bridge sqlq -> HTTP 200
-{"ok": true, "rows": [{"progress": "", "quality": "360p", "state": "done"}]}
+yuklash qatorlari: []
+== bridge sqlq -> HTTP 200
+asl video mavjud — qayta yuklamasdan faqat navbat boshiga ko'chiramiz
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+yuklash -> birinchi: {"ok": true}
+== bridge sqlq -> HTTP 200
+epizod_id: [35]
+== bridge sqlq -> HTTP 200
+encode navbatining eng kichigi: 1797363448029 -> yangi: 1797363388029
+== bridge sqlq -> HTTP 200
+encode qatori: [{"done": ",360p,", "queued_at": 1797424918859, "state": "queued"}]
+== bridge sqlq -> HTTP 200
+encode -> birinchi: {"ok": true}
+== bridge sqlq -> HTTP 200
+navbat boshi: []
+== bridge sqlq -> HTTP 200
+navbat boshi: [{"anime_id": 7, "epizod_id": 35, "queued_at": 1797363388029, "season_id": 1}, {"anime_id": 7, "epizod_id": 30, "queued_at": 1797363448029, "season_id": 1}, {"anime_id": 7, "epizod_id": 32, "queued_at": 1797363508029, "season_id": 1}]
+navbat boshiga qo'yildi
