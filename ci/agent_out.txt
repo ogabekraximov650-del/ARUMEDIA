@@ -1,26 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 16 12:45 tool/agent/tg_session.session
-== birinchi o'ringa: 7/1/15
+-rw-r--r-- 1 runner runner 5120 Dec 16 14:16 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-yuklash qatorlari: []
-navbatda YO'Q — AniBla'dan qo'shiladi
-AniBla'da 220 qism topildi
-variant: 1080p, 5694 kbit/s
-== bridge queue -> HTTP 200
-#15: {"episode": 15, "id": 2599, "kick": "⏳ GitHub Actions ishga tushmoqda — biroz kuting.", "ok": true, "quality": "", "target": "7/1/15"}
-TAYYOR: 1/1 qism qayta navbatga qo'yildi
+[0] {"ok": true, "rows": [{"epizod_number": 19, "progress": "", "quality": "360p", "state": "done"}, {"epizod_number": 20, "progress": "", "quality": "360p", "state": "running"}]}
 == bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"done": ",360p,480p,720p,", "epizod_id": 58, "epizod_number": 43, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 59, "epizod_number": 44, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 60, "epizod_number": 45, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 61, "epizod_number": 46, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 62, "epizod_number": 47, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 63, "epizod_number": 48, "state": "queued"}]}
 == bridge sqlq -> HTTP 200
-yuklash -> birinchi: {"ok": true}
-== bridge sqlq -> HTTP 200
-epizod_id: [30]
-== bridge sqlq -> HTTP 200
-encode navbatining eng kichigi: 1797359732937 -> yangi: 1797359672937
-== bridge sqlq -> HTTP 200
-encode qatori: [{"done": "", "queued_at": 1797422587000, "state": "queued"}]
-== bridge sqlq -> HTTP 200
-encode -> birinchi: {"ok": true}
-== bridge sqlq -> HTTP 200
-navbat boshi: [{"queued_at": 1797420847702, "target": "7/1/15"}, {"queued_at": 1797420907702, "target": "7/1/17"}, {"queued_at": 1797420967702, "target": "5/1/27"}]
-== bridge sqlq -> HTTP 200
-navbat boshi: [{"anime_id": 7, "epizod_id": 30, "queued_at": 1797359672937, "season_id": 1}, {"anime_id": 7, "epizod_id": 32, "queued_at": 1797359732937, "season_id": 1}, {"anime_id": 7, "epizod_id": 54, "queued_at": 1797359912937, "season_id": 1}]
-navbat boshiga qo'yildi
+[2] {"ok": true, "rows": [{"epizod_number": 15, "q1080": 0, "q360": 0, "q480": 0, "q720": 0}, {"epizod_number": 17, "q1080": 0, "q360": 0, "q480": 0, "q720": 0}, {"epizod_number": 18, "q1080": 0, "q360": 0, "q480": 0, "q720": 0}, {"epizod_number": 19, "q1080": 0, "q360": 1, "q480": 0, "q720": 0}, {"epizod_number": 20, "q1080": 0, "q360": 0, "q480": 0, "q720": 0}]}
