@@ -86,10 +86,29 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         let Ok(ch) = channel.parse::<i64>() else {
             return json_resp(&json!({"error": "ANIBLA_PARTS_CH yo'q"}), 503);
         };
-        let res = turso_exec(env, "SELECT msg_id FROM tg_files WHERE msg_id >= ?", vec![TursoArg::int(BOT_OFFSET)]).await?;
+        // `active`: `tg_files` dagi barcha Bot-API bo'laklari VA hali kodlanmagan (`queued`|`running`) ishlarning asl videolariga
+        // tegishli bo'laklar — `tg_files` yozuvi tushib qolsa ham encode navbati videoga tegmasin.
+        let res = turso_exec(env,
+            "SELECT msg_id FROM tg_files WHERE msg_id >= ?1\
+             \n UNION \
+             \n SELECT t.msg_id FROM tg_files t\
+             \n  WHERE EXISTS (SELECT 1 FROM encode_jobs j\
+             \n                 WHERE j.state IN ('queued','running') AND j.origin <> ''\
+             \n                   AND t.file_name LIKE j.origin || '.p%')",
+            vec![TursoArg::int(BOT_OFFSET)]).await?;
         let active: Vec<i64> = rows_of(&res).iter().map(|r| jint(r, "msg_id") - BOT_OFFSET).filter(|m| *m > 0).collect();
+        // `unsafe`: kodlash navbatida turgan asl videoning `tg_files` dagi yozuvlari YO'Q (bo'laklar manzili noma'lum).
+        // Bunday holatda partdel hech narsa o'chirmaydi — aks holda kerakli bo'laklarni "keraksiz" deb o'chirib,
+        // qismni to'liq qayta yuklashga tashlayveradi (Naruto aylanma sikli).
+        let unsafe_jobs = turso_exec(env,
+            "SELECT COUNT(*) AS n FROM encode_jobs j\
+             \n WHERE j.state IN ('queued','running') AND j.origin LIKE 'orig_%'\
+             \n   AND NOT EXISTS (SELECT 1 FROM tg_files t\
+             \n                   WHERE t.file_name = j.origin OR t.file_name LIKE j.origin || '.p%')",
+            vec![]).await
+            .ok().and_then(|r| first_row(&r)).map(|r| jint(&r, "n")).unwrap_or(0);
         // `announce_channel`: e'lon kanali — u yerdagi (olib tashlangan lavha funksiyasidan qolgan) "preview.mp4" animatsiyalarini ham tozalash uchun.
-        return ok_nostore(json!({"channel": ch, "active": active, "announce_channel": announce::channel(env)}));
+        return ok_nostore(json!({"channel": ch, "active": active, "unsafe": unsafe_jobs > 0, "announce_channel": announce::channel(env)}));
     }
 
     // Run tugagach admin'ga qisqa hisobot (faqat nimadir o'chgan bo'lsa).

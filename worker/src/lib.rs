@@ -1635,6 +1635,13 @@ async fn init_db(env: &Env) -> bool {
         // Asl videoning MANBASI (anibla/anipeak raw manzili va target): Bot API qismlari kanaldan yo'qolgan bo'lsa
         // (file_id yaroqsiz, "wrong file_id") ish AVTOMATIK qayta yuklashga navbatga qaytadi (`encode_origin_lost`).
         ("CREATE TABLE IF NOT EXISTS origin_src (origin TEXT PRIMARY KEY, raw TEXT NOT NULL, target TEXT DEFAULT '')", vec![]),
+        // Asl video kanaldan yo'qolib qayta yuklanganda (`encode_origin_lost`) tayyor sifatlar ro'yxati
+        // shu yerda saqlanadi: qayta yuklangach faqat YETISHMAGAN sifatlar kodlanadi, tayyorlari saqlanadi.
+        ("CREATE TABLE IF NOT EXISTS encode_redo (
+            anime_id INTEGER, season_id INTEGER, ep_number INTEGER,
+            done TEXT DEFAULT '',
+            PRIMARY KEY (anime_id, season_id, ep_number)
+        )", vec![]),
         // Sifat bo'yicha kodlash (4 ta alohida workflow: 360p/480p/720p/1080p): har qism-sifat uchun
         // alohida ijara va urinishlar. Qism yozuvi (`encode_jobs`) navbat sifatida qoladi.
         ("CREATE TABLE IF NOT EXISTS encode_q (
@@ -4229,13 +4236,14 @@ pub(crate) async fn bot_fid_ok(env: &Env, fid: &str) -> bool {
 /// `true` — shu chaqiruv ishni hal qildi (boshqa workflow'lar uchun ish yo'qoldi).
 async fn encode_origin_lost(env: &Env, a: i64, s: i64, e: i64, queued_at: i64, origin: &str) -> bool {
     // 4 ta sifat-workflow bir vaqtda xulosa qilsa — faqat BITTASI ishni oladi (atomik DELETE).
+    // Tayyor sifatlar ro'yxati (`done`) shu yerda olinadi: qayta yuklangach faqat yetishmagan sifatlar kodlanadi.
     let gone = turso_exec(env,
-        "DELETE FROM encode_jobs WHERE anime_id=? AND season_id=? AND epizod_id=? AND queued_at=? RETURNING epizod_id",
+        "DELETE FROM encode_jobs WHERE anime_id=? AND season_id=? AND epizod_id=? AND queued_at=? RETURNING done",
         vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e), TursoArg::int(queued_at)]).await
-        .ok().and_then(|r| first_row(&r)).is_some();
-    if !gone {
+        .ok().and_then(|r| first_row(&r)).map(|r| r["done"].as_str().unwrap_or("").to_string());
+    let Some(done_keep) = gone else {
         return false;
-    }
+    };
     let _ = turso_exec(env, "DELETE FROM encode_q WHERE anime_id=? AND season_id=? AND epizod_id=?",
         vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await;
     // Qism yozuvidan asl video olinadi — yangi yuklama qayta bog'lanadi.
@@ -4253,6 +4261,14 @@ async fn encode_origin_lost(env: &Env, a: i64, s: i64, e: i64, queued_at: i64, o
         "SELECT epizod_number FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_id=?",
         vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await.ok()
         .and_then(|r| first_row(&r)).and_then(|r| r["epizod_number"].as_i64()).unwrap_or(0);
+    // Tayyor sifatlar qayta yuklangandan keyin ham saqlansin: `encbot_register` shu ro'yxatni o'qib,
+    // faqat yetishmagan sifatlarni kodlashga qo'yadi va tayyor sifat fayllarini O'CHIRMAYDI.
+    if num > 0 {
+        let _ = turso_exec(env,
+            "INSERT INTO encode_redo (anime_id,season_id,ep_number,done) VALUES (?,?,?,?)
+             ON CONFLICT(anime_id,season_id,ep_number) DO UPDATE SET done=excluded.done",
+            vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(num), TursoArg::text(&done_keep)]).await;
+    }
     // Qayta yuklash: manba saqlangan bo'lsa navbatga qo'yiladi (`anibla:` raw yoki `origin_src` dagisi).
     let raw = match origin.strip_prefix("anibla:") {
         Some(r) => Some((r.to_string(), format!("{a}/{s}/{num}"))),
@@ -14637,6 +14653,12 @@ async fn encbot_video(env: &Env, msg: &Value, a: i64, s: i64, n: i64) {
 /// Bunda qismda asl video ko'rsatilmaydi (`origin_video` bo'sh).
 pub(crate) async fn encbot_register(env: &Env, a: i64, s: i64, n: i64, origin: &str, ch_msg: i64, size: i64, height: i64) -> String {
     let now = now_ms();
+    // Qayta yuklangan shu qismmi (`encode_origin_lost` belgilagan)? Tayyor sifatlari saqlanib qolsin —
+    // faqat yetishmagan sifatlar kodlanadi va tayyor sifat fayllari O'CHIRILMAYDI.
+    let redo = turso_exec(env,
+        "DELETE FROM encode_redo WHERE anime_id=? AND season_id=? AND ep_number=? RETURNING done",
+        vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(n)]).await
+        .ok().and_then(|r| first_row(&r)).map(|r| r["done"].as_str().unwrap_or("").to_string());
     if ch_msg > 0 {
         let _ = turso_exec(env,
             "INSERT INTO tg_files (file_name, msg_id, file_key) VALUES (?, ?, '')
@@ -14689,14 +14711,25 @@ pub(crate) async fn encbot_register(env: &Env, a: i64, s: i64, n: i64, origin: &
     let e = match &old {
         Some(ep) => {
             let e = jint(ep, "epizod_id");
-            let r = turso_exec(env,
-                "UPDATE epizod_db SET url_360p='',size_360p=0,key_360p='',url_480p='',size_480p=0,key_480p='',
-                    url_720p='',size_720p=0,key_720p='',url_1080p='',size_1080p=0,key_1080p='',
-                    origin_video=?, origin_key='', origin_size=?, origin_height=?,
-                    collage_file_id=''
-                  WHERE anime_id=? AND season_id=? AND epizod_id=?",
-                vec![TursoArg::text(ov_name), TursoArg::int(size), TursoArg::int(height),
-                     TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await;
+            let r = if redo.is_some() {
+                // Qayta yuklangan SHU video (`encode_origin_lost` belgilagan): tayyor sifatlar (url_*)
+                // saqlanadi — faqat asl video yangilanadi, sifat fayllari o'chmaydi.
+                turso_exec(env,
+                    "UPDATE epizod_db SET origin_video=?, origin_key='', origin_size=?, origin_height=?,
+                        collage_file_id=''
+                      WHERE anime_id=? AND season_id=? AND epizod_id=?",
+                    vec![TursoArg::text(ov_name), TursoArg::int(size), TursoArg::int(height),
+                         TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await
+            } else {
+                turso_exec(env,
+                    "UPDATE epizod_db SET url_360p='',size_360p=0,key_360p='',url_480p='',size_480p=0,key_480p='',
+                        url_720p='',size_720p=0,key_720p='',url_1080p='',size_1080p=0,key_1080p='',
+                        origin_video=?, origin_key='', origin_size=?, origin_height=?,
+                        collage_file_id=''
+                      WHERE anime_id=? AND season_id=? AND epizod_id=?",
+                    vec![TursoArg::text(ov_name), TursoArg::int(size), TursoArg::int(height),
+                         TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await
+            };
             if r.is_err() {
                 return "\u{274C} Qismni yangilab bo'lmadi (baza xatosi).".into();
             }
@@ -14704,11 +14737,13 @@ pub(crate) async fn encbot_register(env: &Env, a: i64, s: i64, n: i64, origin: &
             // `collage_msg` saqlanadi va yangisi saqlanganda o'chadi) va kadrlar navbati qatori tozalanadi.
             let _ = turso_exec(env, "DELETE FROM frames_q WHERE anime_id=? AND season_id=? AND epizod_id=?",
                 vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await;
-            // Almashtirilgan sifatlar va eski asl video kanaldan o'chadi.
-            for q in QUALITIES {
-                let u = ep[format!("url_{q}").as_str()].as_str().unwrap_or("");
-                if !u.is_empty() {
-                    b2_delete(env, u).await;
+            // Almashtirilgan sifatlar va eski asl video kanaldan o'chadi (qayta yuklanganida O'CHMAYDI — tayyor sifatlar saqlanadi).
+            if redo.is_none() {
+                for q in QUALITIES {
+                    let u = ep[format!("url_{q}").as_str()].as_str().unwrap_or("");
+                    if !u.is_empty() {
+                        b2_delete(env, u).await;
+                    }
                 }
             }
             let ov = ep["origin_video"].as_str().unwrap_or("");
@@ -14722,15 +14757,29 @@ pub(crate) async fn encbot_register(env: &Env, a: i64, s: i64, n: i64, origin: &
             None => return "\u{274C} Baza xatosi.".into(),
         },
     };
+    // Qayta yuklangan shu videoning oldin tayyor bo'lgan sifatlari (jurnalda hali borlari) —
+    // kodlash faqat YETISHMAGAN sifatlar uchun davom etadi.
+    let done_keep: String = match (&old, &redo) {
+        (Some(ep), Some(rd)) => {
+            let rd = done_list(rd);
+            let keep: Vec<&str> = QUALITIES.iter()
+                .filter(|q| rd.iter().any(|d| d == *q))
+                .filter(|q| !ep[format!("url_{q}")].as_str().unwrap_or("").is_empty())
+                .copied().collect();
+            if keep.is_empty() { String::new() } else { format!(",{},", keep.join(",")) }
+        }
+        _ => String::new(),
+    };
     // Navbat: bor ish (ishlayotgan bo'lsa ham) yangisiga almashadi —
     // eski run'ning keyingi yozuvlari 409 bilan rad etiladi.
     let q = turso_exec(env,
         "INSERT INTO encode_jobs (anime_id,season_id,epizod_id,origin,queued_at,state,done,runner,lease_until,attempts,error,origin_key)
-         VALUES (?,?,?,?,?,'queued','','',0,0,'','')
+         VALUES (?,?,?,?,?,'queued',?,'',0,0,'','')
          ON CONFLICT(anime_id,season_id,epizod_id) DO UPDATE SET origin=excluded.origin,
-            queued_at=excluded.queued_at, state='queued', done='', runner='', lease_until=0,
+            queued_at=excluded.queued_at, state='queued', done=excluded.done, runner='', lease_until=0,
             attempts=0, error='', origin_key=''",
-        vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e), TursoArg::text(origin), TursoArg::int(now)]).await;
+        vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e), TursoArg::text(origin), TursoArg::int(now),
+             TursoArg::text(&done_keep)]).await;
     if q.is_err() {
         return "\u{274C} Navbatga qo'yib bo'lmadi (baza xatosi). Videoni qayta yuboring.".into();
     }
