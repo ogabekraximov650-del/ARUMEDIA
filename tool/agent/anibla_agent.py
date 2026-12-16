@@ -1315,8 +1315,16 @@ def cmd_first(jwt, spec, slug):
     rows = d.get("rows") or []
     print("yuklash qatorlari:", json.dumps(rows, ensure_ascii=False)[:300])
     if not any(r.get("state") in ("queued", "running") for r in rows):
-        print("navbatda YO'Q — AniBla'dan qo'shiladi")
-        if slug:
+        # Asl video allaqachon mavjud bo'lsa QAYTA YUKLAMAYMIZ: yangi yuklama qismni almashtirib,
+        # tayyor sifatlarini o'chirib yuboradi (encbot_register almashtirish yo'li).
+        dh = bridge("sqlq", {"q": f"SELECT j.origin FROM encode_jobs j JOIN epizod_db e "
+                                 f"ON e.anime_id=j.anime_id AND e.season_id=j.season_id AND e.epizod_id=j.epizod_id "
+                                 f"WHERE j.anime_id={a} AND j.season_id={s} AND e.epizod_number={n} "
+                                 f"AND COALESCE(j.origin,'')<>'' LIMIT 1"})
+        if (dh.get("rows") or []):
+            print("asl video mavjud — qayta yuklamasdan faqat navbat boshiga ko'chiramiz")
+        elif slug:
+            print("navbatda YO'Q — AniBla'dan qo'shiladi")
             cmd_qeps(jwt, spec, slug)
         else:
             print("slug berilmadi (arg2) — qo'sha olmadim")
