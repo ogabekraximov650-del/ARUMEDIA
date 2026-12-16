@@ -1,22 +1,833 @@
--rw-r--r-- 1 runner runner 5120 Dec 16 15:00 tool/agent/tg_session.session
-== birinchi o'ringa: 7/1/20
-== bridge sqlq -> HTTP 200
-yuklash qatorlari: []
-== bridge sqlq -> HTTP 200
-asl video mavjud — qayta yuklamasdan faqat navbat boshiga ko'chiramiz
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-yuklash -> birinchi: {"ok": true}
-== bridge sqlq -> HTTP 200
-epizod_id: [35]
-== bridge sqlq -> HTTP 200
-encode navbatining eng kichigi: 1797363448029 -> yangi: 1797363388029
-== bridge sqlq -> HTTP 200
-encode qatori: [{"done": ",360p,", "queued_at": 1797424918859, "state": "queued"}]
-== bridge sqlq -> HTTP 200
-encode -> birinchi: {"ok": true}
-== bridge sqlq -> HTTP 200
-navbat boshi: []
-== bridge sqlq -> HTTP 200
-navbat boshi: [{"anime_id": 7, "epizod_id": 35, "queued_at": 1797363388029, "season_id": 1}, {"anime_id": 7, "epizod_id": 30, "queued_at": 1797363448029, "season_id": 1}, {"anime_id": 7, "epizod_id": 32, "queued_at": 1797363508029, "season_id": 1}]
-navbat boshiga qo'yildi
+-rw-r--r-- 1 runner runner 5120 Dec 16 18:16 tool/agent/tg_session.session
+fasl '1': 330 qism, 51-330 qo'shiladi
+variant: 1080p, 5208 kbit/s
+== bridge queue -> HTTP 200
+#51: navbatga qo'yildi (dup=False)
+variant: 1080p, 5294 kbit/s
+== bridge queue -> HTTP 200
+#52: navbatga qo'yildi (dup=False)
+variant: 1080p, 5359 kbit/s
+== bridge queue -> HTTP 200
+#53: navbatga qo'yildi (dup=False)
+variant: 1080p, 5706 kbit/s
+== bridge queue -> HTTP 200
+#54: navbatga qo'yildi (dup=False)
+variant: 1080p, 5923 kbit/s
+== bridge queue -> HTTP 200
+#55: navbatga qo'yildi (dup=False)
+variant: 1080p, 5873 kbit/s
+== bridge queue -> HTTP 200
+#56: navbatga qo'yildi (dup=False)
+variant: 1080p, 6027 kbit/s
+== bridge queue -> HTTP 200
+#57: navbatga qo'yildi (dup=False)
+variant: 1080p, 6179 kbit/s
+== bridge queue -> HTTP 200
+#58: navbatga qo'yildi (dup=False)
+variant: 1080p, 4957 kbit/s
+== bridge queue -> HTTP 200
+#59: navbatga qo'yildi (dup=False)
+variant: 1080p, 5584 kbit/s
+== bridge queue -> HTTP 200
+#60: navbatga qo'yildi (dup=False)
+variant: 1080p, 4989 kbit/s
+== bridge queue -> HTTP 200
+#61: navbatga qo'yildi (dup=False)
+variant: 1080p, 5362 kbit/s
+== bridge queue -> HTTP 200
+#62: navbatga qo'yildi (dup=False)
+variant: 1080p, 4744 kbit/s
+== bridge queue -> HTTP 200
+#63: navbatga qo'yildi (dup=False)
+variant: 1080p, 4774 kbit/s
+== bridge queue -> HTTP 200
+#64: navbatga qo'yildi (dup=False)
+variant: 1080p, 4606 kbit/s
+== bridge queue -> HTTP 200
+#65: navbatga qo'yildi (dup=False)
+variant: 1080p, 5084 kbit/s
+== bridge queue -> HTTP 200
+#66: navbatga qo'yildi (dup=False)
+variant: 1080p, 4584 kbit/s
+== bridge queue -> HTTP 200
+#67: navbatga qo'yildi (dup=False)
+variant: 1080p, 4670 kbit/s
+== bridge queue -> HTTP 200
+#68: navbatga qo'yildi (dup=False)
+variant: 1080p, 5474 kbit/s
+== bridge queue -> HTTP 200
+#69: navbatga qo'yildi (dup=False)
+variant: 1080p, 4831 kbit/s
+== bridge queue -> HTTP 200
+#70: navbatga qo'yildi (dup=False)
+variant: 1080p, 5737 kbit/s
+== bridge queue -> HTTP 200
+#71: navbatga qo'yildi (dup=False)
+variant: 720p, 2773 kbit/s
+== bridge queue -> HTTP 200
+#72: navbatga qo'yildi (dup=False)
+variant: 1080p, 5495 kbit/s
+== bridge queue -> HTTP 200
+#73: navbatga qo'yildi (dup=False)
+variant: 1080p, 4731 kbit/s
+== bridge queue -> HTTP 200
+#74: navbatga qo'yildi (dup=False)
+variant: 1080p, 5617 kbit/s
+== bridge queue -> HTTP 200
+#75: navbatga qo'yildi (dup=False)
+variant: 1080p, 5121 kbit/s
+== bridge queue -> HTTP 200
+#76: navbatga qo'yildi (dup=False)
+variant: 1080p, 4834 kbit/s
+== bridge queue -> HTTP 200
+#77: navbatga qo'yildi (dup=False)
+variant: 1080p, 5455 kbit/s
+== bridge queue -> HTTP 200
+#78: navbatga qo'yildi (dup=False)
+variant: 1080p, 5527 kbit/s
+== bridge queue -> HTTP 200
+#79: navbatga qo'yildi (dup=False)
+variant: 1080p, 5946 kbit/s
+== bridge queue -> HTTP 200
+#80: navbatga qo'yildi (dup=False)
+#81: xato URLError(TimeoutError('_ssl.c:1001: The handshake operation timed out'))
+variant: 1080p, 6055 kbit/s
+== bridge queue -> HTTP 200
+#82: navbatga qo'yildi (dup=False)
+variant: 1080p, 5084 kbit/s
+== bridge queue -> HTTP 200
+#83: navbatga qo'yildi (dup=False)
+variant: 1080p, 5591 kbit/s
+== bridge queue -> HTTP 200
+#84: navbatga qo'yildi (dup=False)
+variant: 1080p, 6324 kbit/s
+== bridge queue -> HTTP 200
+#85: navbatga qo'yildi (dup=False)
+variant: 1080p, 6089 kbit/s
+== bridge queue -> HTTP 200
+#86: navbatga qo'yildi (dup=False)
+variant: 1080p, 5540 kbit/s
+== bridge queue -> HTTP 200
+#87: navbatga qo'yildi (dup=False)
+variant: 1080p, 4972 kbit/s
+== bridge queue -> HTTP 200
+#88: navbatga qo'yildi (dup=False)
+variant: 1080p, 4675 kbit/s
+== bridge queue -> HTTP 200
+#89: navbatga qo'yildi (dup=False)
+variant: 1080p, 6385 kbit/s
+== bridge queue -> HTTP 200
+#90: navbatga qo'yildi (dup=False)
+variant: 1080p, 5092 kbit/s
+== bridge queue -> HTTP 200
+#91: navbatga qo'yildi (dup=False)
+variant: 720p, 2545 kbit/s
+== bridge queue -> HTTP 200
+#92: navbatga qo'yildi (dup=False)
+variant: 720p, 3274 kbit/s
+== bridge queue -> HTTP 200
+#93: navbatga qo'yildi (dup=False)
+variant: 720p, 3114 kbit/s
+== bridge queue -> HTTP 200
+#94: navbatga qo'yildi (dup=False)
+variant: 720p, 3060 kbit/s
+== bridge queue -> HTTP 200
+#95: navbatga qo'yildi (dup=False)
+variant: 720p, 2962 kbit/s
+== bridge queue -> HTTP 200
+#96: navbatga qo'yildi (dup=False)
+variant: 720p, 2635 kbit/s
+== bridge queue -> HTTP 200
+#97: navbatga qo'yildi (dup=False)
+variant: 720p, 2499 kbit/s
+== bridge queue -> HTTP 200
+#98: navbatga qo'yildi (dup=False)
+variant: 720p, 3018 kbit/s
+== bridge queue -> HTTP 200
+#99: navbatga qo'yildi (dup=False)
+variant: 720p, 2430 kbit/s
+== bridge queue -> HTTP 200
+#100: navbatga qo'yildi (dup=False)
+variant: 720p, 3034 kbit/s
+== bridge queue -> HTTP 200
+#101: navbatga qo'yildi (dup=False)
+variant: 720p, 2777 kbit/s
+== bridge queue -> HTTP 200
+#102: navbatga qo'yildi (dup=False)
+variant: 720p, 2952 kbit/s
+== bridge queue -> HTTP 200
+#103: navbatga qo'yildi (dup=False)
+variant: 720p, 2501 kbit/s
+== bridge queue -> HTTP 200
+#104: navbatga qo'yildi (dup=False)
+variant: 720p, 2857 kbit/s
+== bridge queue -> HTTP 200
+#105: navbatga qo'yildi (dup=False)
+variant: 720p, 3052 kbit/s
+== bridge queue -> HTTP 200
+#106: navbatga qo'yildi (dup=False)
+variant: 720p, 3059 kbit/s
+== bridge queue -> HTTP 200
+#107: navbatga qo'yildi (dup=False)
+variant: 720p, 2427 kbit/s
+== bridge queue -> HTTP 200
+#108: navbatga qo'yildi (dup=False)
+variant: 720p, 2733 kbit/s
+== bridge queue -> HTTP 200
+#109: navbatga qo'yildi (dup=False)
+variant: 720p, 2881 kbit/s
+== bridge queue -> HTTP 200
+#110: navbatga qo'yildi (dup=False)
+variant: 720p, 2750 kbit/s
+== bridge queue -> HTTP 200
+#111: navbatga qo'yildi (dup=False)
+variant: 720p, 2869 kbit/s
+== bridge queue -> HTTP 200
+#112: navbatga qo'yildi (dup=False)
+variant: 720p, 2627 kbit/s
+== bridge queue -> HTTP 200
+#113: navbatga qo'yildi (dup=False)
+variant: 720p, 3116 kbit/s
+== bridge queue -> HTTP 200
+#114: navbatga qo'yildi (dup=False)
+variant: 720p, 2893 kbit/s
+== bridge queue -> HTTP 200
+#115: navbatga qo'yildi (dup=False)
+variant: 720p, 3213 kbit/s
+== bridge queue -> HTTP 200
+#116: navbatga qo'yildi (dup=False)
+variant: 720p, 3079 kbit/s
+== bridge queue -> HTTP 200
+#117: navbatga qo'yildi (dup=False)
+variant: 720p, 3024 kbit/s
+== bridge queue -> HTTP 200
+#118: navbatga qo'yildi (dup=False)
+variant: 720p, 3210 kbit/s
+== bridge queue -> HTTP 200
+#119: navbatga qo'yildi (dup=False)
+variant: 720p, 3204 kbit/s
+== bridge queue -> HTTP 200
+#120: navbatga qo'yildi (dup=False)
+variant: 720p, 3090 kbit/s
+== bridge queue -> HTTP 200
+#121: navbatga qo'yildi (dup=False)
+variant: 720p, 2734 kbit/s
+== bridge queue -> HTTP 200
+#122: navbatga qo'yildi (dup=False)
+variant: 720p, 2757 kbit/s
+== bridge queue -> HTTP 200
+#123: navbatga qo'yildi (dup=False)
+variant: 720p, 2640 kbit/s
+== bridge queue -> HTTP 200
+#124: navbatga qo'yildi (dup=False)
+variant: 720p, 2716 kbit/s
+== bridge queue -> HTTP 200
+#125: navbatga qo'yildi (dup=False)
+variant: 720p, 3187 kbit/s
+== bridge queue -> HTTP 200
+#126: navbatga qo'yildi (dup=False)
+variant: 720p, 3187 kbit/s
+== bridge queue -> HTTP 200
+#127: navbatga qo'yildi (dup=False)
+variant: 720p, 3213 kbit/s
+== bridge queue -> HTTP 200
+#128: navbatga qo'yildi (dup=False)
+variant: 720p, 2920 kbit/s
+== bridge queue -> HTTP 200
+#129: navbatga qo'yildi (dup=False)
+variant: 720p, 3165 kbit/s
+== bridge queue -> HTTP 200
+#130: navbatga qo'yildi (dup=False)
+variant: 720p, 2750 kbit/s
+== bridge queue -> HTTP 200
+#131: navbatga qo'yildi (dup=False)
+variant: 720p, 3238 kbit/s
+== bridge queue -> HTTP 200
+#132: navbatga qo'yildi (dup=False)
+variant: 720p, 2864 kbit/s
+== bridge queue -> HTTP 200
+#133: navbatga qo'yildi (dup=False)
+variant: 720p, 3062 kbit/s
+== bridge queue -> HTTP 200
+#134: navbatga qo'yildi (dup=False)
+variant: 720p, 2525 kbit/s
+== bridge queue -> HTTP 200
+#135: navbatga qo'yildi (dup=False)
+variant: 720p, 2301 kbit/s
+== bridge queue -> HTTP 200
+#136: navbatga qo'yildi (dup=False)
+variant: 720p, 2443 kbit/s
+== bridge queue -> HTTP 200
+#137: navbatga qo'yildi (dup=False)
+variant: 720p, 2444 kbit/s
+== bridge queue -> HTTP 200
+#138: navbatga qo'yildi (dup=False)
+variant: 720p, 2944 kbit/s
+== bridge queue -> HTTP 200
+#139: navbatga qo'yildi (dup=False)
+variant: 720p, 2592 kbit/s
+== bridge queue -> HTTP 200
+#140: navbatga qo'yildi (dup=False)
+variant: 720p, 3197 kbit/s
+== bridge queue -> HTTP 200
+#141: navbatga qo'yildi (dup=False)
+variant: 720p, 2738 kbit/s
+== bridge queue -> HTTP 200
+#142: navbatga qo'yildi (dup=False)
+variant: 720p, 2550 kbit/s
+== bridge queue -> HTTP 200
+#143: navbatga qo'yildi (dup=False)
+variant: 720p, 2523 kbit/s
+== bridge queue -> HTTP 200
+#144: navbatga qo'yildi (dup=False)
+variant: 720p, 2949 kbit/s
+== bridge queue -> HTTP 200
+#145: navbatga qo'yildi (dup=False)
+variant: 720p, 2838 kbit/s
+== bridge queue -> HTTP 200
+#146: navbatga qo'yildi (dup=False)
+variant: 720p, 3007 kbit/s
+== bridge queue -> HTTP 200
+#147: navbatga qo'yildi (dup=False)
+variant: 720p, 2725 kbit/s
+== bridge queue -> HTTP 200
+#148: navbatga qo'yildi (dup=False)
+variant: 720p, 2860 kbit/s
+== bridge queue -> HTTP 200
+#149: navbatga qo'yildi (dup=False)
+variant: 720p, 2682 kbit/s
+== bridge queue -> HTTP 200
+#150: navbatga qo'yildi (dup=False)
+variant: 720p, 2711 kbit/s
+== bridge queue -> HTTP 200
+#151: navbatga qo'yildi (dup=False)
+variant: 720p, 2403 kbit/s
+== bridge queue -> HTTP 200
+#152: navbatga qo'yildi (dup=False)
+variant: 720p, 3209 kbit/s
+== bridge queue -> HTTP 200
+#153: navbatga qo'yildi (dup=False)
+variant: 720p, 2823 kbit/s
+== bridge queue -> HTTP 200
+#154: navbatga qo'yildi (dup=False)
+variant: 720p, 2804 kbit/s
+== bridge queue -> HTTP 200
+#155: navbatga qo'yildi (dup=False)
+variant: 720p, 2948 kbit/s
+== bridge queue -> HTTP 200
+#156: navbatga qo'yildi (dup=False)
+variant: 720p, 2736 kbit/s
+== bridge queue -> HTTP 200
+#157: navbatga qo'yildi (dup=False)
+variant: 720p, 3038 kbit/s
+== bridge queue -> HTTP 200
+#158: navbatga qo'yildi (dup=False)
+variant: 720p, 2510 kbit/s
+== bridge queue -> HTTP 200
+#159: navbatga qo'yildi (dup=False)
+variant: 720p, 2574 kbit/s
+== bridge queue -> HTTP 200
+#160: navbatga qo'yildi (dup=False)
+variant: 720p, 2617 kbit/s
+== bridge queue -> HTTP 200
+#161: navbatga qo'yildi (dup=False)
+variant: 720p, 2616 kbit/s
+== bridge queue -> HTTP 200
+#162: navbatga qo'yildi (dup=False)
+variant: 720p, 3000 kbit/s
+== bridge queue -> HTTP 200
+#163: navbatga qo'yildi (dup=False)
+variant: 720p, 2813 kbit/s
+== bridge queue -> HTTP 200
+#164: navbatga qo'yildi (dup=False)
+variant: 720p, 3104 kbit/s
+== bridge queue -> HTTP 200
+#165: navbatga qo'yildi (dup=False)
+variant: 720p, 2971 kbit/s
+== bridge queue -> HTTP 200
+#166: navbatga qo'yildi (dup=False)
+variant: 720p, 3020 kbit/s
+== bridge queue -> HTTP 200
+#167: navbatga qo'yildi (dup=False)
+variant: 720p, 2770 kbit/s
+== bridge queue -> HTTP 200
+#168: navbatga qo'yildi (dup=False)
+variant: 720p, 2512 kbit/s
+== bridge queue -> HTTP 200
+#169: navbatga qo'yildi (dup=False)
+variant: 720p, 2589 kbit/s
+== bridge queue -> HTTP 200
+#170: navbatga qo'yildi (dup=False)
+variant: 720p, 2593 kbit/s
+== bridge queue -> HTTP 200
+#171: navbatga qo'yildi (dup=False)
+#172: xato URLError(TimeoutError('_ssl.c:1001: The handshake operation timed out'))
+variant: 720p, 2814 kbit/s
+== bridge queue -> HTTP 200
+#173: navbatga qo'yildi (dup=False)
+variant: 720p, 2622 kbit/s
+== bridge queue -> HTTP 200
+#174: navbatga qo'yildi (dup=False)
+variant: 720p, 2862 kbit/s
+== bridge queue -> HTTP 200
+#175: navbatga qo'yildi (dup=False)
+variant: 720p, 3065 kbit/s
+== bridge queue -> HTTP 200
+#176: navbatga qo'yildi (dup=False)
+variant: 720p, 2885 kbit/s
+== bridge queue -> HTTP 200
+#177: navbatga qo'yildi (dup=False)
+variant: 720p, 2632 kbit/s
+== bridge queue -> HTTP 200
+#178: navbatga qo'yildi (dup=False)
+variant: 720p, 2731 kbit/s
+== bridge queue -> HTTP 200
+#179: navbatga qo'yildi (dup=False)
+variant: 720p, 2700 kbit/s
+== bridge queue -> HTTP 200
+#180: navbatga qo'yildi (dup=False)
+variant: 720p, 2984 kbit/s
+== bridge queue -> HTTP 200
+#181: navbatga qo'yildi (dup=False)
+variant: 720p, 2934 kbit/s
+== bridge queue -> HTTP 200
+#182: navbatga qo'yildi (dup=False)
+variant: 720p, 3146 kbit/s
+== bridge queue -> HTTP 200
+#183: navbatga qo'yildi (dup=False)
+variant: 720p, 3161 kbit/s
+== bridge queue -> HTTP 200
+#184: navbatga qo'yildi (dup=False)
+variant: 720p, 2847 kbit/s
+== bridge queue -> HTTP 200
+#185: navbatga qo'yildi (dup=False)
+variant: 720p, 2718 kbit/s
+== bridge queue -> HTTP 200
+#186: navbatga qo'yildi (dup=False)
+variant: 720p, 2281 kbit/s
+== bridge queue -> HTTP 200
+#187: navbatga qo'yildi (dup=False)
+variant: 720p, 2392 kbit/s
+== bridge queue -> HTTP 200
+#188: navbatga qo'yildi (dup=False)
+variant: 720p, 2870 kbit/s
+== bridge queue -> HTTP 200
+#189: navbatga qo'yildi (dup=False)
+variant: 720p, 2427 kbit/s
+== bridge queue -> HTTP 200
+#190: navbatga qo'yildi (dup=False)
+variant: 720p, 2471 kbit/s
+== bridge queue -> HTTP 200
+#191: navbatga qo'yildi (dup=False)
+variant: 720p, 2668 kbit/s
+== bridge queue -> HTTP 200
+#192: navbatga qo'yildi (dup=False)
+variant: 720p, 3063 kbit/s
+== bridge queue -> HTTP 200
+#193: navbatga qo'yildi (dup=False)
+variant: 720p, 2780 kbit/s
+== bridge queue -> HTTP 200
+#194: navbatga qo'yildi (dup=False)
+variant: 720p, 3044 kbit/s
+== bridge queue -> HTTP 200
+#195: navbatga qo'yildi (dup=False)
+variant: 1080p, 5131 kbit/s
+== bridge queue -> HTTP 200
+#196: navbatga qo'yildi (dup=False)
+variant: 1080p, 5316 kbit/s
+== bridge queue -> HTTP 200
+#197: navbatga qo'yildi (dup=False)
+variant: 1080p, 4792 kbit/s
+== bridge queue -> HTTP 200
+#198: navbatga qo'yildi (dup=False)
+variant: 1080p, 4491 kbit/s
+== bridge queue -> HTTP 200
+#199: navbatga qo'yildi (dup=False)
+variant: 1080p, 4954 kbit/s
+== bridge queue -> HTTP 200
+#200: navbatga qo'yildi (dup=False)
+variant: 1080p, 4744 kbit/s
+== bridge queue -> HTTP 200
+#201: navbatga qo'yildi (dup=False)
+variant: 1080p, 4756 kbit/s
+== bridge queue -> HTTP 200
+#202: navbatga qo'yildi (dup=False)
+variant: 1080p, 5072 kbit/s
+== bridge queue -> HTTP 200
+#203: navbatga qo'yildi (dup=False)
+variant: 1080p, 5339 kbit/s
+== bridge queue -> HTTP 200
+#204: navbatga qo'yildi (dup=False)
+variant: 1080p, 5436 kbit/s
+== bridge queue -> HTTP 200
+#205: navbatga qo'yildi (dup=False)
+variant: 1080p, 4618 kbit/s
+== bridge queue -> HTTP 200
+#206: navbatga qo'yildi (dup=False)
+variant: 1080p, 5251 kbit/s
+== bridge queue -> HTTP 200
+#207: navbatga qo'yildi (dup=False)
+variant: 1080p, 5806 kbit/s
+== bridge queue -> HTTP 200
+#208: navbatga qo'yildi (dup=False)
+variant: 1080p, 5063 kbit/s
+== bridge queue -> HTTP 200
+#209: navbatga qo'yildi (dup=False)
+variant: 1080p, 5394 kbit/s
+== bridge queue -> HTTP 200
+#210: navbatga qo'yildi (dup=False)
+variant: 1080p, 4916 kbit/s
+== bridge queue -> HTTP 200
+#211: navbatga qo'yildi (dup=False)
+variant: 1080p, 4774 kbit/s
+== bridge queue -> HTTP 200
+#212: navbatga qo'yildi (dup=False)
+variant: 1080p, 5298 kbit/s
+== bridge queue -> HTTP 200
+#213: navbatga qo'yildi (dup=False)
+variant: 1080p, 4680 kbit/s
+== bridge queue -> HTTP 200
+#214: navbatga qo'yildi (dup=False)
+variant: 1080p, 4766 kbit/s
+== bridge queue -> HTTP 200
+#215: navbatga qo'yildi (dup=False)
+variant: 1080p, 5168 kbit/s
+== bridge queue -> HTTP 200
+#216: navbatga qo'yildi (dup=False)
+variant: 1080p, 4758 kbit/s
+== bridge queue -> HTTP 200
+#217: navbatga qo'yildi (dup=False)
+variant: 1080p, 4467 kbit/s
+== bridge queue -> HTTP 200
+#218: navbatga qo'yildi (dup=False)
+variant: 1080p, 6114 kbit/s
+== bridge queue -> HTTP 200
+#219: navbatga qo'yildi (dup=False)
+variant: 1080p, 5384 kbit/s
+== bridge queue -> HTTP 200
+#220: navbatga qo'yildi (dup=False)
+variant: 1080p, 5615 kbit/s
+== bridge queue -> HTTP 200
+#221: navbatga qo'yildi (dup=False)
+variant: 1080p, 5625 kbit/s
+== bridge queue -> HTTP 200
+#222: navbatga qo'yildi (dup=False)
+variant: 1080p, 4792 kbit/s
+== bridge queue -> HTTP 200
+#223: navbatga qo'yildi (dup=False)
+variant: 1080p, 5442 kbit/s
+== bridge queue -> HTTP 200
+#224: navbatga qo'yildi (dup=False)
+variant: 1080p, 6059 kbit/s
+== bridge queue -> HTTP 200
+#225: navbatga qo'yildi (dup=False)
+variant: 1080p, 6432 kbit/s
+== bridge queue -> HTTP 200
+#226: navbatga qo'yildi (dup=False)
+variant: 1080p, 5140 kbit/s
+== bridge queue -> HTTP 200
+#227: navbatga qo'yildi (dup=False)
+variant: 1080p, 4985 kbit/s
+== bridge queue -> HTTP 200
+#228: navbatga qo'yildi (dup=False)
+variant: 1080p, 5255 kbit/s
+== bridge queue -> HTTP 200
+#229: navbatga qo'yildi (dup=False)
+variant: 1080p, 4859 kbit/s
+== bridge queue -> HTTP 200
+#230: navbatga qo'yildi (dup=False)
+variant: 1080p, 5465 kbit/s
+== bridge queue -> HTTP 200
+#231: navbatga qo'yildi (dup=False)
+variant: 1080p, 4337 kbit/s
+== bridge queue -> HTTP 200
+#232: navbatga qo'yildi (dup=False)
+variant: 1080p, 5949 kbit/s
+== bridge queue -> HTTP 200
+#233: navbatga qo'yildi (dup=False)
+variant: 1080p, 5136 kbit/s
+== bridge queue -> HTTP 200
+#234: navbatga qo'yildi (dup=False)
+variant: 1080p, 4920 kbit/s
+== bridge queue -> HTTP 200
+#235: navbatga qo'yildi (dup=False)
+variant: 1080p, 4870 kbit/s
+== bridge queue -> HTTP 200
+#236: navbatga qo'yildi (dup=False)
+variant: 1080p, 5786 kbit/s
+== bridge queue -> HTTP 200
+#237: navbatga qo'yildi (dup=False)
+variant: 1080p, 4909 kbit/s
+== bridge queue -> HTTP 200
+#238: navbatga qo'yildi (dup=False)
+variant: 1080p, 5818 kbit/s
+== bridge queue -> HTTP 200
+#239: navbatga qo'yildi (dup=False)
+variant: 1080p, 5933 kbit/s
+== bridge queue -> HTTP 200
+#240: navbatga qo'yildi (dup=False)
+variant: 1080p, 5208 kbit/s
+== bridge queue -> HTTP 200
+#241: navbatga qo'yildi (dup=False)
+variant: 1080p, 5928 kbit/s
+== bridge queue -> HTTP 200
+#242: navbatga qo'yildi (dup=False)
+variant: 1080p, 5812 kbit/s
+== bridge queue -> HTTP 200
+#243: navbatga qo'yildi (dup=False)
+variant: 1080p, 5903 kbit/s
+== bridge queue -> HTTP 200
+#244: navbatga qo'yildi (dup=False)
+variant: 1080p, 4943 kbit/s
+== bridge queue -> HTTP 200
+#245: navbatga qo'yildi (dup=False)
+variant: 1080p, 5566 kbit/s
+== bridge queue -> HTTP 200
+#246: navbatga qo'yildi (dup=False)
+variant: 1080p, 5595 kbit/s
+== bridge queue -> HTTP 200
+#247: navbatga qo'yildi (dup=False)
+variant: 1080p, 5191 kbit/s
+== bridge queue -> HTTP 200
+#248: navbatga qo'yildi (dup=False)
+variant: 1080p, 4792 kbit/s
+== bridge queue -> HTTP 200
+#249: navbatga qo'yildi (dup=False)
+variant: 1080p, 4987 kbit/s
+== bridge queue -> HTTP 200
+#250: navbatga qo'yildi (dup=False)
+variant: 1080p, 4825 kbit/s
+== bridge queue -> HTTP 200
+#251: navbatga qo'yildi (dup=False)
+variant: 1080p, 5555 kbit/s
+== bridge queue -> HTTP 200
+#252: navbatga qo'yildi (dup=False)
+variant: 1080p, 4903 kbit/s
+== bridge queue -> HTTP 200
+#253: navbatga qo'yildi (dup=False)
+variant: 1080p, 4432 kbit/s
+== bridge queue -> HTTP 200
+#254: navbatga qo'yildi (dup=False)
+variant: 1080p, 4626 kbit/s
+== bridge queue -> HTTP 200
+#255: navbatga qo'yildi (dup=False)
+variant: 1080p, 5433 kbit/s
+== bridge queue -> HTTP 200
+#256: navbatga qo'yildi (dup=False)
+variant: 1080p, 4937 kbit/s
+== bridge queue -> HTTP 200
+#257: navbatga qo'yildi (dup=False)
+variant: 1080p, 4460 kbit/s
+== bridge queue -> HTTP 200
+#258: navbatga qo'yildi (dup=False)
+variant: 1080p, 5802 kbit/s
+== bridge queue -> HTTP 200
+#259: navbatga qo'yildi (dup=False)
+variant: 1080p, 5078 kbit/s
+== bridge queue -> HTTP 200
+#260: navbatga qo'yildi (dup=False)
+variant: 1080p, 4365 kbit/s
+== bridge queue -> HTTP 200
+#261: navbatga qo'yildi (dup=False)
+variant: 1080p, 5259 kbit/s
+== bridge queue -> HTTP 200
+#262: navbatga qo'yildi (dup=False)
+variant: 1080p, 5152 kbit/s
+== bridge queue -> HTTP 200
+#263: navbatga qo'yildi (dup=False)
+variant: 1080p, 4986 kbit/s
+== bridge queue -> HTTP 200
+#264: navbatga qo'yildi (dup=False)
+variant: 1084p, 5215 kbit/s
+== bridge queue -> HTTP 200
+#265: navbatga qo'yildi (dup=False)
+variant: 1080p, 5228 kbit/s
+== bridge queue -> HTTP 200
+#266: navbatga qo'yildi (dup=False)
+#267: xato URLError(TimeoutError('_ssl.c:1001: The handshake operation timed out'))
+variant: 1080p, 4840 kbit/s
+== bridge queue -> HTTP 200
+#268: navbatga qo'yildi (dup=False)
+variant: 1080p, 5613 kbit/s
+== bridge queue -> HTTP 200
+#269: navbatga qo'yildi (dup=False)
+variant: 1080p, 5261 kbit/s
+== bridge queue -> HTTP 200
+#270: navbatga qo'yildi (dup=False)
+variant: 1080p, 5660 kbit/s
+== bridge queue -> HTTP 200
+#271: navbatga qo'yildi (dup=False)
+variant: 1080p, 5041 kbit/s
+== bridge queue -> HTTP 200
+#272: navbatga qo'yildi (dup=False)
+variant: 1080p, 4962 kbit/s
+== bridge queue -> HTTP 200
+#273: navbatga qo'yildi (dup=False)
+variant: 1080p, 5407 kbit/s
+== bridge queue -> HTTP 200
+#274: navbatga qo'yildi (dup=False)
+variant: 1080p, 5391 kbit/s
+== bridge queue -> HTTP 200
+#275: navbatga qo'yildi (dup=False)
+variant: 1080p, 5043 kbit/s
+== bridge queue -> HTTP 200
+#276: navbatga qo'yildi (dup=False)
+variant: 1080p, 5010 kbit/s
+== bridge queue -> HTTP 200
+#277: navbatga qo'yildi (dup=False)
+variant: 1080p, 5281 kbit/s
+== bridge queue -> HTTP 200
+#278: navbatga qo'yildi (dup=False)
+variant: 1080p, 5152 kbit/s
+== bridge queue -> HTTP 200
+#279: navbatga qo'yildi (dup=False)
+variant: 1080p, 4414 kbit/s
+== bridge queue -> HTTP 200
+#280: navbatga qo'yildi (dup=False)
+variant: 1080p, 4775 kbit/s
+== bridge queue -> HTTP 200
+#281: navbatga qo'yildi (dup=False)
+variant: 1080p, 5510 kbit/s
+== bridge queue -> HTTP 200
+#282: navbatga qo'yildi (dup=False)
+variant: 1080p, 4673 kbit/s
+== bridge queue -> HTTP 200
+#283: navbatga qo'yildi (dup=False)
+variant: 1080p, 4919 kbit/s
+== bridge queue -> HTTP 200
+#284: navbatga qo'yildi (dup=False)
+variant: 1080p, 5815 kbit/s
+== bridge queue -> HTTP 200
+#285: navbatga qo'yildi (dup=False)
+variant: 1080p, 5638 kbit/s
+== bridge queue -> HTTP 200
+#286: navbatga qo'yildi (dup=False)
+variant: 1080p, 5327 kbit/s
+== bridge queue -> HTTP 200
+#287: navbatga qo'yildi (dup=False)
+variant: 1080p, 5366 kbit/s
+== bridge queue -> HTTP 200
+#288: navbatga qo'yildi (dup=False)
+variant: 1080p, 5276 kbit/s
+== bridge queue -> HTTP 200
+#289: navbatga qo'yildi (dup=False)
+variant: 1080p, 5404 kbit/s
+== bridge queue -> HTTP 200
+#290: navbatga qo'yildi (dup=False)
+variant: 1080p, 5002 kbit/s
+== bridge queue -> HTTP 200
+#291: navbatga qo'yildi (dup=False)
+variant: 1080p, 5346 kbit/s
+== bridge queue -> HTTP 200
+#292: navbatga qo'yildi (dup=False)
+#293: xato URLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)'))
+variant: 1080p, 4644 kbit/s
+== bridge queue -> HTTP 200
+#294: navbatga qo'yildi (dup=False)
+variant: 1080p, 4728 kbit/s
+== bridge queue -> HTTP 200
+#295: navbatga qo'yildi (dup=False)
+variant: 1080p, 4624 kbit/s
+== bridge queue -> HTTP 200
+#296: navbatga qo'yildi (dup=False)
+variant: 1080p, 4280 kbit/s
+== bridge queue -> HTTP 200
+#297: navbatga qo'yildi (dup=False)
+variant: 1080p, 5328 kbit/s
+== bridge queue -> HTTP 200
+#298: navbatga qo'yildi (dup=False)
+variant: 1080p, 5801 kbit/s
+== bridge queue -> HTTP 200
+#299: navbatga qo'yildi (dup=False)
+#300: xato URLError(TimeoutError('_ssl.c:1001: The handshake operation timed out'))
+variant: 1080p, 4947 kbit/s
+== bridge queue -> HTTP 200
+#301: navbatga qo'yildi (dup=False)
+variant: 1080p, 4995 kbit/s
+== bridge queue -> HTTP 200
+#302: navbatga qo'yildi (dup=False)
+variant: 1080p, 5196 kbit/s
+== bridge queue -> HTTP 200
+#303: navbatga qo'yildi (dup=False)
+variant: 1080p, 4749 kbit/s
+== bridge queue -> HTTP 200
+#304: navbatga qo'yildi (dup=False)
+variant: 1080p, 4661 kbit/s
+== bridge queue -> HTTP 200
+#305: navbatga qo'yildi (dup=False)
+variant: 1080p, 4727 kbit/s
+== bridge queue -> HTTP 200
+#306: navbatga qo'yildi (dup=False)
+variant: 1080p, 4263 kbit/s
+== bridge queue -> HTTP 200
+#307: navbatga qo'yildi (dup=False)
+variant: 1080p, 5221 kbit/s
+== bridge queue -> HTTP 200
+#308: navbatga qo'yildi (dup=False)
+variant: 1080p, 5941 kbit/s
+== bridge queue -> HTTP 200
+#309: navbatga qo'yildi (dup=False)
+variant: 1080p, 5529 kbit/s
+== bridge queue -> HTTP 200
+#310: navbatga qo'yildi (dup=False)
+variant: 1080p, 4278 kbit/s
+== bridge queue -> HTTP 200
+#311: navbatga qo'yildi (dup=False)
+variant: 1080p, 5154 kbit/s
+== bridge queue -> HTTP 200
+#312: navbatga qo'yildi (dup=False)
+variant: 1080p, 4730 kbit/s
+== bridge queue -> HTTP 200
+#313: navbatga qo'yildi (dup=False)
+variant: 1080p, 4741 kbit/s
+== bridge queue -> HTTP 200
+#314: navbatga qo'yildi (dup=False)
+variant: 1080p, 4859 kbit/s
+== bridge queue -> HTTP 200
+#315: navbatga qo'yildi (dup=False)
+variant: 1080p, 4719 kbit/s
+== bridge queue -> HTTP 200
+#316: navbatga qo'yildi (dup=False)
+variant: 1080p, 4772 kbit/s
+== bridge queue -> HTTP 200
+#317: navbatga qo'yildi (dup=False)
+variant: 1080p, 4799 kbit/s
+== bridge queue -> HTTP 200
+#318: navbatga qo'yildi (dup=False)
+variant: 1080p, 4949 kbit/s
+== bridge queue -> HTTP 200
+#319: navbatga qo'yildi (dup=False)
+variant: 1080p, 5558 kbit/s
+== bridge queue -> HTTP 200
+#320: navbatga qo'yildi (dup=False)
+variant: 1080p, 5647 kbit/s
+== bridge queue -> HTTP 200
+#321: navbatga qo'yildi (dup=False)
+variant: 1080p, 4845 kbit/s
+== bridge queue -> HTTP 200
+#322: navbatga qo'yildi (dup=False)
+variant: 1080p, 5573 kbit/s
+== bridge queue -> HTTP 200
+#323: navbatga qo'yildi (dup=False)
+variant: 1080p, 4244 kbit/s
+== bridge queue -> HTTP 200
+#324: navbatga qo'yildi (dup=False)
+variant: 1080p, 5389 kbit/s
+== bridge queue -> HTTP 200
+#325: navbatga qo'yildi (dup=False)
+variant: 1080p, 5138 kbit/s
+== bridge queue -> HTTP 200
+#326: navbatga qo'yildi (dup=False)
+variant: 1080p, 4307 kbit/s
+== bridge queue -> HTTP 200
+#327: navbatga qo'yildi (dup=False)
+variant: 1080p, 4509 kbit/s
+== bridge queue -> HTTP 200
+#328: navbatga qo'yildi (dup=False)
+variant: 1080p, 4387 kbit/s
+== bridge queue -> HTTP 200
+#329: navbatga qo'yildi (dup=False)
+variant: 1080p, 4337 kbit/s
+== bridge queue -> HTTP 200
+#330: navbatga qo'yildi (dup=False)
+TAYYOR: 275/280
