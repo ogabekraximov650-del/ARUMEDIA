@@ -1,3 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 16 12:19 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 16 12:22 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-{"ok": true, "rows": [{"epizod_id": 30, "epizod_number": 15, "has_origin": 1, "q1080": 0, "q360": 0, "q480": 0, "q720": 0}, {"epizod_id": 32, "epizod_number": 17, "has_origin": 1, "q1080": 0, "q360": 0, "q480": 0, "q720": 0}, {"epizod_id": 33, "epizod_number": 18, "has_origin": 1, "q1080": 0, "q360": 0, "q480": 0, "q720": 0}, {"epizod_id": 34, "epizod_number": 19, "has_origin": 1, "q1080": 0, "q360": 0, "q480": 0, "q720": 0}, {"epizod_id": 35, "epizod_number": 20, "has_origin": 1, "q1080": 0, "q360": 1, "q480": 0, "q720": 0}]}
+[0] {"ok": true, "rows": [{"epizod_id": 35, "epizod_number": 20, "quality": "360p", "queued_at": 1797421547747, "state": "done"}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"m": null}]}
+== bridge sqlq -> HTTP 200
+[2] {"ok": true, "rows": [{"epizod_number": 37}]}
