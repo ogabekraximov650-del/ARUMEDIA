@@ -1,1 +1,1 @@
-{"mode": "sql", "arg1": "SELECT q.quality, q.state, COALESCE(q.progress,'') AS progress FROM encode_q q WHERE q.anime_id=7 AND q.season_id=1 AND q.epizod_id=35 LIMIT 10", "arg2": "", "arg3": "", "ts": 425}
+{"mode": "first", "arg1": "7/1/20", "arg2": "naruto", "arg3": "", "ts": 426}
