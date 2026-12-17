@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 17 18:39 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 17 18:41 tool/agent/tg_session.session
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
 INTERNAL SERVER ERROR
 Traceback (most recent call last):
