@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """UZ: Telegram havolalaridagi xabarlarni YUKLAB OLIB, ASL KO'RINISHIDA havola yuborilgan
-BOT CHATIGA yuboradi.
+BOT CHATIGA yuboradi. BOT USERNAME rejimi: tanlangan akkaunt o'sha bot chatidagi BARCHA fayllarni yuklaydi.
 
 Panel botidagi "⬇️ TG Download" bo'limi: admin havola(lar) yuboradi — worker ularni `tgdl_q` navbatiga
 qo'yadi va shu workflow'ni ishga tushiradi (`tgdl.yml`, ikkinchi akkaunt repoda ishlaydi). Bu skript:
@@ -218,6 +218,94 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
         return "no", f"sessiya ishlamadi: {w}"
 
 
+async def collect_accounts(api_id: int, api_hash: str):
+    """Barcha sessiyalar (asosiy + pool) ma'lumotini yig'ib worker'ga yuboradi
+    (id, username, ism) — panelda akkaunt tanlash tugmalari shundan chiqadi."""
+    accs = []
+    order = [("asosiy", MAIN)] + [(f.stem, str(f.with_suffix(""))) for f in pool_files()]
+    for name, base in order:
+        if not Path(f"{base}.session").exists():
+            continue
+        try:
+            cl = Client(base, api_id=api_id_of(base) or api_id, api_hash=api_hash, no_updates=True)
+            async with cl:
+                me = await cl.get_me()
+                accs.append({"uid": me.id,
+                             "username": me.username or "",
+                             "name": " ".join(x for x in (me.first_name or "", me.last_name or "") if x) or str(me.id)})
+                log(f"  akkaunt {me.id} @{me.username or '-'} ({me.first_name or ''})")
+        except Exception as ex:  # noqa: BLE001
+            log(f"  {name}: get_me ishlamadi ({why(ex)})")
+    try:
+        call("/api/tgdl/accounts", {"accounts": accs})
+    except Exception as ex:  # noqa: BLE001
+        log(f"accounts yuborilmadi: {why(ex)}")
+
+
+async def botdump(base, api_id, api_hash, target_bot, panel_bot, uid):
+    """Tanlangan akkaunt bilan bot chatidagi BARCHA fayllarni yuklab, xuddi o'zidek
+    panel botiga yuboradi; worker ularni adminga ko'chiradi."""
+    cl = Client(base, api_id=api_id_of(base) or api_id, api_hash=api_hash, no_updates=True)
+    async with cl:
+        me = await cl.get_me()
+        if uid and me.id != uid:
+            log(f"  tanlangan akkaunt {uid} emas, bizniki {me.id} — baribir davom etamiz")
+        try:
+            chat = await cl.get_chat(target_bot)
+            title = chat.title or chat.first_name or target_bot
+        except Exception:  # noqa: BLE001
+            title = target_bot
+        msgs = []
+        async for m in cl.get_chat_history(target_bot, limit=500):
+            if m and not m.empty and m.media and m.media is not MessageMediaType.WEB_PAGE:
+                msgs.append(m)
+        msgs.reverse()  # eski -> yangi tartibda yuboramiz
+        if not msgs:
+            call("/api/tgdl/report", {"text":
+                  f"\U0001f916 @{target_bot} chatida fayl topilmadi (yoki akkaunt o'sha botga kira olmadi)."})
+            return
+        if len(msgs) > 100:
+            log(f"  {len(msgs)} ta fayl — oxirgi 100 tasi olinadi")
+            msgs = msgs[-100:]
+        log(f"  @{target_bot}: {len(msgs)} ta fayl yuklanadi")
+        sent_ids = []
+        total_mb = 0.0
+        for i, m in enumerate(msgs):
+            try:
+                got = await m.download(file_name=str(WORK / f"bd_{i}"))
+                if not got:
+                    continue
+                size_mb = Path(got).stat().st_size / 1024 / 1024
+                total_mb += size_mb
+                log(f"  {i + 1}/{len(msgs)}: yuklandi ({size_mb:.0f} MB)")
+                if size_mb > MAX_MB:
+                    call("/api/tgdl/report", {"text":
+                          f"\u26a0\ufe0f {i + 1}-fayl {size_mb:.0f} MB — 2 GB chegaradan oshdi, o'tkazib yuborildi"})
+                    continue
+                thumb = await thumb_of(cl, m)
+                sent = await send_as_original(cl, panel_bot, str(got), m, thumb)
+                if sent:
+                    sent_ids.append(sent.id)
+            except Exception as ex:  # noqa: BLE001
+                log(f"  {i + 1}-faylda xato: {why(ex)}")
+            try:
+                for f in WORK.glob(f"bd_{i}*"):
+                    f.unlink()
+            except OSError:
+                pass
+        if not sent_ids:
+            call("/api/tgdl/report", {"text":
+                  f"\u274c @{target_bot} chatidan fayl yuborilmadi."})
+            return
+        d = call("/api/tgdl/deliver", {"from": me.id, "msgs": sent_ids})
+        if not d.get("ok"):
+            raise RuntimeError(f"adminga ko'chirilmadi: {json.dumps(d, ensure_ascii=False)[:120]}")
+        call("/api/tgdl/report", {"text":
+              f"\u2705 @{target_bot} ({title}) chatidagi {len(sent_ids)} ta fayl yuklab yuborildi "
+              f"(jami {total_mb:.0f} MB, asl ko'rinishida).\n  Yuklagan akkaunt: {me.id}"})
+        log("  adminga yetkazildi")
+
+
 async def main() -> int:
     WORK.mkdir(exist_ok=True)
     pyrogram.utils.MIN_CHANNEL_ID = -1009999999999
@@ -227,20 +315,63 @@ async def main() -> int:
     log(f"asosiy akkaunt: {'bor' if Path(f'{MAIN}.session').exists() else 'YOQ'}, "
         f"yuklovchi sessiyalar: {len(pool)} ta")
 
+    # Akkauntlar ro'yxati — panelda tanlash tugmalari uchun (har run boshida yangilanadi).
+    await collect_accounts(api_id, api_hash)
+
     while True:
         st = call("/api/tgdl/claim")
+        kind = (st or {}).get("kind") or ""
         link = (st or {}).get("link") or ""
         bot = (st or {}).get("bot") or ""
-        if not link:
+        target = (st or {}).get("bot_target") or ""
+        uid = int((st or {}).get("uid") or 0)
+        if kind == "accounts":
+            log("akkauntlar ro'yxati ishi — allaqachon yuborildi")
+            continue
+        if not kind or kind == "none":
             log("navbat bo'sh — tamom")
             return 0
         if not bot:
-            call("/api/tgdl/report", {"text": f"\u274C Bot username'i olinmadi — yuborib bo'lmadi: {link}"})
+            call("/api/tgdl/report", {"text": "\u274c Panel bot username'i olinmadi — yuborib bo'lmadi."})
             continue
+
+        # BOT DUMP: tanlangan akkaunt bot chatidagi barcha fayllarni yuklaydi.
+        if kind == "botdump":
+            log(f"botdump: @{target} (akkaunt {uid})")
+            bases = [("asosiy", MAIN)] + [(f.stem, str(f.with_suffix(""))) for f in pool]
+            base = None
+            for name, b in bases:
+                if Path(f"{b}.session").exists():
+                    base = b
+                    break  # hozircha: mavjud birinchi sessiya; aniq uid tanlovi pastda
+            # uid bo'yicha aniq tanlash
+            for name, b in bases:
+                if not Path(f"{b}.session").exists():
+                    continue
+                try:
+                    if session_field(f"{b}.session", "user_id") == uid:
+                        base = b
+                        break
+                except Exception:  # noqa: BLE001
+                    pass
+            if base is None:
+                call("/api/tgdl/report", {"text":
+                      f"\u274c Akkaunt {uid} topilmadi — sessiyalar orasida yo'q."})
+                continue
+            try:
+                await botdump(base, api_id, api_hash, target, bot, uid)
+            except Exception as ex:  # noqa: BLE001
+                w = why(ex)
+                log(f"botdump xato: {w}")
+                call("/api/tgdl/report", {"text":
+                      f"\u274c @{target} yuklanmadi ({w})."})
+            continue
+
+        # ODDIY HAVOLA.
         log(f"havola: {link} (bot: {bot})")
         chat_id, msg_id = parse_link(link)
         if chat_id is None:
-            call("/api/tgdl/report", {"text": f"\u274C Havola o'qilmadi: {link}"})
+            call("/api/tgdl/report", {"text": f"\u274c Havola o'qilmadi: {link}"})
             continue
 
         attempts = []
@@ -256,7 +387,7 @@ async def main() -> int:
             attempts.append(f"{name} ({reason})")
         if attempts is not None:
             call("/api/tgdl/report", {"text":
-                  f"\u274C Hech bir akkaunt havolani ocholmadi: {link}\n" +
+                  f"\u274c Hech bir akkaunt havolani ocholmadi: {link}\n" +
                   "\n".join(f"  \u2022 {a}" for a in attempts)})
         try:
             for f in WORK.glob(f"dl_{msg_id}*"):

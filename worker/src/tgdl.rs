@@ -3,14 +3,18 @@
 // ══════════════════════════════════════════════════════════════
 //
 // TALAB (foydalanuvchi): tugma bosilgach bot Telegram havolasini so'raydi. Bitta xabarda IXTIYORIY CHAND havola
-// bo'lishi mumkin (qatorlar/bo'sh joylar bilan ajratilgan) — ularning hammasi ajratilib navbatga tushadi.
-// Har havola ikkinchi GitHub akkauntdagi ALOHIDA workflow bilan (`tgdl.yml`, shablon `tool/tgdl/tgdl.workflow.yml`)
-// yuklanadi: u ASOSIY akkauntni va "🗂 Yuklovchi sessiyalar" (tool/encode/pool/*.enc) akkauntlarini KETMA-KET
-// urinib ko'radi — havola qaysi akkauntda ochilsa, o'sha yuklaydi va faylni asosiy akkauntning
-// HAVOLA YUBORILGAN BOT CHATIGA yuboradi (`tool/tgdl/tgdl.py`).
+// bo'lishi mumkin — ularning hammasi ajratilib navbatga tushadi; havolani ochishni AVVAL asosiy akkaunt,
+// so'ng har bir yuklovchi sessiya KETMA-KET urinib ko'radi — qaysi biri ochsa, o'sha yuklab, faylni
+// xuddi o'zidek (turi, thumbnail, asl izohi) BOT CHATIGA (havola yuborilgan chat) yuboradi.
 //
-// OQIM: havola(lar) `tgdl_q` navbatiga (JSON) tushadi -> workflow dispatch -> skript `/api/tgdl/claim` bilan
-// bir havolani oladi, yuklaydi, `/api/tgdl/report` bilan natijani yuboradi va navbat bo'shaguncha davom etadi.
+// BOT USERNAME yuborilsa: akkauntlar ro'yxati (id, username, ism) tugmalar bilan chiqadi — admin
+// qaysi akkaunt orqali olishni tanlaydi va shu akkaunt o'sha bot chatidagi BARCHA fayllarni yuklab,
+// adminning bot chatiga yuboradi.
+//
+// OQIM: havola(lar)/tanlov `tgdl_q` navbatiga (JSON) tushadi -> workflow dispatch -> skript
+// `/api/tgdl/claim` bilan bitta ishni oladi (havola yoki bot-dump), bajaradi, natijani
+// `/api/tgdl/report` bilan yuboradi va navbat bo'shaguncha davom etadi. Akkauntlar ro'yxati
+// skript tomonidan `/api/tgdl/accounts` orqali yangilanadi (har run boshida).
 //
 // Suhbat holati: `app_config.encbot_mode = tgdl`.
 
@@ -18,6 +22,8 @@ use super::*;
 
 pub(crate) const BTN: &str = "\u{2B07}\u{FE0F} TG Download";
 const WORKFLOW: &str = "tgdl.yml";
+/// Reply-tugma matni: "Account 1", "Account 2"... (ro'yxatdagi tartib raqami).
+const ACC_BTN: &str = "Account ";
 
 /// Bir qator, ko'pi bilan 40 belgi (holat ro'yxati uchun).
 fn short(s: &str) -> String {
@@ -45,14 +51,36 @@ fn links_of(text: &str) -> Vec<String> {
         .collect()
 }
 
-/// Navbat (`tgdl_q`): `[{"id":1,"link":"..."}]`. `add` — oxiriga qo'shadi, qaytaradi: navbat uzunligi.
-async fn q_add(env: &Env, links: &[String]) -> usize {
+/// Bu bot username'mi (@belgisiz ham): 5..32, harf bilan boshlanadi, [a-zA-Z0-9_].
+fn is_bot_username(t: &str) -> bool {
+    let t = t.trim().trim_start_matches('@');
+    !(5..=32).contains(&t.len())
+        || !t.chars().next().map(|c| c.is_ascii_alphabetic()).unwrap_or(false)
+        || !t.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+}
+
+/// Akkauntlar ro'yxati (`tgdl_accounts`): `[{"uid":123,"username":"x","name":"Ism"}]` —
+/// skript har run boshida yangilab turadi.
+async fn accounts_get(env: &Env) -> Vec<Value> {
+    config_get(env, "tgdl_accounts").await
+        .and_then(|v| serde_json::from_str(&v).ok())
+        .unwrap_or_default()
+}
+
+async fn accounts_put(env: &Env, list: &[Value]) {
+    config_put(env, "tgdl_accounts", &serde_json::to_string(list).unwrap_or_else(|_| "[]".into())).await;
+}
+
+/// Navbat (`tgdl_q`): `[{"id":1,"link":"..."}]` yoki `[{"id":2,"kind":"botdump","bot":"x","uid":123}]`
+/// yoki `[{"id":3,"kind":"accounts"}]`. `q_add` — oxiriga qo'shadi, qaytaradi: navbat uzunligi.
+async fn q_add(env: &Env, items: Vec<Value>) -> usize {
     let mut q: Vec<Value> = config_get(env, "tgdl_q").await
         .and_then(|v| serde_json::from_str(&v).ok())
         .unwrap_or_default();
     let mut next = config_get(env, "tgdl_next").await.and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(0) + 1;
-    for l in links {
-        q.push(json!({"id": next, "link": l}));
+    for mut it in items {
+        it["id"] = json!(next);
+        q.push(it);
         next += 1;
     }
     config_put(env, "tgdl_next", &next.to_string()).await;
@@ -60,9 +88,8 @@ async fn q_add(env: &Env, links: &[String]) -> usize {
     q.len()
 }
 
-/// Navbatdan bir havolani oladi (birinchi). Bo'sh — `None`. Workflow (`/api/tgdl/claim`) chaqiradi;
-/// bitta vaqtda bitta run ishlagani uchun (`concurrency` guruhi) poyga bo'lmaydi.
-async fn q_pop(env: &Env) -> Option<String> {
+/// Navbatdan birinchi ishni oladi. Bo'sh — `None`.
+async fn q_pop(env: &Env) -> Option<Value> {
     let mut q: Vec<Value> = config_get(env, "tgdl_q").await
         .and_then(|v| serde_json::from_str(&v).ok())
         .unwrap_or_default();
@@ -71,7 +98,26 @@ async fn q_pop(env: &Env) -> Option<String> {
     }
     let first = q.remove(0);
     config_put(env, "tgdl_q", &serde_json::to_string(&q).unwrap_or_default()).await;
-    first["link"].as_str().map(String::from)
+    Some(first)
+}
+
+/// Workflow'ni ishga tushirish (band bo'lmasa). Qaytaradi: adminga yoziladigan holat matni.
+async fn kick(env: &Env) -> String {
+    let repo = tg_secret(env, "GH_REPO");
+    if !repo.contains('/') {
+        return "\u{274C} GH_REPO o'rnatilmagan \u{2014} Actions ishga tushirilmadi.".into();
+    }
+    match gh_workflow_busy(env, &repo, WORKFLOW).await {
+        Ok(true) => "\u{23F3} TG Download allaqachon ishlayapti \u{2014} navbatdagi ishlar o'sha run tomonidan bajariladi.".to_string(),
+        Ok(false) => {
+            match gh_api(env, Method::Post, &format!("/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches"), Some(json!({"ref": "main"}))).await {
+                Ok((204, _)) => "\u{25B6}\u{FE0F} GitHub Actions ishga tushirildi \u{2014} 1\u{2013}2 daqiqada boshlanadi.".to_string(),
+                Ok((code, v)) => format!("\u{274C} Workflow ishga tushmadi (GitHub {code}): {}", v["message"].as_str().unwrap_or("")),
+                Err(e) => format!("\u{274C} Workflow ishga tushmadi: {e}"),
+            }
+        }
+        Err(e) => format!("\u{274C} Actions holatini o'qib bo'lmadi: {e}"),
+    }
 }
 
 pub(crate) async fn menu(env: &Env, chat: i64) {
@@ -79,18 +125,110 @@ pub(crate) async fn menu(env: &Env, chat: i64) {
     config_put(env, "post_edit", "").await;
     encbot_send(env, chat,
         "\u{2B07}\u{FE0F} <b>TG Download</b>\n\n\
-         Telegram havola(lar)ni yuboring \u{2014} bitta xabarda istalgan miqdorda bo'lishi mumkin \
-         (masalan: <code>https://t.me/c/123456789/42</code>, <code>https://t.me/kanalnomi/7</code> \u{2014} qatorlarga yozing).\n\n\
-         Har havola ASOSIY akkaunt va <b>Yuklovchi sessiyalar</b> akkauntlari bilan ketma-ket urinib ko'riladi \u{2014} \
-         qaysi akkaunt ochsa, o'sha yuklab, faylni xuddi o'zidek (thumbnail va asl izohi bilan) SHU BOT CHATIGA yuboradi.\n\
-         Navbat bo'shaguncha yuklanaveradi \u{2014} yangi havolalar yuboraversangiz bo'ladi.",
+         \u{1F517} <b>Havola(lar)</b> yuboring \u{2014} bitta xabarda istagan miqdorda (masalan: <code>https://t.me/c/123456789/42</code>). \
+         Har havolani asosiy akkaunt va <b>Yuklovchi sessiyalar</b> bilan ketma-ket urinib ko'raman \u{2014} \
+         qaysi ochsa, o'sha yuklab, faylni xuddi o'zidek shu bot chatiga yuboradi.\n\n\
+         \u{1F916} <b>Bot username</b> yuborsangiz \u{2014} akkauntlar ro'yxati chiqadi: qaysi akkaunt orqali \
+         o'sha bot chatidagi <b>barcha fayllarni</b> yuklashni tanlaysiz.",
         Some(encbot_keyboard(vec![
             vec![ENCBOT_BTN_STATUS.to_string()],
             vec![postbot::BTN_HOME.to_string()],
         ]))).await;
 }
 
-/// "📋 Holat": navbatdagi havolalar, workflow holati va oxirgi natija.
+/// Akkauntlar ro'yxati + tanlash tugmalari.
+async fn show_accounts(env: &Env, chat: i64, target: &str) {
+    let list = accounts_get(env).await;
+    if list.is_empty() {
+        encbot_send(env, chat,
+            "\u{23F3} Akkauntlar ro'yxati hali yig'ilgan emas. Iltimos, 1\u{2013}2 daqiqa kuting \u{2014} \
+             ro'yxat tayyor bo'lgach tanlash tugmalari o'zi chiqadi.", None).await;
+        return;
+    }
+    let mut text = format!("\u{1F916} <b>@{}</b> chatidagi fayllarni qaysi akkaunt orqali yuklaymiz?\n\n", html_escape(target));
+    let mut rows: Vec<Vec<String>> = Vec::new();
+    let mut row: Vec<String> = Vec::new();
+    for (i, a) in list.iter().enumerate() {
+        let uid = jint(a, "uid");
+        let un = a["username"].as_str().unwrap_or("");
+        let nm = a["name"].as_str().unwrap_or("");
+        text.push_str(&format!("{}. <code>{}</code> | {}{} | {}\n",
+            i + 1, uid, if un.is_empty() { "" } else { "@" }, html_escape(un), html_escape(nm)));
+        row.push(format!("{ACC_BTN}{}", i + 1));
+        if row.len() == 2 {
+            rows.push(std::mem::take(&mut row));
+        }
+    }
+    if !row.is_empty() {
+        rows.push(row);
+    }
+    rows.push(vec![postbot::BTN_HOME.to_string()]);
+    encbot_send(env, chat, &text, Some(encbot_keyboard(rows))).await;
+}
+
+/// tgdl rejimidagi xabar. `true` — ishlandi.
+pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) -> bool {
+    let text = msg["text"].as_str().unwrap_or("").trim().to_string();
+
+    // 1) HAVOLA(LAR).
+    let links = links_of(&text);
+    if !links.is_empty() {
+        let n = q_add(env, links.iter()
+            .map(|l| json!({"link": l})).collect()).await;
+        config_put(env, "tgdl_chat", &chat.to_string()).await;
+        let kick = kick(env).await;
+        encbot_send(env, chat, &format!(
+            "\u{2705} Qabul qilindi: <b>{}</b> ta havola navbatga qo'yildi (jami navbatda: <b>{}</b>).\n{kick}",
+            links.len(), n), None).await;
+        return true;
+    }
+
+    // 2) AKKAUNT TANLASH TUGMASI ("Account N") — bot username kutilayotganda.
+    let pending = config_get(env, "tgdl_bot").await.unwrap_or_default();
+    if !pending.is_empty() && (text.starts_with(ACC_BTN) || text.starts_with('\u{1F464}')) {
+        let idx: usize = text.trim_start_matches('\u{1F464}').trim()
+            .strip_prefix(ACC_BTN.trim_end()).unwrap_or("").trim().parse().unwrap_or(0);
+        let list = accounts_get(env).await;
+        if idx >= 1 && idx <= list.len() {
+            let acc = list[idx - 1].clone();
+            let uid = jint(&acc, "uid");
+            let target = pending.clone();
+            config_put(env, "tgdl_bot", "").await;
+            q_add(env, vec![json!({"kind": "botdump", "bot": target, "uid": uid})]).await;
+            config_put(env, "tgdl_chat", &chat.to_string()).await;
+            let kick = kick(env).await;
+            encbot_send(env, chat, &format!(
+                "\u{2705} <b>@{}</b> chatidagi barcha fayllar <code>{}</code> akkaunti orqali yuklanadi.\n{kick}",
+                html_escape(&target), uid), None).await;
+            return true;
+        }
+    }
+
+    // 3) BOT USERNAME — akkaunt tanlash ro'yxati.
+    if is_bot_username(&text) && !text.contains(' ') && !text.starts_with('/') {
+        let target = text.trim().trim_start_matches('@').to_string();
+        config_put(env, "tgdl_bot", &target).await;
+        config_put(env, "tgdl_chat", &chat.to_string()).await;
+        if accounts_get(env).await.is_empty() {
+            // Ro'yxat hali yig'ilgan emas — workflow'dan so'raymiz; natija kelgach tugmalar o'zi chiqadi.
+            q_add(env, vec![json!({"kind": "accounts"})]).await;
+            let kick = kick(env).await;
+            encbot_send(env, chat, &format!(
+                "\u{23F3} <b>@{}</b> qabul qilindi. Akkauntlar ro'yxati yig'ilmoqda \u{2014} \
+                 tayyor bo'lgach tanlash tugmalari shu yerga chiqadi.\n{kick}", html_escape(&target)), None).await;
+        } else {
+            show_accounts(env, chat, &target).await;
+        }
+        return true;
+    }
+
+    encbot_send(env, chat,
+        "\u{26A0}\u{FE0F} Tushunmadim. Telegram havolasini yuboring (<code>https://t.me/...</code>) \
+         yoki bot username'ini (<code>@botnomi</code>).", None).await;
+    true
+}
+
+/// "📋 Holat": navbatdagi ishlar, workflow holati va oxirgi natija.
 pub(crate) async fn status(env: &Env, chat: i64) {
     let q: Vec<Value> = config_get(env, "tgdl_q").await
         .and_then(|v| serde_json::from_str(&v).ok())
@@ -99,12 +237,20 @@ pub(crate) async fn status(env: &Env, chat: i64) {
     let last_txt = if last.is_empty() { String::new() } else { format!("\n\n\u{1F550} <b>Oxirgi natija:</b>\n{}", html_escape(&last)) };
     let mut text = format!("\u{2B07}\u{FE0F} <b>TG Download</b>\n\n");
     if q.is_empty() {
-        text.push_str("\u{1F4A4} Navbat bo'sh \u{2014} hozir yuklanayotgan havola yo'q.");
+        text.push_str("\u{1F4A4} Navbat bo'sh \u{2014} hozir yuklanayotgan ish yo'q.");
     } else {
-        text.push_str(&format!("\u{1F4CB} Navbatda <b>{}</b> ta havola:\n", q.len()));
+        text.push_str(&format!("\u{1F4CB} Navbatda <b>{}</b> ta ish:\n", q.len()));
         for (i, item) in q.iter().take(15).enumerate() {
             let l = item["link"].as_str().unwrap_or("");
-            text.push_str(&format!("  {}. {}\n", i + 1, html_escape(&short(l))));
+            let kind = item["kind"].as_str().unwrap_or("link");
+            if kind == "botdump" {
+                text.push_str(&format!("  {}. \u{1F916} @{} \u{2192} akkaunt {}\n", i + 1,
+                    html_escape(item["bot"].as_str().unwrap_or("")), jint(item, "uid")));
+            } else if kind == "accounts" {
+                text.push_str(&format!("  {}. \u{1F465} akkauntlar ro'yxati\n", i + 1));
+            } else {
+                text.push_str(&format!("  {}. {}\n", i + 1, html_escape(&short(l))));
+            }
         }
         if q.len() > 15 {
             text.push_str(&format!("  ... va yana {}\n", q.len() - 15));
@@ -112,8 +258,8 @@ pub(crate) async fn status(env: &Env, chat: i64) {
         let repo = tg_secret(env, "GH_REPO");
         if repo.contains('/') {
             match gh_workflow_busy(env, &repo, WORKFLOW).await {
-                Ok(true) => text.push_str("\n\u{2699}\u{FE0F} Yuklash workflow'i ishlayapti \u{2014} navbatdagi havolalar ketma-ket yuklanadi."),
-                Ok(false) => text.push_str("\n\u{23F3} Workflow hozir ishlamayapti \u{2014} keyingi havola yuborilganda yoki bir necha daqiqada o'zi ishga tushadi."),
+                Ok(true) => text.push_str("\n\u{2699}\u{FE0F} Yuklash workflow'i ishlayapti \u{2014} navbatdagi ishlar ketma-ket bajariladi."),
+                Ok(false) => text.push_str("\n\u{23F3} Workflow hozir ishlamayapti \u{2014} yangi ish yuborilganda ishga tushadi."),
                 Err(e) => text.push_str(&format!("\n\u{26A0}\u{FE0F} Actions holatini o'qib bo'lmadi: {e}")),
             }
         }
@@ -123,42 +269,6 @@ pub(crate) async fn status(env: &Env, chat: i64) {
         vec![ENCBOT_BTN_STATUS.to_string()],
         vec![postbot::BTN_HOME.to_string()],
     ]))).await;
-}
-
-/// tgdl rejimidagi xabar: havola(lar) qabul qilish. `true` — ishlandi.
-pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) -> bool {
-    let text = msg["text"].as_str().unwrap_or("").trim().to_string();
-    let links = links_of(&text);
-    if links.is_empty() {
-        encbot_send(env, chat,
-            "\u{26A0}\u{FE0F} Havola topilmadi. Telegram havolasini yuboring \u{2014} \
-             <code>https://t.me/c/123456789/42</code> yoki <code>https://t.me/kanalnomi/7</code> shaklida. \
-             Bitta xabarda bir nechta havola ham bo'lishi mumkin.", None).await;
-        return true;
-    }
-    let n = q_add(env, &links).await;
-    config_put(env, "tgdl_chat", &chat.to_string()).await;
-    let repo = tg_secret(env, "GH_REPO");
-    if !repo.contains('/') {
-        encbot_send(env, chat, "\u{274C} GH_REPO o'rnatilmagan \u{2014} Actions ishga tushirilmadi.", None).await;
-        return true;
-    }
-    let kick = match gh_workflow_busy(env, &repo, WORKFLOW).await {
-        Ok(true) => "\u{23F3} TG Download allaqachon ishlayapti \u{2014} navbatdagi havolalar o'sha run tomonidan yuklanadi.".to_string(),
-        Ok(false) => {
-            match gh_api(env, Method::Post, &format!("/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches"), Some(json!({"ref": "main"}))).await {
-                Ok((204, _)) => "\u{25B6}\u{FE0F} GitHub Actions ishga tushirildi \u{2014} 1\u{2013}2 daqiqada boshlanadi.".to_string(),
-                Ok((code, v)) => format!("\u{274C} Workflow ishga tushmadi (GitHub {code}): {}", v["message"].as_str().unwrap_or("")),
-                Err(e) => format!("\u{274C} Workflow ishga tushmadi: {e}"),
-            }
-        }
-        Err(e) => format!("\u{274C} Actions holatini o'qib bo'lmadi: {e}"),
-    };
-    encbot_send(env, chat, &format!(
-        "\u{2705} Qabul qilindi: <b>{}</b> ta havola navbatga qo'yildi (jami navbatda: <b>{}</b>).\n{kick}\n\
-         \u{1F4E6} Fayllar ochgan akkaunt orqali yuklanib, xuddi shu bot chatiga yuboriladi (boshqa hech qayerda ko'rinmaydi).",
-        links.len(), n), None).await;
-    true
 }
 
 /// `/api/tgdl/*` — workflow bilan aloqa (`X-Encode-Token` bilan, partdel kabi).
@@ -171,16 +281,40 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
     }
     let b: Value = req.json().await.unwrap_or(json!({}));
 
-    // Workflow navbatdan BITTA havola oladi (bo'sh bo'lsa `link: ""` — run tugaydi). `bot` — KODLASH
-    // PANEL BOTINING username'i (`encbot_token` orqali; `bot_username` asosiy ilova botini qaytaradi!):
-    // yuklagan akkaunt faylni o'sha botning chatiga yuboradi, bot esa nusxasini adminga ko'chiradi.
+    // Workflow navbatdan BITTA ish oladi (bo'sh — `link: ""`, run tugaydi). `bot` — KODLASH
+    // PANEL BOTINING username'i (`encbot_token` orqali): yuklagan akkaunt fayllarni o'sha botning
+    // chatiga yuboradi, bot esa nusxalarini adminga ko'chiradi.
     if path == "/api/tgdl/claim" {
-        let link = q_pop(env).await.unwrap_or_default();
+        let item = q_pop(env).await.unwrap_or_else(|| json!({"kind": "none", "link": ""}));
         let bot = match encbot_api(env, "getMe", json!({})).await {
             Ok(me) => me["username"].as_str().unwrap_or("").trim_start_matches('@').to_string(),
             Err(_) => String::new(),
         };
-        return ok_nostore(json!({"link": link, "bot": bot}));
+        return ok_nostore(json!({
+            "kind": item["kind"].as_str().unwrap_or(if item["link"].as_str().unwrap_or("").is_empty() { "none" } else { "link" }),
+            "link": item["link"].as_str().unwrap_or(""),
+            "bot_target": item["bot"].as_str().unwrap_or(""),
+            "uid": jint(&item, "uid"),
+            "bot": bot,
+        }));
+    }
+
+    // Akkauntlar ro'yxati (har run boshida skript yuboradi). Kutish paytidagi bot username bo'lsa —
+    // tanlash tugmalari avtomatik chiqadi.
+    if path == "/api/tgdl/accounts" {
+        let list: Vec<Value> = b["accounts"].as_array().cloned().unwrap_or_default();
+        if !list.is_empty() {
+            accounts_put(env, &list).await;
+        }
+        let pending = config_get(env, "tgdl_bot").await.unwrap_or_default();
+        if !pending.is_empty() && !list.is_empty() {
+            let chat = config_get(env, "tgdl_chat").await
+                .and_then(|v| v.trim().parse::<i64>().ok())
+                .filter(|c| *c > 0)
+                .unwrap_or(ADMIN_TELEGRAM_ID);
+            show_accounts(env, chat, &pending).await;
+        }
+        return ok(json!({"ok": true}));
     }
 
     // Yuklangan fayllarni BOT CHATIDAN adminga ko'chirish: akkaunt fayllarni botga yuborgan
