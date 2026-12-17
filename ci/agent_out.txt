@@ -1,3 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 17 04:17 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 17 17:54 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"epizod_number": 79, "progress": "", "queued_at": 1797371533558, "state": "running"}]}
+[0] {"ok": true, "rows": [{"anime_id": 7, "attempts": 1, "epizod_number": 109, "err": "", "nomi": "Naruto", "quality": "360p", "season_id": 1, "state": "done"}, {"anime_id": 7, "attempts": 1, "epizod_number": 109, "err": "", "nomi": "Naruto", "quality": "480p", "season_id": 1, "state": "done"}, {"anime_id": 7, "attempts": 1, "epizod_number": 109, "err": "", "nomi": "Naruto", "quality": "720p", "season_id": 1, "state": "done"}, {"anime_id": 7, "attempts": 1, "epizod_number": 110, "err": "", "nomi": "Naruto", "quality": "360p", "season_id": 1, "state": "done"}, {"anime_id": 7, "attempts": 1, "epizod_number": 110, "err": "", "nomi": "Naruto", "quality": "480p", "season_id": 1, "state": "done"}, {"anime_id": 7, "attempts": 1, "epizod_number": 110, "err": "", "nomi": "Naruto", "quality": "720p", "season_id": 1, "state": "done"}]}
