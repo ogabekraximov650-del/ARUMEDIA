@@ -171,12 +171,16 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
     }
     let b: Value = req.json().await.unwrap_or(json!({}));
 
-    // Workflow navbatdan BITTA havola oladi (bo'sh bo'lsa `link: ""` — run tugaydi). `bot` — kodlash
-    // botining username'i: yuklagan akkaunt faylni o'sha botning chatiga yuboradi, bot esa nusxasini
-    // adminga (havola yuborilgan chatga) ko'chiradi.
+    // Workflow navbatdan BITTA havola oladi (bo'sh bo'lsa `link: ""` — run tugaydi). `bot` — KODLASH
+    // PANEL BOTINING username'i (`encbot_token` orqali; `bot_username` asosiy ilova botini qaytaradi!):
+    // yuklagan akkaunt faylni o'sha botning chatiga yuboradi, bot esa nusxasini adminga ko'chiradi.
     if path == "/api/tgdl/claim" {
         let link = q_pop(env).await.unwrap_or_default();
-        return ok_nostore(json!({"link": link, "bot": bot_username(env).await}));
+        let bot = match encbot_api(env, "getMe", json!({})).await {
+            Ok(me) => me["username"].as_str().unwrap_or("").trim_start_matches('@').to_string(),
+            Err(_) => String::new(),
+        };
+        return ok_nostore(json!({"link": link, "bot": bot}));
     }
 
     // Yuklangan faylni BOT CHATIDAN adminga ko'chirish: akkaunt faylni botga yuborgan
