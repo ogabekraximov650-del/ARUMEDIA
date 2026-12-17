@@ -29,7 +29,7 @@ from pyrogram.enums import MessageMediaType
 API = os.environ["API_BASE"].rstrip("/")
 TOKEN = "".join(os.environ["ENCODE_TOKEN"].split())
 HERE = Path(__file__).resolve().parent
-MAIN = "pyro_session"  # asosiy akkaunt sessiyasi (session.enc dan ochiladi)
+MAIN = str(HERE / "pyro_session")  # asosiy akkaunt sessiyasi (session.enc dan ochiladi) — mutlaq yo'l
 WORK = HERE / "work"
 MAX_MB = int(os.environ.get("MAX_MB", "1900"))  # botga yuborish chegarasi (2 GB Telegram cheklovi)
 PART_RE = re.compile(r"(?:https?://(?:t|telegram)\.me|t\.me)/([\w@./-]+)/(\d+)")
@@ -56,7 +56,7 @@ def session_field(session_file: str, col: str) -> int:
 
 
 def api_id_of(base: str) -> int:
-    return session_field(f"{HERE / base}.session", "api_id")
+    return session_field(f"{base}.session", "api_id")
 
 
 def pool_files():
@@ -193,7 +193,7 @@ async def main() -> int:
     api_id = int(os.environ["TG_API_ID"])
     api_hash = os.environ["TG_API_HASH"]
     pool = pool_files()
-    log(f"asosiy akkaunt: {'bor' if (HERE / f'{MAIN}.session').exists() else 'YOQ'}, "
+    log(f"asosiy akkaunt: {'bor' if Path(f'{MAIN}.session').exists() else 'YOQ'}, "
         f"yuklovchi sessiyalar: {len(pool)} ta")
 
     while True:
