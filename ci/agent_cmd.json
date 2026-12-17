@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET attempts=attempts WHERE id=1\"]", "arg2": "", "arg3": "", "ts": 1797533294}
+{"mode": "prior", "arg1": "7/1/124", "arg2": "", "arg3": "", "ts": 1797533809}
