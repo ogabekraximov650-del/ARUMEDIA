@@ -13,6 +13,7 @@ on:
       - 'tool/post/**'
       - 'tool/frames/**'
       - 'tool/partdel/**'
+      - 'tool/tgdl/**'
       - 'tool/translate/**'
       - 'tool/anibla/download.py'
       - 'tool/anibla/stage.py'

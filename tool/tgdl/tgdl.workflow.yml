@@ -1,0 +1,69 @@
+name: TG Download — havolalarni yuklab Saqlangan xabarlariga qo'yish
+
+# Panel botining "⬇️ TG Download" bo'limi: admin yuborgan Telegram havolalari worker'dagi `tgdl_q`
+# navbatida turadi. Bu workflow har havolani AVVAL asosiy akkaunt (session.enc), so'ng har bir
+# "Yuklovchi sessiyalar" akkaunti (tool/encode/pool/*.enc -> dl_*.session) bilan KETMA-KET urinib
+# ko'radi — qaysi biri ochsa, o'sha yuklab, faylni asosiy akkauntning "Saqlangan xabarlar"iga
+# o'tkazadi (`tool/tgdl/tgdl.py`). Navbat bo'shaguncha davom etadi.
+#
+# Bu fayl ARUMEDIATV repodagi `tool/tgdl/tgdl.workflow.yml` dan ko'chiriladi (`sync-packs.yml`) — shu yerda o'zgartirmang.
+
+on:
+  workflow_dispatch: {}
+
+concurrency:
+  group: arumediatv-tgdl
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tgdl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      API_BASE: ${{ secrets.API_BASE || 'https://arumediatv.uzcom.workers.dev' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Python paketlari
+        run: pip install --no-cache-dir pyrogram==2.0.106 tgcrypto==1.2.5
+
+      - name: Telegram sessiyalari (asosiy + yuklovchilar)
+        env:
+          ENCODE_TOKEN: ${{ secrets.ENCODE_TOKEN }}
+        run: |
+          K=$(printf '%s' "$ENCODE_TOKEN" | tr -d '[:space:]')
+          OUT=tool/tgdl/pyro_session.session
+          K="$K" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:K \
+            -in tool/encode/session.enc -out "$OUT"
+          head -c 16 "$OUT" | grep -q "SQLite format 3" || { echo "::error::Asosiy sessiya ochilmadi (ENCODE_TOKEN noto'g'ri?)"; exit 1; }
+          echo "Asosiy sessiya tiklandi"
+          N=0
+          for F in tool/encode/pool/*.enc; do
+            [ -f "$F" ] || continue
+            P="tool/tgdl/dl_$(basename "$F" .enc).session"
+            if K="$K" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:K -in "$F" -out "$P" && head -c 16 "$P" | grep -q "SQLite format 3"; then
+              N=$((N+1))
+            else
+              rm -f "$P"; echo "::warning::$F ochilmadi"
+            fi
+          done
+          echo "Yuklovchi sessiyalar: $N ta"
+
+      - name: Havolalarni yuklash
+        env:
+          ENCODE_TOKEN: ${{ secrets.ENCODE_TOKEN }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 tool/tgdl/tgdl.py
+
+      - name: Sessiyalarni o'chirish
+        if: always()
+        run: rm -f tool/tgdl/pyro_session.session tool/tgdl/dl_*.session

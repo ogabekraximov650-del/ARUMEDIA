@@ -40,6 +40,7 @@ mod channels;
 mod postbot;
 mod frames;
 mod partdel;
+mod tgdl;
 mod bridge;
 mod pubbot;
 mod purge;
@@ -11927,6 +11928,7 @@ fn needs_app_check(path: &str) -> bool {
     if matches!(path, "/api/encode/peek" | "/api/encode/claim" | "/api/encode/heartbeat" | "/api/encode/release"
         | "/api/encode/quality" | "/api/encode/finish" | "/api/encode/push" | "/api/encode/meta" | "/api/encode/ulock" | "/api/encode/committed" | "/api/encode/origin" | "/api/encode/refresh" | "/api/encode/collage" | "/api/encode/uptest" | "/api/encode/repost"
         | "/api/frames/claim" | "/api/frames/fail" | "/api/pdel/state" | "/api/pdel/report"
+        | "/api/tgdl/claim" | "/api/tgdl/report"
         | "/api/post/claim" | "/api/post/check" | "/api/post/finish" | "/api/post/progress"
         | "/api/tr/claim" | "/api/tr/peek" | "/api/tr/check" | "/api/tr/finish" | "/api/tr/progress"
         | "/api/cmp/claim" | "/api/cmp/peek" | "/api/cmp/check" | "/api/cmp/finish" | "/api/cmp/progress"
@@ -14923,6 +14925,10 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
         cmpbot::menu(env, chat).await;
         return ok(json!({"ok": true}));
     }
+    if text == tgdl::BTN {
+        tgdl::menu(env, chat).await;
+        return ok(json!({"ok": true}));
+    }
     if text == dubbot::BTN {
         dubbot::menu(env, chat).await;
         return ok(json!({"ok": true}));
@@ -15028,6 +15034,10 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
     }
     if !is_status && config_get(env, "encbot_mode").await.as_deref() == Some("cmp") {
         cmpbot::on_message(env, msg, chat).await;
+        return ok(json!({"ok": true}));
+    }
+    if !is_status && config_get(env, "encbot_mode").await.as_deref() == Some("tgdl") {
+        tgdl::on_message(env, msg, chat).await;
         return ok(json!({"ok": true}));
     }
     if !is_status && config_get(env, "encbot_mode").await.as_deref() == Some("dub") {
@@ -16826,6 +16836,11 @@ async fn route(mut req: Request, env: Env, ctx: Context) -> Result<Response> {
 
     if path.starts_with("/api/pdel/") {
         return partdel::route(req, &env, path, method.clone()).await;
+    }
+
+    // "⬇️ TG Download" workflow'i bilan aloqa (havola navbati, natija hisoboti).
+    if path.starts_with("/api/tgdl/") {
+        return tgdl::route(req, &env, path, method.clone()).await;
     }
 
     // Agent boshqaruv nuqtasi (panel bot amallari, `X-Encode-Token` bilan): `bridge.rs`.
