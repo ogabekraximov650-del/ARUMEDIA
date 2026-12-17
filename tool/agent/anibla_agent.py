@@ -1393,6 +1393,19 @@ def cmd_wipeseason(aid, sid):
     print("qolgan ishlar:", len(dj.get("rows", [])))
 
 
+def cmd_prior(target):
+    """Qismni KODLASH navbatining boshiga qo'yadi: "a/s/e" (masalan "7/1/124").
+    Worker /api/encode/prioritize — queued_at'ni eng kichikidan ham kichik qiladi va run kick qiladi."""
+    parts = (target or "").split("/")
+    if len(parts) != 3 or not all(p.strip().isdigit() for p in parts):
+        raise SystemExit("format: a/s/e (masalan 7/1/124)")
+    c, t = http(f"{API_BASE.rstrip('/')}/api/encode/prioritize", "POST",
+                {"a": int(parts[0]), "s": int(parts[1]), "e": int(parts[2])},
+                {"X-Encode-Token": ET})
+    m = t if isinstance(t, str) else t.decode(errors="replace")
+    print(f"prioritize: HTTP {c} {m[:300]}")
+
+
 def cmd_requeue(jid):
     # Navbatdan QAYTA ishga qo'yish (panel botdagi `zr:<id>` bilan bir xil):
     # holatini ko'radi -> state='error' bo'lsa queued qiladi -> runner kick.
@@ -2907,6 +2920,8 @@ if __name__ == "__main__":
         cmd_qeps(jwt, a1, a2)
     elif mode == "requeue":
         cmd_requeue(a1)
+    elif mode == "prior":
+        cmd_prior(a1)
     elif mode == "sql":
         cmd_sql(a1)
     elif mode == "search":

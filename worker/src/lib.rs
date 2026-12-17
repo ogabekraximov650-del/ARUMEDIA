@@ -11926,7 +11926,7 @@ fn needs_app_check(path: &str) -> bool {
     // himoyalangan. Ilova chaqiradiganlari (`queue`, `status`) esa
     // tekshiruvdan o'tadi.
     if matches!(path, "/api/encode/peek" | "/api/encode/claim" | "/api/encode/heartbeat" | "/api/encode/release"
-        | "/api/encode/quality" | "/api/encode/finish" | "/api/encode/push" | "/api/encode/meta" | "/api/encode/ulock" | "/api/encode/committed" | "/api/encode/origin" | "/api/encode/refresh" | "/api/encode/collage" | "/api/encode/uptest" | "/api/encode/repost"
+        | "/api/encode/quality" | "/api/encode/finish" | "/api/encode/push" | "/api/encode/meta" | "/api/encode/ulock" | "/api/encode/committed" | "/api/encode/origin" | "/api/encode/refresh" | "/api/encode/collage" | "/api/encode/uptest" | "/api/encode/repost" | "/api/encode/prioritize"
         | "/api/frames/claim" | "/api/frames/fail" | "/api/pdel/state" | "/api/pdel/report"
         | "/api/tgdl/claim" | "/api/tgdl/report" | "/api/tgdl/deliver" | "/api/tgdl/accounts"
         | "/api/post/claim" | "/api/post/check" | "/api/post/finish" | "/api/post/progress"
@@ -13705,6 +13705,36 @@ async fn encode_route(mut req: Request, env: &Env, path: &str, method: Method) -
     }
 
     // Qismni kanalga QAYTA joylash (saqlangan kadrlar bilan) va natijani (yoki xato matnini) qaytarish — CI orqali (`ci/REPOST`). Admin tugmasi bilan bir xil `announce::repost`.
+    // QISMMI NAVBAT BOShIGA (X-Encode-Token bilan): `encode_jobs.queued_at` boshqa kutayotgan
+    // ishlarning eng kichigidan ham kichik qilinadi — kodlash run'lari FIFO bo'yicha olgani
+    // uchun shu qism birinchi olinadi. `encode_q` yozuvlari (agar bo'lsa) shu kalit bilan sinxron.
+    if path == "/api/encode/prioritize" && method == Method::Post {
+        let b: Value = req.json().await.unwrap_or(json!({}));
+        let (a, s, e) = (jint(&b, "a"), jint(&b, "s"), jint(&b, "e"));
+        if a <= 0 || s <= 0 || e <= 0 {
+            return json_resp(&json!({"error": "a, s, e kerak"}), 400);
+        }
+        let old = turso_exec(env,
+            "SELECT queued_at FROM encode_jobs WHERE anime_id=? AND season_id=? AND epizod_id=? AND state='queued'",
+            vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await?;
+        let Some(old) = first_row(&old).map(|r| jint(&r, "queued_at")) else {
+            return json_resp(&json!({"error": "qism kutayotgan ish topilmadi"}), 404);
+        };
+        let mn = first_row(&turso_exec(env,
+            "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' AND NOT (anime_id=? AND season_id=? AND epizod_id=?)",
+            vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await?)
+            .map(|r| jint(&r, "m")).unwrap_or(0);
+        let target = if mn > 0 { mn - 1 } else { 1 };
+        turso_batch(env, &[
+            ("UPDATE encode_jobs SET queued_at=? WHERE anime_id=? AND season_id=? AND epizod_id=? AND state='queued'",
+             vec![TursoArg::int(target), TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]),
+            ("UPDATE encode_q SET queued_at=? WHERE anime_id=? AND season_id=? AND epizod_id=? AND queued_at=?",
+             vec![TursoArg::int(target), TursoArg::int(a), TursoArg::int(s), TursoArg::int(e), TursoArg::int(old)]),
+        ]).await?;
+        encode_kick(env).await;
+        return ok_nostore(json!({"ok": true, "queued_at": target, "old": old}));
+    }
+
     if path == "/api/encode/repost" && method == Method::Post {
         let qurl = req.url().ok();
         let q = |k: &str| qurl.as_ref().and_then(|u| u.query_pairs().find(|(x, _)| x == k).map(|(_, v)| v.to_string())).and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
