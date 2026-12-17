@@ -7,7 +7,7 @@
 // Har havola ikkinchi GitHub akkauntdagi ALOHIDA workflow bilan (`tgdl.yml`, shablon `tool/tgdl/tgdl.workflow.yml`)
 // yuklanadi: u ASOSIY akkauntni va "🗂 Yuklovchi sessiyalar" (tool/encode/pool/*.enc) akkauntlarini KETMA-KET
 // urinib ko'radi — havola qaysi akkauntda ochilsa, o'sha yuklaydi va faylni asosiy akkauntning
-// "Saqlangan xabarlar"iga (Saved Messages) o'tkazadi (`tool/tgdl/tgdl.py`).
+// HAVOLA YUBORILGAN BOT CHATIGA yuboradi (`tool/tgdl/tgdl.py`).
 //
 // OQIM: havola(lar) `tgdl_q` navbatiga (JSON) tushadi -> workflow dispatch -> skript `/api/tgdl/claim` bilan
 // bir havolani oladi, yuklaydi, `/api/tgdl/report` bilan natijani yuboradi va navbat bo'shaguncha davom etadi.
@@ -82,7 +82,7 @@ pub(crate) async fn menu(env: &Env, chat: i64) {
          Telegram havola(lar)ni yuboring \u{2014} bitta xabarda istalgan miqdorda bo'lishi mumkin \
          (masalan: <code>https://t.me/c/123456789/42</code>, <code>https://t.me/kanalnomi/7</code> \u{2014} qatorlarga yozing).\n\n\
          Har havola ASOSIY akkaunt va <b>Yuklovchi sessiyalar</b> akkauntlari bilan ketma-ket urinib ko'riladi \u{2014} \
-         qaysi akkaunt ochsa, o'sha yuklab, faylni asosiy akkauntingizning <b>Saqlangan xabarlar</b>iga qo'yadi.\n\
+         qaysi akkaunt ochsa, o'sha yuklab, faylni xuddi o'zidek (thumbnail va asl izohi bilan) SHU BOT CHATIGA yuboradi.\n\
          Navbat bo'shaguncha yuklanaveradi \u{2014} yangi havolalar yuboraversangiz bo'ladi.",
         Some(encbot_keyboard(vec![
             vec![ENCBOT_BTN_STATUS.to_string()],
@@ -156,7 +156,7 @@ pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) -> bool {
     };
     encbot_send(env, chat, &format!(
         "\u{2705} Qabul qilindi: <b>{}</b> ta havola navbatga qo'yildi (jami navbatda: <b>{}</b>).\n{kick}\n\
-         \u{1F4E6} Fayllar ochgan akkaunt orqali yuklanib, asosiy akkauntning Saqlangan xabarlariga qo'yiladi.",
+         \u{1F4E6} Fayllar ochgan akkaunt orqali yuklanib, xuddi shu bot chatiga yuboriladi (boshqa hech qayerda ko'rinmaydi).",
         links.len(), n), None).await;
     true
 }
@@ -171,10 +171,38 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
     }
     let b: Value = req.json().await.unwrap_or(json!({}));
 
-    // Workflow navbatdan BITTA havola oladi (bo'sh bo'lsa `link: ""` — run tugaydi).
+    // Workflow navbatdan BITTA havola oladi (bo'sh bo'lsa `link: ""` — run tugaydi). `bot` — kodlash
+    // botining username'i: yuklagan akkaunt faylni o'sha botning chatiga yuboradi, bot esa nusxasini
+    // adminga (havola yuborilgan chatga) ko'chiradi.
     if path == "/api/tgdl/claim" {
         let link = q_pop(env).await.unwrap_or_default();
-        return ok_nostore(json!({"link": link}));
+        return ok_nostore(json!({"link": link, "bot": bot_username(env).await}));
+    }
+
+    // Yuklangan faylni BOT CHATIDAN adminga ko'chirish: akkaunt faylni botga yuborgan
+    // (`from` = akkaunt id, `msg` = bot chatidagi xabar), bot uni aynan shu bot chatiga
+    // (havola yuborilgan `tgdl_chat`) nusxalaydi va bot chatidagi asl nusxa O'CHIRILADI.
+    if path == "/api/tgdl/deliver" {
+        let from = jint(&b, "from");
+        let msg = jint(&b, "msg");
+        let chat = config_get(env, "tgdl_chat").await
+            .and_then(|v| v.trim().parse::<i64>().ok())
+            .filter(|c| *c > 0)
+            .unwrap_or(ADMIN_TELEGRAM_ID);
+        if from <= 0 || msg <= 0 {
+            return json_resp(&json!({"error": "from va msg kerak"}), 400);
+        }
+        let cp = encbot_api(env, "copyMessage", json!({
+            "chat_id": chat, "from_chat_id": from, "message_id": msg,
+        })).await;
+        match cp {
+            Ok(_) => {
+                // Nusxa adminga bordi — bot chatidagi asl xabar ko'rinmasin.
+                let _ = encbot_api(env, "deleteMessage", json!({"chat_id": from, "message_id": msg})).await;
+                return ok(json!({"ok": true}));
+            }
+            Err(e) => return json_resp(&json!({"error": e.to_string()}), 500),
+        }
     }
 
     // Skript natijasi: adminga xabar va "Holat" uchun oxirgi natija saqlanadi.

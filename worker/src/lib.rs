@@ -11928,7 +11928,7 @@ fn needs_app_check(path: &str) -> bool {
     if matches!(path, "/api/encode/peek" | "/api/encode/claim" | "/api/encode/heartbeat" | "/api/encode/release"
         | "/api/encode/quality" | "/api/encode/finish" | "/api/encode/push" | "/api/encode/meta" | "/api/encode/ulock" | "/api/encode/committed" | "/api/encode/origin" | "/api/encode/refresh" | "/api/encode/collage" | "/api/encode/uptest" | "/api/encode/repost"
         | "/api/frames/claim" | "/api/frames/fail" | "/api/pdel/state" | "/api/pdel/report"
-        | "/api/tgdl/claim" | "/api/tgdl/report"
+        | "/api/tgdl/claim" | "/api/tgdl/report" | "/api/tgdl/deliver"
         | "/api/post/claim" | "/api/post/check" | "/api/post/finish" | "/api/post/progress"
         | "/api/tr/claim" | "/api/tr/peek" | "/api/tr/check" | "/api/tr/finish" | "/api/tr/progress"
         | "/api/cmp/claim" | "/api/cmp/peek" | "/api/cmp/check" | "/api/cmp/finish" | "/api/cmp/progress"
