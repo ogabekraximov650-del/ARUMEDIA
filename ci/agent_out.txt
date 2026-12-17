@@ -1,5 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 17 18:04 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"attempts": 1, "epizod_id": 129, "epizod_number": 114, "lease_until": 1797548289924, "prog": "", "runner": "50115985557-1", "state": "running"}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"done": ",360p,480p,720p,", "epizod_id": 129, "epizod_number": 114, "queued_at": 1797378958882}, {"done": ",360p,480p,720p,", "epizod_id": 135, "epizod_number": 120, "queued_at": 1797379941242}, {"done": ",360p,480p,720p,", "epizod_id": 136, "epizod_number": 121, "queued_at": 1797380099028}, {"done": ",360p,480p,720p,", "epizod_id": 137, "epizod_number": 122, "queued_at": 1797380305583}, {"done": ",360p,480p,720p,", "epizod_id": 138, "epizod_number": 123, "queued_at": 1797380481678}, {"done": ",360p,480p,720p,", "epizod_id": 139, "epizod_number": 124, "queued_at": 1797380639259}, {"done": ",360p,480p,720p,", "epizod_id": 140, "epizod_number": 125, "queued_at": 1797380834625}, {"done": ",360p,480p,720p,", "epizod_id": 141, "epizod_number": 126, "queued_at": 1797381043541}, {"done": ",360p,480p,720p,", "epizod_id": 142, "epizod_number": 127, "queued_at": 1797381191763}, {"done": ",360p,480p,720p,", "epizod_id": 143, "epizod_number": 128, "queued_at": 1797381338356}]}
+-rw-r--r-- 1 runner runner 5120 Dec 17 18:37 tool/agent/tg_session.session
+HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
+INTERNAL SERVER ERROR
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 2915, in <module>
+    cmd_sqlall(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1455, in cmd_sqlall
+    d = bridge("sqlq", {"q": q})
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
