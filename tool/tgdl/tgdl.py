@@ -19,6 +19,7 @@ import re
 import sqlite3
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -43,8 +44,18 @@ def call(path, body=None):
     req = urllib.request.Request(f"{API}{path}", data=json.dumps(body or {}).encode(), method="POST",
                                  headers={"X-Encode-Token": TOKEN, "Content-Type": "application/json",
                                           "User-Agent": "arumediatv-tgdl"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read() or b"{}")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as ex:
+        # Xato TANASINI ham ko'rsatamiz — aks holda haqiqiy sabab (masalan Telegram
+        # copyMessage xatosi) ko'rinmay, faqat "HTTP Error 500" deyiladi.
+        detail = ""
+        try:
+            detail = ex.read().decode(errors="replace").strip()[:200]
+        except Exception:  # noqa: BLE001
+            pass
+        raise RuntimeError(f"worker {ex.code}: {detail or ex}") from ex
 
 
 def session_field(session_file: str, col: str) -> int:
