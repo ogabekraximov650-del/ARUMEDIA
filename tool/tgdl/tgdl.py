@@ -137,19 +137,24 @@ async def send_as_original(cl, to: str, path: str, msgs, thumb):
 
 async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
     """Bitta akkaunt: havolani ochish -> YUKLASH -> asl ko'rinishida BOTGA yuborish -> adminga yetkazish.
-    Qaytaradi: holat. ok | no | big | err."""
+    Qaytaradi: (holat, sabab). holat: ok | no | big | err."""
     cl = Client(base, api_id=api_id_of(base) or api_id, api_hash=api_hash, no_updates=True)
     try:
         async with cl:
             me = await cl.get_me()
+            log(f"  {name}: akkaunt {me.id}")
             try:
                 msgs = await cl.get_messages(chat_id, msg_id)
             except Exception as ex:  # noqa: BLE001
-                log(f"  {name}: ocholmadi ({why(ex)})")
-                return "no"
-            if not msgs or msgs.empty or not msgs.media or msgs.media is MessageMediaType.WEB_PAGE:
+                w = why(ex)
+                log(f"  {name}: ocholmadi ({w})")
+                return "no", w
+            if not msgs or msgs.empty:
+                log(f"  {name}: xabar topilmadi")
+                return "no", "xabar topilmadi (havola eski/o'chirilgan bo'lishi mumkin)"
+            if not msgs.media or msgs.media is MessageMediaType.WEB_PAGE:
                 log(f"  {name}: havolada media yo'q")
-                return "no"
+                return "no", "havolada media yo'q (matn xabar)"
             # Havola OCHILDI — yuklab olib, xuddi o'zidek BOT chatiga yuboramiz.
             try:
                 got = await msgs.download(file_name=str(WORK / f"dl_{msg_id}"))
@@ -161,7 +166,7 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                     call("/api/tgdl/report", {"text":
                           f"\u26A0\uFE0F Fayl {size_mb:.0f} MB — yuborib bo'lmaydi (2 GB chegara): {link}\n"
                           f"  Yuklab olgan akkaunt: {me.id}"})
-                    return "big"
+                    return "big", f"{size_mb:.0f} MB"
                 thumb = await thumb_of(cl, msgs)
                 sent = await send_as_original(cl, bot, str(got), msgs, thumb)
                 if not sent:
@@ -174,17 +179,18 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                       f"\u2705 Yuklab yuborildi ({size_mb:.0f} MB, asl ko'rinishida): {link}\n"
                       f"  Yuklagan akkaunt: {me.id}"})
                 log("  adminga yetkazildi")
-                return "ok"
+                return "ok", ""
             except Exception as ex:  # noqa: BLE001
                 w = why(ex)
                 log(f"  {name}: ochdi, lekin yuborishda xato ({w})")
                 call("/api/tgdl/report", {"text":
                       f"\u274C Fayl yuborilmadi ({w}): {link}\n"
                       f"  Ochgan akkaunt: {me.id}"})
-                return "err"
+                return "err", w
     except Exception as ex:  # noqa: BLE001  (sessiya ochilmadi, akkaunt band/bloklangan)
-        log(f"  {name}: sessiya ishlamadi ({why(ex)})")
-        return "no"
+        w = why(ex)
+        log(f"  {name}: sessiya ishlamadi ({w})")
+        return "no", f"sessiya ishlamadi: {w}"
 
 
 async def main() -> int:
@@ -218,11 +224,11 @@ async def main() -> int:
             if not Path(f"{base}.session").exists():
                 attempts.append(f"{name}: sessiya yo'q")
                 continue
-            state = await try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot)
+            state, reason = await try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot)
             if state in ("ok", "big", "err"):
                 attempts = None
                 break  # havola ochilgan edi — boshqa akkauntni sinashning ma'nosi yo'q
-            attempts.append(f"{name}: ocholmadi")
+            attempts.append(f"{name} ({reason})")
         if attempts is not None:
             call("/api/tgdl/report", {"text":
                   f"\u274C Hech bir akkaunt havolani ocholmadi: {link}\n" +
