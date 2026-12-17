@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""UZ: Telegram havolalarini yuklab, ASOSIY akkauntning "Saqlangan xabarlar"iga o'tkazadi.
+"""UZ: Telegram havolalaridagi xabarlarni YUKLAB OLIB, ASL KO'RINISHIDA ASOSIY akkauntning
+"Saqlangan xabarlar"iga yuboradi.
 
 Panel botidagi "⬇️ TG Download" bo'limi: admin havola(lar) yuboradi — worker ularni `tgdl_q` navbatiga
 qo'yadi va shu workflow'ni ishga tushiradi (`tgdl.yml`, ikkinchi akkaunt repoda ishlaydi). Bu skript:
   1. `/api/tgdl/claim` bilan navbatdan BITTA havola oladi (bo'sh — tamom);
   2. havolani ochishni AVVAL asosiy akkaunt (session.enc -> pyro_session) bilan, so'ng har bir
      yuklovchi sessiya (pool/*.enc -> dl_*.session) bilan KETMA-KET urinib ko'radi;
-  3. havola qaysi akkauntda ochilsa, O'SHA akkaunt KONTEKSTIDA yuklab olinadi va yuboriladi:
+  3. havola qaysi akkauntda ochilsa, o'sha YUKLAB OLADI va XUDDI O'ZIDEK qayta yuboradi:
+     video bo'lsa video (streaming bilan), fayl bo'lsa fayl (asl nomi bilan), rasm bo'lsa rasm,
+     audio bo'lsa audio — va ASL IZoHI (caption) bilan. "Forwarded" belgisi chiqmaydi;
      asosiy akkaunt ochgan bo'lsa — to'g'ridan-to'g'ri "me" (Saqlangan xabarlar)ga; yuklovchi akkaunt
-     ochgan bo'lsa — u faylni asosiy akkauntga yuboradi, asosiy sessiya esa uni "me" ga o'tkazadi;
-  4. natija `/api/tgdl/report` bilan adminga boradi; skript navbat bo'shaguncha davom etadi.
-
-Holatlar (try_account): "ok" — muvaffaqiyat; "no" — bu akkaunt ocholmadi (keyingisi sinaladi);
-"open" — ochdi-yu yukladi, lekin yuborishda xato (keyingi akkaunt ham sinalmaydi, chunki fayl allaqachon bor);
-"big" — hajm 2 GB chegarasidan oshdi."""
+     ochgan bo'lsa — u faylni asosiy akkauntga yuboradi, asosiy sessiya uni "me" ga ko'chiradi;
+  4. natija `/api/tgdl/report` bilan adminga boradi; skript navbat bo'shaguncha davom etadi."""
 import asyncio
 import json
 import os
@@ -33,7 +32,7 @@ TOKEN = "".join(os.environ["ENCODE_TOKEN"].split())
 HERE = Path(__file__).resolve().parent
 MAIN = "pyro_session"  # asosiy akkaunt sessiyasi (session.enc dan ochiladi)
 WORK = HERE / "work"
-MAX_MB = int(os.environ.get("MAX_MB", "1900"))  # DM orqali yuborish chegarasi (2 GB cheklovi)
+MAX_MB = int(os.environ.get("MAX_MB", "1900"))  # yuborish chegarasi (2 GB Telegram cheklovi)
 PART_RE = re.compile(r"(?:https?://(?:t|telegram)\.me|t\.me)/([\w@./-]+)/(\d+)")
 
 
@@ -90,9 +89,39 @@ def why(ex) -> str:
     return str(ex).replace("\n", " ")[:180]
 
 
+async def send_as_original(cl, to: int, path: str, msgs):
+    """Yuklab olingan faylni ASL XABAR kabi yuboradi: o'sha turi, o'lchamlari va ASL IZoHI bilan.
+    Qaytaradi: yuborilgan xabar (yoki None)."""
+    cap = msgs.caption or ""
+    if msgs.video:
+        return await cl.send_video(to, video=path, caption=cap,
+                                   width=msgs.video.width or 0, height=msgs.video.height or 0,
+                                   duration=msgs.video.duration or 0, supports_streaming=True,
+                                   file_name=msgs.video.file_name or Path(path).name)
+    if msgs.animation:
+        return await cl.send_animation(to, animation=path, caption=cap,
+                                       width=msgs.animation.width or 0, height=msgs.animation.height or 0,
+                                       duration=msgs.animation.duration or 0)
+    if msgs.photo:
+        return await cl.send_photo(to, photo=path, caption=cap)
+    if msgs.audio:
+        return await cl.send_audio(to, audio=path, caption=cap,
+                                   duration=msgs.audio.duration or 0,
+                                   title=msgs.audio.title or None,
+                                   performer=msgs.audio.performer or None,
+                                   file_name=msgs.audio.file_name or Path(path).name)
+    if msgs.voice:
+        return await cl.send_voice(to, voice=path, caption=cap,
+                                   duration=msgs.voice.duration or 0)
+    if msgs.document:
+        return await cl.send_document(to, document=path, caption=cap,
+                                      file_name=msgs.document.file_name or Path(path).name)
+    return await cl.send_document(to, document=path, caption=cap)
+
+
 async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, main_uid):
-    """Bitta akkaunt: ochish -> yuklash -> Saqlangan xabarlariga o'tkazish.
-    Qaytaradi: (holat, main_uid). holat: ok | no | open (xato matni ko'rsatiladi) | big."""
+    """Bitta akkaunt: havolani ochish -> YUKLASH -> asl ko'rinishida Saqlangan xabarlariga yuborish.
+    Qaytaradi: (holat, main_uid). holat: ok | no | big | err."""
     cl = Client(base, api_id=api_id_of(base) or api_id, api_hash=api_hash, no_updates=True)
     try:
         async with cl:
@@ -108,7 +137,7 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, main_
             if not msgs or msgs.empty or not msgs.media or msgs.media is MessageMediaType.WEB_PAGE:
                 log(f"  {name}: havolada media yo'q")
                 return "no", main_uid
-            # Havola OCHILDI — endi shu akkaunt kontekstida yuklab, yuboramiz.
+            # Havola OCHILDI — yuklab olib, xuddi o'zidek qayta yuboramiz.
             try:
                 got = await msgs.download(file_name=str(WORK / f"dl_{msg_id}"))
                 if not got:
@@ -120,43 +149,40 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, main_
                           f"\u26A0\uFE0F Fayl {size_mb:.0f} MB — yuborib bo'lmaydi (2 GB chegara): {link}\n"
                           f"  Yuklab olgan akkaunt: {me.id}"})
                     return "big", main_uid
-                marker = f"tgdl#{int(time.time())}"
-                cap = f"{marker} {link}"[:1024]
                 if is_main:
                     # Asosiy akkauntning o'zi ochgan — to'g'ridan-to'g'ri "me" (Saqlangan xabarlar).
-                    await cl.send_document("me", document=str(got), caption=cap)
+                    sent = await send_as_original(cl, "me", str(got), msgs)
+                    if not sent:
+                        raise RuntimeError("Saqlangan xabarlariga yuborilmadi")
                 else:
                     # Yuklovchi akkaunt: faylni asosiy akkauntga yuboradi...
                     if not main_uid:
                         mcl0 = Client(MAIN, api_id=api_id, api_hash=api_hash, no_updates=True)
                         async with mcl0:
                             main_uid = (await mcl0.get_me()).id
-                    await cl.send_document(main_uid, document=str(got), caption=cap)
-                    # ...asosiy sessiya esa uni "me" ga o'tkazadi.
+                    sent = await send_as_original(cl, main_uid, str(got), msgs)
+                    if not sent:
+                        raise RuntimeError("asosiy akkauntga yuborilmadi")
+                    # ...asosiy sessiya esa uni "me" ga ko'chiradi (yuborilgan ko'rinishda).
                     mcl = Client(MAIN, api_id=api_id, api_hash=api_hash, no_updates=True)
                     async with mcl:
                         async for _ in mcl.get_dialogs():
                             pass  # yuklovchi akkaunt peer keshida bo'lsin
-                        found = None
-                        async for m in mcl.get_chat_history(me.id, limit=10):
-                            if (m.caption or "").startswith(marker) and (m.document or m.video):
-                                found = m
-                                break
-                        if found is None:
-                            raise RuntimeError("asosiy akkaunt yuklovchidan faylni topmadi")
-                        await mcl.copy_message("me", me.id, found.id)
+                        res = await mcl.copy_message("me", me.id, sent.id)
+                        if not res:
+                            raise RuntimeError("Saqlangan xabarlariga ko'chirilmadi")
                 call("/api/tgdl/report", {"text":
-                      f"\u2705 Saqlangan xabarlariga qo'yildi ({size_mb:.0f} MB): {link}\n"
+                      f"\u2705 Saqlangan xabarlariga yuborildi ({size_mb:.0f} MB, asl ko'rinishida): {link}\n"
                       f"  Yuklagan akkaunt: {me.id}"})
                 log("  saqlangan xabarlarga yuborildi")
                 return "ok", main_uid
-            except Exception as ex:  # noqa: BLE001  (ochdi, lekin yuklash/yuborishda xato)
+            except Exception as ex:  # noqa: BLE001
                 w = why(ex)
-                log(f"  {name}: ochdi, lekin xato ({w})")
+                log(f"  {name}: ochdi, lekin yuborishda xato ({w})")
                 call("/api/tgdl/report", {"text":
-                      f"\u274C Fayl yuklanmadi/yuborilmadi ({w}): {link}\n"
+                      f"\u274C Fayl yuborilmadi ({w}): {link}\n"
                       f"  Ochgan akkaunt: {me.id}"})
-                return "open", main_uid
+                return "err", main_uid
     except Exception as ex:  # noqa: BLE001  (sessiya ochilmadi, akkaunt band/bloklangan)
         log(f"  {name}: sessiya ishlamadi ({why(ex)})")
         return "no", main_uid
@@ -191,10 +217,7 @@ async def main() -> int:
                 attempts.append(f"{name}: sessiya yo'q")
                 continue
             state, main_uid = await try_account(name, base, api_id, api_hash, chat_id, msg_id, link, main_uid)
-            if state == "ok":
-                attempts = None
-                break
-            if state in ("open", "big"):
+            if state in ("ok", "big", "err"):
                 attempts = None
                 break  # havola ochilgan edi — boshqa akkauntni sinashning ma'nosi yo'q
             attempts.append(f"{name}: ocholmadi")
