@@ -19,6 +19,16 @@ use super::*;
 pub(crate) const BTN: &str = "\u{2B07}\u{FE0F} TG Download";
 const WORKFLOW: &str = "tgdl.yml";
 
+/// Bir qator, ko'pi bilan 40 belgi (holat ro'yxati uchun).
+fn short(s: &str) -> String {
+    let line = s.lines().next().unwrap_or("").trim();
+    let mut o: String = line.chars().take(40).collect();
+    if line.chars().count() > 40 {
+        o.push('\u{2026}');
+    }
+    o
+}
+
 /// Havola ochish uchun tekshiruv: t.me/ yoki tg:// bilan boshlanadi.
 fn link_ok(t: &str) -> bool {
     let t = t.trim().trim_end_matches(|c: char| c == ')' || c == ',' || c == '.' || c == '>');
@@ -75,8 +85,44 @@ pub(crate) async fn menu(env: &Env, chat: i64) {
          qaysi akkaunt ochsa, o'sha yuklab, faylni asosiy akkauntingizning <b>Saqlangan xabarlar</b>iga qo'yadi.\n\
          Navbat bo'shaguncha yuklanaveradi \u{2014} yangi havolalar yuboraversangiz bo'ladi.",
         Some(encbot_keyboard(vec![
+            vec![ENCBOT_BTN_STATUS.to_string()],
             vec![postbot::BTN_HOME.to_string()],
         ]))).await;
+}
+
+/// "📋 Holat": navbatdagi havolalar, workflow holati va oxirgi natija.
+pub(crate) async fn status(env: &Env, chat: i64) {
+    let q: Vec<Value> = config_get(env, "tgdl_q").await
+        .and_then(|v| serde_json::from_str(&v).ok())
+        .unwrap_or_default();
+    let last = config_get(env, "tgdl_last").await.unwrap_or_default();
+    let last_txt = if last.is_empty() { String::new() } else { format!("\n\n\u{1F550} <b>Oxirgi natija:</b>\n{}", html_escape(&last)) };
+    let mut text = format!("\u{2B07}\u{FE0F} <b>TG Download</b>\n\n");
+    if q.is_empty() {
+        text.push_str("\u{1F4A4} Navbat bo'sh \u{2014} hozir yuklanayotgan havola yo'q.");
+    } else {
+        text.push_str(&format!("\u{1F4CB} Navbatda <b>{}</b> ta havola:\n", q.len()));
+        for (i, item) in q.iter().take(15).enumerate() {
+            let l = item["link"].as_str().unwrap_or("");
+            text.push_str(&format!("  {}. {}\n", i + 1, html_escape(&short(l))));
+        }
+        if q.len() > 15 {
+            text.push_str(&format!("  ... va yana {}\n", q.len() - 15));
+        }
+        let repo = tg_secret(env, "GH_REPO");
+        if repo.contains('/') {
+            match gh_workflow_busy(env, &repo, WORKFLOW).await {
+                Ok(true) => text.push_str("\n\u{2699}\u{FE0F} Yuklash workflow'i ishlayapti \u{2014} navbatdagi havolalar ketma-ket yuklanadi."),
+                Ok(false) => text.push_str("\n\u{23F3} Workflow hozir ishlamayapti \u{2014} keyingi havola yuborilganda yoki bir necha daqiqada o'zi ishga tushadi."),
+                Err(e) => text.push_str(&format!("\n\u{26A0}\u{FE0F} Actions holatini o'qib bo'lmadi: {e}")),
+            }
+        }
+    }
+    text.push_str(&last_txt);
+    encbot_send(env, chat, &text, Some(encbot_keyboard(vec![
+        vec![ENCBOT_BTN_STATUS.to_string()],
+        vec![postbot::BTN_HOME.to_string()],
+    ]))).await;
 }
 
 /// tgdl rejimidagi xabar: havola(lar) qabul qilish. `true` — ishlandi.
@@ -131,7 +177,7 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         return ok_nostore(json!({"link": link}));
     }
 
-    // Skript natijasi: adminga xabar.
+    // Skript natijasi: adminga xabar va "Holat" uchun oxirgi natija saqlanadi.
     if path == "/api/tgdl/report" {
         let text = b["text"].as_str().unwrap_or("").trim().to_string();
         let chat = config_get(env, "tgdl_chat").await
@@ -139,6 +185,7 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             .filter(|c| *c > 0)
             .unwrap_or(ADMIN_TELEGRAM_ID);
         if !text.is_empty() {
+            config_put(env, "tgdl_last", &text).await;
             encbot_send(env, chat, &text, None).await;
         }
         return ok(json!({"ok": true}));

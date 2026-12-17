@@ -15001,6 +15001,7 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
             Some("post") => postbot::status(env, chat).await,
             Some("tr") => trbot::status(env, chat).await,
             Some("cmp") => cmpbot::status(env, chat).await,
+            Some("tgdl") => tgdl::status(env, chat).await,
             Some("dub") => dubbot::status(env, chat).await,
             _ => {
                 encbot_queue_summary(env, chat).await;
