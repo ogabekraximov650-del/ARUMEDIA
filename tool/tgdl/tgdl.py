@@ -65,19 +65,26 @@ def pool_files():
 
 
 def parse_link(link: str):
-    """Havola -> (chat, msg_id). t.me/c/<id>/<msg> -> -100<id>; t.me/<username>/<msg>."""
-    m = PART_RE.search(link)
+    """Havola -> (chat, msg_id). Turli shakllar:
+    t.me/c/<id>/<msg> | t.me/c/<id>/<top>/<msg> (albom, ?single bilan) -> -100<id>, oxirgi msg;
+    t.me/<username>/<msg> | t.me/<username>/<top>/<msg> -> username, oxirgi msg."""
+    m = re.search(r"(?:https?://(?:t|telegram)\.me|t\.me)/(.+)", link)
     if not m:
         return None, None
-    chat, msg = m.group(1), int(m.group(2))
-    if chat.startswith("c/"):
-        raw = chat[2:].strip("/")
-        if not raw.isdigit():
-            return None, None
-        return int(f"-100{raw}"), msg
-    if chat.startswith("+") or "/" in chat or not chat:
+    rest = m.group(1).split("?")[0].split("#")[0].strip("/")
+    parts = [p for p in rest.split("/") if p]
+    if len(parts) < 2 or not parts[-1].isdigit():
         return None, None
-    return chat, msg
+    msg = int(parts[-1])
+    if parts[0] == "c":
+        # Yopiq kanal: c/<chat_id>[/top]/<msg>
+        if len(parts) < 3 or not parts[1].isdigit():
+            return None, None
+        return int(f"-100{parts[1]}"), msg
+    if parts[0].startswith("+") or "/" in parts[0]:
+        return None, None
+    # Ochiq kanal/username: <username>[/top]/<msg>
+    return parts[0], msg
 
 
 def why(ex) -> str:
