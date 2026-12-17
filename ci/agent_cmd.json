@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE encode_jobs SET queued_at=1797370000000 WHERE anime_id=7 AND season_id=1 AND epizod_id=124 RETURNING epizod_id, queued_at\"]", "arg2": "", "arg3": "", "ts": 1797532698}
+{"mode": "sqlall", "arg1": "[\"UPDATE encode_jobs SET queued_at=1797370000000 WHERE anime_id=7 AND season_id=1 AND epizod_id=124\", \"SELECT epizod_id, queued_at FROM encode_jobs WHERE anime_id=7 AND season_id=1 AND epizod_id IN (124,125) LIMIT 5\"]", "arg2": "", "arg3": "", "ts": 1797532830}
