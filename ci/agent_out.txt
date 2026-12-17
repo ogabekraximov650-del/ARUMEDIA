@@ -1,3 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 17 19:04 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 17 19:15 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"done": ",360p,480p,720p,", "epizod_id": 124, "epizod_number": 109, "queued_at": 1797379941239, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 125, "epizod_number": 110, "queued_at": 1797379941240, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 136, "epizod_number": 121, "queued_at": 1797380099028, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 137, "epizod_number": 122, "queued_at": 1797380305583, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 138, "epizod_number": 123, "queued_at": 1797380481678, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 139, "epizod_number": 124, "queued_at": 1797380639259, "state": "queued"}]}
+[0] {"ok": true, "rows": [{"anime_id": 5, "nomi": "One Piece", "season_id": 1}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"anime_id": 5, "eng_katta": 330, "qismlar": 330, "season_id": 1}]}
