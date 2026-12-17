@@ -166,28 +166,42 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
             if not msgs.media or msgs.media is MessageMediaType.WEB_PAGE:
                 log(f"  {name}: havolada media yo'q")
                 return "no", "havolada media yo'q (matn xabar)"
-            # Havola OCHILDI — yuklab olib, xuddi o'zidek BOT chatiga yuboramiz.
+            # Havola OCHILDI. ALBOM bo'lsa (bir postda 4-5 fayl) — HAMMASINI olamiz.
             try:
-                got = await msgs.download(file_name=str(WORK / f"dl_{msg_id}"))
-                if not got:
-                    raise RuntimeError("yuklab olinmadi")
-                size_mb = Path(got).stat().st_size / 1024 / 1024
-                log(f"  {name}: yuklandi ({size_mb:.0f} MB)")
-                if size_mb > MAX_MB:
-                    call("/api/tgdl/report", {"text":
-                          f"\u26A0\uFE0F Fayl {size_mb:.0f} MB — yuborib bo'lmaydi (2 GB chegara): {link}\n"
-                          f"  Yuklab olgan akkaunt: {me.id}"})
-                    return "big", f"{size_mb:.0f} MB"
-                thumb = await thumb_of(cl, msgs)
-                sent = await send_as_original(cl, bot, str(got), msgs, thumb)
-                if not sent:
-                    raise RuntimeError("botga yuborilmadi")
-                # Bot chatidagi xabarni adminga (havola yuborilgan chatga) ko'chirish.
-                d = call("/api/tgdl/deliver", {"from": me.id, "msg": sent.id})
+                group = [msgs]
+                if getattr(msgs, "media_group_id", None):
+                    try:
+                        group = await cl.get_media_group(chat_id, msg_id) or [msgs]
+                    except Exception:  # noqa: BLE001  (albom olinmasa — kamida o'sha bitta fayl)
+                        group = [msgs]
+                sent_ids = []
+                total_mb = 0.0
+                for i, m in enumerate(group):
+                    if not m or m.empty or not m.media or m.media is MessageMediaType.WEB_PAGE:
+                        continue
+                    got = await m.download(file_name=str(WORK / f"dl_{msg_id}_{i}"))
+                    if not got:
+                        raise RuntimeError(f"yuklab olinmadi ({i + 1}-fayl)")
+                    size_mb = Path(got).stat().st_size / 1024 / 1024
+                    total_mb += size_mb
+                    log(f"  {name}: yuklandi ({i + 1}/{len(group)}, {size_mb:.0f} MB)")
+                    if size_mb > MAX_MB:
+                        call("/api/tgdl/report", {"text":
+                              f"\u26A0\uFE0F {i + 1}-fayl {size_mb:.0f} MB — yuborib bo'lmaydi (2 GB chegara), o'tkazib yuborildi: {link}"})
+                        continue
+                    thumb = await thumb_of(cl, m)
+                    sent = await send_as_original(cl, bot, str(got), m, thumb)
+                    if not sent:
+                        raise RuntimeError(f"botga yuborilmadi ({i + 1}-fayl)")
+                    sent_ids.append(sent.id)
+                if not sent_ids:
+                    raise RuntimeError("yuboriladigan fayl yo'q")
+                # Bot chatidagi xabarlarni adminga (havola yuborilgan chatga) ko'chirish.
+                d = call("/api/tgdl/deliver", {"from": me.id, "msgs": sent_ids})
                 if not d.get("ok"):
                     raise RuntimeError(f"adminga ko'chirilmadi: {json.dumps(d, ensure_ascii=False)[:120]}")
                 call("/api/tgdl/report", {"text":
-                      f"\u2705 Yuklab yuborildi ({size_mb:.0f} MB, asl ko'rinishida): {link}\n"
+                      f"\u2705 Yuklab yuborildi ({len(sent_ids)} ta fayl, jami {total_mb:.0f} MB, asl ko'rinishida): {link}\n"
                       f"  Yuklagan akkaunt: {me.id}"})
                 log("  adminga yetkazildi")
                 return "ok", ""

@@ -183,30 +183,39 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         return ok_nostore(json!({"link": link, "bot": bot}));
     }
 
-    // Yuklangan faylni BOT CHATIDAN adminga ko'chirish: akkaunt faylni botga yuborgan
-    // (`from` = akkaunt id, `msg` = bot chatidagi xabar), bot uni aynan shu bot chatiga
-    // (havola yuborilgan `tgdl_chat`) nusxalaydi va bot chatidagi asl nusxa O'CHIRILADI.
+    // Yuklangan fayllarni BOT CHATIDAN adminga ko'chirish: akkaunt fayllarni botga yuborgan
+    // (`from` = akkaunt id, `msgs` = bot chatidagi xabar id'lari — albom bo'lsa bir nechta),
+    // bot ularni aynan shu bot chatiga (havola yuborilgan `tgdl_chat`) nusxalaydi va bot
+    // chatidagi asl nusxalar O'CHIRILADI.
     if path == "/api/tgdl/deliver" {
         let from = jint(&b, "from");
-        let msg = jint(&b, "msg");
+        let mut ids: Vec<i64> = b["msgs"].as_array()
+            .map(|a| a.iter().filter_map(|v| v.as_i64()).filter(|m| *m > 0).collect())
+            .unwrap_or_default();
+        let one = jint(&b, "msg");
+        if ids.is_empty() && one > 0 {
+            ids.push(one);
+        }
+        ids.retain(|m| *m > 0);
+        if from <= 0 || ids.is_empty() {
+            return json_resp(&json!({"error": "from va msgs kerak"}), 400);
+        }
         let chat = config_get(env, "tgdl_chat").await
             .and_then(|v| v.trim().parse::<i64>().ok())
             .filter(|c| *c > 0)
             .unwrap_or(ADMIN_TELEGRAM_ID);
-        if from <= 0 || msg <= 0 {
-            return json_resp(&json!({"error": "from va msg kerak"}), 400);
-        }
-        let cp = encbot_api(env, "copyMessage", json!({
-            "chat_id": chat, "from_chat_id": from, "message_id": msg,
-        })).await;
-        match cp {
-            Ok(_) => {
-                // Nusxa adminga bordi — bot chatidagi asl xabar ko'rinmasin.
-                let _ = encbot_api(env, "deleteMessage", json!({"chat_id": from, "message_id": msg})).await;
-                return ok(json!({"ok": true}));
+        for m in &ids {
+            if let Err(e) = encbot_api(env, "copyMessage", json!({
+                "chat_id": chat, "from_chat_id": from, "message_id": m,
+            })).await {
+                return json_resp(&json!({"error": e.to_string(), "failed_msg": m}), 500);
             }
-            Err(e) => return json_resp(&json!({"error": e.to_string()}), 500),
         }
+        // Nusxalar adminga bordi — bot chatidagi asl xabarlar ko'rinmasin.
+        for m in &ids {
+            let _ = encbot_api(env, "deleteMessage", json!({"chat_id": from, "message_id": m})).await;
+        }
+        return ok(json!({"ok": true, "delivered": ids.len()}));
     }
 
     // Skript natijasi: adminga xabar va "Holat" uchun oxirgi natija saqlanadi.
