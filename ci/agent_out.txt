@@ -1,22 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 17 04:08 tool/agent/tg_session.session
-== birinchi o'ringa: 7/1/63
+-rw-r--r-- 1 runner runner 5120 Dec 17 04:15 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-yuklash qatorlari: []
+[0] {"ok": true, "rows": [{"err": "", "progress": "", "quality": "360p", "state": "done"}, {"err": "", "progress": "", "quality": "480p", "state": "done"}, {"err": "", "progress": "", "quality": "720p", "state": "done"}]}
 == bridge sqlq -> HTTP 200
-asl video mavjud — qayta yuklamasdan faqat navbat boshiga ko'chiramiz
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-yuklash -> birinchi: {"ok": true}
-== bridge sqlq -> HTTP 200
-epizod_id: [78]
-== bridge sqlq -> HTTP 200
-encode navbatining eng kichigi: 1797371533558 -> yangi: 1797371473558
-== bridge sqlq -> HTTP 200
-encode qatori: [{"done": ",360p,480p,720p,", "queued_at": 1797388931317, "state": "queued"}]
-== bridge sqlq -> HTTP 200
-encode -> birinchi: {"ok": true}
-== bridge sqlq -> HTTP 200
-navbat boshi: [{"queued_at": 1797445893072, "target": "5/1/261"}, {"queued_at": 1797445895453, "target": "5/1/262"}, {"queued_at": 1797445897940, "target": "5/1/263"}]
-== bridge sqlq -> HTTP 200
-navbat boshi: [{"anime_id": 7, "epizod_id": 78, "queued_at": 1797371473558, "season_id": 1}, {"anime_id": 7, "epizod_id": 94, "queued_at": 1797371533558, "season_id": 1}, {"anime_id": 7, "epizod_id": 95, "queued_at": 1797371700654, "season_id": 1}]
-navbat boshiga qo'yildi
+[1] {"ok": true, "rows": [{"q1080": 0}]}
