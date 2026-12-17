@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE encode_jobs SET queued_at=queued_at WHERE anime_id=7 AND season_id=1 AND epizod_id=124\"]", "arg2": "", "arg3": "", "ts": 1797533080}
+{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET attempts=attempts WHERE id=1\"]", "arg2": "", "arg3": "", "ts": 1797533294}
