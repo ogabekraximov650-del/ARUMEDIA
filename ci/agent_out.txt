@@ -1,5 +1,2 @@
--rw-r--r-- 1 runner runner 5120 Dec 17 19:17 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"epizod_id": 305, "epizod_number": 80, "origin_height": 1080, "origin_video": "orig_bot_5_1_80_1797452344989.mp4", "q1080": 0, "q360": 1, "q480": 1, "q720": 0}, {"epizod_id": 306, "epizod_number": 82, "origin_height": 1080, "origin_video": "orig_bot_5_1_82_1797452537138.mp4", "q1080": 0, "q360": 1, "q480": 1, "q720": 0}, {"epizod_id": 551, "epizod_number": 81, "origin_height": 1080, "origin_video": "orig_bot_5_1_81_1797492116094.mp4", "q1080": 0, "q360": 0, "q480": 0, "q720": 0}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"done": "", "epizod_id": 551, "err": "", "queued_at": 1797492116355, "state": "queued"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 17 19:19 tool/agent/tg_session.session
+prioritize: HTTP 200 {"ok":true,"old":1797492116355,"queued_at":1797379941238}
