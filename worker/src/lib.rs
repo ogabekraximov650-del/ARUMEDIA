@@ -1636,6 +1636,17 @@ async fn init_db(env: &Env) -> bool {
         // Asl videoning MANBASI (anibla/anipeak raw manzili va target): Bot API qismlari kanaldan yo'qolgan bo'lsa
         // (file_id yaroqsiz, "wrong file_id") ish AVTOMATIK qayta yuklashga navbatga qaytadi (`encode_origin_lost`).
         ("CREATE TABLE IF NOT EXISTS origin_src (origin TEXT PRIMARY KEY, raw TEXT NOT NULL, target TEXT DEFAULT '')", vec![]),
+        // UZ: "asl video yo'qoldi" XATOSI jurnali — qayta yuklashga SABAB bo'lgan asl xato matni
+        // shu yerga yoziladi (getFile javobi yoki kodlovchining xatosi). Keyin o'qib tahlil qilinadi:
+        // vaqtinchalik xatolar (429/5xx)mi yoki haqiqiy "wrong file_id"mi. `confirmed` — 30 daqiqalik
+        // tasdiqdan o'tib qayta yuklashga tashlangani.
+        ("CREATE TABLE IF NOT EXISTS origin_fail_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            anime_id INTEGER, season_id INTEGER, epizod_id INTEGER,
+            origin TEXT DEFAULT '', reason TEXT DEFAULT '',
+            confirmed INTEGER DEFAULT 0, created_at INTEGER NOT NULL
+        )", vec![]),
+        ("CREATE INDEX IF NOT EXISTS idx_ofail_log ON origin_fail_log(created_at)", vec![]),
         // Asl video kanaldan yo'qolib qayta yuklanganda (`encode_origin_lost`) tayyor sifatlar ro'yxati
         // shu yerda saqlanadi: qayta yuklangach faqat YETISHMAGAN sifatlar kodlanadi, tayyorlari saqlanadi.
         ("CREATE TABLE IF NOT EXISTS encode_redo (
@@ -4223,25 +4234,46 @@ pub(crate) async fn origin_parts(env: &Env, origin: &str) -> Vec<i64> {
 /// "wrong file_id or the file is temporarily unavailable" bilan 400 qaytaradi — kodlovchi shunday
 /// xato bilan 5 marta urinib to'xtaydi (Bleach 348). `ANIBLA_PARTS_BOT` bo'lmasa tekshiruv o'tkazilmaydi.
 /// EN: is the Bot-API part file_id still usable? A deleted channel message makes `getFile` fail with 400.
-pub(crate) async fn bot_fid_ok(env: &Env, fid: &str) -> bool {
+/// getFile tekshiruv natijasi: `Ok` — yaroqli; `Lost(reason)` — aniq yo'qolgan;
+/// `Transient(reason)` — vaqtinchalik xato (yaroqli deb olinadi, lekin SABAB jurnalga yoziladi).
+pub(crate) enum FidCheck { Ok, Lost(String), Transient(String) }
+
+/// UZ: "asl video yo'qoldi" XATOSI jurnalga yoziladi — qayta yuklashga sabab bo'lgan
+/// asl xato matni shu yerda to'planadi, keyin o'qib tahlil qilinadi.
+async fn origin_fail_log_write(env: &Env, a: i64, s: i64, e: i64, origin: &str, reason: &str, confirmed: bool) {
+    let r: String = reason.chars().take(400).collect();
+    let _ = turso_exec(env,
+        "INSERT INTO origin_fail_log (anime_id, season_id, epizod_id, origin, reason, confirmed, created_at)
+         VALUES (?,?,?,?,?,?,?)",
+        vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e), TursoArg::text(origin),
+             TursoArg::text(&r), TursoArg::int(if confirmed { 1 } else { 0 }), TursoArg::int(now_ms())]).await;
+}
+
+pub(crate) async fn bot_fid_check(env: &Env, fid: &str) -> FidCheck {
     let tok = tg_secret(env, "ANIBLA_PARTS_BOT");
     if tok.is_empty() {
-        return true; // tekshirib bo'lmasa — eski xatti-harakat (ish beriladi)
+        return FidCheck::Ok; // tekshirib bo'lmasa — eski xatti-harakat (ish beriladi)
     }
     match tg_api_tok(&tok, "getFile", json!({"file_id": fid})).await {
-        Ok(v) => v["file_path"].as_str().is_some(),
+        Ok(v) if v["file_path"].as_str().is_some() => FidCheck::Ok,
+        Ok(_) => FidCheck::Transient("getFile javobida file_path yo'q".into()),
         Err(e) => {
-            let m = e.to_string().to_ascii_lowercase();
+            let m = e.to_string();
+            let ml = m.to_ascii_lowercase();
             // UZ: 429/5xx/tarmoq xatosi — VAQTINCHALIK: "yo'qoldi" deb hisoblanmaydi, aks holda
             // o'nlab qismlarning asl videolari BEKORGA qayta yuklanar edi (One Piece sikli).
             // Faqat aniq "wrong file_id / unavailable" xatosi yaroqsizlikning dalili.
-            if !(m.contains("wrong file_id") || m.contains("wrong file id") || m.contains("unavailable")) {
-                console_log!("bot_fid_ok: vaqtinchalik xato ({m}) — yaroqli deb olindi");
-                return true;
+            if !(ml.contains("wrong file_id") || ml.contains("wrong file id") || ml.contains("unavailable")) {
+                console_log!("bot_fid_check: vaqtinchalik xato ({m}) — yaroqli deb olindi");
+                return FidCheck::Transient(m);
             }
-            false
+            FidCheck::Lost(m)
         }
     }
+}
+
+pub(crate) async fn bot_fid_ok(env: &Env, fid: &str) -> bool {
+    !matches!(bot_fid_check(env, fid).await, FidCheck::Lost(_))
 }
 
 /// UZ: "asl video yo'qoldi" belgisi 30 daqiqalik TASDIQ bilan ishlaydi: birinchi tekshiruvda faqat
@@ -13102,10 +13134,21 @@ async fn encode_claim_q(env: &Env, b: &Value, wq: &'static str, now: i64) -> Res
             let fids = origin_fids(env, &origin).await;
             if !fids.is_empty() {
                 let last = fids[fids.len() - 1].clone();
-                if !bot_fid_ok(env, &fids[0]).await || !bot_fid_ok(env, &last).await {
+                let (mut why, mut lost) = (String::new(), false);
+                for fid in [&fids[0], &last] {
+                    match bot_fid_check(env, fid).await {
+                        FidCheck::Ok => {}
+                        FidCheck::Transient(r) => { if why.is_empty() { why = r; } },
+                        FidCheck::Lost(r) => { lost = true; why = r; break; }
+                    }
+                }
+                if lost {
                     // "Yo'qoldi"mi yoki vaqtinchalik xatomi? Birinchi belgi ishni navbatda
                     // qoldiradi; 30 daqiqadan keyin ham takrorlansa — qayta yuklashga tashlanadi.
-                    if origin_fail_confirmed(env, a, s, e).await {
+                    // SABAB jurnalga yoziladi (keyin o'qib tahlil qilinadi).
+                    let confirmed = origin_fail_confirmed(env, a, s, e).await;
+                    origin_fail_log_write(env, a, s, e, &origin, &why, confirmed).await;
+                    if confirmed {
                         if encode_origin_lost(env, a, s, e, queued_at, &origin).await {
                             progressed = true;
                         }
@@ -13113,6 +13156,10 @@ async fn encode_claim_q(env: &Env, b: &Value, wq: &'static str, now: i64) -> Res
                         waiting = true;
                     }
                     continue;
+                }
+                if !why.is_empty() {
+                    // Vaqtinchalik xato ham jurnalga (fayl yaroqli, qayta yuklash YO'Q).
+                    origin_fail_log_write(env, a, s, e, &origin, &why, false).await;
                 }
                 origin_fail_clear(env, a, s, e).await;
             }
@@ -13337,6 +13384,10 @@ async fn encode_finish_q(env: &Env, b: &Value, job: &Value, wq: &str) -> Result<
         || why.contains("wrong file_id") || why.contains("wrong file id")
         || why.contains("temporarily unavailable");
     let lost_confirmed = lost_flag && origin_fail_confirmed(env, a, s, e).await;
+    if lost_flag {
+        // SABAB jurnalga: kodlovchining asl xato matni (keyin o'qib tahlil qilinadi).
+        origin_fail_log_write(env, a, s, e, "", &why, lost_confirmed).await;
+    }
     if lost_confirmed {
         let or = turso_exec(env,
             "SELECT origin FROM encode_jobs WHERE anime_id=? AND season_id=? AND epizod_id=?",
@@ -14085,10 +14136,24 @@ async fn encode_route(mut req: Request, env: &Env, path: &str, method: Method) -
             let fids = origin_fids(env, &origin).await;
             if !fids.is_empty() {
                 let last = fids[fids.len() - 1].clone();
-                if !bot_fid_ok(env, &fids[0]).await || !bot_fid_ok(env, &last).await {
-                    encode_origin_lost(env, a, s, e, queued_at, &origin).await;
+                let (mut why, mut lost) = (String::new(), false);
+                for fid in [&fids[0], &last] {
+                    match bot_fid_check(env, fid).await {
+                        FidCheck::Ok => {}
+                        FidCheck::Transient(r) => { if why.is_empty() { why = r; } },
+                        FidCheck::Lost(r) => { lost = true; why = r; break; }
+                    }
+                }
+                if lost {
+                    // 30 daqiqalik tasdiq + SABAB jurnali (encode_claim_q dagi kabi).
+                    let confirmed = origin_fail_confirmed(env, a, s, e).await;
+                    origin_fail_log_write(env, a, s, e, &origin, &why, confirmed).await;
+                    if confirmed {
+                        encode_origin_lost(env, a, s, e, queued_at, &origin).await;
+                    }
                     continue;
                 }
+                origin_fail_clear(env, a, s, e).await;
             }
             // Egallash: faqat hali hech kim olmagan bo'lsa.
             let lease = if b["no_heartbeat"].as_bool() == Some(true) {
@@ -14336,7 +14401,11 @@ async fn encode_route(mut req: Request, env: &Env, path: &str, method: Method) -
         let lost_flag2 = b["origin_lost"].as_bool() == Some(true)
             || why.contains("wrong file_id") || why.contains("wrong file id")
             || why.contains("temporarily unavailable");
-        if lost_flag2 && origin_fail_confirmed(env, a, s, e).await {
+        let lost_confirmed2 = lost_flag2 && origin_fail_confirmed(env, a, s, e).await;
+        if lost_flag2 {
+            origin_fail_log_write(env, a, s, e, job["origin"].as_str().unwrap_or(""), &why, lost_confirmed2).await;
+        }
+        if lost_confirmed2 {
             let o = job["origin"].as_str().unwrap_or("").to_string();
             if encode_origin_lost(env, a, s, e, queued_at, &o).await {
                 return ok(json!({"ok": true, "retry": false}));
