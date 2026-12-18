@@ -1,1 +1,1 @@
-{"mode": "seasonupd", "arg1": "{\"anime_id\": 7, \"season_id\": 2, \"yili\": \"2007\"}", "arg2": "", "arg3": "", "ts": 1797577129}
+{"mode": "sqlall", "arg1": "[\"SELECT anime_id, season_id, ep_number, done FROM encode_redo WHERE anime_id=5 ORDER BY rowid DESC LIMIT 15\", \"SELECT id, substr(caption,1,60) AS cap, state, queued_at FROM anibla_jobs WHERE caption LIKE '%qayta yuklash%' ORDER BY id DESC LIMIT 15\"]", "arg2": "", "arg3": "", "ts": 1797578547}
