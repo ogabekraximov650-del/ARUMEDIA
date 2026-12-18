@@ -1,3 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 18 12:44 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 18 12:49 tool/agent/tg_session.session
 == chat -1004370181721
-mavzular o'qilmadi: AttributeError("'Client' object has no attribute 'get_forum_topics'")
+mavzular o'qilmadi: ValueError('Peer id invalid: -1004370181721')
