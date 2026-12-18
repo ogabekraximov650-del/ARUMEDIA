@@ -31,6 +31,13 @@ fn episode_number(text: &str) -> Option<i64> {
 const MARK_DONE: &str = "\u{2705}";
 const MARK_PENDING: &str = "\u{274C}";
 
+/// Qismlar sahifasi: bir xabarda 100 ta qism tugmasi (Telegram paneli ~150 tugmani qabul
+/// qiladi — 100 qism + boshqaruv qatorlari mos keladi). One Piece (330 qism) kabi animelarda
+/// qismlar sahifalarga bo'linadi: "⬅️ Oldingi 100" / "Keyingi 100 ➡️".
+const EP_PAGE: usize = 100;
+const BTN_PREV_PAGE: &str = "\u{2B05}\u{FE0F} Oldingi 100";
+const BTN_NEXT_PAGE: &str = "Keyingi 100 \u{27A1}\u{FE0F}";
+
 /// Bo'limdagi qismlar: (raqam, asl video hali bormi). Asl video bor = `origin_video` yozilgan yoki kodlash navbatida (`encode_jobs`).
 async fn episode_states(env: &Env, a: i64, s: i64) -> Vec<(i64, bool)> {
     let res = turso_exec(env,
@@ -69,24 +76,45 @@ async fn anime_page(env: &Env, chat: i64, page: i64) {
     encbot_send(env, chat, &retext(t), Some(kb)).await;
 }
 
-/// Bo'limdagi qismlar tugmalari (eng yangisi tepada, 3 tadan).
+/// Bo'limdagi qismlar tugmalari (eng yangisi tepada, 3 tadan, sahifaga bo'lib — 100 tadan).
 async fn episodes_page(env: &Env, chat: i64, a: i64, s: i64) {
+    episodes_page_at(env, chat, a, s, 0).await;
+}
+
+/// Sahifa raqami bilan qismlar ro'yxati (`p` — 0 dan). Bo'lim tanlanganda 0-sahifa ochiladi,
+/// sahifa tugmalari esa kerakli raqam bilan qayta chiziladi.
+async fn episodes_page_at(env: &Env, chat: i64, a: i64, s: i64, p: i64) {
     let Some((an, sn)) = encbot_titles(env, a, s).await else {
         encbot_send(env, chat, "\u{274C} Anime yoki bo'lim topilmadi.", None).await;
         return;
     };
     config_put(env, "encbot_season", &format!("{a}/{s}")).await;
+    config_put(env, "encbot_pub_ep", &p.to_string()).await;
     let mut states = episode_states(env, a, s).await;
     states.sort_unstable_by(|x, y| y.0.cmp(&x.0));
     let nums: Vec<i64> = states.iter().map(|x| x.0).collect();
+    // Sahifalar: 100 tadan (Telegram panel chegarasidan past).
+    let pages = states.len().div_ceil(EP_PAGE).max(1) as i64;
+    let p = p.clamp(0, pages - 1);
+    let start = p as usize * EP_PAGE;
+    let part = &states[start..(start + EP_PAGE).min(states.len())];
     let mut kb: Vec<Vec<String>> = vec![vec![ENCBOT_BTN_ANIMES.to_string(), postbot::BTN_HOME.to_string()]];
-    for chunk in states.chunks(3) {
+    if pages > 1 {
+        let mut nav = Vec::new();
+        if p > 0 { nav.push(BTN_PREV_PAGE.to_string()); }
+        if p + 1 < pages { nav.push(BTN_NEXT_PAGE.to_string()); }
+        if !nav.is_empty() { kb.push(nav); }
+    }
+    for chunk in part.chunks(3) {
         kb.push(chunk.iter().map(|(n, pending)| format!("\u{1F39E} {n}-qism {}", if *pending { MARK_PENDING } else { MARK_DONE })).collect());
     }
     let body = if nums.is_empty() {
         "Bu bo'limda hali qism yo'q.".to_string()
     } else {
-        format!("\u{1F4DA} Bor qismlar: {}\n\n\u{1F4E3} Qaysi qismning postini kanalga joylaymiz? Pastdagi qism tugmasini bosing \u{2014} slaydshou post asosiy kanalga joylanadi.\n\n\
+        let page_info = if pages > 1 {
+            format!(" \u{00B7} {}\u{2013}{}-qismlar \u{00B7} {}/{}-sahifa", part[0].0, part[part.len() - 1].0, p + 1, pages)
+        } else { String::new() };
+        format!("\u{1F4DA} Bor qismlar: {}{page_info}\n\n\u{1F4E3} Qaysi qismning postini kanalga joylaymiz? Pastdagi qism tugmasini bosing \u{2014} slaydshou post asosiy kanalga joylanadi.\n\n\
                  {MARK_DONE} \u{2014} qism to'liq kodlangan (asl video o'chgan)\n{MARK_PENDING} \u{2014} asl video hali bor (kodlanmagan yoki kodlanmoqda)",
             number_ranges(&nums))
     };
@@ -178,6 +206,18 @@ pub(crate) async fn on_message(env: &Env, chat: i64, text: &str) -> bool {
     // Qism: "🎞 12-qism" — kanalga joylash.
     if let Some(n) = episode_number(text) {
         publish(env, chat, n).await;
+        return true;
+    }
+    // Sahifa tugmalari: "⬅️ Oldingi 100" / "Keyingi 100 ➡️" — shu bo'limning qism ro'yxati.
+    if text == BTN_PREV_PAGE || text == BTN_NEXT_PAGE {
+        let (a, s) = encbot_season(env).await.unwrap_or((0, 0));
+        if a <= 0 || s <= 0 {
+            encbot_send(env, chat, "Avval anime va bo'limni tanlang: /start", None).await;
+            return true;
+        }
+        let cur = config_get(env, "encbot_pub_ep").await.and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(0);
+        let p = if text == BTN_NEXT_PAGE { cur + 1 } else { (cur - 1).max(0) };
+        episodes_page_at(env, chat, a, s, p).await;
         return true;
     }
     // Sahifa tugmalari yoki boshqa matn — anime ro'yxati.
