@@ -2511,7 +2511,12 @@ def _tg_client():
 
 def cmd_topics(chat_id):
     # Guruh/kanal forum mavzulari (albom/bo'lingan mavzular) ro'yxati.
+    # UZ: pyrogram 2.0.106 TL qatlami GetForumTopics'ni bilmaydi — kurigram fork'i
+    # (shu `pyrogram` paketi nomi bilan o'rnatiladi) faqat shu rejimda qo'shiladi.
     import asyncio
+    import subprocess as sp
+
+    sp.check_call([sys.executable, "-m", "pip", "install", "-q", "--no-cache-dir", "kurigram==2.1.48"])
 
     async def main():
         app = _tg_client()
