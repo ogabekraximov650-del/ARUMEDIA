@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT e.epizod_number, e.epizod_id, j.state, j.done FROM epizod_db e LEFT JOIN encode_jobs j ON j.anime_id=e.anime_id AND j.season_id=e.season_id AND j.epizod_id=e.epizod_id WHERE e.anime_id=7 AND e.season_id=1 AND e.epizod_number IN (115,116,117,118,119) ORDER BY e.epizod_number LIMIT 10\"]", "arg2": "", "arg3": "", "ts": 1797581913}
+{"mode": "prior", "arg1": "7/1/134,7/1/133,7/1/132,7/1/131,7/1/130,7/1/235", "arg2": "", "arg3": "", "ts": 1797582055}
