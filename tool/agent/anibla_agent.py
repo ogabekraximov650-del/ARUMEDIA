@@ -759,155 +759,6 @@ def cmd_addseries(jwt, q, year, count):
     print("navbatdagi qismlar:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
 
 
-def cmd_addseason(jwt, q, spec):
-    """MAVJUD animega AniBla SERIALini YANGI BO'LIM sifatida qo'shish (addseries farqi:
-    yangi anime ochilmaydi). arg1 — qidiruv ("A|B"), arg2 — "anime_id/bolim_id/nechta"
-    (masalan "7/2/100" — Naruto'ga 2-bo'lim, 100 qism). Qismlar barcha AniBla fasllari
-    bo'yicha raqamlanadi (One Piece kabi) va navbatga qo'yiladi."""
-    parts = [x.strip() for x in (spec or "").split("/") if x.strip()]
-    if len(parts) < 3 or not all(x.isdigit() for x in parts[:3]):
-        raise SystemExit("format: anime_id/bolim_id/nechta[/yil] (masalan 7/2/100/2007)")
-    aid, bid, total_want = int(parts[0]), int(parts[1]), int(parts[2])
-    year = parts[3] if len(parts) > 3 else ""
-
-    items = []
-    q_used = ""
-    for cand in [x.strip() for x in (q or "").split("|") if x.strip()]:
-        d = anibla(f"media/mobile?search={enc(cand)}&limit=10&page=1")
-        got = d.get("data", [])
-        if isinstance(got, dict):
-            got = got.get("rows", got.get("data", []))
-        print(f"qidiruv '{cand}': {len(got)} natija")
-        if got:
-            items, q_used = got, cand
-            break
-    if not items:
-        raise SystemExit(f"'{q}' topilmadi")
-    for x in items[:10]:
-        uz = x.get("uz") or {}
-        print(f"  nomzod: {uz.get('title') or x.get('name') or x.get('title')} | "
-              f"{x.get('kind') or x.get('type') or '?'} | {x.get('year') or (x.get('date') or '')[:4]} | {x.get('slug')}")
-    want_slug = re.sub(r"[^a-z0-9]+", "-", (q_used or "").lower()).strip("-")
-    it = next((x for x in items if (x.get("slug") or "") == want_slug), None)
-    if it is None:
-        series = [x for x in items
-                  if str(x.get("kind") or x.get("type") or "").lower().startswith(("series", "serial", "tv"))] or items
-        it = sorted(series, key=lambda x: len(x.get("slug") or ""))[0]
-        print(f"OGOHLANTIRISH: aniq moslik yo'q, eng qisqa slug olindi: {it.get('slug')}")
-    slug = it.get("slug")
-    det = (anibla(f"series/{enc(slug)}", jwt).get("data") or {})
-    f = _detail_fields(det) if det else None
-    if f is None:
-        # `series/` detail bo'sh qaytsa (ba'zi animelarda shunday) — qidiruv natijasi va
-        # fasllar ro'yxatidagi series ma'lumotidan yig'iladi; yil spec'ning 4-qismidan.
-        ss0 = anibla(f"seasons/{enc(slug)}")
-        s0 = ss0.get("data") or []
-        if isinstance(s0, dict):
-            s0 = s0.get("rows", [])
-        desc = ""
-        for so in s0:
-            ser = so.get("series_id") or {}
-            desc = (ser.get("uz") or {}).get("description") or (ser.get("ru") or {}).get("description") or ""
-            if desc:
-                break
-        uz = it.get("uz") or {}
-        thumb = ""
-        for k in ("thumbnail", "poster", "image", "thumb"):
-            v = uz.get(k) or it.get(k) or ""
-            if v:
-                thumb = v
-                break
-        f = {"nomi": uz.get("title") or it.get("name") or it.get("title") or slug,
-             "yili": year, "janrlar": "", "tavsif": desc, "yosh": "",
-             "davlat": "", "studiya": "", "rejissyor": "", "holati": "Tugallangan", "thumb": thumb}
-        print("series/ detail bo'sh — qidiruv + fasllar ma'lumotidan foydalanildi")
-    elif year:
-        f["yili"] = year
-    print(f"serial: {f['nomi']} | slug: {slug} | {f['yili']}")
-    print("F:", json.dumps({k: (v[:70] if isinstance(v, str) else v) for k, v in f.items()},
-                           ensure_ascii=False)[:700])
-    try:
-        pname = _vd_poster(f["thumb"], "anime")
-    except SystemExit as x:
-        print(f"poster olinmadi ({x}) — bo'lim postersiz ochiladi")
-        pname = ""
-    tr, tr_id = "Anibla.uz", 0
-    d = bridge("sqlq", {"q": "SELECT id,name FROM translator_db LIMIT 50"})
-    for r in d.get("rows", []):
-        if "anibla" in (r.get("name") or "").lower():
-            tr, tr_id = r.get("name") or tr, int(r.get("id") or 0)
-            break
-    d = bridge("season", {"anime_id": aid, "bolim_id": bid, "nomi": f["nomi"], "photo_url": pname,
-                          "yili": f["yili"], "turi": "TV", "holati": f["holati"],
-                          "janri": f["janrlar"], "tavsif": f["tavsif"], "yosh": f["yosh"],
-                          "davlat": f["davlat"], "studio": f["studiya"],
-                          "rejissyor": f["rejissyor"], "tarjimon": tr})
-    print("season:", json.dumps(d, ensure_ascii=False)[:400])
-    if not d.get("ok"):
-        return
-    sid = int(d.get("season_id") or 0)
-    print(f"anime #{aid}, yangi bo'lim #{sid} (bolim_id {bid}) — qismlar yig'ilmoqda")
-
-    ss = anibla(f"seasons/{enc(slug)}")
-    seasons = ss.get("data", [])
-    if isinstance(seasons, dict):
-        seasons = seasons.get("rows", [])
-    num_map = {}
-    for so in seasons:
-        sl = so.get("slug")
-        if not sl:
-            continue
-        eps = anibla(f"episodes/{enc(slug)}/{enc(sl)}?view=compact")
-        epr = eps.get("data", [])
-        if isinstance(epr, dict):
-            epr = epr.get("rows", [])
-        got = 0
-        for e in epr:
-            n = e.get("number") or e.get("episode_number")
-            if n is None:
-                try:
-                    n = int(str(e.get("slug", "")).strip("-epq"))
-                except ValueError:
-                    continue
-            n = int(n)
-            if n not in num_map:
-                num_map[n] = (sl, e.get("slug"))
-                got += 1
-        print(f"  fasl '{sl}': {len(epr)} qism (yangi {got})")
-    if not num_map:
-        raise SystemExit("AniBla'da qism topilmadi")
-    nums = sorted(num_map)
-    print(f"jami {len(nums)} qism, 1..{nums[-1]}")
-    if total_want:
-        nums = [n for n in nums if n <= total_want]
-    ok_n = 0
-    t0 = time.time()
-    for i, n in enumerate(nums, 1):
-        if time.time() - t0 > 4200:
-            print(f"VAQT TUGADI — {n}-qismdan davom ettirish kerak ({ok_n} qo'yildi)")
-            break
-        sl, es = num_map[n]
-        try:
-            ep = anibla(f"episodes/{enc(slug)}/{enc(sl)}/{enc(es)}", jwt)
-            master = _master((ep.get("data") or {}).get("video", ""))
-        except Exception as x:  # noqa: BLE001
-            print(f"#{n}: xato {x!r}")
-            continue
-        if not master:
-            print(f"#{n}: video yo'q")
-            continue
-        d = bridge("queue", {"target": f"{aid}/{sid}/{n}", "url": master})
-        if d.get("ok"):
-            ok_n += 1
-            if ok_n % 25 == 0 or i == len(nums):
-                print(f"  ... {ok_n} qism navbatga ({n}-qism, {int(time.time() - t0)} s)")
-        else:
-            print(f"#{n}: XATO {json.dumps(d, ensure_ascii=False)[:160]}")
-    print(f"TAYYOR: {ok_n} qism navbatga qo'yildi")
-    d = bridge("sqlq", {"q": f"SELECT anime_id,season_id,bolim_id,nomi,turi,yili FROM season_db WHERE anime_id={aid} ORDER BY season_id LIMIT 10"})
-    print("TASDIQ:", json.dumps(d.get("rows"), ensure_ascii=False)[:900])
-
-
 def cmd_filmadd(jwt, q, target):
     # MAVJUD animega (target: "aid" yoki "aid/yil") AniBla FILMIni qo'shadi:
     # poster (anime_ + season_ vd omborga), bo'lim (turi Film), film navbatga.
@@ -2382,6 +2233,19 @@ def cmd_addseason(jwt, slug, target):
     want = int(tparts[3]) if len(tparts) > 3 and tparts[3].strip().isdigit() else 0
     det = (anibla(f"series/{enc(slug)}", jwt).get("data") or {})
     if not det:
+        # Fallback: `series/` detail bo'sh qaytsa (masalan naruto-bo-ron-yilnomalari) —
+        # fasllar ro'yxatidagi series_id ma'lumotidan olinadi.
+        ss0 = anibla(f"seasons/{enc(slug)}")
+        s0 = ss0.get("data") or []
+        if isinstance(s0, dict):
+            s0 = s0.get("rows", [])
+        for so in s0:
+            ser = so.get("series_id") or {}
+            if ser:
+                det = ser
+                print("series/ detail bo'sh — fasllar ro'yxatidagi series ma'lumotidan foydalanildi")
+                break
+    if not det:
         raise SystemExit("serial detail bo'sh")
     uz = det.get("uz") or {}
     nomi = (uz.get("title") or "").strip()
@@ -2406,19 +2270,29 @@ def cmd_addseason(jwt, slug, target):
             tr = r["name"]
             break
     print("tarjimon:", tr)
-    # poster -> vd ombori
-    if not thumb.startswith("http"):
-        thumb = urllib.parse.urljoin(IMG_BASE + "/", thumb.lstrip("/"))
-    c, data = http(thumb)
-    if c != 200 or len(data) < 1000:
-        raise SystemExit(f"poster yuklab olinmadi: HTTP {c}, {len(data)} bayt")
-    pname = f"season_{int(time.time() * 1000)}.jpg"
-    d = bridge("vdsmall", {"name": pname, "b64": base64.b64encode(data).decode()})
-    print(f"vdsmall ({len(data)} bayt):", json.dumps(d, ensure_ascii=False)[:300])
-    if not d.get("ok"):
-        raise SystemExit("vd omborga yuklanmadi")
-    d = bridge("sqlq", {"q": f"SELECT state,size FROM vd_queue WHERE name='{pname}' LIMIT 1"})
-    print("vd_queue:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
+    # poster -> vd ombori (bo'lmasa yoki yuklanmasa — bo'lim postersiz ochiladi)
+    pname = ""
+    if thumb:
+        if not thumb.startswith("http"):
+            thumb = urllib.parse.urljoin(IMG_BASE + "/", thumb.lstrip("/"))
+        try:
+            c, data = http(thumb)
+            if c == 200 and len(data) >= 1000:
+                pname = f"season_{int(time.time() * 1000)}.jpg"
+                d = bridge("vdsmall", {"name": pname, "b64": base64.b64encode(data).decode()})
+                print(f"vdsmall ({len(data)} bayt):", json.dumps(d, ensure_ascii=False)[:300])
+                if not d.get("ok"):
+                    pname = ""
+                else:
+                    d = bridge("sqlq", {"q": f"SELECT state,size FROM vd_queue WHERE name='{pname}' LIMIT 1"})
+                    print("vd_queue:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
+            else:
+                print(f"poster yuklab olinmadi: HTTP {c}, {len(data)} bayt — postersiz davom")
+        except Exception as x:  # noqa: BLE001
+            print(f"poster xatosi ({x!r}) — postersiz davom")
+            pname = ""
+    else:
+        print("poster manzili yo'q — bo'lim postersiz ochiladi")
     # yangi bo'lim
     d = bridge("season", {"anime_id": aid, "bolim_id": bid, "nomi": nomi, "photo_url": pname,
                           "studio": studio, "tarjimon": tr, "yili": str(yili),
@@ -3035,8 +2909,6 @@ if __name__ == "__main__":
         cmd_addseries(jwt, a1, a2, a3)
     elif mode == "animeupd":
         cmd_animeupd(a1, a2)
-    elif mode == "addseason":
-        cmd_addseason(jwt, a1, a2)
     elif mode == "filmadd":
         cmd_filmadd(jwt, a1, a2)
     elif mode == "delseason":
