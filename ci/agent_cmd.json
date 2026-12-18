@@ -1,1 +1,1 @@
-{"mode": "addseason", "arg1": "naruto-bo-ron-yilnomalari", "arg2": "7/2/16/100", "arg3": "", "ts": 1797576310}
+{"mode": "sqlall", "arg1": "[\"UPDATE season_db SET yili='2007' WHERE anime_id=7 AND season_id=2\", \"SELECT anime_id, season_id, bolim_id, nomi, yili FROM season_db WHERE anime_id=7 ORDER BY season_id LIMIT 5\"]", "arg2": "", "arg3": "", "ts": 1797576736}
