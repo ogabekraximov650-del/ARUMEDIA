@@ -4228,8 +4228,40 @@ pub(crate) async fn bot_fid_ok(env: &Env, fid: &str) -> bool {
     if tok.is_empty() {
         return true; // tekshirib bo'lmasa — eski xatti-harakat (ish beriladi)
     }
-    matches!(tg_api_tok(&tok, "getFile", json!({"file_id": fid})).await,
-             Ok(v) if v["file_path"].as_str().is_some())
+    match tg_api_tok(&tok, "getFile", json!({"file_id": fid})).await {
+        Ok(v) => v["file_path"].as_str().is_some(),
+        Err(e) => {
+            let m = e.to_string().to_ascii_lowercase();
+            // UZ: 429/5xx/tarmoq xatosi — VAQTINCHALIK: "yo'qoldi" deb hisoblanmaydi, aks holda
+            // o'nlab qismlarning asl videolari BEKORGA qayta yuklanar edi (One Piece sikli).
+            // Faqat aniq "wrong file_id / unavailable" xatosi yaroqsizlikning dalili.
+            if !(m.contains("wrong file_id") || m.contains("wrong file id") || m.contains("unavailable")) {
+                console_log!("bot_fid_ok: vaqtinchalik xato ({m}) — yaroqli deb olindi");
+                return true;
+            }
+            false
+        }
+    }
+}
+
+/// UZ: "asl video yo'qoldi" belgisi 30 daqiqalik TASDIQ bilan ishlaydi: birinchi tekshiruvda faqat
+/// vaqt yoziladi va ish navbatda qoladi; belgi 30 daqiqadan keyin ham takrorlansa — endi haqiqatan
+/// yo'qolgan (qayta yuklashga tashlanadi). Vaqtinchalik Telegram xatolari (429/5xx/"temporarily
+/// unavailable") 500 MB li fayllarni bekorga qayta yuklatmasin. Fayl yaroqli chiqsa belgi o'chadi.
+/// EN: 30-minute confirmation before declaring an origin lost and re-downloading it.
+const ORIGIN_FAIL_GRACE_MS: i64 = 30 * 60 * 1000;
+async fn origin_fail_confirmed(env: &Env, a: i64, s: i64, e: i64) -> bool {
+    let k = format!("ofail_{a}_{s}_{e}");
+    let now = now_ms();
+    let first = config_get(env, &k).await.and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(0);
+    if first == 0 {
+        config_put(env, &k, &now.to_string()).await;
+        return false;
+    }
+    now - first >= ORIGIN_FAIL_GRACE_MS
+}
+async fn origin_fail_clear(env: &Env, a: i64, s: i64, e: i64) {
+    let _ = config_put(env, &format!("ofail_{a}_{s}_{e}"), "").await;
 }
 
 /// Asl video Bot API qismlari YO'QOLGAN (file_id yaroqsiz): ish navbatdan ATOMIK olib tashlanadi,
@@ -4245,6 +4277,8 @@ async fn encode_origin_lost(env: &Env, a: i64, s: i64, e: i64, queued_at: i64, o
     let Some(done_keep) = gone else {
         return false;
     };
+    // "Yo'qolish" belgisi tozalanadi: qayta yuklangach yangi grace davri boshlanadi.
+    origin_fail_clear(env, a, s, e).await;
     let _ = turso_exec(env, "DELETE FROM encode_q WHERE anime_id=? AND season_id=? AND epizod_id=?",
         vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await;
     // Qism yozuvidan asl video olinadi — yangi yuklama qayta bog'lanadi.
@@ -13069,11 +13103,18 @@ async fn encode_claim_q(env: &Env, b: &Value, wq: &'static str, now: i64) -> Res
             if !fids.is_empty() {
                 let last = fids[fids.len() - 1].clone();
                 if !bot_fid_ok(env, &fids[0]).await || !bot_fid_ok(env, &last).await {
-                    if encode_origin_lost(env, a, s, e, queued_at, &origin).await {
-                        progressed = true;
+                    // "Yo'qoldi"mi yoki vaqtinchalik xatomi? Birinchi belgi ishni navbatda
+                    // qoldiradi; 30 daqiqadan keyin ham takrorlansa — qayta yuklashga tashlanadi.
+                    if origin_fail_confirmed(env, a, s, e).await {
+                        if encode_origin_lost(env, a, s, e, queued_at, &origin).await {
+                            progressed = true;
+                        }
+                    } else {
+                        waiting = true;
                     }
                     continue;
                 }
+                origin_fail_clear(env, a, s, e).await;
             }
             let lease = if b["no_heartbeat"].as_bool() == Some(true) { ENCODE_RUN_LEASE_MS } else { ENCODE_LEASE_MS };
             let got = turso_exec(env,
@@ -13289,10 +13330,14 @@ async fn encode_finish_q(env: &Env, b: &Value, job: &Value, wq: &str) -> Result<
     }
     let why: String = b["error"].as_str().unwrap_or("noma'lum xato").chars().take(300).collect();
     // Asl video qismlari kanaldan o'chgan ("wrong file_id / temporarily unavailable"): urinishlarni
-    // sanab o'tirmasdan ish QAYTA YUKLASHGA qaytariladi (`encode_origin_lost`).
-    if b["origin_lost"].as_bool() == Some(true)
+    // sanab o'tirmasdan ish QAYTA YUKLASHGA qaytariladi (`encode_origin_lost`) — lekin avval
+    // 30 daqiqalik TASDIQ: vaqtinchalik xatolar (429/5xx/"temporarily unavailable") bekorga
+    // qayta yuklatmasin; tasdiqlanmaganda oddiy xato sifatida NAVBATGA qaytadi (fatal emas).
+    let lost_flag = b["origin_lost"].as_bool() == Some(true)
         || why.contains("wrong file_id") || why.contains("wrong file id")
-        || why.contains("temporarily unavailable") {
+        || why.contains("temporarily unavailable");
+    let lost_confirmed = lost_flag && origin_fail_confirmed(env, a, s, e).await;
+    if lost_confirmed {
         let or = turso_exec(env,
             "SELECT origin FROM encode_jobs WHERE anime_id=? AND season_id=? AND epizod_id=?",
             vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await.ok()
@@ -13304,7 +13349,7 @@ async fn encode_finish_q(env: &Env, b: &Value, job: &Value, wq: &str) -> Result<
     }
     let att = turso_exec(env, &format!("SELECT attempts FROM encode_q {WHERE}"), pkq(vec![])).await.ok()
         .and_then(|r| first_row(&r)).map(|r| jint(&r, "attempts")).unwrap_or(0);
-    let fatal = b["fatal"].as_bool() == Some(true);
+    let fatal = b["fatal"].as_bool() == Some(true) && !lost_flag;
     let give_up = fatal || att >= ENCODE_MAX_ATTEMPTS;
     if fatal {
         // Asl video buzuq — hamma sifat uchun foydasiz: qism "xato".
@@ -14285,16 +14330,19 @@ async fn encode_route(mut req: Request, env: &Env, path: &str, method: Method) -
             return ok(json!({"ok": true, "retry": true}));
         }
         let why: String = b["error"].as_str().unwrap_or("noma'lum xato").chars().take(300).collect();
-        // Asl video qismlari kanaldan o'chgan: ish QAYTA YUKLASHGA qaytariladi (`encode_origin_lost`).
-        if b["origin_lost"].as_bool() == Some(true)
+        // Asl video qismlari kanaldan o'chgan: ish QAYTA YUKLASHGA qaytariladi (`encode_origin_lost`)
+        // — 30 daqiqalik TASDIQdan keyin (vaqtinchalik xatolar bekorga qayta yuklatmasin;
+        // tasdiqlanmaganda oddiy xato sifatida navbatga qaytadi).
+        let lost_flag2 = b["origin_lost"].as_bool() == Some(true)
             || why.contains("wrong file_id") || why.contains("wrong file id")
-            || why.contains("temporarily unavailable") {
+            || why.contains("temporarily unavailable");
+        if lost_flag2 && origin_fail_confirmed(env, a, s, e).await {
             let o = job["origin"].as_str().unwrap_or("").to_string();
             if encode_origin_lost(env, a, s, e, queued_at, &o).await {
                 return ok(json!({"ok": true, "retry": false}));
             }
         }
-        let give_up = b["fatal"].as_bool() == Some(true) || jint(&job, "attempts") >= ENCODE_MAX_ATTEMPTS;
+        let give_up = (b["fatal"].as_bool() == Some(true) && !lost_flag2) || jint(&job, "attempts") >= ENCODE_MAX_ATTEMPTS;
         let mut args = vec![TursoArg::text(if give_up { "error" } else { "queued" }), TursoArg::text(&why)];
         args.extend(pk());
         turso_exec(env,
