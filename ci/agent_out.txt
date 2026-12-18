@@ -1,3 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 18 08:19 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"done": ",360p,480p,720p,", "epizod_id": 130, "epizod_number": 115, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 131, "epizod_number": 116, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 132, "epizod_number": 117, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 133, "epizod_number": 118, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 134, "epizod_number": 119, "state": "queued"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 18 08:21 tool/agent/tg_session.session
+prioritize 7/1/134: HTTP 200 {"ok":true,"old":1797578081408,"queued_at":1797446247371}
+prioritize 7/1/133: HTTP 200 {"ok":true,"old":1797577520207,"queued_at":1797446247370}
+prioritize 7/1/132: HTTP 200 {"ok":true,"old":1797574519176,"queued_at":1797446247369}
+prioritize 7/1/131: HTTP 200 {"ok":true,"old":1797573870975,"queued_at":1797446247368}
+prioritize 7/1/130: HTTP 200 {"ok":true,"old":1797573694001,"queued_at":1797446247367}
+prioritize 7/1/235: HTTP 200 {"ok":true,"old":1797446247373,"queued_at":1797446247366}
