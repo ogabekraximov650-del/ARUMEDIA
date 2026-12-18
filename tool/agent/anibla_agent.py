@@ -2976,6 +2976,10 @@ if __name__ == "__main__":
         cmd_sinfo(jwt, a1)
     elif mode == "addseason":
         cmd_addseason(jwt, a1, a2)
+    elif mode == "seasonupd":
+        # Bo'lim maydonlarini yangilash: arg1 = JSON (masalan {"anime_id":7,"season_id":2,"yili":"2007"}).
+        d = bridge("season_upd", json.loads(a1 or "{}"))
+        print("season_upd:", json.dumps(d, ensure_ascii=False)[:300])
     elif mode == "chk":
         cmd_chk(a1, a2)
     elif mode == "scan":

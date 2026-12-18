@@ -62,6 +62,7 @@ pub(crate) async fn route(mut req: Request, env: &Env) -> Result<Response> {
         "mapwipe" => mapwipe(env, &b).await,
         "tgfiles" => tgfiles(env, &b).await,
         "anime_upd" => anime_upd(env, &b).await,
+        "season_upd" => season_upd(env, &b).await,
         "delanime" => delanime(env, &b).await,
         "delseason" => delseason(env, &b).await,
         "epdel" => epdel(env, &b).await,
@@ -441,6 +442,36 @@ async fn queue(env: &Env, b: &Value) -> Result<Response> {
 
 /// Anime yozuvini tahrirlash (agent): {anime_id, name?, photo_url?, davlat?, studiya?, janri?, tavsif?}.
 /// Faqat berilgan maydonlar yangilanadi (bo'sh satr "" — tozalash).
+/// Bo'lim (season_db) maydonlarini yangilash: {anime_id, season_id, yili?, nomi?, tavsif?, janri?,
+/// studio?, rejissyor?, holati?, yosh?, davlat?, turi?} — faqat berilgan maydonlar yoziladi.
+async fn season_upd(env: &Env, b: &Value) -> Result<Response> {
+    let (aid, sid) = (jint(b, "anime_id"), jint(b, "season_id"));
+    if aid <= 0 || sid <= 0 {
+        return json_resp(&json!({"error": "anime_id va season_id kerak"}), 400);
+    }
+    let mut sets: Vec<String> = vec![];
+    let mut args: Vec<TursoArg> = vec![];
+    for (k, col) in [("nomi", "nomi"), ("yili", "yili"), ("tavsif", "tavsif"), ("janri", "janri"),
+                     ("studiya", "studiya"), ("rejissyor", "rejissyor"), ("holati", "holati"),
+                     ("davlat", "davlat"), ("turi", "turi")] {
+        if let Some(v) = b[k].as_str() {
+            sets.push(format!("{col}=?"));
+            args.push(TursoArg::text(v));
+        }
+    }
+    if let Some(v) = b["yosh"].as_i64() {
+        sets.push("yosh=?".into());
+        args.push(TursoArg::int(v));
+    }
+    if sets.is_empty() {
+        return json_resp(&json!({"error": "kamida bitta maydon kerak"}), 400);
+    }
+    args.push(TursoArg::int(aid));
+    args.push(TursoArg::int(sid));
+    turso_exec(env, &format!("UPDATE season_db SET {} WHERE anime_id=? AND season_id=?", sets.join(", ")), args).await?;
+    ok(json!({"ok": true, "anime_id": aid, "season_id": sid, "updated": sets.len()}))
+}
+
 async fn anime_upd(env: &Env, b: &Value) -> Result<Response> {
     let aid = jint(b, "anime_id");
     if aid <= 0 { return json_resp(&json!({"error": "anime_id kerak"}), 400); }
