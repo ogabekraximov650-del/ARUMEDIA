@@ -1,3 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 18 07:46 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 18 08:19 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": []}
+[0] {"ok": true, "rows": [{"done": ",360p,480p,720p,", "epizod_id": 130, "epizod_number": 115, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 131, "epizod_number": 116, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 132, "epizod_number": 117, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 133, "epizod_number": 118, "state": "queued"}, {"done": ",360p,480p,720p,", "epizod_id": 134, "epizod_number": 119, "state": "queued"}]}
