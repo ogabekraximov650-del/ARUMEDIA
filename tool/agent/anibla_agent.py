@@ -2533,7 +2533,12 @@ def cmd_topics(chat_id):
             n = 0
             async for t in app.get_forum_topics(chat_id, limit=500):
                 n += 1
-                print(f"{n:3}. id={t.id} {t.title}")
+                d = t if isinstance(t, dict) else vars(t)
+                title = d.get("title") if isinstance(d, dict) else getattr(t, "title", None)
+                tid = d.get("id") if isinstance(d, dict) else getattr(t, "id", None)
+                if not title:
+                    title = str({k: v for k, v in d.items() if k not in ("topic",)} if isinstance(d, dict) else "")[:200]
+                print(f"{n:3}. id={tid} {title}")
             print(f"jami mavzu: {n}")
         except Exception as x:  # noqa: BLE001
             print(f"mavzular o'qilmadi: {x!r}")
