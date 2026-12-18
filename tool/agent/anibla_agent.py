@@ -2493,6 +2493,42 @@ def cmd_dialogs():
     asyncio.run(main())
 
 
+def _tg_client():
+    # sessiya (session.enc) ustiga qurilgan Pyrogram client — dialogs/topics rejimlari uchun.
+    import sqlite3
+
+    from pyrogram import Client
+    api_id = 0
+    try:
+        c = sqlite3.connect("file:tool/agent/tg_session.session?mode=ro", uri=True)
+        api_id = int(c.execute("SELECT api_id FROM sessions").fetchone()[0] or 0)
+        c.close()
+    except Exception:
+        pass
+    api_id = api_id or int(os.environ["TG_API_ID"])
+    return Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+
+
+def cmd_topics(chat_id):
+    # Guruh/kanal forum mavzulari (albom/bo'lingan mavzular) ro'yxati.
+    import asyncio
+
+    async def main():
+        app = _tg_client()
+        await app.start()
+        try:
+            n = 0
+            async for t in app.get_forum_topics(chat_id):
+                n += 1
+                print(f"{n:3}. id={t.id} {t.title}")
+            print(f"jami mavzu: {n}")
+        except Exception as x:  # noqa: BLE001
+            print(f"mavzular o'qilmadi: {x!r}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 SS_FILE = Path("slaydshoupost.md")
 
 
@@ -3026,6 +3062,13 @@ if __name__ == "__main__":
         cmd_tgclean()
     elif mode == "dialogs":
         cmd_dialogs()
+    elif mode == "topics":
+        # Forum mavzulari: arg1 = chat id (masalan -1004370181721), vergul bilan bir nechta ham bo'ladi.
+        for cid in (a1 or "").split(","):
+            cid = cid.strip()
+            if cid:
+                print(f"== chat {cid}")
+                cmd_topics(int(cid))
     elif mode == "jobs":
         d = bridge("jobs", {"like": a1, "limit": 200})
         for r in d.get("rows", []):
