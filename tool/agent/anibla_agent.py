@@ -1393,17 +1393,24 @@ def cmd_wipeseason(aid, sid):
     print("qolgan ishlar:", len(dj.get("rows", [])))
 
 
-def cmd_prior(target):
-    """Qismni KODLASH navbatining boshiga qo'yadi: "a/s/e" (masalan "7/1/124").
-    Worker /api/encode/prioritize — queued_at'ni eng kichikidan ham kichik qiladi va run kick qiladi."""
-    parts = (target or "").split("/")
-    if len(parts) != 3 or not all(p.strip().isdigit() for p in parts):
-        raise SystemExit("format: a/s/e (masalan 7/1/124)")
-    c, t = http(f"{API_BASE.rstrip('/')}/api/encode/prioritize", "POST",
-                {"a": int(parts[0]), "s": int(parts[1]), "e": int(parts[2])},
-                {"X-Encode-Token": ET})
-    m = t if isinstance(t, str) else t.decode(errors="replace")
-    print(f"prioritize: HTTP {c} {m[:300]}")
+def cmd_prior(targets):
+    """Qism(lar)ni KODLASH navbatining boshiga qo'yadi: "a/s/e" yoki bir nechtasi
+    (vergul/bosish joy bilan: "7/1/124,5/1/551"). Har biri uchun worker /api/encode/prioritize
+    chaqiriladi — queued_at eng kichikidan ham kichik qilinadi, SHUNING UCHUN oxirgi chaqiruv
+    eng oldinga tushadi: ro'yxatni TESKARI tartibda bering."""
+    items = [t.strip() for t in (targets or "").replace(",", " ").split() if t.strip()]
+    if not items:
+        raise SystemExit("format: a/s/e yoki a/s/e,a/s/e (masalan 7/1/124,5/1/551)")
+    for it in items:
+        parts = it.split("/")
+        if len(parts) != 3 or not all(p.strip().isdigit() for p in parts):
+            print(f"o'tkazib yuborildi (format xato): {it}")
+            continue
+        c, t = http(f"{API_BASE.rstrip('/')}/api/encode/prioritize", "POST",
+                    {"a": int(parts[0]), "s": int(parts[1]), "e": int(parts[2])},
+                    {"X-Encode-Token": ET})
+        m = t if isinstance(t, str) else t.decode(errors="replace")
+        print(f"prioritize {it}: HTTP {c} {m[:300]}")
 
 
 def cmd_requeue(jid):
