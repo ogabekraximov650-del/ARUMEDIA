@@ -1,5 +1,14 @@
--rw-r--r-- 1 runner runner 5120 Dec 18 05:49 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"epizod_id": 256, "epizod_number": 31}, {"epizod_id": 262, "epizod_number": 37}, {"epizod_id": 272, "epizod_number": 47}, {"epizod_id": 273, "epizod_number": 48}, {"epizod_id": 274, "epizod_number": 49}, {"epizod_id": 66, "epizod_number": 51}, {"epizod_id": 149, "epizod_number": 134}, {"epizod_id": 150, "epizod_number": 135}, {"epizod_id": 205, "epizod_number": 190}, {"epizod_id": 231, "epizod_number": 216}, {"epizod_id": 233, "epizod_number": 218}, {"epizod_id": 234, "epizod_number": 219}, {"epizod_id": 235, "epizod_number": 220}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"anime_id": 5, "done": ",360p,480p,", "epizod_number": 31, "state": "queued"}, {"anime_id": 5, "done": ",360p,480p,", "epizod_number": 37, "state": "queued"}, {"anime_id": 5, "done": ",360p,480p,", "epizod_number": 47, "state": "queued"}, {"anime_id": 5, "done": ",360p,480p,", "epizod_number": 48, "state": "queued"}, {"anime_id": 5, "done": ",360p,480p,", "epizod_number": 49, "state": "queued"}, {"anime_id": 7, "done": ",360p,480p,720p,", "epizod_number": 51, "state": "queued"}, {"anime_id": 7, "done": ",360p,480p,720p,", "epizod_number": 134, "state": "queued"}, {"anime_id": 7, "done": ",360p,480p,720p,", "epizod_number": 135, "state": "queued"}, {"anime_id": 7, "done": ",360p,480p,", "epizod_number": 190, "state": "queued"}, {"anime_id": 7, "done": ",360p,480p,720p,", "epizod_number": 216, "state": "queued"}, {"anime_id": 7, "done": ",360p,480p,720p,", "epizod_number": 218, "state": "queued"}, {"anime_id": 7, "done": ",360p,480p,720p,", "epizod_number": 219, "state": "queued"}, {"anime_id": 7, "done": ",360p,480p,720p,", "epizod_number": 220, "state": "queued"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 18 05:51 tool/agent/tg_session.session
+prioritize 7/1/235: HTTP 200 {"ok":true,"old":1797569887969,"queued_at":1797446247391}
+prioritize 7/1/234: HTTP 200 {"ok":true,"old":1797565170073,"queued_at":1797446247390}
+prioritize 7/1/233: HTTP 200 {"ok":true,"old":1797564863348,"queued_at":1797446247389}
+prioritize 7/1/231: HTTP 200 {"ok":true,"old":1797564555913,"queued_at":1797446247388}
+prioritize 7/1/205: HTTP 200 {"ok":true,"old":1797493025674,"queued_at":1797446247387}
+prioritize 7/1/150: HTTP 200 {"ok":true,"old":1797561874408,"queued_at":1797446247386}
+prioritize 7/1/149: HTTP 200 {"ok":true,"old":1797561339355,"queued_at":1797446247385}
+prioritize 7/1/66: HTTP 200 {"ok":true,"old":1797492966401,"queued_at":1797446247384}
+prioritize 5/1/274: HTTP 200 {"ok":true,"old":1797519475258,"queued_at":1797446247383}
+prioritize 5/1/273: HTTP 200 {"ok":true,"old":1797519149273,"queued_at":1797446247382}
+prioritize 5/1/272: HTTP 200 {"ok":true,"old":1797518793566,"queued_at":1797446247381}
+prioritize 5/1/262: HTTP 200 {"ok":true,"old":1797504856787,"queued_at":1797446247380}
+prioritize 5/1/256: HTTP 200 {"ok":true,"old":1797501734252,"queued_at":1797446247379}
