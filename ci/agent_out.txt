@@ -1,7 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 18 12:54 tool/agent/tg_session.session
-
-[notice] A new release of pip is available: 26.3 -> 26.3.1
-[notice] To update, run: pip install --upgrade pip
+-rw-r--r-- 1 runner runner 5120 Dec 18 12:57 tool/agent/tg_session.session
 == chat -1004370181721
 peer keshi isitildi: 500 dialog
-mavzular o'qilmadi: PeerIdInvalid('Telegram says: [400 PEER_ID_INVALID] - The peer id being used is invalid or not known yet. Make sure you meet the peer before interacting with it. (caused by "messages.GetForumTopics")')
+mavzular o'qilmadi: AttributeError("'ForumTopic' object has no attribute 'title'")
