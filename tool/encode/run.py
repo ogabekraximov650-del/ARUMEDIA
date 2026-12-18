@@ -1419,7 +1419,8 @@ async def process(app: Client, channel: int, job: dict):
             steps = [x for x in steps if x[0] == QUALITY]
             if not steps:
                 log(f"  manba {src_h}p — {QUALITY} to'g'ri kelmaydi (upscale yo'q) — o'tkazib yuborildi")
-                api("finish", {**ident, "ok": False, "skip": True})
+                api("finish", {**ident, "ok": False, "skip": True,
+                               "skip_reason": f"manba {src_h}p — {QUALITY} sifatga to'g'ri kelmaydi (upscale yo'q)"})
                 return
         src_mb = src.stat().st_size / 1048576
         extra = await asyncio.to_thread(src_info, src)

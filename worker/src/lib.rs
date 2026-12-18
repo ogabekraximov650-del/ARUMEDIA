@@ -1647,6 +1647,15 @@ async fn init_db(env: &Env) -> bool {
             confirmed INTEGER DEFAULT 0, created_at INTEGER NOT NULL
         )", vec![]),
         ("CREATE INDEX IF NOT EXISTS idx_ofail_log ON origin_fail_log(created_at)", vec![]),
+        // UZ: SIFAT "SKIP" jurnali — qaysi sifat nega o'tkazib yuborilgani (masalan "asl video 720p —
+        // 1080p to'g'ri kelmaydi (upsale yo'q)") shu yerga yoziladi. Keyin o'qib tahlil qilinadi.
+        ("CREATE TABLE IF NOT EXISTS encode_skip_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            anime_id INTEGER, season_id INTEGER, epizod_id INTEGER,
+            quality TEXT DEFAULT '', src_h INTEGER DEFAULT 0,
+            reason TEXT DEFAULT '', created_at INTEGER NOT NULL
+        )", vec![]),
+        ("CREATE INDEX IF NOT EXISTS idx_eskip_log ON encode_skip_log(created_at)", vec![]),
         // Asl video kanaldan yo'qolib qayta yuklanganda (`encode_origin_lost`) tayyor sifatlar ro'yxati
         // shu yerda saqlanadi: qayta yuklangach faqat YETISHMAGAN sifatlar kodlanadi, tayyorlari saqlanadi.
         ("CREATE TABLE IF NOT EXISTS encode_redo (
@@ -12900,12 +12909,33 @@ fn encode_plan_stmts(a: i64, s: i64, e: i64, queued_at: i64, h: i64, now: i64) -
     out
 }
 
+/// UZ: sifat "skip" SABABI jurnalga yoziladi (keyin o'qib tahlil qilinadi: nega qaysi
+/// sifatlar o'tkazib yuborilgani — balandlik mos emasmi, adminmi, run xatosimi).
+async fn skip_log_write(env: &Env, a: i64, s: i64, e: i64, q: &str, src_h: i64, reason: &str) {
+    let r: String = reason.chars().take(400).collect();
+    let _ = turso_exec(env,
+        "INSERT INTO encode_skip_log (anime_id, season_id, epizod_id, quality, src_h, reason, created_at)
+         VALUES (?,?,?,?,?,?,?)",
+        vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e), TursoArg::text(q),
+             TursoArg::int(src_h), TursoArg::text(&r), TursoArg::int(now_ms())]).await;
+}
+
+/// Balandlik `h` ga mos kelmaydigan sifatlar — skip SABABI bilan birga jurnalga.
+async fn encode_plan_log(env: &Env, a: i64, s: i64, e: i64, h: i64) {
+    for q in QUALITIES {
+        if !encode_planned(q, h) {
+            skip_log_write(env, a, s, e, q, h, &format!("asl video {h}p — {q} sifatga to'g'ri kelmaydi (upscale yo'q)")).await;
+        }
+    }
+}
+
 /// Asl video balandligi ma'lum bo'lsa — to'g'ri kelmaydigan sifatlar darhol "skip" bo'ladi
 /// (asl video bekorga yuklanmaydi). Ilgari "skip" qilingan, endi kerak bo'lsa — qayta ochiladi.
 async fn encode_apply_plan(env: &Env, a: i64, s: i64, e: i64, queued_at: i64, h: i64) {
     let stmts = encode_plan_stmts(a, s, e, queued_at, h, now_ms());
     if !stmts.is_empty() {
         let _ = turso_batch(env, &stmts).await;
+        encode_plan_log(env, a, s, e, h).await;
     }
 }
 
@@ -12922,6 +12952,9 @@ async fn encode_reset_plan(env: &Env, a: i64, s: i64, e: i64, queued_at: i64, h:
         stmts.extend(encode_plan_stmts(a, s, e, queued_at, h, now_ms()));
     }
     let _ = turso_batch(env, &stmts).await;
+    if h > 0 {
+        encode_plan_log(env, a, s, e, h).await;
+    }
 }
 
 /// Qism "hal bo'ldi" deb hisoblanadi: 4 ta sifatning hammasi tayyor yoki to'g'ri kelmagan (yoki xato).
@@ -13354,6 +13387,15 @@ async fn encode_finish_q(env: &Env, b: &Value, job: &Value, wq: &str) -> Result<
     const WHERE: &str = "WHERE anime_id=? AND season_id=? AND epizod_id=? AND quality=? AND queued_at=?";
     if b["ok"].as_bool() == Some(true) || b["skip"].as_bool() == Some(true) {
         let state = if b["skip"].as_bool() == Some(true) { "skip" } else { "done" };
+        if b["skip"].as_bool() == Some(true) {
+            // Run tomonidan skip: SABABI jurnalga (run "skip_reason" yuboradi; bo'lmasa — umumiy matn).
+            let r = b["skip_reason"].as_str().unwrap_or("sifat-workflow o'tkazib yubordi (sabab yuborilmagan)");
+            let h = turso_exec(env,
+                "SELECT COALESCE(origin_height,0) AS h FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_id=?",
+                vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await.ok()
+                .and_then(|x| first_row(&x)).map(|x| jint(&x, "h")).unwrap_or(0);
+            skip_log_write(env, a, s, e, wq, h, r).await;
+        }
         let done = done_list(job["done"].as_str().unwrap_or(""));
         // R2'da navbatda turgan fayl ham "yozilgan" hisoblanadi (Telegram'ga yuklovchi workflow keyin yetkazadi).
         let in_r2 = r2::pending_for(env, a, s, e, queued_at).await;
@@ -13456,6 +13498,7 @@ async fn encode_cancel(env: &Env, b: &Value) -> Result<Response> {
         if done_list(job["done"].as_str().unwrap_or("")).is_empty() {
             return json_resp(&json!({"error": "tayyor sifat yo'q — avval navbatdan olib tashlang"}), 409);
         }
+        skip_log_write(env, a, s, e, skip, 0, "admin (ilova) tomonidan o'tkazib yuborildi").await;
         turso_batch(env, &[
             ("INSERT INTO encode_q (anime_id, season_id, epizod_id, quality, queued_at, state)
               VALUES (?, ?, ?, ?, ?, 'skip')
