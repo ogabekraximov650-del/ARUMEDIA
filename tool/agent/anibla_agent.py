@@ -2530,22 +2530,10 @@ def cmd_topics(chat_id):
                 print(f"peer keshi isitildi: {n} dialog")
             except Exception as x:  # noqa: BLE001
                 print(f"dialog keshi xato (davom etamiz): {x!r}")
-            peer = await app.resolve_peer(int(chat_id))
-            if isinstance(peer, rawt.InputPeerChannel):
-                peer = rawt.InputChannel(channel_id=peer.channel_id, access_hash=peer.access_hash)
-            offset = 0
             n = 0
-            while True:
-                r = await app.invoke(rawf.messages.GetForumTopics(
-                    peer=peer, offset_date=0, offset_id=0, offset_topic=offset, limit=100))
-                for t in r.topics:
-                    if getattr(t, "deleted", False):
-                        continue
-                    n += 1
-                    print(f"{n:3}. id={t.id} {t.title}")
-                if not r.messages or len(r.topics) < 100:
-                    break
-                offset = r.topics[-1].id
+            async for t in app.get_forum_topics(chat_id, limit=500):
+                n += 1
+                print(f"{n:3}. id={t.id} {t.title}")
             print(f"jami mavzu: {n}")
         except Exception as x:  # noqa: BLE001
             print(f"mavzular o'qilmadi: {x!r}")
