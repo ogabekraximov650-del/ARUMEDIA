@@ -2461,6 +2461,38 @@ def cmd_tgclean():
     asyncio.run(main())
 
 
+def cmd_dialogs():
+    # Asosiy akkaunt (tool/agent/tg_session.session) dialoglari: id, tur, nom, username.
+    import asyncio
+
+    from pyrogram import Client
+    api_id = 0
+    import sqlite3
+    try:
+        c = sqlite3.connect("file:tool/agent/tg_session.session?mode=ro", uri=True)
+        api_id = int(c.execute("SELECT api_id FROM sessions").fetchone()[0] or 0)
+        c.close()
+    except Exception:
+        pass
+    api_id = api_id or int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        me = await app.get_me()
+        print(f"hisob: {me.id} @{me.username or '-'} {me.first_name or ''}")
+        n = 0
+        async for d in app.get_dialogs(limit=500):
+            n += 1
+            c = d.chat
+            uname = f"@{c.username}" if c.username else "-"
+            print(f"{n:3}. [{c.type}] id={c.id} {uname} | {c.title or (c.first_name or '')}")
+        print(f"jami: {n}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 SS_FILE = Path("slaydshoupost.md")
 
 
@@ -2992,6 +3024,8 @@ if __name__ == "__main__":
         cmd_browserprobe(a1, test_download)
     elif mode == "tgclean":
         cmd_tgclean()
+    elif mode == "dialogs":
+        cmd_dialogs()
     elif mode == "jobs":
         d = bridge("jobs", {"like": a1, "limit": 200})
         for r in d.get("rows", []):
