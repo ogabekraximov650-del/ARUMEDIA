@@ -2516,7 +2516,7 @@ def cmd_topics(chat_id):
     import asyncio
     import subprocess as sp
 
-    sp.check_call([sys.executable, "-m", "pip", "install", "-q", "--no-cache-dir", "kurigram==2.1.48"])
+    sp.check_call([sys.executable, "-m", "pip", "install", "-q", "--no-cache-dir", "kurigram==2.2.28"])
 
     async def main():
         app = _tg_client()
