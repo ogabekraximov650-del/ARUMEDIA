@@ -1,226 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 18 06:46 tool/agent/tg_session.session
-{"nomi": "Naruto: Bo'ron yilnomalari", "yili": "", "davlat": "Yaponiya", "studio": "Pierrot", "rejissyor": "Hayato Date", "janrlar": ["Ekshen", "Super kuch", "Fantastika", "Syonen", "Sarguzasht", "Drama", "Fantaziya", "G'ayrioddiy", "Komediya", "Triller", "Jang san'ati"], "yosh": 16, "thumb": "uploads/1748198126737-734131014.jpg", "tavsif_len": 749}
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
-== bridge vdsmall -> HTTP 200
-vdsmall (62656 bayt): {"key": "55db749821754aebb1cd287552bcd3488718902c94cd40c1b98fbbfa841a877c", "ok": true, "size": 62656}
-== bridge sqlq -> HTTP 200
-vd_queue: [{"size": 62656, "state": "ready"}]
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 2, "janrlar": ["Drama", "Ekshen", "Fantastika", "Fantaziya", "G'ayrioddiy", "Jang san'ati", "Komediya", "Sarguzasht", "Super kuch", "Syonen", "Triller"], "ok": true, "season_id": 2}
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 7, "bolim_id": 2, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, Ekshen, Fantastika, Fantaziya, G'ayrioddiy, Jang san'ati, Komediya, Sarguzasht, Super kuch, Syonen, Triller", "nomi": "Naruto: Bo'ron yilnomalari", "photo_url": "season_1797576408475.jpg", "rejissyor": "Hayato Date", "season_id": 2, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 749, "turi": "TV", "yili": "", "yosh": 16}]
-== bridge sqlq -> HTTP 200
-yosh13: {"ok": true}
-== bridge sqlq -> HTTP 200
-anime13: []
-== qismlar navbatga: naruto-bo-ron-yilnomalari -> 7/2 (oxirgi 100)
-  fasl '2': 395 qism (yangi 395)
-jami 395 qism, 1..395
-variant: 1080p, 5093 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6125 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 4997 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 4665 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5115 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6214 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 4987 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5797 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6358 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5926 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5681 kbit/s
-== bridge queue -> HTTP 200
-variant: 480p, 1400 kbit/s
-== bridge queue -> HTTP 200
-variant: 720p, 2989 kbit/s
-== bridge queue -> HTTP 200
-variant: 720p, 2804 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5376 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5685 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5648 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5520 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5127 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6138 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6244 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6061 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6332 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5541 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5535 kbit/s
-== bridge queue -> HTTP 200
-  ... 25 qism navbatga (25-qism, 67 s)
-variant: 1080p, 5292 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6097 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5281 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5941 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5632 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6124 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5832 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5449 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6334 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5903 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6138 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5980 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6217 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5296 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5783 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5750 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5353 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5888 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5981 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5806 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5765 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5973 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6165 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5566 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6042 kbit/s
-== bridge queue -> HTTP 200
-  ... 50 qism navbatga (50-qism, 135 s)
-variant: 1080p, 6067 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5915 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5960 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5235 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5714 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5574 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5948 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5732 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5919 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5548 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5950 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5635 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5699 kbit/s
-== bridge queue -> HTTP 200
-variant: 480p, 1594 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5858 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6257 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5250 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5979 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5444 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5506 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6290 kbit/s
-== bridge queue -> HTTP 200
-variant: 720p, 3209 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5685 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5658 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6275 kbit/s
-== bridge queue -> HTTP 200
-  ... 75 qism navbatga (75-qism, 203 s)
-variant: 1080p, 6309 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6097 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5158 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5488 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6283 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6022 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5699 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6001 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5714 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5645 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 4865 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5645 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5764 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6442 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6189 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6084 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6118 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5990 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6003 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6096 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5857 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5758 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6239 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 5768 kbit/s
-== bridge queue -> HTTP 200
-variant: 1080p, 6346 kbit/s
-== bridge queue -> HTTP 200
-  ... 100 qism navbatga (100-qism, 277 s)
-TAYYOR: 100 qism navbatga qo'yildi
-== bridge sqlq -> HTTP 200
-bazadagi qismlar: [{"n": 220}]
+-rw-r--r-- 1 runner runner 5120 Dec 18 06:53 tool/agent/tg_session.session
+HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
+INTERNAL SERVER ERROR
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 2960, in <module>
+    cmd_sqlall(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1475, in cmd_sqlall
+    d = bridge("sqlq", {"q": q})
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
