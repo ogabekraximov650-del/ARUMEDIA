@@ -2518,6 +2518,13 @@ def cmd_topics(chat_id):
         await app.start()
         try:
             from pyrogram.raw import functions as rawf, types as rawt
+            try:
+                n = 0
+                async for _ in app.get_dialogs(limit=500):
+                    n += 1
+                print(f"peer keshi isitildi: {n} dialog")
+            except Exception as x:  # noqa: BLE001
+                print(f"dialog keshi xato (davom etamiz): {x!r}")
             peer = await app.resolve_peer(int(chat_id))
             if isinstance(peer, rawt.InputPeerChannel):
                 peer = rawt.InputChannel(channel_id=peer.channel_id, access_hash=peer.access_hash)
