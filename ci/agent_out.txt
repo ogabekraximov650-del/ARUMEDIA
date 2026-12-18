@@ -1,3 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 18 12:49 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 18 12:51 tool/agent/tg_session.session
 == chat -1004370181721
-mavzular o'qilmadi: ValueError('Peer id invalid: -1004370181721')
+peer keshi isitildi: 500 dialog
+mavzular o'qilmadi: AttributeError("module 'pyrogram.raw.functions.messages' has no attribute 'GetForumTopics'")
