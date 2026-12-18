@@ -2547,6 +2547,50 @@ def cmd_topics(chat_id):
     asyncio.run(main())
 
 
+def cmd_mangascan(chat_id, topic_ids):
+    # Mavzulardagi (forum topic) xabarlar katalogi: har mavzu uchun boblar/captionlar ro'yxati.
+    import asyncio
+    import subprocess as sp
+
+    sp.check_call([sys.executable, "-m", "pip", "install", "-q", "--no-cache-dir", "kurigram==2.2.28"])
+
+    async def main():
+        app = _tg_client()
+        await app.start()
+        try:
+            try:
+                n = 0
+                async for _ in app.get_dialogs(limit=500):
+                    n += 1
+                print(f"peer keshi isitildi: {n} dialog")
+            except Exception as x:  # noqa: BLE001
+                print(f"dialog keshi xato: {x!r}")
+            buckets = {t: [] for t in topic_ids}
+            async for m in app.get_chat_history(chat_id, limit=20000):
+                if not m.reply_to_message_id:
+                    continue
+                t = m.reply_to_message_id
+                if t not in buckets:
+                    continue
+                cap = (m.caption or m.text or "").strip().replace("\n", " ")
+                media = "doc" if m.document else ("photo" if m.photo else "-")
+                fname = ""
+                if m.document and m.document.file_name:
+                    fname = m.document.file_name
+                sz = m.document.file_size if m.document else 0
+                buckets[t].append((m.id, media, fname, sz, cap))
+            for t in topic_ids:
+                rows = sorted(buckets[t])
+                print(f"== mavzu {t}: {len(rows)} xabar")
+                for mid, media, fname, sz, cap in rows[:400]:
+                    print(f"   msg={mid} {media} {fname} {sz} | {cap[:100]}")
+        except Exception as x:  # noqa: BLE001
+            print(f"skan xato: {x!r}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 SS_FILE = Path("slaydshoupost.md")
 
 
@@ -3087,6 +3131,9 @@ if __name__ == "__main__":
             if cid:
                 print(f"== chat {cid}")
                 cmd_topics(int(cid))
+    elif mode == "mangascan":
+        # Mavzular katalogi: arg1 = chat id, arg2 = mavzu id'lari (vergul bilan).
+        cmd_mangascan(int(a1), [int(x) for x in (a2 or "").split(",") if x.strip()])
     elif mode == "jobs":
         d = bridge("jobs", {"like": a1, "limit": 200})
         for r in d.get("rows", []):
