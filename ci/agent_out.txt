@@ -1,15 +1,2 @@
--rw-r--r-- 1 runner runner 5120 Dec 18 06:04 tool/agent/tg_session.session
-== qidiruv 'Naruto Shippuden': 0 natija
-== qidiruv 'Naruto bo'ron yilnomalari': 0 natija
-== qidiruv 'Naruto': 11 natija
-  slug=naruto-bo-ron-yilnomalari | nom=Naruto: Bo'ron yilnomalari | yil=? | tur=? | id=None
-  slug=naruto | nom=Naruto | yil=? | tur=? | id=None
-  slug=naruto-9-ninja-yo-li | nom=Naruto 9: Ninja yo'li  | yil=? | tur=? | id=None
-  slug=naruto-8-qonli-zindon | nom=Naruto 8: Qonli zindon | yil=? | tur=? | id=None
-  slug=naruto-7-yo-qotilgan-qal-a | nom=Naruto 7: Yo'qotilgan qal'a | yil=? | tur=? | id=None
-  slug=naruto-6-olov-irodasi-merosxo-rlari | nom=Naruto 6: Olov irodasi merosxo'rlari | yil=? | tur=? | id=None
-  slug=naruto-5-rishtalar | nom=Naruto 5: Rishtalar | yil=? | tur=? | id=None
-  slug=naruto-4-zulmat-podshohligi-tarafdorlari | nom=Naruto 4: Zulmat podshohligi tarafdorlari  | yil=? | tur=? | id=None
-  slug=naruto-3-katta-to-polon-mikazuki-orolidagi-hayvonlar-qozg-oloni | nom=Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni  | yil=? | tur=? | id=None
-  slug=naruto-2-buyuk-to-qnashuv-yer-ostidagi-hayoliy-boylik | nom=Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik | yil=? | tur=? | id=None
-  slug=naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish | nom=Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish | yil=? | tur=? | id=None
+-rw-r--r-- 1 runner runner 5120 Dec 18 06:11 tool/agent/tg_session.session
+serial detail bo'sh
