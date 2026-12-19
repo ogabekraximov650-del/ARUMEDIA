@@ -68,6 +68,7 @@ pub(crate) async fn route(mut req: Request, env: &Env) -> Result<Response> {
         "epdel" => epdel(env, &b).await,
         "epadd" => epadd(env, &b).await,
         "sqlq" => sqlq(env, &b).await,
+        "encq" => encq(env, &b).await,
         "link" => link(env, &b).await,
         "unlink" => unlink(env, &b).await,
         "voices" => voices_probe(env, &b).await,
@@ -623,6 +624,38 @@ async fn delseason(env: &Env, b: &Value) -> Result<Response> {
         ("DELETE FROM season_db WHERE anime_id=? AND season_id=?", args()),
     ]).await;
     ok(json!({"ok": true, "anime_id": a, "season_id": s, "episodes": eps}))
+}
+
+/// UZ: ENCODE NAVBATIGA QO'YISH (agent): {act:"encq", targets:["5/1/11", ...]}.
+/// Mavjud qismlar uchun encode_jobs yozuvi: queued_at navbat BOSHIGA
+/// (MIN(queued_at) dan kichik, +1000ms ketma-ket) — FIFO tartib saqlanadi.
+async fn encq(env: &Env, b: &Value) -> Result<Response> {
+    let targets: Vec<String> = b["targets"].as_array()
+        .map(|a| a.iter().filter_map(|v| v.as_str().map(|s| s.trim().to_string())).filter(|s| !s.is_empty()).collect())
+        .unwrap_or_default();
+    if targets.is_empty() { return json_resp(&json!({"error": "targets kerak"}), 400); }
+    let dm = turso_exec(env, "SELECT COALESCE(MIN(queued_at),0) AS m FROM encode_jobs WHERE state IN ('queued','running') LIMIT 1", vec![]).await?;
+    let minq = rows_of(&dm).first().and_then(|r| r.get("m").and_then(|v| v.as_i64())).unwrap_or(0);
+    let now = now_ms();
+    let mut q = if minq > 0 { minq - 1000 } else { now };
+    let mut queued: Vec<String> = Vec::new();
+    let mut skipped: Vec<String> = Vec::new();
+    for t in &targets {
+        let p: Vec<i64> = t.split('/').filter_map(|x| x.parse::<i64>().ok()).collect();
+        if p.len() < 3 { skipped.push(t.clone()); continue; }
+        // epizod mavjudligini tekshiramiz (yo'q bo'lsa jim o'tkazamiz)
+        let ex = turso_exec(env, "SELECT epizod_id FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_number=? LIMIT 1",
+            vec![TursoArg::int(p[0]), TursoArg::int(p[1]), TursoArg::int(p[2])]).await?;
+        if rows_of(&ex).is_empty() { skipped.push(t.clone()); continue; }
+        let ins = turso_exec(env,
+            "INSERT INTO encode_jobs (anime_id,season_id,epizod_id,origin,queued_at,state,done,runner,lease_until,attempts,error,origin_key)
+             VALUES (?,?,?,?,?,'queued',?,'',0,0,'','')
+             ON CONFLICT(anime_id,season_id,epizod_id) DO UPDATE SET queued_at=excluded.queued_at, state='queued', attempts=0, error=''",
+            vec![TursoArg::int(p[0]), TursoArg::int(p[1]), TursoArg::int(p[2]), TursoArg::text(""), TursoArg::int(q)]).await;
+        match ins { Ok(_) => queued.push(t.clone()), Err(_) => skipped.push(t.clone()) }
+        q += 1000;
+    }
+    ok(json!({"ok": true, "queued": queued.len(), "skipped": skipped}))
 }
 
 async fn sqlq(env: &Env, b: &Value) -> Result<Response> {
