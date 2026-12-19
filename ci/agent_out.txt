@@ -1,6 +1,8 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 12:12 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 19 12:14 tool/agent/tg_session.session
 == bridge token -> HTTP 200
 token: {"exp": 1798206075, "ok": true, "site": "anibla"}
-== AniBla qidiruv 'van pis': 0 natija
+== AniBla qidiruv 'one piece': 2 natija
+{"name": null, "orig": null, "year": "", "kind": null, "slug": "one-piece"}
+{"name": null, "orig": null, "year": "", "kind": null, "slug": "one-piece-sirli-sarguzasht"}
 == bridge anime_list -> HTTP 200
-== Bizning ilova: {"items": []}
+== Bizning ilova: {"items": [{"id": 5, "name": "One Piece", "photo_url": "anime_1797343545272.jpg"}]}
