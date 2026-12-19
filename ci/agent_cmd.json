@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE encode_jobs SET state='done', error='', runner='', lease_until=0 WHERE anime_id=5 AND season_id=1 AND epizod_id IN (11,12,14) AND COALESCE(origin,'')=''\", \"SELECT e.epizod_number, j.state FROM encode_jobs j JOIN epizod_db e ON e.anime_id=j.anime_id AND e.season_id=j.season_id AND e.epizod_id=j.epizod_id WHERE j.anime_id=5 AND j.season_id=1 AND e.epizod_number IN (7,8,10) LIMIT 5\"]", "arg2": "", "arg3": "", "ts": 1797682217}
+{"mode": "probe", "arg1": "van pis", "arg2": "", "arg3": "", "ts": 1797682321}
