@@ -1,6 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 11:12 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 19 11:18 tool/agent/tg_session.session
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
-INTERNAL SERVER ERROR
+{"error":"Error: Too many subrequests by single Worker invocation. To configure this limit, refer to https://developers.cloudflare.com/workers/wrangler/configuration/#limits","target":"5/1/30"}
 Traceback (most recent call last):
   File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3088, in <module>
     d = bridge("encq", {"targets": json.loads(a1)})
