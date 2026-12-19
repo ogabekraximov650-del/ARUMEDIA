@@ -1,8 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 12:14 tool/agent/tg_session.session
-== bridge token -> HTTP 200
-token: {"exp": 1798206075, "ok": true, "site": "anibla"}
-== AniBla qidiruv 'one piece': 2 natija
-{"name": null, "orig": null, "year": "", "kind": null, "slug": "one-piece"}
-{"name": null, "orig": null, "year": "", "kind": null, "slug": "one-piece-sirli-sarguzasht"}
-== bridge anime_list -> HTTP 200
-== Bizning ilova: {"items": [{"id": 5, "name": "One Piece", "photo_url": "anime_1797343545272.jpg"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 19 12:16 tool/agent/tg_session.session
+Fasllar: [('1', '1')]
+Fasl '1': 332 qism
+{"n": 72, "slug": "72", "video": "https://anibla.uz/stream/t/eyJ2IjoxLCJrIjoibCIsImgiOiJ3NTY3ajNjYTJ5Z3N2dGJvIiwiYSI6Im5haVZ1cWs3d05VZUxQQV95VXVVbzkiLCJ4IjoxNzk4NTAyNDAwfQ.cMA56ueAbeFqSP5tXznrfRgrnoTbjoWqAe2P8z8SaaE", "master": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/shE5hEk3ymNvIRGaxe0TvA/content/stream/anime/vanpis/s01/ep72_2315/hls/-/index.m3u8", "sifatlar": ["1280p", "854p", "640p"]}
