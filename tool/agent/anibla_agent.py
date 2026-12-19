@@ -1470,7 +1470,9 @@ def cmd_sqlall(raw):
     # sqlq LIMIT talab qiladi: LIMIT bo'lmasa avtomatik qo'shiladi (HTTP 400 bo'lmasin).
     for i, q in enumerate(json.loads(raw)):
         q = q.strip().rstrip(";")
-        if "limit" not in q.lower():
+        # UZ: LIMIT faqat SELECT uchun majburiy (sqlq talabi); UPDATE'ga LIMIT
+        # qo'shilsa SQLite "near LIMIT: syntax error" beradi.
+        if q.lower().startswith("select") and "limit" not in q.lower():
             q += " LIMIT 100"
         d = bridge("sqlq", {"q": q})
         print(f"[{i}] {json.dumps(d, ensure_ascii=False)[:8000]}")
