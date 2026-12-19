@@ -1,5 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 12:11 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_number": 7, "state": "done"}, {"epizod_number": 8, "state": "done"}, {"epizod_number": 10, "state": "done"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 19 12:12 tool/agent/tg_session.session
+== bridge token -> HTTP 200
+token: {"exp": 1798206075, "ok": true, "site": "anibla"}
+== AniBla qidiruv 'van pis': 0 natija
+== bridge anime_list -> HTTP 200
+== Bizning ilova: {"items": []}
