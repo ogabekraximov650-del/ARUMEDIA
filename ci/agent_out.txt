@@ -1,37 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 05:17 tool/agent/tg_session.session
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-== bridge queue -> HTTP 200
-navbatga qo'yildi: 33/33
-== bridge status -> HTTP 200
-holat: {"anibla": [{"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 51-qism", "error": "", "id": 3179, "queued_at": 1797657478233, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 50-qism", "error": "", "id": 3178, "queued_at": 1797657476912, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 46-qism", "error": "", "id": 3177, "queued_at": 1797657475707, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 45-qism", "error": "", "id": 3176, "queued_at": 1797657473653, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 44-qism", "error": "", "id": 3175, "queued_at": 1797657472265, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 43-qism", "error": "", "id": 3174, "queued_at": 1797657470734, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 42-qism", "error": "", "id": 3173, "queued_at": 1797657468282, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 41-qism", "error": "", "id": 3172, "queued_at": 1797657466495, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 40-qism", "error": "", "id": 3171, "queued_at": 1797657463113, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim: One Piece · 39-qism", "error": "", "id": 3170, "queued_at": 1797657462522, "state": "queued"}, {"attempts": 0, "caption": "One Piece\n1-bo'lim:
+-rw-r--r-- 1 runner runner 5120 Dec 19 05:19 tool/agent/tg_session.session
+HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
+INTERNAL SERVER ERROR
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3090, in <module>
+    cmd_sqlall(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1475, in cmd_sqlall
+    d = bridge("sqlq", {"q": q})
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
