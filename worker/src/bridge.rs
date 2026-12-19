@@ -637,7 +637,12 @@ async fn sqlq(env: &Env, b: &Value) -> Result<Response> {
     if ql.starts_with("select") && !ql.contains("limit") {
         return json_resp(&json!({"error": "SELECT LIMIT bilan kerak"}), 400);
     }
-    let r = turso_exec(env, &q, vec![]).await?;
+    // UZ: xato xabari javob bo'lishi kerak — aks holda 500 "Internal Server Error"
+    //     plain body bilan keladi va asl sabab (SQLERRM) yashirinib qoladi.
+    let r = match turso_exec(env, &q, vec![]).await {
+        Ok(r) => r,
+        Err(e) => return json_resp(&json!({"ok": false, "error": e.to_string()}), 500),
+    };
     if ql.starts_with("select") {
         ok(json!({"ok": true, "rows": rows_of(&r)}))
     } else {
