@@ -1,9 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 12:03 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"origin": "orig_bot_5_1_7_1797344791489.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/cxs_Ez9uew9SQjMj_kYdrA/content/stream/anime/van_pis/s01/ep7_5238/hls/-/1080/index.m3u8", "target": "5/1/7"}, {"origin": "orig_bot_5_1_8_1797344974304.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/LAFIHUDE27UHcAuqfxGdHw/content/stream/anime/van_pis/s01/ep8_5239/hls/-/1080/index.m3u8", "target": "5/1/8"}, {"origin": "orig_bot_5_1_10_1797345893180.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/28NVZCiZTOoMT07kg-n8vw/content/stream/anime/van_pis/s01/ep10_5241/hls/-/1080/index.m3u8", "target": "5/1/10"}, {"origin": "orig_bot_5_1_72_1797450748303.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/shE5hEk3ymNvIRGaxe0TvA/content/stream/anime/vanpis/s01/ep72_2315/hls/-/720/index.m3u8", "target": "5/1/72"}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_number": 7, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 8, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 10, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 72, "q1080": 0, "q360": 1, "q480": 1, "q720": 1}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": []}
-== bridge sqlq -> HTTP 200
-[3] {"ok": true, "rows": [{"done": null, "epizod_id": 11, "epizod_number": 7}, {"done": null, "epizod_id": 12, "epizod_number": 8}, {"done": null, "epizod_id": 14, "epizod_number": 10}, {"done": "", "epizod_id": 297, "epizod_number": 72}]}
+-rw-r--r-- 1 runner runner 5120 Dec 19 12:06 tool/agent/tg_session.session
+HTTP 400 https://arumediatv.uzcom.workers.dev/api/bridge
+{"error":"faqat SELECT yoki UPDATE"}
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3095, in <module>
+    cmd_sqlall(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1477, in cmd_sqlall
+    d = bridge("sqlq", {"q": q})
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
