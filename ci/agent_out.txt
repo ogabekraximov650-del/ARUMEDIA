@@ -1,3 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 11:25 tool/agent/tg_session.session
-== bridge encq -> HTTP 200
-{"ok": true, "queued": 34, "skipped": []}
+-rw-r--r-- 1 runner runner 5120 Dec 19 11:27 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"epizod_number": 11, "queued_at": 1797452501329, "state": "queued"}, {"epizod_number": 12, "queued_at": 1797452502329, "state": "queued"}, {"epizod_number": 14, "queued_at": 1797452503329, "state": "queued"}, {"epizod_number": 15, "queued_at": 1797452504329, "state": "queued"}, {"epizod_number": 16, "queued_at": 1797452505329, "state": "queued"}, {"epizod_number": 17, "queued_at": 1797452506329, "state": "queued"}, {"epizod_number": 18, "queued_at": 1797452507329, "state": "queued"}, {"epizod_number": 19, "queued_at": 1797452508329, "state": "queued"}, {"epizod_number": 20, "queued_at": 1797452509329, "state": "queued"}, {"epizod_number": 21, "queued_at": 1797452510329, "state": "queued"}]}
