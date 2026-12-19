@@ -1,4 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 05:24 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 19 05:26 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"m": 1797576561289}]}
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
 INTERNAL SERVER ERROR
 Traceback (most recent call last):
