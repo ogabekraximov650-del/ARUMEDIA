@@ -630,37 +630,55 @@ async fn delseason(env: &Env, b: &Value) -> Result<Response> {
 /// Mavjud qismlar uchun encode_jobs yozuvi: queued_at navbat BOSHIGA
 /// (MIN(queued_at) dan kichik, +1000ms ketma-ket) — FIFO tartib saqlanadi.
 async fn encq(env: &Env, b: &Value) -> Result<Response> {
+    // Cloudflare subrequest limiti (~50/invocation): har target uchun 2 so'rov
+    // emas — guruhlab: 1 SELECT (epizod_id lar) + 1 turso_batch (hamma INSERT).
     let targets: Vec<String> = b["targets"].as_array()
         .map(|a| a.iter().filter_map(|v| v.as_str().map(|s| s.trim().to_string())).filter(|s| !s.is_empty()).collect())
         .unwrap_or_default();
     if targets.is_empty() { return json_resp(&json!({"error": "targets kerak"}), 400); }
+    let mut groups: std::collections::BTreeMap<(i64, i64), Vec<i64>> = std::collections::BTreeMap::new();
+    for t in &targets {
+        let p: Vec<i64> = t.split('/').filter_map(|x| x.parse::<i64>().ok()).collect();
+        if p.len() >= 3 { groups.entry((p[0], p[1])).or_default().push(p[2]); }
+    }
+    if groups.is_empty() { return json_resp(&json!({"error": "targets 'a/s/n' ko'rinishida kerak"}), 400); }
     let dm = match turso_exec(env, "SELECT COALESCE(MIN(queued_at),0) AS m FROM encode_jobs WHERE state IN ('queued','running') LIMIT 1", vec![]).await {
         Ok(r) => r,
         Err(e) => return json_resp(&json!({"error": e.to_string()}), 500),
     };
     let minq = rows_of(&dm).first().and_then(|r| r.get("m").and_then(|v| v.as_i64())).unwrap_or(0);
-    let now = now_ms();
-    let mut q = if minq > 0 { minq - 1000 } else { now };
+    let total: i64 = groups.values().map(|v| v.len() as i64).sum();
+    let mut q = if minq > 0 { minq - 1000 * total } else { now_ms() };
     let mut queued: Vec<String> = Vec::new();
-    let mut skipped: Vec<String> = Vec::new();
-    for t in &targets {
-        let p: Vec<i64> = t.split('/').filter_map(|x| x.parse::<i64>().ok()).collect();
-        if p.len() < 3 { skipped.push(t.clone()); continue; }
-        // epizod mavjudligini tekshiramiz (yo'q bo'lsa jim o'tkazamiz)
-        let ex = match turso_exec(env, "SELECT epizod_id FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_number=? LIMIT 1",
-            vec![TursoArg::int(p[0]), TursoArg::int(p[1]), TursoArg::int(p[2])]).await {
+    for ((a, s), nums) in &groups {
+        let mut nums = nums.clone();
+        nums.sort();
+        nums.dedup();
+        let inlist = nums.iter().map(|n| n.to_string()).collect::<Vec<_>>().join(",");
+        let sel = format!("SELECT epizod_id, epizod_number FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number IN ({inlist}) LIMIT 500");
+        let r = match turso_exec(env, &sel, vec![]).await {
             Ok(r) => r,
-            Err(e) => return json_resp(&json!({"error": e.to_string(), "target": t}), 500),
+            Err(e) => return json_resp(&json!({"error": e.to_string()}), 500),
         };
-        if rows_of(&ex).is_empty() { skipped.push(t.clone()); continue; }
-        let ins = turso_exec(env,
-            "INSERT INTO encode_jobs (anime_id,season_id,epizod_id,origin,queued_at,state,done,runner,lease_until,attempts,error,origin_key)
-             VALUES (?,?,?,?,?,'queued','','',0,0,'','')
-             ON CONFLICT(anime_id,season_id,epizod_id) DO UPDATE SET queued_at=excluded.queued_at, state='queued', attempts=0, error=''",
-            vec![TursoArg::int(p[0]), TursoArg::int(p[1]), TursoArg::int(p[2]), TursoArg::text(""), TursoArg::int(q)]).await;
-        match ins { Ok(_) => queued.push(t.clone()), Err(_) => skipped.push(t.clone()) }
-        q += 1000;
+        let mut ids: Vec<(i64, i64)> = rows_of(&r).iter()
+            .map(|row| (jint(row, "epizod_number"), jint(row, "epizod_id")))
+            .filter(|(_, id)| *id > 0)
+            .collect();
+        ids.sort();
+        let stmts: Vec<(&str, Vec<TursoArg>)> = ids.iter().map(|(_, id)| {
+            let sql = "INSERT INTO encode_jobs (anime_id,season_id,epizod_id,origin,queued_at,state,done,runner,lease_until,attempts,error,origin_key)\
+                       VALUES (?,?,?,?,?,'queued','','',0,0,'','')\
+                       ON CONFLICT(anime_id,season_id,epizod_id) DO UPDATE SET queued_at=excluded.queued_at, state='queued', attempts=0, error=''";
+            let args = vec![TursoArg::int(*a), TursoArg::int(*s), TursoArg::int(*id), TursoArg::text(""), TursoArg::int(q)];
+            q += 1000;
+            (sql, args)
+        }).collect();
+        for (n, _) in &ids { queued.push(format!("{a}/{s}/{n}")); }
+        if let Err(e) = turso_batch(env, &stmts).await {
+            return json_resp(&json!({"error": e.to_string()}), 500);
+        }
     }
+    let skipped: Vec<String> = targets.iter().filter(|t| !queued.contains(t)).cloned().collect();
     ok(json!({"ok": true, "queued": queued.len(), "skipped": skipped}))
 }
 
