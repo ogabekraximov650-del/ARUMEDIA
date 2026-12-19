@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT target, state, queued_at FROM anibla_jobs WHERE target LIKE '5/1/%' AND state IN ('queued','running') ORDER BY queued_at ASC LIMIT 40\", \"SELECT COUNT(*) AS n FROM anibla_jobs WHERE target LIKE '5/1/%' AND state='queued'\"]", "arg2": "", "arg3": "", "ts": 1797662469}
+{"mode": "unqueue", "arg1": "5/1/28-30,5/1/33-36,5/1/38-46,5/1/50-51", "arg2": "", "arg3": "", "ts": 1797662584}
