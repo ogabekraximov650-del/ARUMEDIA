@@ -3084,6 +3084,9 @@ if __name__ == "__main__":
         cmd_requeue(a1)
     elif mode == "prior":
         cmd_prior(a1)
+    elif mode == "encq":
+        d = bridge("encq", {"targets": json.loads(a1)})
+        print(json.dumps(d, ensure_ascii=False)[:3000])
     elif mode == "sql":
         cmd_sql(a1)
     elif mode == "search":
