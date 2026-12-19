@@ -1,3 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 06:40 tool/agent/tg_session.session
-== bridge unqueue -> HTTP 200
-{"deleted_targets": ["5/1/17", "5/1/18", "5/1/19", "5/1/20", "5/1/21", "5/1/22", "5/1/23", "5/1/24", "5/1/26", "5/1/27"], "ok": true, "running_left": ["5/1/16"]}
+-rw-r--r-- 1 runner runner 5120 Dec 19 06:42 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"queued_at": 1797576535698, "state": "running", "target": "5/1/16"}, {"queued_at": 1797576546698, "state": "queued", "target": "5/1/28"}, {"queued_at": 1797576547698, "state": "queued", "target": "5/1/29"}, {"queued_at": 1797576548698, "state": "queued", "target": "5/1/30"}, {"queued_at": 1797576549698, "state": "queued", "target": "5/1/33"}, {"queued_at": 1797576550698, "state": "queued", "target": "5/1/34"}, {"queued_at": 1797576551698, "state": "queued", "target": "5/1/35"}, {"queued_at": 1797576552698, "state": "queued", "target": "5/1/36"}, {"queued_at": 1797576553698, "state": "queued", "target": "5/1/38"}, {"queued_at": 1797576554698, "state": "queued", "target": "5/1/39"}, {"queued_at": 1797576555698, "state": "queued", "target": "5/1/40"}, {"queued_at": 1797576556698, "state": "queued", "target": "5/1/41"}, {"queued_at": 1797576557698, "state": "queued", "target": "5/1/42"}, {"queued_at": 1797576558698, "state": "queued", "target": "5/1/43"}, {"queued_at": 1797576559698, "state": "queued", "target": "5/1/44"}, {"queued_at": 1797576560698, "state": "queued", "target": "5/1/45"}, {"queued_at": 1797576561698, "state": "queued", "target": "5/1/46"}, {"queued_at": 1797576562698, "state": "queued", "target": "5/1/50"}, {"queued_at": 1797576563698, "state": "queued", "target": "5/1/51"}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"n": 18}]}
