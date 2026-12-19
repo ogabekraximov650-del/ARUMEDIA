@@ -634,7 +634,10 @@ async fn encq(env: &Env, b: &Value) -> Result<Response> {
         .map(|a| a.iter().filter_map(|v| v.as_str().map(|s| s.trim().to_string())).filter(|s| !s.is_empty()).collect())
         .unwrap_or_default();
     if targets.is_empty() { return json_resp(&json!({"error": "targets kerak"}), 400); }
-    let dm = turso_exec(env, "SELECT COALESCE(MIN(queued_at),0) AS m FROM encode_jobs WHERE state IN ('queued','running') LIMIT 1", vec![]).await?;
+    let dm = match turso_exec(env, "SELECT COALESCE(MIN(queued_at),0) AS m FROM encode_jobs WHERE state IN ('queued','running') LIMIT 1", vec![]).await {
+        Ok(r) => r,
+        Err(e) => return json_resp(&json!({"error": e.to_string()}), 500),
+    };
     let minq = rows_of(&dm).first().and_then(|r| r.get("m").and_then(|v| v.as_i64())).unwrap_or(0);
     let now = now_ms();
     let mut q = if minq > 0 { minq - 1000 } else { now };
@@ -644,12 +647,15 @@ async fn encq(env: &Env, b: &Value) -> Result<Response> {
         let p: Vec<i64> = t.split('/').filter_map(|x| x.parse::<i64>().ok()).collect();
         if p.len() < 3 { skipped.push(t.clone()); continue; }
         // epizod mavjudligini tekshiramiz (yo'q bo'lsa jim o'tkazamiz)
-        let ex = turso_exec(env, "SELECT epizod_id FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_number=? LIMIT 1",
-            vec![TursoArg::int(p[0]), TursoArg::int(p[1]), TursoArg::int(p[2])]).await?;
+        let ex = match turso_exec(env, "SELECT epizod_id FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_number=? LIMIT 1",
+            vec![TursoArg::int(p[0]), TursoArg::int(p[1]), TursoArg::int(p[2])]).await {
+            Ok(r) => r,
+            Err(e) => return json_resp(&json!({"error": e.to_string(), "target": t}), 500),
+        };
         if rows_of(&ex).is_empty() { skipped.push(t.clone()); continue; }
         let ins = turso_exec(env,
             "INSERT INTO encode_jobs (anime_id,season_id,epizod_id,origin,queued_at,state,done,runner,lease_until,attempts,error,origin_key)
-             VALUES (?,?,?,?,?,'queued',?,'',0,0,'','')
+             VALUES (?,?,?,?,?,'queued','','',0,0,'','')
              ON CONFLICT(anime_id,season_id,epizod_id) DO UPDATE SET queued_at=excluded.queued_at, state='queued', attempts=0, error=''",
             vec![TursoArg::int(p[0]), TursoArg::int(p[1]), TursoArg::int(p[2]), TursoArg::text(""), TursoArg::int(q)]).await;
         match ins { Ok(_) => queued.push(t.clone()), Err(_) => skipped.push(t.clone()) }
