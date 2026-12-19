@@ -123,6 +123,7 @@ pub(crate) async fn main_menu(env: &Env, chat: i64) {
          \u{2B07}\u{FE0F} <b>TG Download</b> \u{2014} Telegram havola(lar)ini yuborsangiz, ularni asosiy va yuklovchi akkauntlar bilan ketma-ket urinib ochib, fayllarni asosiy akkauntning Saqlangan xabarlariga yuklab beradi.\n\
          \u{1F5E3} <b>Dublyaj</b> \u{2014} video yuborilsa ovozlarni klonlab, o'zbekchaga (yoki boshqa tilga) tarjima qilib, asl ovozda dublyaj qiladi.\n\
          \u{1F39E} <b>Anibla yuklash</b> \u{2014} anibla.uz dan qidirib, tanlangan sifatda yuklab beradi.\n\
+         \u{26A1} <b>Anibla highdown</b> \u{2014} Anibla yuklash kabi, faqat qism tanlanganda sifat so'ralmaydi: eng baland sifat avtomatik yuklanadi.\n\
          \u{1F3AC} <b>AniPeak yuklash</b> \u{2014} AniPeak ilovasidan qidirib, SUB/DUB va sifat tanlab yuklab beradi.\n\
          \u{1F510} <b>Majburiy obunalar</b> \u{2014} ilova foydalanuvchilari qo'shiladigan kanallar.\n\
          \u{1F511} <b>Yangi sessiya</b> \u{2014} telefon raqami va kod orqali yangi Telegram sessiyasini yaratib saqlaydi.\n\
@@ -132,7 +133,7 @@ pub(crate) async fn main_menu(env: &Env, chat: i64) {
             let mut rows = vec![
                 vec![BTN_APP.to_string(), BTN_POST.to_string()],
                 vec![super::pubbot::BTN.to_string()],
-                vec![super::anibla::BTN.to_string(), super::trbot::BTN.to_string()],
+                vec![super::anibla::BTN.to_string(), super::anibla::BTN_HI.to_string(), super::trbot::BTN.to_string()],
                 vec![super::anipeak::BTN.to_string()],
                 vec![super::cmpbot::BTN.to_string(), super::dubbot::BTN.to_string()],
                 vec![super::tgdl::BTN.to_string()],

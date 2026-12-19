@@ -15131,6 +15131,11 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
         anibla::menu(env, chat).await;
         return ok(json!({"ok": true}));
     }
+    // "⚡ Anibla highdown": qism tanlanganda sifat so'ralmaydi — eng baland sifat avtomatik olinadi.
+    if text == anibla::BTN_HI {
+        anibla::menu_hi(env, chat).await;
+        return ok(json!({"ok": true}));
+    }
     if text == anipeak::BTN {
         anipeak::menu(env, chat).await;
         return ok(json!({"ok": true}));

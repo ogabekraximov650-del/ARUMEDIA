@@ -41,6 +41,9 @@
 use super::*;
 
 pub(crate) const BTN: &str = "\u{1F39E} Anibla yuklash";
+/// TALAB (foydalanuvchi): \"Anibla highdown\" — oddiy yuklash kabi, faqat qism
+/// tanlanganda sifat so'ralmaydi, eng baland sifat avtomatik olinadi.
+pub(crate) const BTN_HI: &str = "\u{26A1} Anibla highdown";
 const BTN_SEARCH: &str = "\u{1F50D} Izlash";
 const BTN_QUEUE: &str = "\u{1F4CB} Yuklash navbati";
 const BTN_CATS: &str = "\u{1F4C2} Bo'limlar";
@@ -607,6 +610,7 @@ async fn app_target(env: &Env) -> Option<(String, String)> {
 }
 
 pub(crate) async fn menu_for_app(env: &Env, chat: i64, target: &str, label: &str) {
+    config_put(env, "anibla_hi", "").await;
     config_put(env, "anibla_post", "").await;
     config_put(env, "anibla_target", target).await;
     config_put(env, "anibla_target_label", label).await;
@@ -646,6 +650,7 @@ async fn home_panel(env: &Env) -> Value {
 /// "Post kodlash -> Anibla'dan post": anime/qism/sifat tanlanadi (sifatni o'zingiz tanlaysiz), keyin
 /// bot rasm so'raydi (`postbot::anibla_pending`) va video saytdan yuklanib kodlanadi.
 pub(crate) async fn menu_for_post(env: &Env, chat: i64) {
+    config_put(env, "anibla_hi", "").await;
     config_put(env, "anibla_target", "").await;
     config_put(env, "anibla_post", "1").await;
     config_put(env, "post_edit", "").await;
@@ -664,6 +669,7 @@ pub(crate) async fn menu_for_post(env: &Env, chat: i64) {
 
 pub(crate) async fn menu(env: &Env, chat: i64) {
     // Oddiy "Anibla yuklash" — video bot chatiga keladi (ilovaga emas, postga emas).
+    config_put(env, "anibla_hi", "").await;
     config_put(env, "anibla_post", "").await;
     if app_target(env).await.is_some() {
         config_put(env, "anibla_target", "").await;
@@ -679,6 +685,26 @@ pub(crate) async fn menu(env: &Env, chat: i64) {
          \u{1F4C2} Pastdagi bo'limlardan tanlang yoki anime/film nomini yozing (kamida 3 harf).\n\
          Anime \u{2192} fasl va qism \u{2192} sifat. Video navbatga tushadi, GitHub Actions orqali \
          ketma-ket yuklanib, shu chatga yuboriladi.{warn}"),
+        Some(panel)).await;
+}
+
+/// "Anibla highdown": "Anibla yuklash" kabi (video shu chatga keladi), lekin qism
+/// tanlanganda sifat tugmalari chiqmaydi — eng baland sifat avtomatik olinadi.
+pub(crate) async fn menu_hi(env: &Env, chat: i64) {
+    config_put(env, "anibla_post", "").await;
+    config_put(env, "anibla_target", "").await;
+    config_put(env, "anibla_hi", "1").await;
+    config_put(env, "encbot_mode", "anibla").await;
+    let warn = if !has_creds(env).await {
+        "\n\n\u{26A0}\u{FE0F} Login/parol hali sozlanmagan: <code>tool/anibla/creds.enc</code> \
+         <code>ENCODE_TOKEN</code> bilan ochilmadi (deploy log'iga qarang)."
+    } else { "" };
+    let panel = home_panel(env).await;
+    encbot_send(env, chat, &format!(
+        "\u{26A1} <b>Anibla.uz highdown</b>\n\n\
+         \u{1F4C2} Pastdagi bo'limlardan tanlang yoki anime/film nomini yozing (kamida 3 harf).\
+         Anime \u{2192} fasl va qism \u{2192} <b>sifat so'ralmaydi \u{2014} eng baland sifat avtomatik olinadi</b>. \
+         Video navbatga tushadi, GitHub Actions orqali ketma-ket yuklanib, shu chatga yuboriladi.{warn}"),
         Some(panel)).await;
 }
 
@@ -1199,7 +1225,8 @@ async fn show_qualities(env: &Env, chat: i64, mut nav: Nav, num: i64) {
         html_escape(&season_label(season)), e.num,
         if e.title.is_empty() { String::new() } else { format!(": {}", html_escape(&e.title)) });
     match qualities_text(env, &it, Some((&season.slug, e))).await {
-        Ok((_, rows)) if app_target(env).await.is_some() => {
+        Ok((_, rows)) if app_target(env).await.is_some()
+            || config_get(env, "anibla_hi").await.as_deref() == Some("1") => {
             nav.k = k as i64;
             pick_best(env, chat, nav, &rows).await;
         }
