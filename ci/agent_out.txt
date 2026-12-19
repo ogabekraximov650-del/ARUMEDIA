@@ -1,6 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 12:18 tool/agent/tg_session.session
-AniBla'da 332 qism topildi
-variant: 720p, 2773 kbit/s
-== bridge queue -> HTTP 200
-#72: {"episode": 72, "id": 3243, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/72"}
-TAYYOR: 1/1 qism qayta navbatga qo'yildi
+-rw-r--r-- 1 runner runner 5120 Dec 19 12:20 tool/agent/tg_session.session
+== bridge unqueue -> HTTP 200
+{"deleted_targets": ["5/1/72"], "ok": true, "running_left": []}
