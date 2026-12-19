@@ -1,4 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 19 12:16 tool/agent/tg_session.session
-Fasllar: [('1', '1')]
-Fasl '1': 332 qism
-{"n": 72, "slug": "72", "video": "https://anibla.uz/stream/t/eyJ2IjoxLCJrIjoibCIsImgiOiJ3NTY3ajNjYTJ5Z3N2dGJvIiwiYSI6Im5haVZ1cWs3d05VZUxQQV95VXVVbzkiLCJ4IjoxNzk4NTAyNDAwfQ.cMA56ueAbeFqSP5tXznrfRgrnoTbjoWqAe2P8z8SaaE", "master": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/shE5hEk3ymNvIRGaxe0TvA/content/stream/anime/vanpis/s01/ep72_2315/hls/-/index.m3u8", "sifatlar": ["1280p", "854p", "640p"]}
+-rw-r--r-- 1 runner runner 5120 Dec 19 12:18 tool/agent/tg_session.session
+AniBla'da 332 qism topildi
+variant: 720p, 2773 kbit/s
+== bridge queue -> HTTP 200
+#72: {"episode": 72, "id": 3243, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/72"}
+TAYYOR: 1/1 qism qayta navbatga qo'yildi
