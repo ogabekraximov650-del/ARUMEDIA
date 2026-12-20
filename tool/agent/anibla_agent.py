@@ -2763,6 +2763,60 @@ def download_to_file(url, dst):
     return n
 
 
+def cmd_orcopy(spec):
+    """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
+    bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
+
+    a1 = [{"chat": -1003742937836, "msg": 189, "target": "5/1/126"}, ...]
+    Har xabar o'lchami/davomiyligi chop etiladi (tekshirish uchun).
+    """
+    import asyncio
+    items = json.loads(spec) if isinstance(spec, str) else spec
+    to_chat = int(open("ci/TG_CHANNEL_ID").read().strip() or 0)
+    if not to_chat:
+        raise SystemExit("ci/TG_CHANNEL_ID bo'sh")
+    from pyrogram import Client
+    api_id = 0
+    import sqlite3
+    try:
+        c = sqlite3.connect("file:tool/agent/tg_session.session?mode=ro", uri=True)
+        api_id = int(c.execute("SELECT api_id FROM sessions").fetchone()[0] or 0)
+        c.close()
+    except Exception:
+        pass
+    api_id = api_id or int(os.environ["TG_API_ID"])
+    sess = "tg_session"
+
+    async def main():
+        app = Client(sess, api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        try:
+            n = 0
+            async for _ in app.get_dialogs(limit=200):
+                n += 1
+            print(f"dialoglar: {n}")
+        except Exception as x:  # noqa: BLE001
+            print(f"dialoglar xato: {x!r}")
+        for it in items:
+            chat, msg, target = int(it["chat"]), int(it["msg"]), it["target"]
+            try:
+                m = await app.get_messages(chat, msg)
+                v = m.video or getattr(m, "document", None)
+                w = getattr(v, "width", 0) or 0
+                h = getattr(v, "height", 0) or 0
+                size = getattr(v, "file_size", 0) or 0
+                dur = getattr(v, "duration", 0) or 0
+                print(f"{target}: manba {w}x{h}, {size / 1048576:.1f} MB, {dur / 60:.1f} daqiqa")
+                new = await app.copy_message(to_chat, chat, msg)
+                d = bridge("orireg", {"target": target, "msg_id": new.id, "height": int(h or 0)})
+                print(f"{target}: fayllar kanaliga msg={new.id} ->", json.dumps(d, ensure_ascii=False)[:300])
+            except Exception as x:  # noqa: BLE001
+                print(f"{target}: XATO {x!r}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_vdvideo(spec):
     """AniPeak (yoki boshqa) TAYYOR videoni QAYTA KODLASHSSIZ vd omborga qo'shish.
 
@@ -3080,6 +3134,8 @@ if __name__ == "__main__":
         cmd_wipeseason(a1, a2)
     elif mode == "qeps":
         cmd_qeps(jwt, a1, a2)
+    elif mode == "orcopy":
+        cmd_orcopy(a1)
     elif mode == "requeue":
         cmd_requeue(a1)
     elif mode == "prior":
@@ -3247,6 +3303,7 @@ if __name__ == "__main__":
         if bad:
             print("== XATO:", json.dumps(bad[:10], ensure_ascii=False))
     elif mode == "acts":
+
         # a1 = JSON ro'yxat — ketma-ket bridge amallari (har biri {"act": ...}).
         for it in json.loads(a1):
             d = bridge(it.get("act") or "", it)

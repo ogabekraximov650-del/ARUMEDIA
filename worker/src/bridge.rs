@@ -68,6 +68,7 @@ pub(crate) async fn route(mut req: Request, env: &Env) -> Result<Response> {
         "epdel" => epdel(env, &b).await,
         "epadd" => epadd(env, &b).await,
         "sqlq" => sqlq(env, &b).await,
+        "orireg" => orireg(env, &b).await,
         "encq" => encq(env, &b).await,
         "link" => link(env, &b).await,
         "unlink" => unlink(env, &b).await,
@@ -693,6 +694,53 @@ async fn encq(env: &Env, b: &Value) -> Result<Response> {
     }
     let skipped: Vec<String> = targets.iter().filter(|t| !queued.contains(t)).cloned().collect();
     ok(json!({"ok": true, "queued": queued.len(), "skipped": skipped}))
+}
+
+/// Fayllar kanaliga qo'yilgan videoni qismning ASL VIDEOSI sifatida ro'yxatga olib,
+/// kodlash navbati BOSHIGA qo'yadi (masalan, foydalanuvchi asosiy akkaunti bilan
+/// to'g'ri videoni kanalga qo'ygan bo'lsa). {target: "a/s/n", msg_id, height?, name?}.
+async fn orireg(env: &Env, b: &Value) -> Result<Response> {
+    let target = b["target"].as_str().unwrap_or("").trim().to_string();
+    let p: Vec<i64> = target.split('/').filter_map(|x| x.parse().ok()).collect();
+    if p.len() < 3 {
+        return json_resp(&json!({"error": "target 'a/s/n' kerak"}), 400);
+    }
+    let (a, s, n) = (p[0], p[1], p[2]);
+    let msg = jint(b, "msg_id");
+    if msg <= 0 {
+        return json_resp(&json!({"error": "msg_id kerak"}), 400);
+    }
+    let height = jint(b, "height").max(0);
+    let er = turso_exec(env,
+        "SELECT epizod_id FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_number=? LIMIT 1",
+        vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(n)]).await?;
+    let Some(e) = first_row(&er) else { return err404("qism topilmadi") };
+    let e = jint(&e, "epizod_id");
+    let name = b["name"].as_str().unwrap_or("").trim().to_string();
+    let name = if name.is_empty() { format!("orig_user_{a}_{s}_{n}_{}.mp4", now_ms()) } else { name.to_string() };
+    let mut stmts: Vec<(&str, Vec<TursoArg>)> = vec![
+        ("INSERT INTO tg_files (file_name, msg_id, file_key) VALUES (?, ?, '')\
+          ON CONFLICT(file_name) DO UPDATE SET msg_id=excluded.msg_id",
+         vec![TursoArg::text(&name), TursoArg::int(msg)]),
+        ("UPDATE epizod_db SET origin_video=?, origin_key='', origin_size=0, origin_height=?,\
+          collage_file_id='', collage_msg=0, collage_key='' WHERE anime_id=? AND season_id=? AND epizod_id=?",
+         vec![TursoArg::text(&name), TursoArg::int(height), TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]),
+        ("DELETE FROM encode_q WHERE anime_id=? AND season_id=? AND epizod_id=?",
+         vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]),
+    ];
+    let dm = turso_exec(env, "SELECT COALESCE(MIN(queued_at),0) AS m FROM encode_jobs WHERE state IN ('queued','running') LIMIT 1", vec![]).await?;
+    let minq = rows_of(&dm).first().and_then(|r| r.get("m").and_then(|v| v.as_i64())).unwrap_or(0);
+    let q = if minq > 0 { minq - 1000 } else { now_ms() };
+    stmts.push(("INSERT INTO encode_jobs (anime_id,season_id,epizod_id,origin,queued_at,state,done,runner,lease_until,attempts,error,origin_key)\
+                 VALUES (?,?,?,?,?,'queued','','',0,0,'','')\
+                 ON CONFLICT(anime_id,season_id,epizod_id) DO UPDATE SET origin=excluded.origin, queued_at=excluded.queued_at,\
+                   state='queued', done='', runner='', lease_until=0, attempts=0, error=''",
+        vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e), TursoArg::text(&name), TursoArg::int(q)]));
+    if let Err(e2) = turso_batch(env, &stmts).await {
+        return json_resp(&json!({"error": e2.to_string()}), 500);
+    }
+    let _ = crate::encode_kick(env).await;
+    ok(json!({"ok": true, "target": target, "origin": name, "msg_id": msg, "height": height}))
 }
 
 async fn sqlq(env: &Env, b: &Value) -> Result<Response> {
