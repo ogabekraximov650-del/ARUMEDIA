@@ -1,5 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 19:11 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 20 19:16 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true}
+[0] {"ok": true, "rows": [{"epizod_number": 126, "ids_head": "BQACAgIAAyEGAAMBaZ2GBwACGFJrJMebctHBTeiIpNYiVweEXFidyAACNLIAAj4_KEmiQbBxbbhmuz0E", "msgs_head": "6226,6227,6228,6229,6230,6232,6234", "q720_vd_chunks": 7, "u720": "ep_5_1_350_720p_1797619378823.mp4"}, {"epizod_number": 127, "ids_head": "BQACAgIAAyEGAAMBaZ2GBwACGHVrJOJ6H2yCBGz6q3bWJGJJ_H6zrAACULMAAj4_KEl7Xc5MKCJDfT0E", "msgs_head": "6261,6262,6263,6264,6265,6266,6267", "q720_vd_chunks": 7, "u720": "ep_5_1_351_720p_1797619377823.mp4"}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"attempts": 0, "epizod_number": 126}, {"attempts": 0, "epizod_number": 127}]}
+[1] {"ok": true, "rows": [{"attempts": 0, "epizod_number": 126, "err": "RuntimeError: bo'lak 6 Telegram'dan olinmadi"}, {"attempts": 0, "epizod_number": 127, "err": "RuntimeError: bo'lak 6 Telegram'dan olinmadi"}]}
