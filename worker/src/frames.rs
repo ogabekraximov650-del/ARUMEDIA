@@ -31,8 +31,10 @@ const MAX_ATTEMPTS: i64 = 5;
 const WINDOW_MS: i64 = 14 * 24 * 60 * 60 * 1000;
 
 /// Navbatdagi (kadrsiz, videosi omborda tayyor) qismlar shartini hosil qiladi; `?` lar: oyna boshi, hozir, hozir (ijara).
+/// UZ: 14 kunlik oyna faqat YANGI qismlar uchun: hech qachon urinilmagan yoki qayta urinishi
+/// kelgan ESKI qismlar ham navbatga kiradi (aks holda eski tayyor qismlar abadiy kadrsiz qolardi).
 const CANDIDATE_WHERE: &str =
-    "COALESCE(e.collage_file_id,'')='' AND e.created_at > ?
+    "COALESCE(e.collage_file_id,'')='' AND (e.created_at > ? OR f.anime_id IS NULL OR f.lease_until <= ?)
      AND NOT EXISTS (SELECT 1 FROM encode_jobs j WHERE j.anime_id=e.anime_id AND j.season_id=e.season_id AND j.epizod_id=e.epizod_id)
      AND (COALESCE(e.q1080_vd_ids,'')<>'' OR COALESCE(e.q720_vd_ids,'')<>'' OR COALESCE(e.q480_vd_ids,'')<>'' OR COALESCE(e.q360_vd_ids,'')<>'')
      AND (f.anime_id IS NULL OR (f.attempts < 5 AND f.lease_until <= ?))";
@@ -57,7 +59,7 @@ pub(crate) async fn kick(env: &Env) -> String {
     let now = now_ms();
     let res = turso_exec(env,
         &format!("SELECT COUNT(*) AS n {JOIN} WHERE {CANDIDATE_WHERE}"),
-        vec![TursoArg::int(now - WINDOW_MS), TursoArg::int(now)]).await;
+        vec![TursoArg::int(now - WINDOW_MS), TursoArg::int(now), TursoArg::int(now)]).await;
     let Some(r) = res.ok().and_then(|r| first_row(&r)) else {
         return "kadrlar navbatini o'qib bo'lmadi".into();
     };
@@ -112,7 +114,7 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
                     e.url_1080p, e.url_720p, e.url_480p, e.url_360p,
                     e.q1080_vd_ids, e.q720_vd_ids, e.q480_vd_ids, e.q360_vd_ids
                     {JOIN} WHERE {CANDIDATE_WHERE} ORDER BY e.created_at DESC LIMIT 1"),
-                vec![TursoArg::int(now - WINDOW_MS), TursoArg::int(now)]).await?;
+                vec![TursoArg::int(now - WINDOW_MS), TursoArg::int(now), TursoArg::int(now)]).await?;
             let Some(e) = first_row(&res) else {
                 return ok(json!({"none": true}));
             };
