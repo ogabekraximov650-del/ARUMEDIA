@@ -655,25 +655,38 @@ async fn encq(env: &Env, b: &Value) -> Result<Response> {
         nums.sort();
         nums.dedup();
         let inlist = nums.iter().map(|n| n.to_string()).collect::<Vec<_>>().join(",");
-        let sel = format!("SELECT epizod_id, epizod_number FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number IN ({inlist}) LIMIT 500");
+        let sel = format!("SELECT epizod_id, epizod_number, COALESCE(origin_video,'') AS ov, \
+                           (COALESCE(url_360p,'')<>'') AS q360, (COALESCE(url_480p,'')<>'') AS q480, \
+                           (COALESCE(url_720p,'')<>'') AS q720, (COALESCE(url_1080p,'')<>'') AS q1080 \
+                           FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number IN ({inlist}) LIMIT 500");
         let r = match turso_exec(env, &sel, vec![]).await {
             Ok(r) => r,
             Err(e) => return json_resp(&json!({"error": e.to_string()}), 500),
         };
-        let mut ids: Vec<(i64, i64)> = rows_of(&r).iter()
-            .map(|row| (jint(row, "epizod_number"), jint(row, "epizod_id")))
-            .filter(|(_, id)| *id > 0)
-            .collect();
-        ids.sort();
-        let stmts: Vec<(&str, Vec<TursoArg>)> = ids.iter().map(|(_, id)| {
+        // UZ: faqat ASL VIDEOSI BOR qismlar navbatga qo'yiladi (origin yo'q — kodlash iloji
+        // yo'q, bo'sh originli qator "asl video topilmadi" xatosida aylanardi).
+        let mut ids: Vec<(i64, i64, String, String)> = Vec::new();
+        for row in rows_of(&r) {
+            let (n, id) = (jint(&row, "epizod_number"), jint(&row, "epizod_id"));
+            let ov = row["ov"].as_str().unwrap_or("").to_string();
+            if id <= 0 || ov.is_empty() { continue; }
+            let mut done: Vec<&str> = Vec::new();
+            for (flag, name) in [("q360", "360p"), ("q480", "480p"), ("q720", "720p"), ("q1080", "1080p")] {
+                if row[flag].as_i64() == Some(1) { done.push(name); }
+            }
+            let done = if done.is_empty() { String::new() } else { format!(",{},", done.join(",")) };
+            ids.push((n, id, ov, done));
+        }
+        ids.sort_by(|x, y| x.0.cmp(&y.0));
+        let stmts: Vec<(&str, Vec<TursoArg>)> = ids.iter().map(|(_, id, ov, done)| {
             let sql = "INSERT INTO encode_jobs (anime_id,season_id,epizod_id,origin,queued_at,state,done,runner,lease_until,attempts,error,origin_key)\
-                       VALUES (?,?,?,?,?,'queued','','',0,0,'','')\
+                       VALUES (?,?,?,?,?,'queued',?,'',0,0,'','')\
                        ON CONFLICT(anime_id,season_id,epizod_id) DO UPDATE SET queued_at=excluded.queued_at, state='queued', attempts=0, error=''";
-            let args = vec![TursoArg::int(*a), TursoArg::int(*s), TursoArg::int(*id), TursoArg::text(""), TursoArg::int(q)];
+            let args = vec![TursoArg::int(*a), TursoArg::int(*s), TursoArg::int(*id), TursoArg::text(ov), TursoArg::int(q), TursoArg::text(done)];
             q += 1000;
             (sql, args)
         }).collect();
-        for (n, _) in &ids { queued.push(format!("{a}/{s}/{n}")); }
+        for (n, _, _, _) in &ids { queued.push(format!("{a}/{s}/{n}")); }
         if let Err(e) = turso_batch(env, &stmts).await {
             return json_resp(&json!({"error": e.to_string()}), 500);
         }
