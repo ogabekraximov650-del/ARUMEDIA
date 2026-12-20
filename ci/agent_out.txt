@@ -1,7 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 08:02 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 20 11:15 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true}
+[0] {"ok": true, "rows": []}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true}
+[1] {"ok": true, "rows": []}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"epizod_number": 11, "queued_at": 1797619390823, "state": "queued"}, {"epizod_number": 12, "queued_at": 1797619391823, "state": "queued"}, {"epizod_number": 14, "queued_at": 1797619393823, "state": "queued"}, {"epizod_number": 15, "queued_at": 1797619394823, "state": "queued"}, {"epizod_number": 16, "queued_at": 1797619395823, "state": "queued"}, {"epizod_number": 28, "queued_at": 1797619407823, "state": "queued"}, {"epizod_number": 44, "queued_at": 1797619423823, "state": "queued"}, {"epizod_number": 45, "queued_at": 1797619424823, "state": "queued"}, {"epizod_number": 46, "queued_at": 1797619425823, "state": "queued"}, {"epizod_number": 50, "queued_at": 1797619429823, "state": "queued"}, {"epizod_number": 51, "queued_at": 1797619430823, "state": "queued"}, {"epizod_number": 83, "queued_at": 1797619462823, "state": "queued"}, {"epizod_number": 84, "queued_at": 1797619463823, "state": "queued"}, {"epizod_number": 85, "queued_at": 1797619464823, "state": "queued"}, {"epizod_number": 86, "queued_at": 1797619465823, "state": "queued"}, {"epizod_number": 87, "queued_at": 1797619466823, "state": "queued"}, {"epizod_number": 88, "queued_at": 1797619467823, "state": "queued"}, {"epizod_number": 89, "queued_at": 1797619468823, "state": "queued"}, {"epizod_number": 90, "queued_at": 1797619469823, "state": "queued"}, {"epizod_number": 91, "queued_at": 1797619470823, "state": "queued"}, {"epizod_number": 103, "queued_at": 1797619482823, "state": "queued"}, {"epizod_number": 104, "queued_at": 1797619483823, "state": "queued"}, {"epizod_number": 105, "queued_at": 1797619484823, "state": "queued"}, {"epizod_number": 106, "queued_at": 1797619485823, "state": "queued"}, {"epizod_number": 107, "queued_at": 1797619486823, "state": "queued"}]}
+[2] {"ok": true, "rows": [{"never_tried": 0}]}
