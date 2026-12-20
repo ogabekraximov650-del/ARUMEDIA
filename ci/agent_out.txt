@@ -1,2 +1,8 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 17:26 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 20 17:31 tool/agent/tg_session.session
 dialoglar: 683
+5/1/126: manba 0x0, 495.0 MB, 0.0 daqiqa
+== bridge orireg -> HTTP 200
+5/1/126: fayllar kanaliga msg=10643 -> {"height": 0, "msg_id": 10643, "ok": true, "origin": "orig_user_5_1_126_1797787908234.mp4", "target": "5/1/126"}
+5/1/127: manba 0x0, 495.0 MB, 0.0 daqiqa
+== bridge orireg -> HTTP 200
+5/1/127: fayllar kanaliga msg=10644 -> {"height": 0, "msg_id": 10644, "ok": true, "origin": "orig_user_5_1_127_1797787910316.mp4", "target": "5/1/127"}
