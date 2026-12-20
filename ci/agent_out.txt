@@ -1,7 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 07:34 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 20 07:36 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"done": "", "epizod_id": 11, "epizod_number": 7, "has_ov": 0, "jstate": "done", "origin": ""}, {"done": "", "epizod_id": 12, "epizod_number": 8, "has_ov": 0, "jstate": "done", "origin": ""}, {"done": "", "epizod_id": 14, "epizod_number": 10, "has_ov": 0, "jstate": "done", "origin": ""}, {"done": "", "epizod_id": 236, "epizod_number": 11, "has_ov": 1, "jstate": "YOQ", "origin": ""}, {"done": "", "epizod_id": 237, "epizod_number": 12, "has_ov": 1, "jstate": "YOQ", "origin": ""}, {"done": "", "epizod_id": 239, "epizod_number": 14, "has_ov": 1, "jstate": "YOQ", "origin": ""}, {"done": "", "epizod_id": 240, "epizod_number": 15, "has_ov": 1, "jstate": "YOQ", "origin": ""}, {"done": "", "epizod_id": 241, "epizod_number": 16, "has_ov": 1, "jstate": "YOQ", "origin": ""}, {"done": "", "epizod_id": 253, "epizod_number": 28, "has_ov": 1, "jstate": "YOQ", "origin": ""}]}
+[0] {"ok": true, "rows": []}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": []}
+[1] {"ok": true, "rows": [{"confirmed": 0, "created_at": 1797683439516, "epizod_id": 236, "reason": "Telegram: HTTP 400 Bad Request: wrong file_id or t"}]}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"epizod_number": 7, "kadr": 1, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 8, "kadr": 1, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 10, "kadr": 1, "q1080": 1, "q360": 1, "q480": 1, "q720": 1}, {"epizod_number": 11, "kadr": 1, "q1080": 1, "q360": 0, "q480": 0, "q720": 0}, {"epizod_number": 12, "kadr": 1, "q1080": 1, "q360": 0, "q480": 0, "q720": 0}, {"epizod_number": 14, "kadr": 1, "q1080": 1, "q360": 0, "q480": 0, "q720": 0}, {"epizod_number": 15, "kadr": 0, "q1080": 1, "q360": 0, "q480": 0, "q720": 0}, {"epizod_number": 16, "kadr": 0, "q1080": 1, "q360": 0, "q480": 0, "q720": 0}, {"epizod_number": 28, "kadr": 1, "q1080": 1, "q360": 0, "q480": 0, "q720": 0}]}
+[2] {"ok": true, "rows": []}
+== bridge sqlq -> HTTP 200
+[3] {"ok": true, "rows": [{"epizod_number": 11, "origin_video": "orig_bot_5_1_11_1797661311028.mp4"}, {"epizod_number": 12, "origin_video": "orig_bot_5_1_12_1797661686653.mp4"}, {"epizod_number": 14, "origin_video": "orig_bot_5_1_14_1797661966512.mp4"}, {"epizod_number": 15, "origin_video": "orig_bot_5_1_15_1797662244971.mp4"}, {"epizod_number": 16, "origin_video": "orig_bot_5_1_16_1797662557462.mp4"}, {"epizod_number": 28, "origin_video": "orig_bot_5_1_28_1797662836623.mp4"}]}
