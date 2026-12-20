@@ -2763,6 +2763,52 @@ def download_to_file(url, dst):
     return n
 
 
+def cmd_msgcheck(spec):
+    """Kanaldagi xabarlar bor-yo'qligini tekshiradi (o'chgan/buzuq bo'laklarni aniqlash uchun).
+    a1 = {"chat": -1006066898439, "ids": [6234, 6267]}
+    Har xabar: mavjudmi, turi, hajmi, yuklab olinadimi (birinchi 1 MB).
+    """
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    chat, ids = int(d["chat"]), [int(x) for x in d["ids"]]
+    from pyrogram import Client
+    api_id = 0
+    import sqlite3
+    try:
+        c = sqlite3.connect("file:tool/agent/tg_session.session?mode=ro", uri=True)
+        api_id = int(c.execute("SELECT api_id FROM sessions").fetchone()[0] or 0)
+        c.close()
+    except Exception:
+        pass
+    api_id = api_id or int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        for mid in ids:
+            try:
+                m = await app.get_messages(chat, mid)
+                if getattr(m, "empty", False) or getattr(m, "service", False):
+                    print(f"#{mid}: YO'Q / o'chirilgan yoki oddiy xabar")
+                    continue
+                v = m.video or getattr(m, "document", None)
+                size = getattr(v, "file_size", 0) or 0
+                name = getattr(v, "file_name", "") or ""
+                ok = ""
+                if v is not None:
+                    try:
+                        path = await app.download_media(m, file_name=f"/tmp/chunk_{mid}", in_memory=False)
+                        ok = f" | yuklab olindi: {os.path.getsize(path) if path else '?'} bayt"
+                    except Exception as x:
+                        ok = f" | YUKLASH XATO: {x!r}"
+                print(f"#{mid}: mavjud, {name[:30]}, {size / 1048576:.1f} MB{ok}")
+            except Exception as x:
+                print(f"#{mid}: XATO {x!r}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_orcopy(spec):
     """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
     bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
@@ -3142,6 +3188,8 @@ if __name__ == "__main__":
         cmd_qeps(jwt, a1, a2)
     elif mode == "orcopy":
         cmd_orcopy(a1)
+    elif mode == "msgcheck":
+        cmd_msgcheck(a1)
     elif mode == "requeue":
         cmd_requeue(a1)
     elif mode == "prior":
