@@ -27,7 +27,7 @@ fn episode_number(text: &str) -> Option<i64> {
     t.split("-qism").next()?.trim().parse().ok()
 }
 
-/// Qism belgisi (emoji): to'liq kodlangan (asl video o'chgan) — ✅; asl video hali bor (kodlanmagan/kodlanmoqda) — ❌.
+/// Qism belgisi (emoji): to'liq kodlangan VA kadri tayyor — ✅; aks holda (kodlanmoqda / kadri hali tayyor emas) — ❌.
 const MARK_DONE: &str = "\u{2705}";
 const MARK_PENDING: &str = "\u{274C}";
 
@@ -38,11 +38,11 @@ const EP_PAGE: usize = 100;
 const BTN_PREV_PAGE: &str = "\u{2B05}\u{FE0F} Oldingi 100";
 const BTN_NEXT_PAGE: &str = "Keyingi 100 \u{27A1}\u{FE0F}";
 
-/// Bo'limdagi qismlar: (raqam, asl video hali bormi). Asl video bor = `origin_video` yozilgan yoki kodlash navbatida (`encode_jobs`).
+/// Bo'limdagi qismlar: (raqam, to'liq tayyormi). To'liq tayyor = asl video o'chgan, kodlash navbatida emas VA kadri tayyor.
 async fn episode_states(env: &Env, a: i64, s: i64) -> Vec<(i64, bool)> {
     let res = turso_exec(env,
         "SELECT e.epizod_number, e.epizod_id,
-                (COALESCE(e.origin_video,'')<>'' OR EXISTS (SELECT 1 FROM encode_jobs j WHERE j.anime_id=e.anime_id AND j.season_id=e.season_id AND j.epizod_id=e.epizod_id)) AS pending
+                (COALESCE(e.origin_video,'')<>'' OR COALESCE(e.collage_file_id,'')='' OR EXISTS (SELECT 1 FROM encode_jobs j WHERE j.anime_id=e.anime_id AND j.season_id=e.season_id AND j.epizod_id=e.epizod_id)) AS pending
            FROM epizod_db e WHERE e.anime_id=? AND e.season_id=? ORDER BY e.epizod_number ASC",
         vec![TursoArg::int(a), TursoArg::int(s)]).await;
     let mut out: Vec<(i64, bool)> = Vec::new();
@@ -115,7 +115,7 @@ async fn episodes_page_at(env: &Env, chat: i64, a: i64, s: i64, p: i64) {
             format!(" \u{00B7} {}\u{2013}{}-qismlar \u{00B7} {}/{}-sahifa", part[0].0, part[part.len() - 1].0, p + 1, pages)
         } else { String::new() };
         format!("\u{1F4DA} Bor qismlar: {}{page_info}\n\n\u{1F4E3} Qaysi qismning postini kanalga joylaymiz? Pastdagi qism tugmasini bosing \u{2014} slaydshou post asosiy kanalga joylanadi.\n\n\
-                 {MARK_DONE} \u{2014} qism to'liq kodlangan (asl video o'chgan)\n{MARK_PENDING} \u{2014} asl video hali bor (kodlanmagan yoki kodlanmoqda)",
+                 {MARK_DONE} \u{2014} to'liq kodlangan va kadri tayyor\n{MARK_PENDING} \u{2014} kodlanmagan, kodlanmoqda yoki kadri hali tayyor emas",
             number_ranges(&nums))
     };
     encbot_send(env, chat, &format!("\u{1F4C2} <b>{}</b>, {}\n{body}", html_escape(&an), html_escape(&sn)), Some(encbot_keyboard(kb))).await;
