@@ -1,6 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 19:35 tool/agent/tg_session.session
-#6226: XATO ValueError('Peer id invalid: -1006066898439')
-#6230: XATO ValueError('Peer id invalid: -1006066898439')
-#6234: XATO ValueError('Peer id invalid: -1006066898439')
-#6261: XATO ValueError('Peer id invalid: -1006066898439')
-#6267: XATO ValueError('Peer id invalid: -1006066898439')
+-rw-r--r-- 1 runner runner 5120 Dec 20 19:48 tool/agent/tg_session.session
+dialoglar: 683
+#6226: mavjud, vid_720p_5_1_350_1.mp4, 18.0 MB | yuklab olindi: 18874368 bayt
+#6230: mavjud, vid_720p_5_1_350_5.mp4, 18.0 MB | yuklab olindi: 18874368 bayt
+#6234: mavjud, vid_720p_5_1_350_7.mp4, 1.9 MB | yuklab olindi: 2034857 bayt
+#6261: mavjud, vid_720p_5_1_351_1.mp4, 18.0 MB | yuklab olindi: 18874368 bayt
+#6267: mavjud, vid_720p_5_1_351_7.mp4, 1.9 MB | yuklab olindi: 2034857 bayt
