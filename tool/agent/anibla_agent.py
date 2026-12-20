@@ -2792,7 +2792,7 @@ def cmd_orcopy(spec):
         await app.start()
         try:
             n = 0
-            async for _ in app.get_dialogs(limit=200):
+            async for _ in app.get_dialogs(limit=1000):
                 n += 1
             print(f"dialoglar: {n}")
         except Exception as x:  # noqa: BLE001
@@ -2801,6 +2801,15 @@ def cmd_orcopy(spec):
             chat, msg, target = int(it["chat"]), int(it["msg"]), it["target"]
             try:
                 m = await app.get_messages(chat, msg)
+            except Exception as x:  # noqa: BLE001
+                print(f"{target}: kanal keshda topilmadi ({x!r}) — dialoglar chuqurroq isitiladi")
+                try:
+                    async for _ in app.get_dialogs(limit=0):
+                        pass
+                    m = await app.get_messages(chat, msg)
+                except Exception as x2:  # noqa: BLE001
+                    print(f"{target}: XATO {x2!r}")
+                    continue
                 v = m.video or getattr(m, "document", None)
                 w = getattr(v, "width", 0) or 0
                 h = getattr(v, "height", 0) or 0
