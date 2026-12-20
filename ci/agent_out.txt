@@ -1,7 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 16:52 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 20 16:56 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"created_at": 1797459704185, "epizod_number": 126, "origin_height": 0, "origin_video": ""}, {"created_at": 1797459798399, "epizod_number": 127, "origin_height": 720, "origin_video": "orig_bot_5_1_127_1797780381056.mp4"}]}
+[0] {"ok": true, "rows": []}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"done": "", "epizod_number": 127, "has_origin": 1, "state": "queued"}]}
+[1] {"ok": true, "rows": [{"created_at": 1797459704185, "epizod_id": 350, "epizod_number": 126, "origin_height": 0, "origin_video": ""}, {"created_at": 1797459798399, "epizod_id": 351, "epizod_number": 127, "origin_height": 720, "origin_video": "orig_bot_5_1_127_1797780381056.mp4"}]}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": []}
+[2] {"ok": true, "rows": [{"done": "", "epizod_number": 127, "has_origin": 1, "state": "queued"}]}
+== bridge sqlq -> HTTP 200
+[3] {"ok": true, "rows": []}
