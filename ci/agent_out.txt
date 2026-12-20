@@ -1,8 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 17:31 tool/agent/tg_session.session
-dialoglar: 683
-5/1/126: manba 0x0, 495.0 MB, 0.0 daqiqa
-== bridge orireg -> HTTP 200
-5/1/126: fayllar kanaliga msg=10643 -> {"height": 0, "msg_id": 10643, "ok": true, "origin": "orig_user_5_1_126_1797787908234.mp4", "target": "5/1/126"}
-5/1/127: manba 0x0, 495.0 MB, 0.0 daqiqa
-== bridge orireg -> HTTP 200
-5/1/127: fayllar kanaliga msg=10644 -> {"height": 0, "msg_id": 10644, "ok": true, "origin": "orig_user_5_1_127_1797787910316.mp4", "target": "5/1/127"}
+-rw-r--r-- 1 runner runner 5120 Dec 20 17:35 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"epizod_number": 127, "queued_at": 1797619377823, "state": "queued"}, {"epizod_number": 126, "queued_at": 1797619378823, "state": "queued"}, {"epizod_number": 219, "queued_at": 1797619598823, "state": "queued"}, {"epizod_number": 220, "queued_at": 1797619599823, "state": "queued"}, {"epizod_number": 221, "queued_at": 1797619600823, "state": "queued"}, {"epizod_number": 222, "queued_at": 1797619601823, "state": "queued"}, {"epizod_number": 223, "queued_at": 1797619602823, "state": "queued"}, {"epizod_number": 224, "queued_at": 1797619603823, "state": "queued"}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"epizod_number": 126, "origin_video": "orig_user_5_1_126_1797787908234.mp4"}, {"epizod_number": 127, "origin_video": "orig_user_5_1_127_1797787910316.mp4"}]}
