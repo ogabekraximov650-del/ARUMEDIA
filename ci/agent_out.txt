@@ -1,7 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 11:17 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 20 11:18 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"anime_id": 5, "attempts": 5, "epizod_number": 15, "err": "sifat nomi yo'q", "season_id": 1}, {"anime_id": 5, "attempts": 5, "epizod_number": 16, "err": "sifat nomi yo'q", "season_id": 1}, {"anime_id": 5, "attempts": 5, "epizod_number": 44, "err": "sifat nomi yo'q", "season_id": 1}, {"anime_id": 5, "attempts": 5, "epizod_number": 45, "err": "sifat nomi yo'q", "season_id": 1}, {"anime_id": 5, "attempts": 5, "epizod_number": 46, "err": "sifat nomi yo'q", "season_id": 1}, {"anime_id": 5, "attempts": 5, "epizod_number": 50, "err": "sifat nomi yo'q", "season_id": 1}]}
+[0] {"ok": true}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": []}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": []}
+[1] {"ok": true, "rows": [{"attempts": 1, "epizod_number": 1, "error": ""}, {"attempts": 1, "epizod_number": 2, "error": ""}, {"attempts": 1, "epizod_number": 3, "error": ""}, {"attempts": 1, "epizod_number": 4, "error": ""}, {"attempts": 1, "epizod_number": 5, "error": ""}, {"attempts": 1, "epizod_number": 6, "error": ""}, {"attempts": 1, "epizod_number": 7, "error": ""}, {"attempts": 1, "epizod_number": 8, "error": ""}, {"attempts": 1, "epizod_number": 9, "error": ""}, {"attempts": 1, "epizod_number": 10, "error": ""}, {"attempts": 2, "epizod_number": 11, "error": "sifat nomi yo'q"}, {"attempts": 2, "epizod_number": 12, "error": "sifat nomi yo'q"}, {"attempts": 1, "epizod_number": 13, "error": ""}, {"attempts": 2, "epizod_number": 14, "error": "sifat nomi yo'q"}, {"attempts": 0, "epizod_number": 15, "error": ""}]}
