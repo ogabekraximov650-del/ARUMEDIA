@@ -1,7 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 19:31 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"epizod_number": 126, "kadr": 0, "msgs720": "6226,6227,6228,6229,6230,6232,6234", "q360": 1, "q480": 1, "q720": 1, "q720_vd_chunks": 7}, {"epizod_number": 127, "kadr": 0, "msgs720": "6261,6262,6263,6264,6265,6266,6267", "q360": 1, "q480": 1, "q720": 1, "q720_vd_chunks": 7}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"done": "", "epizod_number": 126, "err": "", "state": "queued"}, {"done": "", "epizod_number": 127, "err": "", "state": "queued"}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"attempts": 0, "epizod_number": 126, "err": "RuntimeError: bo'lak 6 Telegram'dan olin"}, {"attempts": 0, "epizod_number": 127, "err": "RuntimeError: bo'lak 6 Telegram'dan olin"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 20 19:35 tool/agent/tg_session.session
+#6226: XATO ValueError('Peer id invalid: -1006066898439')
+#6230: XATO ValueError('Peer id invalid: -1006066898439')
+#6234: XATO ValueError('Peer id invalid: -1006066898439')
+#6261: XATO ValueError('Peer id invalid: -1006066898439')
+#6267: XATO ValueError('Peer id invalid: -1006066898439')
