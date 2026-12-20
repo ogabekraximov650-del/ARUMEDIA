@@ -1,7 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 20 15:26 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 20 16:50 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 [0] {"ok": true}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_number": 126, "kadr": 1}, {"epizod_number": 127, "kadr": 0}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"state": "running", "target": "5/1/127"}]}
+[1] {"ok": true, "rows": []}
