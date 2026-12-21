@@ -2897,6 +2897,13 @@ def cmd_vdcheck(spec):
     async def main():
         app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
         await app.start()
+        try:
+            n = 0
+            async for _ in app.get_dialogs(limit=1000):
+                n += 1
+            print(f"dialoglar: {n}")
+        except Exception as x:  # noqa: BLE001
+            print(f"dialoglar xato: {x!r}")
         full = Path(tempfile.mkdtemp()) / "full.mp4"
         key = bytes.fromhex(key_hex)
         from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
