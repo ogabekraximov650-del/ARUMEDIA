@@ -1,5 +1,14 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 17:45 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 21 17:48 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+ep_5_1_351_720p_1797619378823.mp4: baza hajmi 122976650, 7 bo'lak, msgs=11569,11570,11571,11572,11573,11574,11575
 dialoglar: 684
-#11569: mavjud, vid_720p_5_1_351_1.mp4, 18.0 MB, sana=2026-12-21 10:41:49 | yuklab olindi: 18874368 bayt
-#11570: mavjud, vid_720p_5_1_351_2.mp4, 18.0 MB, sana=2026-12-21 10:41:54 | yuklab olindi: 18874368 bayt
-#11575: mavjud, vid_720p_5_1_351_7.mp4, 9.3 MB, sana=2026-12-21 10:42:14 | yuklab olindi: 9730442 bayt
+bo'lak 0: msg=11569, 18874368 bayt (kutilgan 18874368)
+bo'lak 1: msg=11570, 18874368 bayt (kutilgan 18874368)
+bo'lak 2: msg=11571, 18874368 bayt (kutilgan 18874368)
+bo'lak 3: msg=11572, 18874368 bayt (kutilgan 18874368)
+bo'lak 4: msg=11573, 18874368 bayt (kutilgan 18874368)
+bo'lak 5: msg=11574, 18874368 bayt (kutilgan 18874368)
+bo'lak 6: msg=11575, 9730442 bayt (kutilgan 9730442)
+jami yig'ildi: 122976650 bayt (baza: 122976650)
+boshi (shifrdan keyin): b'~\xae8U\xb5r\xfa`\xa4\xa0\xc9l0\xa3yG'
+to'liq: ffprobe rc=1 {  } 
