@@ -1,16 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 10:02 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-ep_5_1_351_720p_1797619378823.mp4: baza hajmi 122976650, 7 bo'lak, msgs=10824,10825,10826,10827,10828,10829,10830
-dialoglar: 683
-bo'lak 0: msg=10824, 18874368 bayt (kutilgan 18874368)
-bo'lak 1: msg=10825, 18874368 bayt (kutilgan 18874368)
-bo'lak 2: msg=10826, 18874368 bayt (kutilgan 18874368)
-bo'lak 3: msg=10827, 18874368 bayt (kutilgan 18874368)
-bo'lak 4: msg=10828, 18874368 bayt (kutilgan 18874368)
-bo'lak 5: msg=10829, 18874368 bayt (kutilgan 18874368)
-bo'lak 6: msg=10830, 10980630 bayt (kutilgan 9730442)
-jami yig'ildi: 124226838 bayt (baza: 122976650)
-boshi (shifrdan keyin): b'X\xc6\xef\xde\xda\xe0r\x0b\x04&\x84\xa6t\xdf\n\x01'
-to'liq: ffprobe rc=1 {  } 
-kesilgan(baza): ffprobe rc=1 {  } 
+-rw-r--r-- 1 runner runner 5120 Dec 21 10:05 tool/agent/tg_session.session
+HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
+{"error":"SQLite failure: `no such column: done`","ok":false}
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3352, in <module>
+    cmd_sqlall(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1477, in cmd_sqlall
+    d = bridge("sqlq", {"q": q})
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
