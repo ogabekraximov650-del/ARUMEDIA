@@ -2872,6 +2872,59 @@ def cmd_vdl(spec):
             print(f"bo'lak {n}: XATO {x!r} {body}")
 
 
+def cmd_vdcheck(spec):
+    """Videoni kanal bo'laklaridan yig'ib, shifrini ochib (kalit bazadan o'qiladi, logga chiqmaydi),
+    ffprobe bilan tekshiradi. a1 = {"anime":5,"season":1,"ep":127,"quality":"720p","chat":-1006066898439}.
+    To'liq yig'ilgan fayl VA bazadagi hajmga qisqartirilgan variant alohida ffprobe qilinadi."""
+    import asyncio, subprocess, tempfile
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    a, s, ep, q = int(d["anime"]), int(d["season"]), int(d["ep"]), str(d["quality"]).rstrip("p")
+    chat = int(d.get("chat", -1006066898439))
+    row = bridge("sqlq", {"q": f"SELECT url_{q}p AS name, size_{q}p AS size, key_{q}p AS key, q{q}_vd_msgs AS msgs FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number={ep} LIMIT 1"})
+    rows = row.get("rows") or (row.get("result") or {}).get("rows") or []
+    if isinstance(row, dict) and "rows" in row:
+        rows = row["rows"]
+    r = rows[0] if rows else {}
+    name, size, key_hex, msgs = r.get("name", ""), int(r.get("size", 0)), r.get("key", ""), r.get("msgs", "")
+    ids = [int(x) for x in str(msgs).split(",") if x.strip()]
+    print(f"{name}: baza hajmi {size}, {len(ids)} bo'lak, msgs={msgs}")
+    if not key_hex or not ids:
+        raise SystemExit("kalit yoki bo'laklar yo'q")
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+    CHUNK = 18 * 1048576
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        full = Path(tempfile.mkdtemp()) / "full.mp4"
+        key = bytes.fromhex(key_hex)
+        from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+        total = 0
+        with open(full, "wb") as f:
+            for n, mid in enumerate(ids):
+                path = await app.download_media(chat, mid, file_name=f"/tmp/vdc_{n}")
+                data = Path(path).read_bytes()
+                print(f"bo'lak {n}: msg={mid}, {len(data)} bayt (kutilgan {min(CHUNK, size - n * CHUNK) if size - n * CHUNK > 0 else 'MANFIY'})")
+                off = n * CHUNK
+                dec = Cipher(algorithms.AES(key), modes.CTR((off // 16).to_bytes(16, "big"))).encryptor().update(data)
+                f.write(dec)
+                total += len(data)
+        await app.stop()
+        print(f"jami yig'ildi: {total} bayt (baza: {size})")
+        print("boshi (shifrdan keyin):", open(full, "rb").read(16))
+        for label, p in [("to'liq", full)] + ([("kesilgan(baza)", full)] if total != size else []):
+            f2 = full
+            if total != size and label.startswith("kesil"):
+                f2 = full.with_name("cut.mp4")
+                with open(full, "rb") as i, open(f2, "wb") as o:
+                    o.write(i.read(size))
+            r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size,format_name", "-of", "json", str(f2)], capture_output=True, text=True)
+            print(f"{label}: ffprobe rc={r.returncode}", (r.stdout or r.stderr)[-200:].replace(chr(10), " "))
+
+    asyncio.run(main())
+
+
 def cmd_orcopy(spec):
     """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
     bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
@@ -3255,6 +3308,8 @@ if __name__ == "__main__":
         cmd_orcopy(a1)
     elif mode == "vdl":
         cmd_vdl(a1)
+    elif mode == "vdcheck":
+        cmd_vdcheck(a1)
     elif mode == "kickinfo":
         cmd_kickinfo(a1)
     elif mode == "msgcheck":
