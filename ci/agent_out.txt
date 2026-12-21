@@ -1,7 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 05:23 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 21 05:33 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"err": "", "state": "running", "target": "5/1/126"}]}
+[0] {"ok": true, "rows": [{"state": "running", "target": "5/1/126"}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_number": 127, "queued_at": 1797619378823, "state": "queued"}, {"epizod_number": 239, "queued_at": 1797619618823, "state": "queued"}, {"epizod_number": 240, "queued_at": 1797619619823, "state": "queued"}, {"epizod_number": 241, "queued_at": 1797619620823, "state": "queued"}, {"epizod_number": 242, "queued_at": 1797619621823, "state": "queued"}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"epizod_number": 126, "origin_video": "orig_user_5_1_126_1797794301810.mp4"}, {"epizod_number": 127, "origin_video": "orig_user_5_1_127_1797829637804.mp4"}]}
+[1] {"ok": true, "rows": [{"epizod_number": 126, "state": "error"}]}
