@@ -2956,6 +2956,43 @@ def cmd_orireg(spec):
     print(json.dumps(r, ensure_ascii=False)[:300])
 
 
+def cmd_botmsgs(spec):
+    """Bot yuborgan oxirgi xabarlarni o'qiydi (kodlash/bot bildirishnomalari). a1 = {"chat": -1006066898439, "probe_msg": 11569, "bot_id": 0}"""
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    chat = int(d.get("chat", -1006066898439))
+    probe = int(d.get("probe_msg", 0))
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        try:
+            n = 0
+            async for _ in app.get_dialogs(limit=1000):
+                n += 1
+        except Exception:
+            pass
+        bot_id = int(d.get("bot_id", 0))
+        if not bot_id and probe:
+            m = await app.get_messages(chat, probe)
+            bot_id = (m.from_user.id if getattr(m, "from_user", None) else 0) or 0
+            print(f"probe {probe}: yuboruvchi = {bot_id}")
+        if not bot_id:
+            print("bot_id aniqlanmadi")
+            await app.stop()
+            return
+        seen = 0
+        async for msg in app.get_chat_history(bot_id, limit=30):
+            t = (msg.text or msg.caption or "").replace(chr(10), " | ")
+            print(f"[{msg.date}] {t[:150]}")
+            seen += 1
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_orcopy(spec):
     """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
     bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
@@ -3343,6 +3380,8 @@ if __name__ == "__main__":
         cmd_vdcheck(a1)
     elif mode == "orireg":
         cmd_orireg(a1)
+    elif mode == "botmsgs":
+        cmd_botmsgs(a1)
     elif mode == "kickinfo":
         cmd_kickinfo(a1)
     elif mode == "msgcheck":
