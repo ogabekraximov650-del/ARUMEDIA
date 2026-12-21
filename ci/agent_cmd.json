@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT epizod_number, key_720p<>'' AS key_bor, size_720p, url_720p, q720_vd_msgs, done FROM epizod_db WHERE anime_id=5 AND season_id=1 AND epizod_number IN (126,127) LIMIT 4\"]", "arg2": "", "arg3": "", "ts": 1797847446}
+{"mode": "sqlall", "arg1": "[\"SELECT epizod_number, key_720p<>'' AS key_bor, size_720p, url_720p, q720_vd_msgs FROM epizod_db WHERE anime_id=5 AND season_id=1 AND epizod_number IN (126,127) LIMIT 4\"]", "arg2": "", "arg3": "", "ts": 1797847584}
