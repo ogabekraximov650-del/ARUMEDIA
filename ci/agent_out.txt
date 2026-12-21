@@ -1,3 +1,8 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 09:14 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"boshi": "BQACAgIAAyEGAAMBaZ2G", "epizod_number": 126, "n_ids": 7, "oxiri": "AC-6gAAk_ESUk6BMDiChhsRj0E", "q720_vd_msgs": "10850,10851,10852,10853,10854,10855,10856"}, {"boshi": "BQACAgIAAyEGAAMBaZ2G", "epizod_number": 127, "n_ids": 7, "oxiri": "ACxqgAAk_ESUm_lyTNvG8YyD0E", "q720_vd_msgs": "10824,10825,10826,10827,10828,10829,10830"}, {"boshi": "BQACAgIAAyEGAAMBaZ2G", "epizod_number": 239, "n_ids": 6, "oxiri": "AlHHAAKSEzhJylXpHoxGq2s9BA", "q720_vd_msgs": "9445,9446,9447,9448,9449,9450"}, {"boshi": "BQACAgIAAyEGAAMBaZ2G", "epizod_number": 241, "n_ids": 6, "oxiri": "AC_ccAApITOElT7fGNi2U7KT0E", "q720_vd_msgs": "9516,9518,9520,9521,9522,9523"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 21 09:16 tool/agent/tg_session.session
+dialoglar: 683
+#10824: mavjud, vid_720p_5_1_351_1.mp4, 18.0 MB | yuklab olindi: 18874368 bayt
+#10829: mavjud, vid_720p_5_1_351_6.mp4, 18.0 MB | yuklab olindi: 18874368 bayt
+#10830: mavjud, vid_720p_5_1_351_7.mp4, 10.5 MB | yuklab olindi: 10980630 bayt
+#10850: mavjud, vid_720p_5_1_350_1.mp4, 18.0 MB | yuklab olindi: 18874368 bayt
+#10855: mavjud, vid_720p_5_1_350_6.mp4, 18.0 MB | yuklab olindi: 18874368 bayt
+#10856: mavjud, vid_720p_5_1_350_7.mp4, 1.2 MB | yuklab olindi: 1295604 bayt
