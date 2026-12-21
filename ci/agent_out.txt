@@ -1,3 +1,25 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 09:19 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"epizod_number": 127, "q360_vd_msgs": "10836,10837,10838,10839,10840", "q480_vd_msgs": "10818,10820,10821,10822,10823", "q720_vd_msgs": "10824,10825,10826,10827,10828,10829,10830", "size_360p": 74920816, "size_480p": 89239019, "size_720p": 122976650}, {"epizod_number": 241, "q360_vd_msgs": "5225,5226,5227,5228", "q480_vd_msgs": "6752,6753,6754,6755,6756", "q720_vd_msgs": "9516,9518,9520,9521,9522,9523", "size_360p": 63968651, "size_480p": 75797226, "size_720p": 104430774}]}
+-rw-r--r-- 1 runner runner 5120 Dec 21 09:21 tool/agent/tg_session.session
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3259, in <module>
+    cmd_kickinfo(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 2825, in cmd_kickinfo
+    with urllib.request.urlopen(req, timeout=120) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
