@@ -2808,7 +2808,7 @@ def cmd_msgcheck(spec):
                         ok = f" | yuklab olindi: {os.path.getsize(path) if path else '?'} bayt"
                     except Exception as x:
                         ok = f" | YUKLASH XATO: {x!r}"
-                print(f"#{mid}: mavjud, {name[:30]}, {size / 1048576:.1f} MB{ok}")
+                print(f"#{mid}: mavjud, {name[:30]}, {size / 1048576:.1f} MB, sana={m.date}{ok}")
             except Exception as x:
                 print(f"#{mid}: XATO {x!r}")
         await app.stop()
