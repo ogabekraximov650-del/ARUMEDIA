@@ -2816,6 +2816,21 @@ def cmd_msgcheck(spec):
     asyncio.run(main())
 
 
+def cmd_kickinfo(spec):
+    """Worker /api/anibla/kick ni chaqiradi: yuklash navbatini ishga tushiradi va runlar/loglarni chop etadi."""
+    import urllib.request
+    base, et = os.environ["BRIDGE"], os.environ["ENCODE_TOKEN"]
+    req = urllib.request.Request(base + "/api/anibla/kick", data=b"{}",
+                                 headers={"Content-Type": "application/json", "X-Encode-Token": et}, method="POST")
+    with urllib.request.urlopen(req, timeout=120) as r:
+        d = json.loads(r.read())
+    print("MSG:", d.get("msg"))
+    print("RUNS:", [(x.get("id"), x.get("status"), x.get("conclusion"), x.get("created_at", x.get("created"))) for x in d.get("runs", [])])
+    print("JOBS:", str(d.get("latest_jobs"))[:600].replace("##[", "# ["))
+    print("LOG_TAIL:")
+    print(str(d.get("log_tail", ""))[-2500:])
+
+
 def cmd_vdl(spec):
     """vd faylining bo'laklarini Bot API (getFile) orqali tekshiradi — frames xatosini tashxislash uchun.
     a1 = vd nomi (masalan "vd_720p_5_1_351.mp4"). /api/vd/dl dan file_id lar olinadi, har biri
@@ -3240,6 +3255,8 @@ if __name__ == "__main__":
         cmd_orcopy(a1)
     elif mode == "vdl":
         cmd_vdl(a1)
+    elif mode == "kickinfo":
+        cmd_kickinfo(a1)
     elif mode == "msgcheck":
         cmd_msgcheck(a1)
     elif mode == "requeue":
