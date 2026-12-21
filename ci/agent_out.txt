@@ -1,5 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 05:06 tool/agent/tg_session.session
-dialoglar: 684
-5/1/127: manba 1280x720, 231.8 MB, 24.0 daqiqa
-== bridge orireg -> HTTP 200
-5/1/127: fayllar kanaliga msg=11252 -> {"height": 720, "msg_id": 11252, "ok": true, "origin": "orig_user_5_1_127_1797829637804.mp4", "target": "5/1/127"}
+-rw-r--r-- 1 runner runner 5120 Dec 21 05:09 tool/agent/tg_session.session
+AniBla'da 332 qism topildi
+variant: 720p, 3187 kbit/s
+== bridge queue -> HTTP 200
+#126: {"episode": 126, "id": 3424, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "5/1/126"}
+TAYYOR: 1/1 qism qayta navbatga qo'yildi
