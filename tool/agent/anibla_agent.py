@@ -2881,11 +2881,26 @@ def cmd_vdcheck(spec):
     a, s, ep, q = int(d["anime"]), int(d["season"]), int(d["ep"]), str(d["quality"]).rstrip("p")
     chat = int(d.get("chat", -1006066898439))
     row = bridge("sqlq", {"q": f"SELECT url_{q}p AS name, size_{q}p AS size, key_{q}p AS key, q{q}_vd_msgs AS msgs FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number={ep} LIMIT 1"})
+    if d.get("key_ep"):
+        row2 = bridge("sqlq", {"q": f"SELECT key_{q}p AS key FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number={int(d['key_ep'])} LIMIT 1"})
+        r2 = (row2.get("rows") or [{}])[0]
+        if r2.get("key"):
+            r_key_ep = r2["key"]
+        else:
+            r_key_ep = None
     rows = row.get("rows") or (row.get("result") or {}).get("rows") or []
     if isinstance(row, dict) and "rows" in row:
         rows = row["rows"]
     r = rows[0] if rows else {}
-    name, size, key_hex, msgs = r.get("name", ""), int(r.get("size", 0)), r.get("key", ""), r.get("msgs", "")
+    key_hex = r.get("key", "")
+    if d.get("key_ep") and locals().get("r_key_ep"):
+        key_hex = r_key_ep
+        print(f"kalit {d['key_ep']}-qismdan olindi")
+    if d.get("msgs"):
+        msgs = str(d["msgs"])
+    else:
+        msgs = r.get("msgs", "")
+    name, size = r.get("name", ""), int(r.get("size", 0))
     ids = [int(x) for x in str(msgs).split(",") if x.strip()]
     print(f"{name}: baza hajmi {size}, {len(ids)} bo'lak, msgs={msgs}")
     if not key_hex or not ids:
