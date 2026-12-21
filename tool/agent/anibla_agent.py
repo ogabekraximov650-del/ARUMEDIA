@@ -2851,7 +2851,9 @@ def cmd_orcopy(spec):
         except Exception as x:  # noqa: BLE001
             print(f"dialoglar xato: {x!r}")
         for it in items:
-            chat, msg, target = int(it["chat"]), int(it["msg"]), it["target"]
+            c = str(it["chat"]).strip()
+            chat = int(c) if c.lstrip("-").isdigit() else c
+            msg, target = int(it["msg"]), it["target"]
             try:
                 try:
                     m = await app.get_messages(chat, msg)
