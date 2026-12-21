@@ -2903,7 +2903,8 @@ def cmd_vdcheck(spec):
         total = 0
         with open(full, "wb") as f:
             for n, mid in enumerate(ids):
-                path = await app.download_media(chat, mid, file_name=f"/tmp/vdc_{n}")
+                m = await app.get_messages(chat, mid)
+                path = await app.download_media(m, file_name=f"/tmp/vdc_{n}")
                 data = Path(path).read_bytes()
                 print(f"bo'lak {n}: msg={mid}, {len(data)} bayt (kutilgan {min(CHUNK, size - n * CHUNK) if size - n * CHUNK > 0 else 'MANFIY'})")
                 off = n * CHUNK
