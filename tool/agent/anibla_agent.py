@@ -2819,7 +2819,7 @@ def cmd_msgcheck(spec):
 def cmd_kickinfo(spec):
     """Worker /api/anibla/kick ni chaqiradi: yuklash navbatini ishga tushiradi va runlar/loglarni chop etadi."""
     import urllib.request
-    base, et = os.environ["BRIDGE"], os.environ["ENCODE_TOKEN"]
+    base, et = API_BASE.rstrip("/"), ET
     req = urllib.request.Request(base + "/api/anibla/kick", data=b"{}",
                                  headers={"Content-Type": "application/json", "X-Encode-Token": et}, method="POST")
     with urllib.request.urlopen(req, timeout=120) as r:
@@ -2840,8 +2840,8 @@ def cmd_vdl(spec):
         raise SystemExit("format: a1 = vd fayl nomi")
     m = bridge_call({"act": "vd", "name": name}) if False else None
     import urllib.request, urllib.parse
-    base = os.environ["BRIDGE"]
-    et = os.environ["ENCODE_TOKEN"]
+    base = API_BASE.rstrip("/")
+    et = ET
     req = urllib.request.Request(base + "/api/vd/dl", data=json.dumps({"name": name}).encode(),
                                  headers={"Content-Type": "application/json", "X-Encode-Token": et}, method="POST")
     with urllib.request.urlopen(req, timeout=60) as r:
