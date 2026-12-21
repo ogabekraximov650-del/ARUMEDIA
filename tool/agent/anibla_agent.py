@@ -2816,6 +2816,47 @@ def cmd_msgcheck(spec):
     asyncio.run(main())
 
 
+def cmd_vdl(spec):
+    """vd faylining bo'laklarini Bot API (getFile) orqali tekshiradi — frames xatosini tashxislash uchun.
+    a1 = vd nomi (masalan "vd_720p_5_1_351.mp4"). /api/vd/dl dan file_id lar olinadi, har biri
+    getFile bilan sinab ko'riladi: uzunligi, kutilgan uzunlik, xato matni chop etiladi."""
+    name = spec.strip()
+    if not name:
+        raise SystemExit("format: a1 = vd fayl nomi")
+    m = bridge_call({"act": "vd", "name": name}) if False else None
+    import urllib.request, urllib.parse
+    base = os.environ["BRIDGE"]
+    et = os.environ["ENCODE_TOKEN"]
+    req = urllib.request.Request(base + "/api/vd/dl", data=json.dumps({"name": name}).encode(),
+                                 headers={"Content-Type": "application/json", "X-Encode-Token": et}, method="POST")
+    with urllib.request.urlopen(req, timeout=60) as r:
+        m = json.loads(r.read())
+    token = m["bot_token"]
+    print("::add-mask::" + token)
+    key_hex, ids, size = m.get("key", ""), m["chunk_ids"], int(m["size"])
+    print(f"{name}: {len(ids)} bo'lak, {size} bayt (kutilgan oxirgi: {size - (len(ids) - 1) * 18 * 1048576})")
+    CHUNK = 18 * 1048576
+    for n, fid in enumerate(ids):
+        exp = min(CHUNK, size - n * CHUNK)
+        try:
+            u = f"https://api.telegram.org/bot{token}/getFile?file_id={urllib.parse.quote(fid)}"
+            with urllib.request.urlopen(u, timeout=60) as r:
+                res = json.loads(r.read())
+            fpath = res["result"]["file_path"]
+            with urllib.request.urlopen(f"https://api.telegram.org/file/bot{token}/{fpath}", timeout=300) as r:
+                data = r.read()
+            status = "OK" if len(data) == exp else f"HAJM MOS EMAS (kutilgan {exp})"
+            print(f"bo'lak {n}: {len(data)} bayt, {status}")
+        except Exception as x:
+            body = ""
+            if hasattr(x, "read"):
+                try:
+                    body = x.read()[:200].decode(errors="replace")
+                except Exception:
+                    pass
+            print(f"bo'lak {n}: XATO {x!r} {body}")
+
+
 def cmd_orcopy(spec):
     """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
     bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
@@ -3197,6 +3238,8 @@ if __name__ == "__main__":
         cmd_qeps(jwt, a1, a2)
     elif mode == "orcopy":
         cmd_orcopy(a1)
+    elif mode == "vdl":
+        cmd_vdl(a1)
     elif mode == "msgcheck":
         cmd_msgcheck(a1)
     elif mode == "requeue":
