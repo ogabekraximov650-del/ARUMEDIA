@@ -2974,20 +2974,17 @@ def cmd_botmsgs(spec):
                 n += 1
         except Exception:
             pass
-        bot_id = int(d.get("bot_id", 0))
-        if not bot_id and probe:
-            m = await app.get_messages(chat, probe)
-            bot_id = (m.from_user.id if getattr(m, "from_user", None) else 0) or 0
-            print(f"probe {probe}: yuboruvchi = {bot_id}")
-        if not bot_id:
-            print("bot_id aniqlanmadi")
-            await app.stop()
-            return
-        seen = 0
-        async for msg in app.get_chat_history(bot_id, limit=30):
-            t = (msg.text or msg.caption or "").replace(chr(10), " | ")
-            print(f"[{msg.date}] {t[:150]}")
-            seen += 1
+        bots = []
+        async for dl in app.get_dialogs(limit=1000):
+            if getattr(dl.chat, "type", "") and str(dl.chat.type) == "bot":
+                bots.append(dl.chat)
+        print(f"bot chatlar: {len(bots)}")
+        for b in bots[:3]:
+            print(f"== bot {b.id} ({getattr(b, 'username', '')})")
+            async for msg in app.get_chat_history(b.id, limit=40):
+                t = (msg.text or msg.caption or "").replace(chr(10), " | ")
+                if t.strip():
+                    print(f"[{msg.date}] {t[:140]}")
         await app.stop()
 
     asyncio.run(main())
