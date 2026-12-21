@@ -1,4 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 09:49 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 21 10:02 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 ep_5_1_351_720p_1797619378823.mp4: baza hajmi 122976650, 7 bo'lak, msgs=10824,10825,10826,10827,10828,10829,10830
 dialoglar: 683
