@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT epizod_number, length(q720_vd_ids) - length(replace(q720_vd_ids,',','')) + 1 AS n_ids, substr(q720_vd_ids, 1, 20) AS boshi, substr(q720_vd_ids, length(q720_vd_ids)-25, 26) AS oxiri, q720_vd_msgs FROM epizod_db WHERE anime_id=5 AND season_id=1 AND epizod_number IN (126,127,239,241) LIMIT 6\"]", "arg2": "", "arg3": "", "ts": 1797844404}
+{"mode": "msgcheck", "arg1": "{\"chat\": -1006066898439, \"ids\": [10824, 10829, 10830, 10850, 10855, 10856]}", "arg2": "", "arg3": "", "ts": 1797844513}
