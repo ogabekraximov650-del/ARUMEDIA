@@ -1,39 +1,15 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 09:37 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 21 09:49 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 ep_5_1_351_720p_1797619378823.mp4: baza hajmi 122976650, 7 bo'lak, msgs=10824,10825,10826,10827,10828,10829,10830
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/advanced/resolve_peer.py", line 62, in resolve_peer
-    return await self.storage.get_peer_by_id(peer_id)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/storage/sqlite_storage.py", line 142, in get_peer_by_id
-    raise KeyError(f"ID not found: {peer_id}")
-KeyError: 'ID not found: -1006066898439'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3313, in <module>
-    cmd_vdcheck(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 2926, in cmd_vdcheck
-    asyncio.run(main())
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 190, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 2906, in main
-    m = await app.get_messages(chat, mid)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/messages/get_messages.py", line 101, in get_messages
-    peer = await self.resolve_peer(chat_id)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/advanced/resolve_peer.py", line 89, in resolve_peer
-    peer_type = utils.get_peer_type(peer_id)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/utils.py", line 246, in get_peer_type
-    raise ValueError(f"Peer id invalid: {peer_id}")
-ValueError: Peer id invalid: -1006066898439
+dialoglar: 683
+bo'lak 0: msg=10824, 18874368 bayt (kutilgan 18874368)
+bo'lak 1: msg=10825, 18874368 bayt (kutilgan 18874368)
+bo'lak 2: msg=10826, 18874368 bayt (kutilgan 18874368)
+bo'lak 3: msg=10827, 18874368 bayt (kutilgan 18874368)
+bo'lak 4: msg=10828, 18874368 bayt (kutilgan 18874368)
+bo'lak 5: msg=10829, 18874368 bayt (kutilgan 18874368)
+bo'lak 6: msg=10830, 10980630 bayt (kutilgan 9730442)
+jami yig'ildi: 124226838 bayt (baza: 122976650)
+boshi (shifrdan keyin): b'X\xc6\xef\xde\xda\xe0r\x0b\x04&\x84\xa6t\xdf\n\x01'
+to'liq: ffprobe rc=1 {  } 
+kesilgan(baza): ffprobe rc=1 {  } 
