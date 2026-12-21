@@ -1,1 +1,1 @@
-{"mode": "qeps", "arg1": "5/1/126", "arg2": "one-piece", "arg3": "", "ts": 1797829706}
+{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET queued_at = (SELECT COALESCE(MIN(queued_at),0) - 60000 FROM anibla_jobs x WHERE x.state IN ('queued','running')) WHERE target='5/1/126' AND state='queued'\", \"SELECT target, state, queued_at FROM anibla_jobs WHERE state IN ('queued','running') ORDER BY (target IS NULL OR target='') DESC, queued_at ASC LIMIT 6\"]", "arg2": "", "arg3": "", "ts": 1797829892}
