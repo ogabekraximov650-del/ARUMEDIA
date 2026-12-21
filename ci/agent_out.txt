@@ -1,6 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 10:12 tool/agent/tg_session.session
-AniBla'da 332 qism topildi
-variant: 720p, 3187 kbit/s
-== bridge queue -> HTTP 200
-#126: {"episode": 126, "id": 3425, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "5/1/126"}
-TAYYOR: 1/1 qism qayta navbatga qo'yildi
+-rw-r--r-- 1 runner runner 5120 Dec 21 17:12 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"epizod_number": 126, "err": "", "state": "queued"}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"epizod_number": 126, "kadr": 0, "size_720p": 0, "url_720p": ""}, {"epizod_number": 127, "kadr": 0, "size_720p": 122976650, "url_720p": "ep_5_1_351_720p_1797619378823.mp4"}]}
+== bridge sqlq -> HTTP 200
+[2] {"ok": true, "rows": []}
+== bridge sqlq -> HTTP 200
+[3] {"ok": true, "rows": [{"attempts": 5, "epizod_number": 127, "err": "RuntimeError: bo'lak 6 Telegram'dan olinmadi"}]}
