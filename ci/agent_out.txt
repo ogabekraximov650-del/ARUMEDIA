@@ -1,3 +1,2 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 17:28 tool/agent/tg_session.session
-probe 11569: yuboruvchi = 0
-bot_id aniqlanmadi
+-rw-r--r-- 1 runner runner 5120 Dec 21 17:40 tool/agent/tg_session.session
+bot chatlar: 0
