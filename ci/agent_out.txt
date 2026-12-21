@@ -1,14 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 17:48 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-ep_5_1_351_720p_1797619378823.mp4: baza hajmi 122976650, 7 bo'lak, msgs=11569,11570,11571,11572,11573,11574,11575
-dialoglar: 684
-bo'lak 0: msg=11569, 18874368 bayt (kutilgan 18874368)
-bo'lak 1: msg=11570, 18874368 bayt (kutilgan 18874368)
-bo'lak 2: msg=11571, 18874368 bayt (kutilgan 18874368)
-bo'lak 3: msg=11572, 18874368 bayt (kutilgan 18874368)
-bo'lak 4: msg=11573, 18874368 bayt (kutilgan 18874368)
-bo'lak 5: msg=11574, 18874368 bayt (kutilgan 18874368)
-bo'lak 6: msg=11575, 9730442 bayt (kutilgan 9730442)
-jami yig'ildi: 122976650 bayt (baza: 122976650)
-boshi (shifrdan keyin): b'~\xae8U\xb5r\xfa`\xa4\xa0\xc9l0\xa3yG'
-to'liq: ffprobe rc=1 {  } 
+-rw-r--r-- 1 runner runner 5120 Dec 21 17:51 tool/agent/tg_session.session
+== bridge orireg -> HTTP 200
+{"height": 720, "msg_id": 11252, "ok": true, "origin": "orig_user_5_1_127_1797875493214.mp4", "target": "5/1/127"}
