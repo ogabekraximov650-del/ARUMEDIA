@@ -2948,6 +2948,14 @@ def cmd_vdcheck(spec):
     asyncio.run(main())
 
 
+def cmd_orireg(spec):
+    """Fayllar kanalidagi MAVJUD xabarni qismning asl videosi sifatida bog'laydi va kodlashni
+    navbat boshiga qo'yadi (qayta ko'chirishsiz). a1 = {"target": "5/1/127", "msg": 11252, "height": 720}."""
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    r = bridge("orireg", {"target": d["target"], "msg_id": int(d["msg"]), "height": int(d.get("height", 0))})
+    print(json.dumps(r, ensure_ascii=False)[:300])
+
+
 def cmd_orcopy(spec):
     """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
     bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
@@ -3333,6 +3341,8 @@ if __name__ == "__main__":
         cmd_vdl(a1)
     elif mode == "vdcheck":
         cmd_vdcheck(a1)
+    elif mode == "orireg":
+        cmd_orireg(a1)
     elif mode == "kickinfo":
         cmd_kickinfo(a1)
     elif mode == "msgcheck":
