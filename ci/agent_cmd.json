@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT epizod_number, size_360p, q360_vd_msgs, size_480p, q480_vd_msgs, size_720p, q720_vd_msgs FROM epizod_db WHERE anime_id=5 AND season_id=1 AND epizod_number IN (127,241) LIMIT 4\"]", "arg2": "", "arg3": "", "ts": 1797844684}
+{"mode": "kickinfo", "arg1": "", "arg2": "", "arg3": "", "ts": 1797844823}
