@@ -1,8 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 21 17:22 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"ep": 126, "err": "", "origin": "orig_bot_5_1_126_1797848067128.mp4", "queued_at": 1797848067394, "state": "queued"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 21 17:24 tool/agent/tg_session.session
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
-{"error":"SQLite failure: `no such column: origin_msg`","ok":false}
+{"error":"SQLite failure: `no such column: done`","ok":false}
 Traceback (most recent call last):
   File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3362, in <module>
     cmd_sqlall(a1)
