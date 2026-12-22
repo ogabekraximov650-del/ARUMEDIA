@@ -649,7 +649,7 @@ async fn encq(env: &Env, b: &Value) -> Result<Response> {
     };
     let minq = rows_of(&dm).first().and_then(|r| r.get("m").and_then(|v| v.as_i64())).unwrap_or(0);
     let total: i64 = groups.values().map(|v| v.len() as i64).sum();
-    let mut q = if minq > 0 { minq - 1000 * total } else { now_ms() };
+    let mut q = if minq > 0 { minq - 1000 * total - (now_ms() % 899) - 1 } else { now_ms() };
     let mut queued: Vec<String> = Vec::new();
     for ((a, s), nums) in &groups {
         let mut nums = nums.clone();
@@ -730,7 +730,7 @@ async fn orireg(env: &Env, b: &Value) -> Result<Response> {
     ];
     let dm = turso_exec(env, "SELECT COALESCE(MIN(queued_at),0) AS m FROM encode_jobs WHERE state IN ('queued','running') LIMIT 1", vec![]).await?;
     let minq = rows_of(&dm).first().and_then(|r| r.get("m").and_then(|v| v.as_i64())).unwrap_or(0);
-    let q = if minq > 0 { minq - 1000 } else { now_ms() };
+    let q = if minq > 0 { minq - 1000 - (now_ms() % 899) - 1 } else { now_ms() };
     stmts.push(("INSERT INTO encode_jobs (anime_id,season_id,epizod_id,origin,queued_at,state,done,runner,lease_until,attempts,error,origin_key)\
                  VALUES (?,?,?,?,?,'queued','','',0,0,'','')\
                  ON CONFLICT(anime_id,season_id,epizod_id) DO UPDATE SET origin=excluded.origin, queued_at=excluded.queued_at,\

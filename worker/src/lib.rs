@@ -13863,7 +13863,7 @@ async fn encode_route(mut req: Request, env: &Env, path: &str, method: Method) -
             "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' AND NOT (anime_id=? AND season_id=? AND epizod_id=?)",
             vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await?)
             .map(|r| jint(&r, "m")).unwrap_or(0);
-        let target = if mn > 0 { mn - 1 } else { 1 };
+        let target = if mn > 0 { mn - (now_ms() % 899) - 1 } else { 1 };
         turso_batch(env, &[
             ("UPDATE encode_jobs SET queued_at=? WHERE anime_id=? AND season_id=? AND epizod_id=? AND state='queued'",
              vec![TursoArg::int(target), TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]),
