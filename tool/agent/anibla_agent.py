@@ -2998,7 +2998,8 @@ def cmd_wdiag(spec):
     for base in bases:
         try:
             req = urllib.request.Request(base + path, data=b"{}",
-                                         headers={"Content-Type": "application/json", "X-Encode-Token": ET}, method="POST")
+                                         headers={"Content-Type": "application/json", "X-Encode-Token": ET,
+                                                  "User-Agent": "curl/8.5.0", "Accept": "*/*"}, method="POST")
             with urllib.request.urlopen(req, timeout=60) as r:
                 t = r.read().decode(errors="replace")
             print(f"== {base}{path} -> 200")
