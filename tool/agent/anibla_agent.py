@@ -3016,6 +3016,41 @@ def cmd_wdiag(spec):
             print(f"== {base}{path} -> XATO {x!r}")
 
 
+def cmd_findgroup(spec):
+    """Akkaunt dialoglari orasida nom/username ichida kalit so'z bor guruhlarni topadi
+    va mumkin bo'lgan username'larni ham sinaydi. a1 = "abyss" (kalit so'z)."""
+    import asyncio
+    key = (spec or "abyss").strip().lower()
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        print("== dialoglar ichidan:")
+        n = 0
+        async for dl in app.get_dialogs(limit=1000):
+            n += 1
+            c = dl.chat
+            title = (getattr(c, "title", None) or getattr(c, "first_name", "") or "").lower()
+            un = (getattr(c, "username", "") or "").lower()
+            if key in title or key in un:
+                print(f"  chat id={c.id}, type={c.type}, title={getattr(c, 'title', None) or getattr(c, 'first_name', '')!r}, username={getattr(c, 'username', '')}")
+        print(f"  (jami {n} dialog ko'rildi)")
+        cands = ["abyssmanga", "abyss_manga", "abyssmangavip", "abyss_manga_vip", "abyssvip",
+                 "abyss_manga_vip2", "abyssmanga2", "abyss_manga2", "abyss_vip", "abyssscan", "abyss_scan"]
+        print("== username sinash:")
+        for u in cands:
+            try:
+                c = await app.get_chat(u)
+                print(f"  @{u} TOPDI: id={c.id}, type={c.type}, title={getattr(c, 'title', None) or getattr(c, 'first_name', '')!r}")
+            except Exception:
+                pass
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_orcopy(spec):
     """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
     bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
@@ -3407,6 +3442,8 @@ if __name__ == "__main__":
         cmd_botmsgs(a1)
     elif mode == "wdiag":
         cmd_wdiag(a1)
+    elif mode == "findgroup":
+        cmd_findgroup(a1)
     elif mode == "kickinfo":
         cmd_kickinfo(a1)
     elif mode == "msgcheck":
