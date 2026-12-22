@@ -1,7 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 22 03:29 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"ep": 126, "err": "", "state": "queued"}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"ep": 126, "kadr": 0, "origin_video": "orig_bot_5_1_126_1797848067128.mp4", "q720_vd_msgs": "10850,10851,10852,10853,10854,10855,10856", "size_720p": 0, "url_720p": ""}, {"ep": 127, "kadr": 0, "origin_video": "", "q720_vd_msgs": "11569,11570,11571,11572,11573,11574,11575", "size_720p": 122976650, "url_720p": "ep_5_1_351_720p_1797619378823.mp4"}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"attempts": 5, "ep": 127, "err": "RuntimeError: bo'lak 6 Telegram'dan olinmadi"}]}
+-rw-r--r-- 1 runner runner 5120 Dec 22 03:33 tool/agent/tg_session.session
+== https://arumediatv.uzcom.workers.dev/api/encode/qdiag -> HTTP 403: error code: 1010
+
+== https://arumediatv.uzcom.workers.dev/api/encode/qdiag -> HTTP 403: error code: 1010
+
