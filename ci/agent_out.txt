@@ -1,3 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 22 03:41 tool/agent/tg_session.session
-== bridge orireg -> HTTP 200
-{"height": 720, "msg_id": 11252, "ok": true, "origin": "orig_user_5_1_127_1797910885341.mp4", "target": "5/1/127"}
+-rw-r--r-- 1 runner runner 5120 Dec 22 03:47 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"attempts": 0, "ep": 126, "err": "", "queued_at": 1797848067394, "state": "queued"}, {"attempts": 0, "ep": 127, "err": "", "queued_at": 1797619378823, "state": "queued"}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"ep": 127, "origin_video": "orig_user_5_1_127_1797910885341.mp4"}]}
