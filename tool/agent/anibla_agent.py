@@ -3051,6 +3051,55 @@ def cmd_findgroup(spec):
     asyncio.run(main())
 
 
+def cmd_groupinfo(spec):
+    """Guruh haqida to'liq ma'lumot: forum mavzulari, oxirgi xabarlar, fayllar. a1 = {"chat": -1003454329372}"""
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    c = str(d["chat"]).strip()
+    chat = int(c) if c.lstrip("-").isdigit() else c
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        try:
+            n = 0
+            async for _ in app.get_dialogs(limit=1000):
+                n += 1
+        except Exception:
+            pass
+        try:
+            ch = await app.get_chat(chat)
+            print(f"guruh: id={ch.id}, type={ch.type}, title={ch.title!r}, forum={getattr(ch, 'is_forum', None)}, a'zolar={getattr(ch, 'members_count', '?')}")
+        except Exception as x:
+            print(f"get_chat XATO: {x!r}")
+            await app.stop()
+            return
+        try:
+            topics = []
+            async for t in app.get_forum_topics(chat):
+                topics.append(t)
+            print(f"mavzular: {len(topics)}")
+            for t in topics[:30]:
+                print(f"  mavzu id={t.id}, {t.title!r}")
+        except Exception as x:
+            print(f"mavzular o'qilmadi: {x!r}")
+        try:
+            cnt = 0
+            async for m in app.get_chat_history(chat, limit=8):
+                v = m.video or m.document or m.photo
+                nm = getattr(v, "file_name", "") if v else ""
+                print(f"  xabar id={m.id}, media={'bor' if v else 'yo\'q'}, fayl={nm[:40]}, topic={getattr(m, 'topic_id' if hasattr(m, 'topic_id') else 'id', '?')}")
+                cnt += 1
+            print(f"oxirgi {cnt} xabar ko'rildi")
+        except Exception as x:
+            print(f"tarix XATO: {x!r}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_orcopy(spec):
     """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
     bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
@@ -3444,6 +3493,8 @@ if __name__ == "__main__":
         cmd_wdiag(a1)
     elif mode == "findgroup":
         cmd_findgroup(a1)
+    elif mode == "groupinfo":
+        cmd_groupinfo(a1)
     elif mode == "kickinfo":
         cmd_kickinfo(a1)
     elif mode == "msgcheck":
