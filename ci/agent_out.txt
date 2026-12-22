@@ -1,3 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 22 03:35 tool/agent/tg_session.session
-== https://arumediatv.uzcom.workers.dev/api/encode/qdiag -> 200
-{"almost_done_sample":[{"a":5,"done":",360p,480p,720p,","e":503,"qa":1797619660823,"qs":"1080p:running: | 360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":504,"qa":1797619661823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":505,"qa":1797619662823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":506,"qa":1797619663823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":507,"qa":1797619664823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":508,"qa":1797619665823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":509,"qa":1797619666823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":510,"qa":1797619667823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":511,"qa":1797619668823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1},{"a":5,"done":",360p,480p,720p,","e":512,"qa":1797619669823,"qs":"360p:done: | 480p:done: | 720p:done:","s":1}],"holat":"📱 <b>Ilova uchun kodlash</b> · navbatda: 356 ta qism\n\n💤 <b>360p</b>: hozir ishlamayapti · kutayotgan: 0\n\n💤 <b>480p</b>: hozir ishlamayapti · kutayotgan: 0\n\n🔹 <b>720p</b> · Naruto, 2-bo'lim: Naruto: Bo…, 66-qism · kutayotgan: 229\n🎞 Manba: 1080p · 23:22 · 531.4 MB\n⚙️ Kodlanmoqda ▓▓▓▓▓▓▓▓▓░░░ 75%\n    tezlik 1.92x · 57.6 kadr/s · 333 kb/s · hajm 42.0 MB (~56 MB)\n    o'tdi 09:10 · qoldi ~02:58\n📜 03:26:04   asl video qismi 26/27 yuklandi (20.0 MB)\n📜 03:26:06   asl video qismi 27/27 yuklandi (11.4 MB)\n⏱ jami: 10:30\n\n🔹 <b>1080p</b> · One Piece, 1-bo'lim: One Piece, 281-qism · kutayotgan: 340\n🎞 Manba: 1080p · 23:37 · 529.4 MB\n⚙️ Kodlanmoqda ▓▓▓▓▓▓░░░░░░ 46%\n    tezlik 1.81x · 43.4 kadr/s · 611 kb/s · hajm 48.3 MB (~103 MB)\n    o'tdi 06:05 · qoldi ~06:57\n📜 03:29:23   asl video qismi 26/27 yuklandi (20.0 MB)\n📜 03:29:25   asl video qismi 27/27 yuklandi (9.4 MB)\n⏱ jami: 07:13\n\n💤 <b>R2 → Telegram</b>: hozir ishlamayapti · R2'da kutayotgan: 0\n💾 R2 ░░░░░░░░░░░░ 0% · 0.0/10 GB · bo'sh 10.0","holat_len":987,"jobs":[{"n":356,"state":"queued"}],"live_info":{"1080p":{"age_s":4,"head":"#arustatus\nrun: 50963261713-1\njob: 5/1/503\nnum: 281\nprogress: enc|1080p|46|1|1|1.81x|43.4|611|48.3|103|365|417\nupdated: 1797910531\ndata: {\"job_started\":1797910104,\"attempt\":1,\"anime_title\":\"One Piece\",\"season_title\":\"1-bo'lim: One Piece\",\"src\":{\"h\":1080,\"dur_s\":1417.5,\"mb\":529.4,\"kbps\":3133,\"codec\":\"h264\",\"w\":1920,\"fps\":23.976,\"frames\":33986},\"ladder\":[{\"q\":\"1080p\",\"h\":1080,\"crf\":30,\"state\":\"enc\",\"started\":1797910165}],\"cur\":{\"q\":\"1080p\",\"pct\":46.74,\"out_s\":662.6,\"dur_s\":1417.5,\"frame\":15887,\"fp"},"360p":{"age_s":34636,"head":"#arustatus\nrun: 50862519991-1\njob: \nnum: \nprogress: idle\nupdated: 1797875898\ndata: {\"anime_title\":\"One Piece\",\"season_tit
+-rw-r--r-- 1 runner runner 5120 Dec 22 03:37 tool/agent/tg_session.session
+HTTP 400 https://arumediatv.uzcom.workers.dev/api/bridge
+{"error":"faqat SELECT yoki UPDATE"}
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3426, in <module>
+    cmd_sqlall(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1477, in cmd_sqlall
+    d = bridge("sqlq", {"q": q})
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
