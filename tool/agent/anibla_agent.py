@@ -2990,6 +2990,31 @@ def cmd_botmsgs(spec):
     asyncio.run(main())
 
 
+def cmd_wdiag(spec):
+    """Worker diagnostika yo'llarini (qdiag) har ikki front orqali sinaydi va natijani chop etadi."""
+    import urllib.request, urllib.error
+    path = (spec or "/api/encode/qdiag").strip()
+    bases = [API_BASE.rstrip("/"), "https://arumediatv.uzcom.workers.dev"]
+    for base in bases:
+        try:
+            req = urllib.request.Request(base + path, data=b"{}",
+                                         headers={"Content-Type": "application/json", "X-Encode-Token": ET}, method="POST")
+            with urllib.request.urlopen(req, timeout=60) as r:
+                t = r.read().decode(errors="replace")
+            print(f"== {base}{path} -> 200")
+            print(t[:3000])
+            return
+        except urllib.error.HTTPError as x:
+            body = b""
+            try:
+                body = x.read()[:300]
+            except Exception:
+                pass
+            print(f"== {base}{path} -> HTTP {x.code}: {body.decode(errors='replace')}")
+        except Exception as x:
+            print(f"== {base}{path} -> XATO {x!r}")
+
+
 def cmd_orcopy(spec):
     """Kanaldagi video xabarlarini FAYLLAR KANALIGA (ci/TG_CHANNEL_ID) asosiy akkaunt
     bilan copy_message qilib, qismning asl videosi sifatida kodlash navbati boshiga qo'yadi.
@@ -3379,6 +3404,8 @@ if __name__ == "__main__":
         cmd_orireg(a1)
     elif mode == "botmsgs":
         cmd_botmsgs(a1)
+    elif mode == "wdiag":
+        cmd_wdiag(a1)
     elif mode == "kickinfo":
         cmd_kickinfo(a1)
     elif mode == "msgcheck":
