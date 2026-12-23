@@ -3090,7 +3090,8 @@ def cmd_groupinfo(spec):
             async for m in app.get_chat_history(chat, limit=8):
                 v = m.video or m.document or m.photo
                 nm = getattr(v, "file_name", "") if v else ""
-                print(f"  xabar id={m.id}, media={'bor' if v else 'yo\'q'}, fayl={nm[:40]}, topic={getattr(m, 'topic_id' if hasattr(m, 'topic_id') else 'id', '?')}")
+                mq = "bor" if v else "yoq"
+                print(f"  xabar id={m.id}, media={mq}, fayl={nm[:40]}")
                 cnt += 1
             print(f"oxirgi {cnt} xabar ko'rildi")
         except Exception as x:
