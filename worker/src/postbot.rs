@@ -121,6 +121,7 @@ pub(crate) async fn main_menu(env: &Env, chat: i64) {
          \u{1F310} <b>Manga tarjima</b> \u{2014} rasmlar yoki ZIP/CBZ/PDF yuborilsa, o'zbekchaga tarjima qilib bitta fayl qaytaradi.\n\
          \u{1F5DC} <b>Siqish</b> \u{2014} video yuborilsa H.265, CRF 30 bilan 5 MB gacha (o'lchamni kamaytirib) siqib, GIF (ovozsiz) qilib asosiy akkauntning Saqlangan xabarlariga yuboradi.\n\
          \u{2B07}\u{FE0F} <b>TG Download</b> \u{2014} Telegram havola(lar)ini yuborsangiz, ularni asosiy va yuklovchi akkauntlar bilan ketma-ket urinib ochib, fayllarni asosiy akkauntning Saqlangan xabarlariga yuklab beradi.\n\
+         \u{2601} <b>Drive Uploader</b> \u{2014} video/fayl yuborilsa Google Drive'ga (izohdagi papkaga) yuklaydi va havolasini yuboradi.\n\
          \u{1F5E3} <b>Dublyaj</b> \u{2014} video yuborilsa ovozlarni klonlab, o'zbekchaga (yoki boshqa tilga) tarjima qilib, asl ovozda dublyaj qiladi.\n\
          \u{1F39E} <b>Anibla yuklash</b> \u{2014} anibla.uz dan qidirib, tanlangan sifatda yuklab beradi.\n\
          \u{26A1} <b>Anibla highdown</b> \u{2014} Anibla yuklash kabi, faqat qism tanlanganda sifat so'ralmaydi: eng baland sifat avtomatik yuklanadi.\n\
@@ -137,6 +138,7 @@ pub(crate) async fn main_menu(env: &Env, chat: i64) {
                 vec![super::anipeak::BTN.to_string()],
                 vec![super::cmpbot::BTN.to_string(), super::dubbot::BTN.to_string()],
                 vec![super::tgdl::BTN.to_string()],
+                vec![super::drivebot::BTN.to_string()],
                 vec![super::channels::BTN_CHANNELS.to_string()],
                 vec![super::sessionbot::BTN.to_string(), super::sessionbot::BTN_ANIBLA_ACC.to_string()],
                 vec![super::sessionbot::BTN_POOL.to_string()],

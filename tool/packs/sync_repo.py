@@ -76,6 +76,9 @@ FILES[".github/workflows/session.yml"] = HERE.parent / "session" / "session.work
 FILES["tool/session/session.py"] = HERE.parent / "session" / "session.py"
 # "Siqish" (kodlash botining "🗜 Siqish" bo'limi) — ALOHIDA workflow `compress.yml`.
 FILES[".github/workflows/compress.yml"] = HERE.parent / "compress" / "compress.workflow.yml"
+# "☁️ Drive Uploader" (kodlash botining Drive bo'limi) — ALOHIDA workflow `drive.yml` (fayllar Google Drive'ga yuklanadi).
+FILES[".github/workflows/drive.yml"] = HERE.parent / "drive" / "drive.workflow.yml"
+FILES["tool/drive/drive.py"] = HERE.parent / "drive" / "drive.py"
 # "Dublyaj" (kodlash botining "🗣 Dublyaj" bo'limi) — ALOHIDA workflow `dub.yml` (VoiceStudio kodi ARUGRAM repodan olinadi).
 FILES[".github/workflows/dub.yml"] = HERE.parent / "dub" / "dub.workflow.yml"
 FILES["tool/dub/dub.py"] = HERE.parent / "dub" / "dub.py"

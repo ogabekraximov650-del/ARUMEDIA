@@ -47,6 +47,7 @@ mod purge;
 mod trbot;
 mod cmpbot;
 mod dubbot;
+mod drivebot;
 mod announce;
 mod richtest;
 mod dbview;
@@ -1696,6 +1697,8 @@ async fn init_db(env: &Env) -> bool {
         (trbot::DDL[3], vec![]),
         (cmpbot::DDL[0], vec![]),
         (cmpbot::DDL[1], vec![]),
+        (drivebot::DDL[0], vec![]),
+        (drivebot::DDL[1], vec![]),
         // ── DUBLYAJ (kodlash botining "🗣 Dublyaj" bo'limi, `dubbot.rs`) ──
         (dubbot::DDL[0], vec![]),
         (dubbot::DDL[1], vec![]),
@@ -12007,6 +12010,7 @@ fn needs_app_check(path: &str) -> bool {
         | "/api/post/claim" | "/api/post/check" | "/api/post/finish" | "/api/post/progress"
         | "/api/tr/claim" | "/api/tr/peek" | "/api/tr/check" | "/api/tr/finish" | "/api/tr/progress"
         | "/api/cmp/claim" | "/api/cmp/peek" | "/api/cmp/check" | "/api/cmp/finish" | "/api/cmp/progress"
+        | "/api/drive/claim" | "/api/drive/peek" | "/api/drive/check" | "/api/drive/finish" | "/api/drive/progress"
         | "/api/dub/claim" | "/api/dub/peek" | "/api/dub/check" | "/api/dub/finish" | "/api/dub/progress" | "/api/dub/state" | "/api/dub/stage"
         | "/api/anibla/claim" | "/api/anibla/diag" | "/api/anibla/probe" | "/api/anibla/progress" | "/api/anibla/done" | "/api/anibla/kick" | "/api/anibla/lease"
         | "/api/session/poll" | "/api/session/report"
@@ -15052,6 +15056,10 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
         if cmpbot::on_callback(env, chat, data).await {
             return ok(json!({"ok": true}));
         }
+        // "☁️ Drive Uploader" navbati tugmalari (`drivebot.rs`).
+        if drivebot::on_callback(env, chat, data).await {
+            return ok(json!({"ok": true}));
+        }
         if dubbot::on_callback(env, chat, data).await {
             return ok(json!({"ok": true}));
         }
@@ -15113,6 +15121,10 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
     }
     if text == cmpbot::BTN {
         cmpbot::menu(env, chat).await;
+        return ok(json!({"ok": true}));
+    }
+    if text == drivebot::BTN {
+        drivebot::menu(env, chat).await;
         return ok(json!({"ok": true}));
     }
     if text == tgdl::BTN {
@@ -15198,6 +15210,7 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
             Some("cmp") => cmpbot::status(env, chat).await,
             Some("tgdl") => tgdl::status(env, chat).await,
             Some("dub") => dubbot::status(env, chat).await,
+            Some("drive") => drivebot::status(env, chat).await,
             _ => {
                 encbot_queue_summary(env, chat).await;
                 livewatch::app_status(env, chat).await;
@@ -15226,6 +15239,11 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
     }
     if !is_status && config_get(env, "encbot_mode").await.as_deref() == Some("tr") {
         trbot::on_message(env, msg, chat).await;
+        return ok(json!({"ok": true}));
+    }
+    if !is_status && config_get(env, "encbot_mode").await.as_deref() == Some("drive")
+        && drivebot::on_message(env, msg, chat).await
+    {
         return ok(json!({"ok": true}));
     }
     if !is_status && config_get(env, "encbot_mode").await.as_deref() == Some("cmp") {
@@ -17054,6 +17072,10 @@ async fn route(mut req: Request, env: Env, ctx: Context) -> Result<Response> {
 
     if path.starts_with("/api/cmp/") {
         return cmpbot::route(req, &env, path, method.clone()).await;
+    }
+
+    if path.starts_with("/api/drive/") {
+        return drivebot::route(req, &env, path, method.clone()).await;
     }
 
     if path.starts_with("/api/dub/") {
