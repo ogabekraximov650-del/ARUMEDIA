@@ -1,0 +1,42 @@
+name: Drive token olish (bot orqali ulash)
+
+# Kodlash botining "🔑 Drive'ni ulash" havolasidan qaytgan Google kodini worker SHIFRLAB
+# shu workflow'ga yuboradi (input `d`). Bu skript (`tool/drive/link.py`) kodni refresh
+# token'ga almashtiradi va `tool/drive/drive_token.enc` qilib SHIFRLAB repoga commit qiladi
+# (session.enc naqshi). Keyingi yuklashlar (`drive.yml`) shu fayldan o'qiydi.
+#
+# Bu fayl ARUMEDIATV repodagi `tool/drive/drive_link.workflow.yml` dan ko'chiriladi
+# (`sync-packs.yml`) — shu yerda o'zgartirmang.
+
+on:
+  workflow_dispatch:
+    inputs:
+      d:
+        description: "Shifrlangan OAuth kod + chat (AES-128-CTR, ENCODE_TOKEN)"
+        required: true
+
+concurrency:
+  group: arumediatv-drive-link
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # drive_token.enc commit uchun
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      API_BASE: ${{ secrets.API_BASE || 'https://arumediatv.uzcom.workers.dev' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Token olish va saqlash
+        env:
+          ENCODE_TOKEN: ${{ secrets.ENCODE_TOKEN }}
+          DRIVE_D: ${{ github.event.inputs.d }}
+          PYTHONUNBUFFERED: '1'
+        run: python3 tool/drive/link.py

@@ -67,7 +67,30 @@ fn public_base(env: &Env) -> String {
 }
 
 async fn drive_linked(env: &Env) -> bool {
-    config_get(env, "drive_refresh_token").await.as_deref().map(|v| !v.is_empty()).unwrap_or(false)
+    config_get(env, "drive_linked").await.as_deref() == Some("1")
+}
+
+/// Kodni Actions'ga SHIFRLAB yuborish uchun (AES-128-CTR, naqsh — `anibla.rs` `cfg_key`;
+/// alohida prefiks, `iv:ct` hex).
+fn drive_seal(env: &Env, s: &str) -> Option<String> {
+    use ctr::cipher::{KeyIvInit, StreamCipher};
+    let mut h = <sha2::Sha256 as sha2::Digest>::new();
+    sha2::Digest::update(&mut h, b"drive-link|");
+    sha2::Digest::update(&mut h, tg_secret(env, "ENCODE_TOKEN").as_bytes());
+    let d: [u8; 32] = sha2::Digest::finalize(h).into();
+    let key: [u8; 16] = d[..16].try_into().ok()?;
+    let iv_hex = random_hex(32);
+    let iv: Vec<u8> = (0..iv_hex.len()).step_by(2)
+        .filter_map(|i| u8::from_str_radix(iv_hex.get(i..i + 2)?, 16).ok()).collect();
+    let iv: [u8; 16] = iv.try_into().ok()?;
+    let mut buf = s.as_bytes().to_vec();
+    let mut c = ctr::Ctr128BE::<aes::Aes128>::new(&key.into(), &iv.into());
+    c.apply_keystream(&mut buf);
+    Some(format!("{}:{}", hex_of(&iv), hex_of(&buf)))
+}
+
+fn hex_of(b: &[u8]) -> String {
+    b.iter().map(|x| format!("{x:02x}")).collect()
 }
 
 pub(crate) async fn menu(env: &Env, chat: i64) {
@@ -126,6 +149,9 @@ fn urlencode(s: &str) -> String {
     }
     o
 }
+
+
+
 
 /// Google'dan qaytgan kod refresh token'ga almashtiriladi (worker'da, bir marta).
 async fn oauth_exchange(env: &Env, code: &str) -> Result<String> {
@@ -444,20 +470,33 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         if state.is_empty() || state != want || chat <= 0 {
             return page("\u{274C} Havola eskirgan \u{2014} botda \"\u{1F511} Drive'ni ulash\" ni yana bosing", false);
         }
-        match oauth_exchange(env, &code).await {
-            Ok(rt) => {
-                config_put(env, "drive_refresh_token", &rt).await;
+        // Kalitlar REPODA (Actions'da) saqlanadi (session.enc naqshi): kod shifrlanib
+        // `drive_link.yml` ga beriladi — u token oladi va `drive_token.enc` qilib commit qiladi.
+        let redirect = config_get(env, "drive_redirect").await.unwrap_or_default();
+        let payload = json!({"code": code, "chat": chat, "redirect": redirect}).to_string();
+        let Some(sealed) = drive_seal(env, &payload) else {
+            return page("\u{274C} Shifrlashda xato \u{2014} botda qayta urinib ko'ring", false);
+        };
+        let repo = tg_secret(env, "GH_REPO");
+        if !repo.contains('/') {
+            encbot_send(env, chat, "\u{274C} GH_REPO o'rnatilmagan \u{2014} Actions ishga tushirilmadi.", Some(keyboard())).await;
+            return page("\u{274C} GH_REPO yo'q", false);
+        }
+        match gh_api(env, Method::Post,
+            &format!("/repos/{repo}/actions/workflows/drive_link.yml/dispatches"),
+            Some(json!({"ref": "main", "inputs": {"d": sealed}}))).await {
+            Ok((204, _)) => {
                 config_put(env, "drive_state", "").await;
-                encbot_send(env, chat,
-                    "\u{2705} <b>Drive ulandi!</b>\n\nEndi fayl yuborsangiz, Google Drive'ga yuklanadi.",
-                    Some(keyboard())).await;
-                return page("\u{2705} Drive ulandi", true);
+                return page("\u{23F3} Ruxsat qabul qilindi \u{2014} token olinmoqda, tayyor bo'lsa botga xabar keladi", true);
+            }
+            Ok((code, v)) => {
+                let msg = format!("GitHub {code}: {}", v["message"].as_str().unwrap_or(""));
+                encbot_send(env, chat, &format!("\u{274C} Drive ulash ishga tushmadi: <code>{}</code>", html_escape(&msg)), Some(keyboard())).await;
+                return page("\u{274C} Ishga tushirilmadi \u{2014} botda qayta urinib ko'ring", false);
             }
             Err(e) => {
-                encbot_send(env, chat,
-                    &format!("\u{274C} Drive ulanmadi: <code>{}</code>\n\u{1F511} Drive'ni ulash ni yana bosing.", html_escape(&e.to_string())),
-                    Some(keyboard())).await;
-                return page("\u{274C} Token olinmadi \u{2014} botda qayta urinib ko'ring", false);
+                encbot_send(env, chat, &format!("\u{274C} Drive ulash ishga tushmadi: <code>{}</code>", html_escape(&e.to_string())), Some(keyboard())).await;
+                return page("\u{274C} Ishga tushirilmadi \u{2014} botda qayta urinib ko'ring", false);
             }
         }
     } else {
@@ -516,14 +555,7 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             let status_msg = encbot_api(env, "sendMessage", json!({
                 "chat_id": chat, "parse_mode": "HTML", "text": format!("{head}\n\n\u{23F3} boshlanmoqda..."),
             })).await.ok().and_then(|v| v["message_id"].as_i64()).unwrap_or(0);
-            // Drive kalitlari: client id/secret worker secret'dan, refresh token bot orqali ulangan (config'dan).
-            // Faqat Actions run'iga HTTPS orqali boradi; loglarga chiqmaydi (skript chop etmaydi).
             return ok(json!({"channel": channel, "status_msg": status_msg,
-                "drive": {
-                    "client_id": tg_secret(env, "DRIVE_CLIENT_ID"),
-                    "client_secret": tg_secret(env, "DRIVE_CLIENT_SECRET"),
-                    "refresh_token": config_get(env, "drive_refresh_token").await.unwrap_or_default(),
-                },
                 "job": {
                     "id": id, "chat": chat, "name": name, "folder": job["folder"].as_str().unwrap_or(""),
                     "ch_msg": jint(&job, "ch_msg"), "attempt": jint(&got, "attempts"),
@@ -610,13 +642,32 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         return ok(json!({"ok": true}));
     }
 
+    // Actions (`link.py`) token olgach: bayroq + botga xabar. Drive kalitlari REPODA.
+    if path == "/api/drive/linked" {
+        let chat = jint(&b, "chat");
+        if chat <= 0 {
+            return json_resp(&json!({"error": "chat"}), 400);
+        }
+        if b["ok"].as_bool() == Some(true) {
+            config_put(env, "drive_linked", "1").await;
+            encbot_send(env, chat,
+                "\u{2705} <b>Drive ulandi!</b>\n\nEndi fayl yuborsangiz, Google Drive'ga yuklanadi.",
+                Some(keyboard())).await;
+            return ok(json!({"ok": true}));
+        }
+        let err: String = b["error"].as_str().unwrap_or("").chars().take(300).collect();
+        config_put(env, "drive_linked", "").await;
+        encbot_send(env, chat,
+            &format!("\u{274C} Drive ulanmadi: <code>{}</code>\n\u{1F511} Drive'ni ulash ni yana bosing.", html_escape(&err)),
+            Some(keyboard())).await;
+        return ok(json!({"ok": true}));
+    }
+
     // Diagnostika (faqat uzunliklar — qiymatlar chiqmaydi): kalitlar worker'da bormi.
     if path == "/api/drive/diag" {
-        let rt = config_get(env, "drive_refresh_token").await.unwrap_or_default();
         return ok(json!({
             "client_id_len": tg_secret(env, "DRIVE_CLIENT_ID").chars().count(),
-            "client_secret_len": tg_secret(env, "DRIVE_CLIENT_SECRET").chars().count(),
-            "refresh_token_len": rt.chars().count(),
+            "linked": drive_linked(env).await,
         }));
     }
 

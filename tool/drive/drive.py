@@ -17,6 +17,7 @@ import json
 import os
 import shutil
 import signal
+import subprocess
 import sys
 import time
 import urllib.error
@@ -131,16 +132,44 @@ FOLDER_MIME = "application/vnd.google-apps.folder"
 _access = {"at": 0.0, "token": ""}
 
 
-# Kalitlar: worker claim javobida beradi (bot orqali ulangan Drive); env secretlar — zaxira.
-CREDENTIALS = {"client_id": "", "client_secret": "", "refresh_token": ""}
+# Kalitlar REPO FAYLLARIDA (session.enc naqshi): `tool/drive/creds.enc` (client_id/secret) va
+# `tool/drive/drive_token.enc` (bot orqali ulangan refresh token) — ikkalasi ham ENCODE_TOKEN bilan shifrlangan.
+CREDENTIALS = {}
+
+
+def _decrypt(path: Path) -> bytes:
+    et = os.environ["ENCODE_TOKEN"].strip()
+    p = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                        "-pass", "env:K", "-in", str(path)],
+                       capture_output=True,
+                       env={**os.environ, "K": et})
+    if p.returncode != 0 or not p.stdout:
+        raise Fatal(f"{path.name} ochilmadi (ENCODE_TOKEN noto'g'ri yoki fayl yo'q)")
+    return p.stdout
+
+
+def load_credentials():
+    if CREDENTIALS:
+        return
+    creds = json.loads(_decrypt(HERE / "creds.enc"))
+    CREDENTIALS.update(creds)
+    try:
+        tok = json.loads(_decrypt(HERE / "drive_token.enc"))
+        CREDENTIALS["refresh_token"] = tok.get("refresh_token") or ""
+    except (Fatal, FileNotFoundError):
+        CREDENTIALS["refresh_token"] = ""
+    for v in CREDENTIALS.values():
+        if v:
+            print("::add-mask::" + v)
 
 
 def drive_secret(name):
-    v = CREDENTIALS.get(name) or (os.environ.get(name) or "").strip()
+    load_credentials()
+    v = (CREDENTIALS.get(name) or os.environ.get(name) or "").strip()
     if v:
         print("::add-mask::" + v)
     if not v:
-        raise Fatal("Drive ulanmagan — botda \"🔑 Drive'ni ulash\" tugmasini bosing (kalitlar kelmadi)")
+        raise Fatal("Drive ulanmagan — botda \"🔑 Drive'ni ulash\" tugmasini bosing")
     return v
 
 
@@ -275,9 +304,6 @@ async def process(app, r, runner):
     import urllib.parse
     channel = int(r["channel"])
     job = r["job"]
-    drv = r.get("drive") or {}
-    for k in CREDENTIALS:
-        CREDENTIALS[k] = str(drv.get(k) or "")
     jid, name = int(job["id"]), str(job.get("name") or "fayl")
     folder = str(job.get("folder") or "")
     live = Live(r)
