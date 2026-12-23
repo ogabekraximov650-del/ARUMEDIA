@@ -1,5 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 23 19:15 tool/agent/tg_session.session
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3093
-    print(f"  xabar id={m.id}, media={'bor' if v else 'yo\'q'}, fayl={nm[:40]}, topic={getattr(m, 'topic_id' if hasattr(m, 'topic_id') else 'id', '?')}")
-                                                                                                                                                        ^
-SyntaxError: f-string expression part cannot include a backslash
+-rw-r--r-- 1 runner runner 5120 Dec 23 19:18 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"id": 3, "state": "queued"}]}
