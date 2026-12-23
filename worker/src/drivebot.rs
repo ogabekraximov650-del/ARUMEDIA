@@ -610,5 +610,15 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         return ok(json!({"ok": true}));
     }
 
+    // Diagnostika (faqat uzunliklar — qiymatlar chiqmaydi): kalitlar worker'da bormi.
+    if path == "/api/drive/diag" {
+        let rt = config_get(env, "drive_refresh_token").await.unwrap_or_default();
+        return ok(json!({
+            "client_id_len": tg_secret(env, "DRIVE_CLIENT_ID").chars().count(),
+            "client_secret_len": tg_secret(env, "DRIVE_CLIENT_SECRET").chars().count(),
+            "refresh_token_len": rt.chars().count(),
+        }));
+    }
+
     err404("topilmadi")
 }

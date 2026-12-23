@@ -12011,7 +12011,7 @@ fn needs_app_check(path: &str) -> bool {
         | "/api/tr/claim" | "/api/tr/peek" | "/api/tr/check" | "/api/tr/finish" | "/api/tr/progress"
         | "/api/cmp/claim" | "/api/cmp/peek" | "/api/cmp/check" | "/api/cmp/finish" | "/api/cmp/progress"
         | "/api/drive/claim" | "/api/drive/peek" | "/api/drive/check" | "/api/drive/finish" | "/api/drive/progress"
-        | "/api/drive/oauth"
+        | "/api/drive/oauth" | "/api/drive/diag"
         | "/api/dub/claim" | "/api/dub/peek" | "/api/dub/check" | "/api/dub/finish" | "/api/dub/progress" | "/api/dub/state" | "/api/dub/stage"
         | "/api/anibla/claim" | "/api/anibla/diag" | "/api/anibla/probe" | "/api/anibla/progress" | "/api/anibla/done" | "/api/anibla/kick" | "/api/anibla/lease"
         | "/api/session/poll" | "/api/session/report"
