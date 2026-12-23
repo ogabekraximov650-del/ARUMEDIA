@@ -10,6 +10,7 @@ on:
       - 'worker/**'
       - 'ci/WIPE_DB_ONCE'
       - 'tool/anibla/creds.enc'
+      - 'tool/drive/creds.enc'
       - 'tool/anibla/botup.enc'
       - 'ci/ENCODE_PAUSE'
       - 'ci/TG_CHANNEL_ID'
@@ -204,8 +205,27 @@ jobs:
           if [ -s ../ci/VD_CHANNEL_ID ]; then put VD_CHANNEL_ID "$(tr -d '[:space:]' < ../ci/VD_CHANNEL_ID)"; fi
           # Kodlashni TO'XTATISH / davom ettirish: `ci/ENCODE_PAUSE` ichida `1` — to'xtatilgan, `0` — davom etadi (`worker/src/lib.rs` `encode_paused`).
           if [ -s ../ci/ENCODE_PAUSE ]; then put ENCODE_PAUSE "$(tr -d '[:space:]' < ../ci/ENCODE_PAUSE)"; fi
+          # "☁️ Drive Uploader" (Google Drive OAuth): client id/secret; refresh token o'zi botda ("🔑 Drive'ni ulash") saqlanadi.
+          if [ -n "${{ secrets.DRIVE_CLIENT_ID }}" ]; then put DRIVE_CLIENT_ID "${{ secrets.DRIVE_CLIENT_ID }}"; fi
+          if [ -n "${{ secrets.DRIVE_CLIENT_SECRET }}" ]; then put DRIVE_CLIENT_SECRET "${{ secrets.DRIVE_CLIENT_SECRET }}"; fi
           # Avto-kodlash (`encode.yml`): Actions shu kalit bilan kiradi.
           put ENCODE_TOKEN "${{ secrets.ENCODE_TOKEN }}"
+          # "☁️ Drive Uploader" Google OAuth client'i: `tool/drive/creds.enc` (AES-256-CBC, PBKDF2,
+          # `ENCODE_TOKEN` bilan; `creds.enc` naqshida) ochilib DRIVE_CLIENT_ID / DRIVE_CLIENT_SECRET bo'lib qo'yiladi.
+          # Refresh token o'zi botda saqlanadi ("🔑 Drive'ni ulash" havolasi orqali). Ochilmasa — eski qiymat saqlanadi.
+          if [ -f ../tool/drive/creds.enc ]; then
+            DK=$(printf '%s' "${{ secrets.ENCODE_TOKEN }}" | tr -d '[:space:]')
+            if [ -n "$DK" ]; then
+              DJ=$(K="$DK" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:K \
+                -in ../tool/drive/creds.enc 2>/dev/null) || DJ=""
+              if [ -n "$DJ" ]; then
+                put DRIVE_CLIENT_ID "$(printf '%s' "$DJ" | jq -r .client_id)"
+                put DRIVE_CLIENT_SECRET "$(printf '%s' "$DJ" | jq -r .client_secret)"
+              else
+                echo "drive/creds.enc ochilmadi — eski qiymat saqlanadi"
+              fi
+            fi
+          fi
           # Kodlash boti (qism qo'shish, faqat admin) — @BotFather tokeni.
           # Bot yopiq kanalda ADMIN bo'lishi shart.
           put ENCODE_BOT_TOKEN "${{ secrets.ENCODE_BOT_TOKEN }}"

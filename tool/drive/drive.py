@@ -131,12 +131,16 @@ FOLDER_MIME = "application/vnd.google-apps.folder"
 _access = {"at": 0.0, "token": ""}
 
 
+# Kalitlar: worker claim javobida beradi (bot orqali ulangan Drive); env secretlar — zaxira.
+CREDENTIALS = {"client_id": "", "client_secret": "", "refresh_token": ""}
+
+
 def drive_secret(name):
-    v = (os.environ.get(name) or "").strip()
+    v = CREDENTIALS.get(name) or (os.environ.get(name) or "").strip()
+    if v:
+        print("::add-mask::" + v)
     if not v:
-        raise Fatal(f"GitHub Secret'{name}' o'rnatilmagan — Drive ulanmagan (sozlash: Google Cloud'dan OAuth client "
-                    "yaratib, refresh token olinadi va DRIVE_CLIENT_ID, DRIVE_CLIENT_SECRET, DRIVE_REFRESH_TOKEN "
-                    "secretlari qo'yiladi)")
+        raise Fatal("Drive ulanmagan — botda \"🔑 Drive'ni ulash\" tugmasini bosing (kalitlar kelmadi)")
     return v
 
 
@@ -271,6 +275,9 @@ async def process(app, r, runner):
     import urllib.parse
     channel = int(r["channel"])
     job = r["job"]
+    drv = r.get("drive") or {}
+    for k in CREDENTIALS:
+        CREDENTIALS[k] = str(drv.get(k) or "")
     jid, name = int(job["id"]), str(job.get("name") or "fayl")
     folder = str(job.get("folder") or "")
     live = Live(r)

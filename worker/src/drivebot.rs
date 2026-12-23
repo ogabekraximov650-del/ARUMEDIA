@@ -41,23 +41,115 @@ const DRIVE_MAX_ATTEMPTS: i64 = 3;
 
 pub(crate) const BTN: &str = "\u{2601} Drive Uploader";
 const BTN_QUEUE: &str = "\u{1F4CB} Drive navbati";
+const BTN_CONNECT: &str = "\u{1F511} Drive'ni ulash";
+const OAUTH_PATH: &str = "/api/drive/oauth";
+const SCOPE: &str = "https://www.googleapis.com/auth/drive.file";
 
 fn keyboard() -> Value {
     encbot_keyboard(vec![
         vec![ENCBOT_BTN_STATUS.to_string(), BTN_QUEUE.to_string()],
+        vec![BTN_CONNECT.to_string()],
         vec![postbot::BTN_HOME.to_string()],
     ])
+}
+
+/// Worker'ning ommaviy manzili (OAuth qaytish havolasi uchun): PUBLIC_URL -> API_BASE -> standart.
+fn public_base(env: &Env) -> String {
+    let b = tg_secret(env, "PUBLIC_URL").trim().to_string();
+    if b.contains("://") {
+        return b.trim_end_matches('/').to_string();
+    }
+    let b = tg_secret(env, "API_BASE").trim().to_string();
+    if b.contains("://") {
+        return b.trim_end_matches('/').to_string();
+    }
+    "https://arumediatv.uzcom.workers.dev".to_string()
+}
+
+async fn drive_linked(env: &Env) -> bool {
+    config_get(env, "drive_refresh_token").await.as_deref().map(|v| !v.is_empty()).unwrap_or(false)
 }
 
 pub(crate) async fn menu(env: &Env, chat: i64) {
     config_put(env, "encbot_mode", "drive").await;
     config_put(env, "post_edit", "").await;
+    let linked = drive_linked(env).await;
+    let conn = if linked {
+        "\u{2705} <b>Drive ulangan.</b>".to_string()
+    } else {
+        "\u{26A0}\u{FE0F} <b>Drive hali ulanmagan</b> \u{2014} pastdagi \u{1F511} <b>Drive'ni ulash</b> tugmasini bosing: bot havola beradi, ochib Google'da ruxsat berasiz \u{2014} tayyor.".to_string()
+    };
     encbot_send(env, chat,
-        "\u{2601} <b>Drive Uploader</b>\n\n\
+        &format!("\u{2601} <b>Drive Uploader</b>\n\n\
+         {conn}\n\n\
          Video yoki fayl yuboring (hajmi cheklanmagan) \u{2014} men uni <b>Google Drive</b>'ga yuklab qo'yaman va havolasini yuboraman.\n\
          \u{1F4C1} Fayl <b>izohiga</b> (caption) papka yo'lini yozsangiz \u{2014} masalan <code>One Piece/Mavzular/12</code> \u{2014} Drive'da shu papkalar ochilib fayl o'sha yerga tushadi. Izoh bo'lmasa, Drive ildiziga yuklanadi.\n\
-         Bir nechta fayl ketma-ket yuborsangiz, navbat bilan yuklanadi.",
+         Bir nechta fayl ketma-ket yuborsangiz, navbat bilan yuklanadi."),
         Some(keyboard())).await;
+}
+
+/// \u{1F511} "Drive'ni ulash": Google OAuth havolasi yuboriladi (kod brauzer orqali worker'ga qaytadi).
+async fn connect_link(env: &Env, chat: i64) {
+    let client_id = tg_secret(env, "DRIVE_CLIENT_ID").trim().to_string();
+    let client_secret = tg_secret(env, "DRIVE_CLIENT_SECRET");
+    if client_id.is_empty() || client_secret.trim().is_empty() {
+        encbot_send(env, chat,
+            "\u{26A0}\u{FE0F} Bir martalik sozlash kutilmoqda: worker'ga <code>DRIVE_CLIENT_ID</code> va <code>DRIVE_CLIENT_SECRET</code> secret'lari qo'yilishi kerak (Google Cloud'dagi OAuth client).\n\
+             Ularni o'rnatgach, bu tugmani yana bosing \u{2014} havola beraman.",
+            Some(keyboard())).await;
+        return;
+    }
+    if drive_linked(env).await {
+        encbot_send(env, chat, "\u{2705} Drive allaqachon ulangan. Yangilash uchun havola:", Some(keyboard())).await;
+    }
+    let base = public_base(env);
+    let state = format!("{chat}:{}", now_ms());
+    config_put(env, "drive_state", &state).await;
+    config_put(env, "drive_redirect", &format!("{base}{OAUTH_PATH}")).await;
+    let url = format!(
+        "https://accounts.google.com/o/oauth2/v2/auth?client_id={}&redirect_uri={}&response_type=code&scope={}&access_type=offline&prompt=consent&state={}",
+        urlencode(&client_id), urlencode(&format!("{base}{OAUTH_PATH}")), urlencode(SCOPE), urlencode(&state));
+    encbot_send(env, chat, &format!(
+        "\u{1F511} <b>Drive'ni ulash</b>\n\n\
+         \u{1F517} Havolani oching va Google hisobingizda <b>Ruxsat berish</b> ni bosing:\n{}\n\n\
+         Ruxsat bergach, bu botga \u{2705} <b>Drive ulandi</b> xabari keladi.",
+        html_escape(&url)), Some(keyboard())).await;
+}
+
+fn urlencode(s: &str) -> String {
+    let mut o = String::new();
+    for b in s.bytes() {
+        match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' => o.push(b as char),
+            _ => o.push_str(&format!("%{b:02X}")),
+        }
+    }
+    o
+}
+
+/// Google'dan qaytgan kod refresh token'ga almashtiriladi (worker'da, bir marta).
+async fn oauth_exchange(env: &Env, code: &str) -> Result<String> {
+    let client_id = tg_secret(env, "DRIVE_CLIENT_ID").trim().to_string();
+    let client_secret = tg_secret(env, "DRIVE_CLIENT_SECRET").trim().to_string();
+    let redirect = config_get(env, "drive_redirect").await.unwrap_or_default();
+    let body = json!({
+        "code": code, "client_id": client_id, "client_secret": client_secret,
+        "redirect_uri": redirect, "grant_type": "authorization_code",
+    });
+    let h = Headers::new();
+    h.set("Content-Type", "application/json")?;
+    let req = Request::new_with_init(
+        "https://oauth2.googleapis.com/token",
+        RequestInit::new().with_method(Method::Post).with_headers(h)
+            .with_body(Some(body.to_string().into())),
+    )?;
+    let mut r = Fetch::Request(req).send().await?;
+    let d: Value = r.json().await?;
+    let rt = d["refresh_token"].as_str().unwrap_or("").to_string();
+    if rt.is_empty() {
+        return Err(Error::RustError(format!("token olinmadi: {}", d["error"].as_str().unwrap_or("?"))));
+    }
+    Ok(rt)
 }
 
 /// Qabul qilingan fayl: (nom, hajm) yoki None. Har qanday media (video, fayl, rasm, audio).
@@ -97,6 +189,10 @@ pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) -> bool {
     let text = msg["text"].as_str().unwrap_or("").trim().to_string();
     if text == BTN_QUEUE {
         queue_list(env, chat).await;
+        return true;
+    }
+    if text == BTN_CONNECT {
+        connect_link(env, chat).await;
         return true;
     }
     let Some((fname, size)) = classify(msg) else {
@@ -324,14 +420,55 @@ async fn edit_status(env: &Env, chat: i64, msg: i64, html: &str) {
 }
 
 pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Method) -> Result<Response> {
-    if !encode_token_ok(&req, env) {
-        return json_resp(&json!({"error": "unauthorized"}), 401);
-    }
-    if method != Method::Post {
-        return err404("topilmadi");
+    let now = now_ms();
+    // Brauzer qaytishi: Google OAuth code shu yerga keladi (X-Encode-Token TALAB QILINMAYDI — oddiy foydalanuvchi brauzeri).
+    // Brauzer qaytishi: Google OAuth code shu yerga keladi (X-Encode-Token TALAB QILINMAYDI — oddiy foydalanuvchi brauzeri).
+    if path == OAUTH_PATH && method == Method::Get {
+        let url = req.url()?;
+        let qp = |k: &str| url.query_pairs().find(|(n, _)| n == k).map(|(_, v)| v.to_string()).unwrap_or_default();
+        let (code, state) = (qp("code"), qp("state"));
+        let want = config_get(env, "drive_state").await.unwrap_or_default();
+        let chat: i64 = state.split(':').next().and_then(|v| v.parse().ok()).unwrap_or(0);
+        let page = |title: &str, ok: bool| -> Result<Response> {
+            let color = if ok { "#0a7d33" } else { "#c0262c" };
+            let mut resp = Response::from_bytes(format!(
+                "<html><head><meta charset=\"utf-8\"><title>Drive</title></head>\
+                 <body style=\"font-family:sans-serif;text-align:center;padding-top:60px\">\
+                 <h1 style=\"color:{color}\">{title}</h1><p>Telegram botiga qaytishingiz mumkin.</p></body></html>").as_bytes().to_vec())?;
+            let _ = resp.headers_mut().set("Content-Type", "text/html; charset=utf-8");
+            Ok(resp)
+        };
+        if code.is_empty() {
+            return page("\u{274C} Ruxsat berilmadi", false);
+        }
+        if state.is_empty() || state != want || chat <= 0 {
+            return page("\u{274C} Havola eskirgan \u{2014} botda \"\u{1F511} Drive'ni ulash\" ni yana bosing", false);
+        }
+        match oauth_exchange(env, &code).await {
+            Ok(rt) => {
+                config_put(env, "drive_refresh_token", &rt).await;
+                config_put(env, "drive_state", "").await;
+                encbot_send(env, chat,
+                    "\u{2705} <b>Drive ulandi!</b>\n\nEndi fayl yuborsangiz, Google Drive'ga yuklanadi.",
+                    Some(keyboard())).await;
+                return page("\u{2705} Drive ulandi", true);
+            }
+            Err(e) => {
+                encbot_send(env, chat,
+                    &format!("\u{274C} Drive ulanmadi: <code>{}</code>\n\u{1F511} Drive'ni ulash ni yana bosing.", html_escape(&e.to_string())),
+                    Some(keyboard())).await;
+                return page("\u{274C} Token olinmadi \u{2014} botda qayta urinib ko'ring", false);
+            }
+        }
+    } else {
+        if !encode_token_ok(&req, env) {
+            return json_resp(&json!({"error": "unauthorized"}), 401);
+        }
+        if method != Method::Post {
+            return err404("topilmadi");
+        }
     }
     let b: Value = req.json().await.unwrap_or(json!({}));
-    let now = now_ms();
 
     if path == "/api/drive/claim" {
         let runner = b["runner"].as_str().unwrap_or("").trim().to_string();
@@ -366,14 +503,31 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             let Some(got) = first_row(&got) else {
                 continue;
             };
+            if !drive_linked(env).await {
+                let _ = turso_exec(env,
+                    "UPDATE drive_jobs SET state='error', runner='', lease_until=0, error=? WHERE id=?",
+                    vec![TursoArg::text("Drive ulanmagan \u{2014} \u{1F511} Drive'ni ulash tugmasini bosing"), TursoArg::int(id)]).await;
+                encbot_send(env, chat, &format!(
+                    "\u{274C} Drive: <b>#{id} {}</b> \u{2014} Drive hali ulanmagan.\n\u{1F511} Drive'ni ulash tugmasini bosib, keyin \u{1F4CB} Drive navbatidan qayta urining.",
+                    html_escape(&short(&name))), None).await;
+                continue;
+            }
             let head = status_head(id, &name, jint(&got, "attempts"));
             let status_msg = encbot_api(env, "sendMessage", json!({
                 "chat_id": chat, "parse_mode": "HTML", "text": format!("{head}\n\n\u{23F3} boshlanmoqda..."),
             })).await.ok().and_then(|v| v["message_id"].as_i64()).unwrap_or(0);
-            return ok(json!({"channel": channel, "status_msg": status_msg, "job": {
-                "id": id, "chat": chat, "name": name, "folder": job["folder"].as_str().unwrap_or(""),
-                "ch_msg": jint(&job, "ch_msg"), "attempt": jint(&got, "attempts"),
-            }}));
+            // Drive kalitlari: client id/secret worker secret'dan, refresh token bot orqali ulangan (config'dan).
+            // Faqat Actions run'iga HTTPS orqali boradi; loglarga chiqmaydi (skript chop etmaydi).
+            return ok(json!({"channel": channel, "status_msg": status_msg,
+                "drive": {
+                    "client_id": tg_secret(env, "DRIVE_CLIENT_ID"),
+                    "client_secret": tg_secret(env, "DRIVE_CLIENT_SECRET"),
+                    "refresh_token": config_get(env, "drive_refresh_token").await.unwrap_or_default(),
+                },
+                "job": {
+                    "id": id, "chat": chat, "name": name, "folder": job["folder"].as_str().unwrap_or(""),
+                    "ch_msg": jint(&job, "ch_msg"), "attempt": jint(&got, "attempts"),
+                }}));
         }
         return ok(json!({"none": true}));
     }
