@@ -340,29 +340,29 @@ pub(crate) async fn queue_list(env: &Env, chat: i64) {
         let id = jint(r, "id");
         text.push_str(&format!("{} <b>#{id} {}</b>{}\n", state_icon(r), html_escape(&short(r["name"].as_str().unwrap_or(""))),
             if r["state"].as_str() == Some("error") { format!(" \u{2014} {}", html_escape(r["error"].as_str().unwrap_or(""))) } else { String::new() }));
-        let mut row = vec![json!({"text": format!("\u{1F5D1} #{id}"), "callback_data": format!("zd:{id}")})];
+        let mut row = vec![json!({"text": format!("\u{1F5D1} #{id}"), "callback_data": format!("gd:{id}")})];
         if r["state"].as_str() == Some("error") {
-            row.push(json!({"text": format!("\u{1F501} #{id}"), "callback_data": format!("zy:{id}")}));
+            row.push(json!({"text": format!("\u{1F501} #{id}"), "callback_data": format!("gy:{id}")}));
         }
         kb.push(row);
     }
     encbot_send(env, chat, &text, Some(json!({"inline_keyboard": kb}))).await;
 }
 
-/// Inline tugmalar: zd (o'chirishni so'rash), zx (o'chirish), zn (bekor), zy (qayta urinish).
+/// Inline tugmalar: gd (o'chirishni so'rash), gv (o'chirish), gn (bekor), gy (qayta urinish).
 pub(crate) async fn on_callback(env: &Env, chat: i64, data: &str) -> bool {
     let mut it = data.split(':');
     let kind = it.next().unwrap_or("");
-    if !matches!(kind, "zd" | "zx" | "zn" | "zy") {
+    if !matches!(kind, "gd" | "gv" | "gn" | "gy") {
         return false;
     }
     let id: i64 = it.next().and_then(|v| v.parse().ok()).unwrap_or(0);
     match kind {
-        "zd" => encbot_send(env, chat, &format!("\u{1F5D1} #{id} Drive ishi o'chirilsinmi?"), Some(json!({"inline_keyboard": [[
-            {"text": "\u{2705} Ha, o'chirish", "callback_data": format!("zx:{id}")},
-            {"text": "\u{274C} Yo'q", "callback_data": format!("zn:{id}")},
+        "gd" => encbot_send(env, chat, &format!("\u{1F5D1} #{id} Drive ishi o'chirilsinmi?"), Some(json!({"inline_keyboard": [[
+            {"text": "\u{2705} Ha, o'chirish", "callback_data": format!("gv:{id}")},
+            {"text": "\u{274C} Yo'q", "callback_data": format!("gn:{id}")},
         ]]}))).await,
-        "zx" => {
+        "gv" => {
             let job = turso_exec(env, "DELETE FROM drive_jobs WHERE id=? RETURNING ch_msg", vec![TursoArg::int(id)]).await
                 .ok().and_then(|r| first_row(&r));
             match job {
@@ -373,7 +373,7 @@ pub(crate) async fn on_callback(env: &Env, chat: i64, data: &str) -> bool {
                 None => encbot_send(env, chat, &format!("#{id} allaqachon yo'q."), Some(keyboard())).await,
             }
         }
-        "zn" => encbot_send(env, chat, "O'chirilmadi.", Some(keyboard())).await,
+        "gn" => encbot_send(env, chat, "O'chirilmadi.", Some(keyboard())).await,
         _ => {
             let _ = turso_exec(env,
                 "UPDATE drive_jobs SET state='queued', attempts=0, error='', runner='', lease_until=0 WHERE id=? AND state='error'",
