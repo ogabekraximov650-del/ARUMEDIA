@@ -138,12 +138,14 @@ CREDENTIALS = {}
 
 
 def _decrypt(path: Path) -> bytes:
-    et = os.environ["ENCODE_TOKEN"].strip()
+    et = (os.environ.get("ENCODE_TOKEN") or "").strip()
+    print(f"DBG {path.name}: mavjud={path.exists()} token_uzunligi={len(et)}")
     p = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
                         "-pass", "env:K", "-in", str(path)],
                        capture_output=True,
                        env={**os.environ, "K": et})
     if p.returncode != 0 or not p.stdout:
+        print(f"DBG {path.name}: rc={p.returncode} stdout={len(p.stdout)} stderr={p.stderr.decode(errors='replace')[:200]}")
         raise Fatal(f"{path.name} ochilmadi (ENCODE_TOKEN noto'g'ri yoki fayl yo'q)")
     return p.stdout
 
