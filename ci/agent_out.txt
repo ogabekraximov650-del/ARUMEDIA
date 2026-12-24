@@ -1,54 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:56 tool/agent/tg_session.session
-  PROBE: GetReplies, GetSearchCounters, GetSearchResultsCalendar, GetSearchResultsPositions, Search, SearchCustomEmoji, SearchGlobal, SearchSentMedia, SearchStickerSets, get_replies, get_search_counters, get_search_results_calendar, get_search_results_positions, search, search_custom_emoji, search_global, search_sent_media, search_sticker_sets
-  topic 3749 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 3805 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 3491 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 2774 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 3374 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 3407 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 2611 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 3336 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 3328 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 2531 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 26 seconds is required (caused by "messages.GetReplies")')
-  topic 2484 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 3242 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 3157 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 2941 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 2802 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 2665 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 2661 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 2689 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 2578 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 25 seconds is required (caused by "messages.GetReplies")')
-  topic 2533 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 2372 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 1519 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 2420 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 2413 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 291 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 2284 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 2320 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 2256 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 2218 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 24 seconds is required (caused by "messages.GetReplies")')
-  topic 1934 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 160 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 98 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 1881 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 1756 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 1785 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 635 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 140 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 32 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 23 seconds is required (caused by "messages.GetReplies")')
-  topic 1473 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 1369 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 883 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 1255 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 1172 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 1121 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 720 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 819 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 997 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 22 seconds is required (caused by "messages.GetReplies")')
-  topic 299 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 21 seconds is required (caused by "messages.GetReplies")')
-  topic 2 o'qishda xato: FloodWait('Telegram says: [420 FLOOD_WAIT_X] - A wait of 21 seconds is required (caused by "messages.GetReplies")')
+-rw-r--r-- 1 runner runner 5120 Dec 24 07:58 tool/agent/tg_session.session
 == inventar: 58 mavzu, tool/agent/abyss_inventory.json ga yozildi
   topic=1, fayl=0, hajm=0 MB, 'General'
   topic=175, fayl=153, hajm=105 MB, 'Chat'
@@ -59,52 +9,52 @@
   topic=3619, fayl=45, hajm=332 MB, 'Yoz faslida', boblar 1-45, YO'Q: yoq
   topic=2447, fayl=35, hajm=257 MB, 'Professorning yashirin akkaunti', boblar 21-54, YO'Q: yoq
   topic=3782, fayl=46, hajm=121 MB, 'Qul Kundaligi', boblar 1-45, YO'Q: yoq
-  topic=3749, fayl=0, hajm=0 MB, 'Boshqa Dunyodagi Mutlaq Gipnoz'
-  topic=3805, fayl=0, hajm=0 MB, 'Ajoyib yangi dunyo.'
-  topic=3491, fayl=0, hajm=0 MB, 'Men Xotinim Bilan Ajrashdim'
-  topic=2774, fayl=0, hajm=0 MB, 'Men sizni himoya qilaman'
-  topic=3374, fayl=0, hajm=0 MB, 'Uning Yuragini Zabt Et'
-  topic=3407, fayl=0, hajm=0 MB, 'Fitness'
-  topic=2611, fayl=0, hajm=0 MB, 'Namjuga omad kulib boqsin!'
-  topic=3336, fayl=0, hajm=0 MB, 'Qayta tug‘ilgan jangchining hukmronligi'
-  topic=3328, fayl=0, hajm=0 MB, 'Qochib ketib'
-  topic=2531, fayl=0, hajm=0 MB, 'Bugundan boshlab birga vaqt o‘tkazamiz'
-  topic=2484, fayl=0, hajm=0 MB, 'Mahallaning mashhur go‘zallari'
-  topic=3242, fayl=0, hajm=0 MB, 'Malika Taslim Bo‘ladi'
-  topic=3157, fayl=0, hajm=0 MB, 'Giyohlar muhabbati'
-  topic=2941, fayl=0, hajm=0 MB, 'Qiz do‘stim allaqachon to‘liq o‘rgatib qo‘yilgan ekan'
-  topic=2802, fayl=0, hajm=0 MB, 'Men tinchgina ishlashni xohlayman'
-  topic=2665, fayl=0, hajm=0 MB, 'Tor ko‘cha hikoyasi'
-  topic=2661, fayl=0, hajm=0 MB, 'Dunyo cho‘qqisida'
-  topic=2689, fayl=0, hajm=0 MB, 'Hovuzdagi bazm'
-  topic=2578, fayl=0, hajm=0 MB, 'Pul o‘yinlari'
-  topic=2533, fayl=0, hajm=0 MB, 'Apokalipsis Akademiyasining Isyonkori'
-  topic=2372, fayl=0, hajm=0 MB, 'Ehtiyot bo‘lmasangiz, tarixda nomingiz qoladi!'
-  topic=1519, fayl=0, hajm=0 MB, 'Oʻqib daraja koʻtarish'
-  topic=2420, fayl=0, hajm=0 MB, 'Chjou Qirolining Qayta Tug‘ilishi: Asosiy Yovuz Bo‘lmayman'
-  topic=2413, fayl=0, hajm=0 MB, 'Mukammal yarim'
-  topic=291, fayl=0, hajm=0 MB, 'Oʻlmas Men va Sirli Xotinim'
-  topic=2284, fayl=0, hajm=0 MB, 'Afsonaviy Oy Nuri Haykaltaroshi'
-  topic=2320, fayl=0, hajm=0 MB, 'Farzand tarbiyasidan boshlangan muhabbat'
-  topic=2256, fayl=0, hajm=0 MB, 'Tanasi Foydali Yigit'
-  topic=2218, fayl=0, hajm=0 MB, 'Hammasi Ubume bilan boshlanadi'
-  topic=1934, fayl=0, hajm=0 MB, 'Tungi Kitoblar Do‘koni'
-  topic=160, fayl=0, hajm=0 MB, 'Yovuz Alximik O‘z Tajribasini Boshqara olmaydi'
-  topic=98, fayl=0, hajm=0 MB, 'Mening Haremim Faqat Ayol Jin Yovuzlardan Iborat'
-  topic=1881, fayl=0, hajm=0 MB, 'Qahramon Chiptasi'
-  topic=1756, fayl=0, hajm=0 MB, 'Energiya Ovchilari'
-  topic=1785, fayl=0, hajm=0 MB, 'Ajdarho Qiroli Kuyovi'
-  topic=635, fayl=0, hajm=0 MB, "To'rt Kadrli Qahramon"
-  topic=140, fayl=0, hajm=0 MB, 'Avliyo xonim, g‘alati xayollaringizni bas qiling!'
-  topic=32, fayl=0, hajm=0 MB, 'Bu Qahramon Uchun Pul Hammasidan Ustun'
-  topic=1473, fayl=0, hajm=0 MB, 'Tushlar Olami Sarguzashtlari'
-  topic=1369, fayl=0, hajm=0 MB, 'Uchrashuv'
-  topic=883, fayl=0, hajm=0 MB, 'Shaddod qizlar'
-  topic=1255, fayl=0, hajm=0 MB, 'Aql bovar qilmas 3lik'
-  topic=1172, fayl=0, hajm=0 MB, 'Kun sayyohi'
-  topic=1121, fayl=0, hajm=0 MB, 'Dunyodagi eng yaxshisi'
-  topic=720, fayl=0, hajm=0 MB, 'Zindonlar va Artefaktlar'
-  topic=819, fayl=0, hajm=0 MB, '18 Yoshli Iblislar Qiroli'
-  topic=997, fayl=0, hajm=0 MB, 'Arvoh Boshimni Uzdi, Keyin Qayta Tug‘ildim... Ammo G‘alati Qiz Mening Hayotimni Ostin-Ustin Qildi!'
-  topic=299, fayl=0, hajm=0 MB, 'Murim dunyosida pazandachilik mahoratimdan foydalanib'
-  topic=2, fayl=0, hajm=0 MB, 'Yovuzlar sevgisiga mahkum'
+  topic=3749, fayl=20, hajm=129 MB, 'Boshqa Dunyodagi Mutlaq Gipnoz'
+  topic=3805, fayl=12, hajm=156 MB, 'Ajoyib yangi dunyo.'
+  topic=3491, fayl=59, hajm=415 MB, 'Men Xotinim Bilan Ajrashdim', boblar 11-58, YO'Q: [12, 13, 14, 26, 27, 28, 30, 31, 32, 33, 34]
+  topic=2774, fayl=58, hajm=680 MB, 'Men sizni himoya qilaman', boblar 1-58, YO'Q: [27]
+  topic=3374, fayl=48, hajm=416 MB, 'Uning Yuragini Zabt Et'
+  topic=3407, fayl=55, hajm=324 MB, 'Fitness'
+  topic=2611, fayl=46, hajm=299 MB, 'Namjuga omad kulib boqsin!'
+  topic=3336, fayl=5, hajm=76 MB, 'Qayta tug‘ilgan jangchining hukmronligi', boblar 1-5, YO'Q: yoq
+  topic=3328, fayl=5, hajm=31 MB, 'Qochib ketib', boblar 1-5, YO'Q: yoq
+  topic=2531, fayl=36, hajm=264 MB, 'Bugundan boshlab birga vaqt o‘tkazamiz', boblar 44-45, YO'Q: yoq
+  topic=2484, fayl=62, hajm=358 MB, 'Mahallaning mashhur go‘zallari', boblar 11-77, YO'Q: [30, 39, 49, 65, 66, 73]
+  topic=3242, fayl=46, hajm=325 MB, 'Malika Taslim Bo‘ladi', boblar 1-45, YO'Q: yoq
+  topic=3157, fayl=45, hajm=512 MB, 'Giyohlar muhabbati', boblar 18-45, YO'Q: [23, 24, 25, 26, 27, 28, 29]
+  topic=2941, fayl=51, hajm=455 MB, 'Qiz do‘stim allaqachon to‘liq o‘rgatib qo‘yilgan ekan', boblar 1-50, YO'Q: yoq
+  topic=2802, fayl=48, hajm=514 MB, 'Men tinchgina ishlashni xohlayman', boblar 1-47, YO'Q: yoq
+  topic=2665, fayl=48, hajm=301 MB, 'Tor ko‘cha hikoyasi', boblar 1-47, YO'Q: yoq
+  topic=2661, fayl=47, hajm=701 MB, 'Dunyo cho‘qqisida', boblar 42-51, YO'Q: yoq
+  topic=2689, fayl=36, hajm=452 MB, 'Hovuzdagi bazm', boblar 14-35, YO'Q: yoq
+  topic=2578, fayl=36, hajm=324 MB, 'Pul o‘yinlari', boblar 1-35, YO'Q: yoq
+  topic=2533, fayl=4, hajm=46 MB, 'Apokalipsis Akademiyasining Isyonkori'
+  topic=2372, fayl=28, hajm=486 MB, 'Ehtiyot bo‘lmasangiz, tarixda nomingiz qoladi!'
+  topic=1519, fayl=54, hajm=842 MB, 'Oʻqib daraja koʻtarish'
+  topic=2420, fayl=2, hajm=181 MB, 'Chjou Qirolining Qayta Tug‘ilishi: Asosiy Yovuz Bo‘lmayman'
+  topic=2413, fayl=2, hajm=21 MB, 'Mukammal yarim'
+  topic=291, fayl=21, hajm=236 MB, 'Oʻlmas Men va Sirli Xotinim'
+  topic=2284, fayl=32, hajm=680 MB, 'Afsonaviy Oy Nuri Haykaltaroshi'
+  topic=2320, fayl=13, hajm=295 MB, 'Farzand tarbiyasidan boshlangan muhabbat'
+  topic=2256, fayl=10, hajm=211 MB, 'Tanasi Foydali Yigit'
+  topic=2218, fayl=21, hajm=600 MB, 'Hammasi Ubume bilan boshlanadi'
+  topic=1934, fayl=30, hajm=781 MB, 'Tungi Kitoblar Do‘koni'
+  topic=160, fayl=20, hajm=291 MB, 'Yovuz Alximik O‘z Tajribasini Boshqara olmaydi'
+  topic=98, fayl=78, hajm=1351 MB, 'Mening Haremim Faqat Ayol Jin Yovuzlardan Iborat'
+  topic=1881, fayl=13, hajm=203 MB, 'Qahramon Chiptasi'
+  topic=1756, fayl=31, hajm=548 MB, 'Energiya Ovchilari'
+  topic=1785, fayl=16, hajm=323 MB, 'Ajdarho Qiroli Kuyovi'
+  topic=635, fayl=32, hajm=227 MB, "To'rt Kadrli Qahramon"
+  topic=140, fayl=35, hajm=673 MB, 'Avliyo xonim, g‘alati xayollaringizni bas qiling!'
+  topic=32, fayl=77, hajm=1943 MB, 'Bu Qahramon Uchun Pul Hammasidan Ustun'
+  topic=1473, fayl=103, hajm=1466 MB, 'Tushlar Olami Sarguzashtlari'
+  topic=1369, fayl=79, hajm=815 MB, 'Uchrashuv'
+  topic=883, fayl=85, hajm=1038 MB, 'Shaddod qizlar'
+  topic=1255, fayl=77, hajm=847 MB, 'Aql bovar qilmas 3lik'
+  topic=1172, fayl=58, hajm=1087 MB, 'Kun sayyohi'
+  topic=1121, fayl=41, hajm=563 MB, 'Dunyodagi eng yaxshisi'
+  topic=720, fayl=64, hajm=1114 MB, 'Zindonlar va Artefaktlar'
+  topic=819, fayl=47, hajm=648 MB, '18 Yoshli Iblislar Qiroli'
+  topic=997, fayl=13, hajm=228 MB, 'Arvoh Boshimni Uzdi, Keyin Qayta Tug‘ildim... Ammo G‘alati Qiz Mening Hayotimni Ostin-Ustin Qildi!'
+  topic=299, fayl=32, hajm=553 MB, 'Murim dunyosida pazandachilik mahoratimdan foydalanib'
+  topic=2, fayl=14, hajm=160 MB, 'Yovuzlar sevgisiga mahkum'
