@@ -1,5 +1,2 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 05:22 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"ep": 126, "queued_at": 1797619378117, "state": "queued"}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"oldingi": 0}]}
+-rw-r--r-- 1 runner runner 5120 Dec 24 05:32 tool/agent/tg_session.session
+noma'lum rejim: sqlq
