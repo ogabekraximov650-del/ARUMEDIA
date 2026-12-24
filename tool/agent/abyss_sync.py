@@ -129,6 +129,15 @@ def wipe_folder(cred, folder_id):
     return n
 
 
+OY_LAR = ["yan", "fev", "mart", "apr", "may", "iyn", "iyl", "avg", "sen", "okt", "noy", "dek"]
+
+
+def sana_prefiks(ts):
+    import datetime
+    dt = datetime.datetime.fromtimestamp(int(ts), datetime.timezone.utc)
+    return f"{dt.year}-yil,{dt.day}-{OY_LAR[dt.month - 1]}"
+
+
 def safe_name(s):
     s = re.sub(r'[/?:*"<>|\\]', "_", s).strip()
     return s[:150] or "nomsiz"
@@ -202,8 +211,12 @@ def run(args):
                 continue
             key = str(tid)
             if key not in state["folders"]:
-                fid = ensure_folder(cred, root_id, safe_name(title))
+                ds = [f.get("date") or 0 for f in files]
+                oxirgi = max(ds) if ds else 0
+                papka = safe_name(f"{sana_prefiks(oxirgi)} - {title}") if oxirgi else safe_name(title)
+                fid = ensure_folder(cred, root_id, papka)
                 state["folders"][key] = fid
+                print(f"  papka: {papka!r} ({len(files)} fayl)")
             fid = state["folders"][key]
             for f in files:
                 if f"{tid}:{f['msg_id']}" in done:
