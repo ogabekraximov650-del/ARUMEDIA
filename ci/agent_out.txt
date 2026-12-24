@@ -1,3 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:49 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 24 07:51 tool/agent/tg_session.session
+    DBG topic=3646 offset=0 natija=ChannelMessages xabarlar=38
+    DBG birinchi: id=4013, msg='', doc=False
+    DBG topic=3646 offset=3646 natija=ChannelMessages xabarlar=0
 == inventar: 1 mavzu, tool/agent/abyss_inventory.json ga yozildi
   topic=3646, fayl=0, hajm=0 MB, 'Xavfli Kelishuv va Qo‘shni Qiz'
