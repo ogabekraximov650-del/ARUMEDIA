@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT * FROM epizod_db WHERE anime_id=5 AND season_id=1 AND epizod_number IN (126,127) LIMIT 2\"]", "ts": 1798142000}
+{"mode": "sql", "arg1": "UPDATE frames_q SET attempts=0, error='', lease_until=0, runner='' WHERE anime_id=5 AND season_id=1 AND epizod_id IN (350,351)", "ts": 1798143000}
