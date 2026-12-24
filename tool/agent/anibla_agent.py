@@ -3177,8 +3177,12 @@ def cmd_tfiles(spec):
                         peer=peer, msg_id=t.id, offset_id=offset_id, offset_date=0,
                         add_offset=0, limit=100, max_id=0, min_id=0, hash=0))
                     batch = list(getattr(r2, "messages", []) or [])
+                    print(f"    DBG topic={t.id} offset={offset_id} natija={type(r2).__name__} xabarlar={len(batch)}")
                     if not batch:
                         break
+                    if batch:
+                        b0 = batch[0]
+                        print(f"    DBG birinchi: id={getattr(b0, 'id', '?')}, msg={(getattr(b0, 'message', '') or '')[:60]!r}, doc={getattr(b0, 'document', None) is not None}")
                     for mm in batch:
                         mid = getattr(mm, "id", 0)
                         doc = getattr(mm, "document", None) or getattr(mm, "video", None) or getattr(mm, "audio", None)
