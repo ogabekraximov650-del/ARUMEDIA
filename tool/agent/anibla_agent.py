@@ -3097,8 +3097,18 @@ def cmd_topics(spec):
         await app.start()
         offset = 0
         total = 0
+        cand = None
+        for nm in ("GetForumTopicsRequest", "GetTopicsRequest"):
+            cand = getattr(functions.channels, nm, None)
+            if cand is not None:
+                print(f"  (ishlatilmoqda: channels.{nm})")
+                break
+        if cand is None:
+            print("  MAVJUD: " + ", ".join(x for x in dir(functions.channels) if "opic" in x))
+            await app.stop()
+            return
         while True:
-            r = await app.invoke(functions.channels.GetForumTopicsRequest(
+            r = await app.invoke(cand(
                 channel=await app.resolve_peer(chat), offset_date=0, offset_id=0, offset_topic=offset, limit=100))
             for t in r.topics:
                 total += 1
