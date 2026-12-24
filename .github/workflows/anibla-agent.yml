@@ -138,8 +138,6 @@ jobs:
           git commit -q -m "ci: agent natijasi (avtomatik)"
           for i in 1 2 3 4 5 6; do
             git fetch -q origin main || true
-            git add -A >/dev/null 2>&1 || true
-            git reset -q --soft 'HEAD@{1}' >/dev/null 2>&1 || true
             git rebase --autostash -q origin/main >/dev/null 2>&1 || git rebase --abort >/dev/null 2>&1 || true
             git push -q origin HEAD:main && exit 0
             sleep 10
