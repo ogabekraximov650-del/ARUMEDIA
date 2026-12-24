@@ -1,61 +1,118 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:34 tool/agent/tg_session.session
-  (ishlatilmoqda: channels.GetForumTopics)
-  topic_id=1, yopiq=True, nom='General', oxirgi_msg=?
-  topic_id=175, yopiq=False, nom='Chat', oxirgi_msg=?
-  topic_id=3646, yopiq=True, nom='Xavfli Kelishuv va Qo‘shni Qiz', oxirgi_msg=?
-  topic_id=3961, yopiq=True, nom='O‘yinga Tush', oxirgi_msg=?
-  topic_id=3726, yopiq=True, nom='Barcha Erkaklar Qayerga Ketdi?', oxirgi_msg=?
-  topic_id=3467, yopiq=True, nom='Milliarderning Mahluq Kuyovi', oxirgi_msg=?
-  topic_id=3619, yopiq=True, nom='Yoz faslida', oxirgi_msg=?
-  topic_id=2447, yopiq=True, nom='Professorning yashirin akkaunti', oxirgi_msg=?
-  topic_id=3782, yopiq=True, nom='Qul Kundaligi', oxirgi_msg=?
-  topic_id=3749, yopiq=True, nom='Boshqa Dunyodagi Mutlaq Gipnoz', oxirgi_msg=?
-  topic_id=3805, yopiq=True, nom='Ajoyib yangi dunyo.', oxirgi_msg=?
-  topic_id=3491, yopiq=True, nom='Men Xotinim Bilan Ajrashdim', oxirgi_msg=?
-  topic_id=2774, yopiq=True, nom='Men sizni himoya qilaman', oxirgi_msg=?
-  topic_id=3374, yopiq=True, nom='Uning Yuragini Zabt Et', oxirgi_msg=?
-  topic_id=3407, yopiq=True, nom='Fitness', oxirgi_msg=?
-  topic_id=2611, yopiq=True, nom='Namjuga omad kulib boqsin!', oxirgi_msg=?
-  topic_id=3336, yopiq=True, nom='Qayta tug‘ilgan jangchining hukmronligi', oxirgi_msg=?
-  topic_id=3328, yopiq=True, nom='Qochib ketib', oxirgi_msg=?
-  topic_id=2531, yopiq=True, nom='Bugundan boshlab birga vaqt o‘tkazamiz', oxirgi_msg=?
-  topic_id=2484, yopiq=True, nom='Mahallaning mashhur go‘zallari', oxirgi_msg=?
-  topic_id=3242, yopiq=True, nom='Malika Taslim Bo‘ladi', oxirgi_msg=?
-  topic_id=3157, yopiq=True, nom='Giyohlar muhabbati', oxirgi_msg=?
-  topic_id=2941, yopiq=True, nom='Qiz do‘stim allaqachon to‘liq o‘rgatib qo‘yilgan ekan', oxirgi_msg=?
-  topic_id=2802, yopiq=True, nom='Men tinchgina ishlashni xohlayman', oxirgi_msg=?
-  topic_id=2665, yopiq=True, nom='Tor ko‘cha hikoyasi', oxirgi_msg=?
-  topic_id=2661, yopiq=True, nom='Dunyo cho‘qqisida', oxirgi_msg=?
-  topic_id=2689, yopiq=True, nom='Hovuzdagi bazm', oxirgi_msg=?
-  topic_id=2578, yopiq=True, nom='Pul o‘yinlari', oxirgi_msg=?
-  topic_id=2533, yopiq=True, nom='Apokalipsis Akademiyasining Isyonkori', oxirgi_msg=?
-  topic_id=2372, yopiq=True, nom='Ehtiyot bo‘lmasangiz, tarixda nomingiz qoladi!', oxirgi_msg=?
-  topic_id=1519, yopiq=True, nom='Oʻqib daraja koʻtarish', oxirgi_msg=?
-  topic_id=2420, yopiq=True, nom='Chjou Qirolining Qayta Tug‘ilishi: Asosiy Yovuz Bo‘lmayman', oxirgi_msg=?
-  topic_id=2413, yopiq=True, nom='Mukammal yarim', oxirgi_msg=?
-  topic_id=291, yopiq=True, nom='Oʻlmas Men va Sirli Xotinim', oxirgi_msg=?
-  topic_id=2284, yopiq=True, nom='Afsonaviy Oy Nuri Haykaltaroshi', oxirgi_msg=?
-  topic_id=2320, yopiq=True, nom='Farzand tarbiyasidan boshlangan muhabbat', oxirgi_msg=?
-  topic_id=2256, yopiq=True, nom='Tanasi Foydali Yigit', oxirgi_msg=?
-  topic_id=2218, yopiq=True, nom='Hammasi Ubume bilan boshlanadi', oxirgi_msg=?
-  topic_id=1934, yopiq=True, nom='Tungi Kitoblar Do‘koni', oxirgi_msg=?
-  topic_id=160, yopiq=True, nom='Yovuz Alximik O‘z Tajribasini Boshqara olmaydi', oxirgi_msg=?
-  topic_id=98, yopiq=True, nom='Mening Haremim Faqat Ayol Jin Yovuzlardan Iborat', oxirgi_msg=?
-  topic_id=1881, yopiq=True, nom='Qahramon Chiptasi', oxirgi_msg=?
-  topic_id=1756, yopiq=True, nom='Energiya Ovchilari', oxirgi_msg=?
-  topic_id=1785, yopiq=True, nom='Ajdarho Qiroli Kuyovi', oxirgi_msg=?
-  topic_id=635, yopiq=True, nom="To'rt Kadrli Qahramon", oxirgi_msg=?
-  topic_id=140, yopiq=True, nom='Avliyo xonim, g‘alati xayollaringizni bas qiling!', oxirgi_msg=?
-  topic_id=32, yopiq=True, nom='Bu Qahramon Uchun Pul Hammasidan Ustun', oxirgi_msg=?
-  topic_id=1473, yopiq=True, nom='Tushlar Olami Sarguzashtlari', oxirgi_msg=?
-  topic_id=1369, yopiq=True, nom='Uchrashuv', oxirgi_msg=?
-  topic_id=883, yopiq=True, nom='Shaddod qizlar', oxirgi_msg=?
-  topic_id=1255, yopiq=True, nom='Aql bovar qilmas 3lik', oxirgi_msg=?
-  topic_id=1172, yopiq=True, nom='Kun sayyohi', oxirgi_msg=?
-  topic_id=1121, yopiq=True, nom='Dunyodagi eng yaxshisi', oxirgi_msg=?
-  topic_id=720, yopiq=True, nom='Zindonlar va Artefaktlar', oxirgi_msg=?
-  topic_id=819, yopiq=True, nom='18 Yoshli Iblislar Qiroli', oxirgi_msg=?
-  topic_id=997, yopiq=True, nom='Arvoh Boshimni Uzdi, Keyin Qayta Tug‘ildim... Ammo G‘alati Qiz Mening Hayotimni Ostin-Ustin Qildi!', oxirgi_msg=?
-  topic_id=299, yopiq=True, nom='Murim dunyosida pazandachilik mahoratimdan foydalanib', oxirgi_msg=?
-  topic_id=2, yopiq=True, nom='Yovuzlar sevgisiga mahkum', oxirgi_msg=?
-  (jami 58 mavzu)
+-rw-r--r-- 1 runner runner 5120 Dec 24 07:45 tool/agent/tg_session.session
+  topic 1 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 175 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3646 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3961 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3726 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3467 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3619 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2447 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3782 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3749 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3805 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3491 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2774 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3374 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3407 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2611 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3336 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3328 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2531 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2484 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3242 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 3157 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2941 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2802 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2665 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2661 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2689 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2578 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2533 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2372 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1519 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2420 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2413 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 291 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2284 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2320 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2256 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2218 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1934 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 160 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 98 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1881 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1756 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1785 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 635 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 140 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 32 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1473 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1369 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 883 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1255 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1172 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 1121 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 720 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 819 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 997 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 299 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+  topic 2 o'qishda xato: TypeError("GetChatHistory.get_chat_history() got an unexpected keyword argument 'reply_to_message_id'")
+== inventar: 58 mavzu, tool/agent/abyss_inventory.json ga yozildi
+  topic=1, fayl=0, hajm=0 MB, 'General'
+  topic=175, fayl=0, hajm=0 MB, 'Chat'
+  topic=3646, fayl=0, hajm=0 MB, 'Xavfli Kelishuv va Qo‘shni Qiz'
+  topic=3961, fayl=0, hajm=0 MB, 'O‘yinga Tush'
+  topic=3726, fayl=0, hajm=0 MB, 'Barcha Erkaklar Qayerga Ketdi?'
+  topic=3467, fayl=0, hajm=0 MB, 'Milliarderning Mahluq Kuyovi'
+  topic=3619, fayl=0, hajm=0 MB, 'Yoz faslida'
+  topic=2447, fayl=0, hajm=0 MB, 'Professorning yashirin akkaunti'
+  topic=3782, fayl=0, hajm=0 MB, 'Qul Kundaligi'
+  topic=3749, fayl=0, hajm=0 MB, 'Boshqa Dunyodagi Mutlaq Gipnoz'
+  topic=3805, fayl=0, hajm=0 MB, 'Ajoyib yangi dunyo.'
+  topic=3491, fayl=0, hajm=0 MB, 'Men Xotinim Bilan Ajrashdim'
+  topic=2774, fayl=0, hajm=0 MB, 'Men sizni himoya qilaman'
+  topic=3374, fayl=0, hajm=0 MB, 'Uning Yuragini Zabt Et'
+  topic=3407, fayl=0, hajm=0 MB, 'Fitness'
+  topic=2611, fayl=0, hajm=0 MB, 'Namjuga omad kulib boqsin!'
+  topic=3336, fayl=0, hajm=0 MB, 'Qayta tug‘ilgan jangchining hukmronligi'
+  topic=3328, fayl=0, hajm=0 MB, 'Qochib ketib'
+  topic=2531, fayl=0, hajm=0 MB, 'Bugundan boshlab birga vaqt o‘tkazamiz'
+  topic=2484, fayl=0, hajm=0 MB, 'Mahallaning mashhur go‘zallari'
+  topic=3242, fayl=0, hajm=0 MB, 'Malika Taslim Bo‘ladi'
+  topic=3157, fayl=0, hajm=0 MB, 'Giyohlar muhabbati'
+  topic=2941, fayl=0, hajm=0 MB, 'Qiz do‘stim allaqachon to‘liq o‘rgatib qo‘yilgan ekan'
+  topic=2802, fayl=0, hajm=0 MB, 'Men tinchgina ishlashni xohlayman'
+  topic=2665, fayl=0, hajm=0 MB, 'Tor ko‘cha hikoyasi'
+  topic=2661, fayl=0, hajm=0 MB, 'Dunyo cho‘qqisida'
+  topic=2689, fayl=0, hajm=0 MB, 'Hovuzdagi bazm'
+  topic=2578, fayl=0, hajm=0 MB, 'Pul o‘yinlari'
+  topic=2533, fayl=0, hajm=0 MB, 'Apokalipsis Akademiyasining Isyonkori'
+  topic=2372, fayl=0, hajm=0 MB, 'Ehtiyot bo‘lmasangiz, tarixda nomingiz qoladi!'
+  topic=1519, fayl=0, hajm=0 MB, 'Oʻqib daraja koʻtarish'
+  topic=2420, fayl=0, hajm=0 MB, 'Chjou Qirolining Qayta Tug‘ilishi: Asosiy Yovuz Bo‘lmayman'
+  topic=2413, fayl=0, hajm=0 MB, 'Mukammal yarim'
+  topic=291, fayl=0, hajm=0 MB, 'Oʻlmas Men va Sirli Xotinim'
+  topic=2284, fayl=0, hajm=0 MB, 'Afsonaviy Oy Nuri Haykaltaroshi'
+  topic=2320, fayl=0, hajm=0 MB, 'Farzand tarbiyasidan boshlangan muhabbat'
+  topic=2256, fayl=0, hajm=0 MB, 'Tanasi Foydali Yigit'
+  topic=2218, fayl=0, hajm=0 MB, 'Hammasi Ubume bilan boshlanadi'
+  topic=1934, fayl=0, hajm=0 MB, 'Tungi Kitoblar Do‘koni'
+  topic=160, fayl=0, hajm=0 MB, 'Yovuz Alximik O‘z Tajribasini Boshqara olmaydi'
+  topic=98, fayl=0, hajm=0 MB, 'Mening Haremim Faqat Ayol Jin Yovuzlardan Iborat'
+  topic=1881, fayl=0, hajm=0 MB, 'Qahramon Chiptasi'
+  topic=1756, fayl=0, hajm=0 MB, 'Energiya Ovchilari'
+  topic=1785, fayl=0, hajm=0 MB, 'Ajdarho Qiroli Kuyovi'
+  topic=635, fayl=0, hajm=0 MB, "To'rt Kadrli Qahramon"
+  topic=140, fayl=0, hajm=0 MB, 'Avliyo xonim, g‘alati xayollaringizni bas qiling!'
+  topic=32, fayl=0, hajm=0 MB, 'Bu Qahramon Uchun Pul Hammasidan Ustun'
+  topic=1473, fayl=0, hajm=0 MB, 'Tushlar Olami Sarguzashtlari'
+  topic=1369, fayl=0, hajm=0 MB, 'Uchrashuv'
+  topic=883, fayl=0, hajm=0 MB, 'Shaddod qizlar'
+  topic=1255, fayl=0, hajm=0 MB, 'Aql bovar qilmas 3lik'
+  topic=1172, fayl=0, hajm=0 MB, 'Kun sayyohi'
+  topic=1121, fayl=0, hajm=0 MB, 'Dunyodagi eng yaxshisi'
+  topic=720, fayl=0, hajm=0 MB, 'Zindonlar va Artefaktlar'
+  topic=819, fayl=0, hajm=0 MB, '18 Yoshli Iblislar Qiroli'
+  topic=997, fayl=0, hajm=0 MB, 'Arvoh Boshimni Uzdi, Keyin Qayta Tug‘ildim... Ammo G‘alati Qiz Mening Hayotimni Ostin-Ustin Qildi!'
+  topic=299, fayl=0, hajm=0 MB, 'Murim dunyosida pazandachilik mahoratimdan foydalanib'
+  topic=2, fayl=0, hajm=0 MB, 'Yovuzlar sevgisiga mahkum'
