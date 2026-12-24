@@ -3730,6 +3730,9 @@ if __name__ == "__main__":
         cmd_wdiag(a1)
     elif mode == "chatlist":
         cmd_chatlist(a1)
+    elif mode == "abysssync":
+        from abyss_sync import run as abyss_run
+        abyss_run(a1)
     elif mode == "tfiles":
         cmd_tfiles(a1)
     elif mode == "topics":

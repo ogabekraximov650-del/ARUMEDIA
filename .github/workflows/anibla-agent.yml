@@ -131,6 +131,8 @@ jobs:
           # UZ: slaydshou postlar daftari ham commit qilinadi (takror joylamaslik uchun).
           if [ -f slaydshoupost.md ]; then git add -f slaydshoupost.md; fi
           if [ -f tool/agent/abyss_inventory.json ]; then git add -f tool/agent/abyss_inventory.json; fi
+          if [ -f tool/agent/abyss_state.json ]; then git add -f tool/agent/abyss_state.json; fi
+          if [ -d tool/agent/abyss_tmp ]; then rm -rf tool/agent/abyss_tmp; fi
           if [ -f tool/agent/ample_creds.enc ]; then git add -f tool/agent/ample_creds.enc; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -q -m "ci: agent natijasi (avtomatik)"
