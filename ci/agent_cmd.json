@@ -1,1 +1,1 @@
-{"mode": "sql", "arg1": "UPDATE drive_jobs SET state='queued', attempts=0, runner='', lease_until=0, error='' WHERE id=4", "ts": 1798100000}
+{"mode": "findgroup", "arg1": "abyss", "ts": 1798101000}
