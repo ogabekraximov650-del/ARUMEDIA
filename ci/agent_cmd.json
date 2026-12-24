@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE drive_jobs SET state='queued', attempts=0, runner='', lease_until=0, error='' WHERE id=3\", \"SELECT id, state FROM drive_jobs WHERE id=3 LIMIT 1\"]", "arg2": "", "arg3": "", "ts": 1798053410}
+{"mode": "orcopy", "arg1": "[{\"chat\": \"animearumedia\", \"msg\": 131, \"target\": \"5/1/126\"}]", "arg2": "", "arg3": "", "ts": 1798089583}
