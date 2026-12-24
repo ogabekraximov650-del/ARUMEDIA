@@ -3165,17 +3165,28 @@ def cmd_tfiles(spec):
             title = getattr(t, "title", "") or f"topic-{t.id}"
             files = []
             try:
-                if t.id == topics[0].id:
-                    print("  PROBE: " + ", ".join(x for x in dir(functions.messages) if "epl" in x or "earch" in x)[:600])
+                await asyncio.sleep(3)
                 offset_id = 0
                 seen = 0
                 while True:
                     _repl = getattr(functions.messages, "GetRepliesRequest", None) or getattr(functions.messages, "GetReplies", None)
                     if _repl is None:
                         raise AttributeError("GetReplies topilmadi")
-                    r2 = await app.invoke(_repl(
-                        peer=peer, msg_id=t.id, offset_id=offset_id, offset_date=0,
-                        add_offset=0, limit=100, max_id=0, min_id=0, hash=0))
+                    for attempt in range(6):
+                        try:
+                            r2 = await app.invoke(_repl(
+                                peer=peer, msg_id=t.id, offset_id=offset_id, offset_date=0,
+                                add_offset=0, limit=100, max_id=0, min_id=0, hash=0))
+                            break
+                        except Exception as fw:
+                            if "FloodWait" in type(fw).__name__:
+                                wait = int(getattr(fw, "value", 0) or 0) or 30
+                                await asyncio.sleep(wait + 5)
+                            else:
+                                raise
+                    else:
+                        raise RuntimeError("flood: 6 urinish yetmadi")
+                    await asyncio.sleep(2)
                     batch = list(getattr(r2, "messages", []) or [])
                     if not batch:
                         break
