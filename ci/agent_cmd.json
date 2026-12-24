@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT epizod_id, epizod_number, nomi, url_720p, url_480p, url_360p FROM epizod_db WHERE anime_id=5 AND season_id=1 AND epizod_number IN (126,127) LIMIT 2\"]", "ts": 1798141000}
+{"mode": "sqlall", "arg1": "[\"SELECT * FROM epizod_db WHERE anime_id=5 AND season_id=1 AND epizod_number IN (126,127) LIMIT 2\"]", "ts": 1798142000}
