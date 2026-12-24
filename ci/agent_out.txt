@@ -1,35 +1,61 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:32 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 24 07:34 tool/agent/tg_session.session
   (ishlatilmoqda: channels.GetForumTopics)
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/advanced/resolve_peer.py", line 62, in resolve_peer
-    return await self.storage.get_peer_by_id(peer_id)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/storage/sqlite_storage.py", line 142, in get_peer_by_id
-    raise KeyError(f"ID not found: {peer_id}")
-KeyError: 'ID not found: -1004370181721'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3614, in <module>
-    cmd_topics(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3123, in cmd_topics
-    asyncio.run(main())
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 190, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3112, in main
-    channel=await app.resolve_peer(chat), offset_date=0, offset_id=0, offset_topic=offset, limit=100))
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/advanced/resolve_peer.py", line 89, in resolve_peer
-    peer_type = utils.get_peer_type(peer_id)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/utils.py", line 246, in get_peer_type
-    raise ValueError(f"Peer id invalid: {peer_id}")
-ValueError: Peer id invalid: -1004370181721
+  topic_id=1, yopiq=True, nom='General', oxirgi_msg=?
+  topic_id=175, yopiq=False, nom='Chat', oxirgi_msg=?
+  topic_id=3646, yopiq=True, nom='Xavfli Kelishuv va Qo‘shni Qiz', oxirgi_msg=?
+  topic_id=3961, yopiq=True, nom='O‘yinga Tush', oxirgi_msg=?
+  topic_id=3726, yopiq=True, nom='Barcha Erkaklar Qayerga Ketdi?', oxirgi_msg=?
+  topic_id=3467, yopiq=True, nom='Milliarderning Mahluq Kuyovi', oxirgi_msg=?
+  topic_id=3619, yopiq=True, nom='Yoz faslida', oxirgi_msg=?
+  topic_id=2447, yopiq=True, nom='Professorning yashirin akkaunti', oxirgi_msg=?
+  topic_id=3782, yopiq=True, nom='Qul Kundaligi', oxirgi_msg=?
+  topic_id=3749, yopiq=True, nom='Boshqa Dunyodagi Mutlaq Gipnoz', oxirgi_msg=?
+  topic_id=3805, yopiq=True, nom='Ajoyib yangi dunyo.', oxirgi_msg=?
+  topic_id=3491, yopiq=True, nom='Men Xotinim Bilan Ajrashdim', oxirgi_msg=?
+  topic_id=2774, yopiq=True, nom='Men sizni himoya qilaman', oxirgi_msg=?
+  topic_id=3374, yopiq=True, nom='Uning Yuragini Zabt Et', oxirgi_msg=?
+  topic_id=3407, yopiq=True, nom='Fitness', oxirgi_msg=?
+  topic_id=2611, yopiq=True, nom='Namjuga omad kulib boqsin!', oxirgi_msg=?
+  topic_id=3336, yopiq=True, nom='Qayta tug‘ilgan jangchining hukmronligi', oxirgi_msg=?
+  topic_id=3328, yopiq=True, nom='Qochib ketib', oxirgi_msg=?
+  topic_id=2531, yopiq=True, nom='Bugundan boshlab birga vaqt o‘tkazamiz', oxirgi_msg=?
+  topic_id=2484, yopiq=True, nom='Mahallaning mashhur go‘zallari', oxirgi_msg=?
+  topic_id=3242, yopiq=True, nom='Malika Taslim Bo‘ladi', oxirgi_msg=?
+  topic_id=3157, yopiq=True, nom='Giyohlar muhabbati', oxirgi_msg=?
+  topic_id=2941, yopiq=True, nom='Qiz do‘stim allaqachon to‘liq o‘rgatib qo‘yilgan ekan', oxirgi_msg=?
+  topic_id=2802, yopiq=True, nom='Men tinchgina ishlashni xohlayman', oxirgi_msg=?
+  topic_id=2665, yopiq=True, nom='Tor ko‘cha hikoyasi', oxirgi_msg=?
+  topic_id=2661, yopiq=True, nom='Dunyo cho‘qqisida', oxirgi_msg=?
+  topic_id=2689, yopiq=True, nom='Hovuzdagi bazm', oxirgi_msg=?
+  topic_id=2578, yopiq=True, nom='Pul o‘yinlari', oxirgi_msg=?
+  topic_id=2533, yopiq=True, nom='Apokalipsis Akademiyasining Isyonkori', oxirgi_msg=?
+  topic_id=2372, yopiq=True, nom='Ehtiyot bo‘lmasangiz, tarixda nomingiz qoladi!', oxirgi_msg=?
+  topic_id=1519, yopiq=True, nom='Oʻqib daraja koʻtarish', oxirgi_msg=?
+  topic_id=2420, yopiq=True, nom='Chjou Qirolining Qayta Tug‘ilishi: Asosiy Yovuz Bo‘lmayman', oxirgi_msg=?
+  topic_id=2413, yopiq=True, nom='Mukammal yarim', oxirgi_msg=?
+  topic_id=291, yopiq=True, nom='Oʻlmas Men va Sirli Xotinim', oxirgi_msg=?
+  topic_id=2284, yopiq=True, nom='Afsonaviy Oy Nuri Haykaltaroshi', oxirgi_msg=?
+  topic_id=2320, yopiq=True, nom='Farzand tarbiyasidan boshlangan muhabbat', oxirgi_msg=?
+  topic_id=2256, yopiq=True, nom='Tanasi Foydali Yigit', oxirgi_msg=?
+  topic_id=2218, yopiq=True, nom='Hammasi Ubume bilan boshlanadi', oxirgi_msg=?
+  topic_id=1934, yopiq=True, nom='Tungi Kitoblar Do‘koni', oxirgi_msg=?
+  topic_id=160, yopiq=True, nom='Yovuz Alximik O‘z Tajribasini Boshqara olmaydi', oxirgi_msg=?
+  topic_id=98, yopiq=True, nom='Mening Haremim Faqat Ayol Jin Yovuzlardan Iborat', oxirgi_msg=?
+  topic_id=1881, yopiq=True, nom='Qahramon Chiptasi', oxirgi_msg=?
+  topic_id=1756, yopiq=True, nom='Energiya Ovchilari', oxirgi_msg=?
+  topic_id=1785, yopiq=True, nom='Ajdarho Qiroli Kuyovi', oxirgi_msg=?
+  topic_id=635, yopiq=True, nom="To'rt Kadrli Qahramon", oxirgi_msg=?
+  topic_id=140, yopiq=True, nom='Avliyo xonim, g‘alati xayollaringizni bas qiling!', oxirgi_msg=?
+  topic_id=32, yopiq=True, nom='Bu Qahramon Uchun Pul Hammasidan Ustun', oxirgi_msg=?
+  topic_id=1473, yopiq=True, nom='Tushlar Olami Sarguzashtlari', oxirgi_msg=?
+  topic_id=1369, yopiq=True, nom='Uchrashuv', oxirgi_msg=?
+  topic_id=883, yopiq=True, nom='Shaddod qizlar', oxirgi_msg=?
+  topic_id=1255, yopiq=True, nom='Aql bovar qilmas 3lik', oxirgi_msg=?
+  topic_id=1172, yopiq=True, nom='Kun sayyohi', oxirgi_msg=?
+  topic_id=1121, yopiq=True, nom='Dunyodagi eng yaxshisi', oxirgi_msg=?
+  topic_id=720, yopiq=True, nom='Zindonlar va Artefaktlar', oxirgi_msg=?
+  topic_id=819, yopiq=True, nom='18 Yoshli Iblislar Qiroli', oxirgi_msg=?
+  topic_id=997, yopiq=True, nom='Arvoh Boshimni Uzdi, Keyin Qayta Tug‘ildim... Ammo G‘alati Qiz Mening Hayotimni Ostin-Ustin Qildi!', oxirgi_msg=?
+  topic_id=299, yopiq=True, nom='Murim dunyosida pazandachilik mahoratimdan foydalanib', oxirgi_msg=?
+  topic_id=2, yopiq=True, nom='Yovuzlar sevgisiga mahkum', oxirgi_msg=?
+  (jami 58 mavzu)
