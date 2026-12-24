@@ -3165,14 +3165,28 @@ def cmd_tfiles(spec):
             title = getattr(t, "title", "") or f"topic-{t.id}"
             files = []
             try:
-                async for m in app.get_chat_history(chat, limit=3000, reply_to_message_id=t.id):
-                    doc = getattr(m, "document", None) or getattr(m, "video", None) or getattr(m, "audio", None)
-                    if doc is None:
-                        continue
-                    name = (getattr(doc, "file_name", "") or "").strip()
-                    if not name:
-                        name = (getattr(m, "caption", "") or "").strip()[:80] or f"msg-{m.id}"
-                    files.append({"msg_id": m.id, "name": name, "size": getattr(doc, "file_size", 0) or 0})
+                offset_id = 0
+                seen = 0
+                while True:
+                    r2 = await app.invoke(functions.messages.GetRepliesRequest(
+                        peer=peer, msg_id=t.id, offset_id=offset_id, offset_date=0,
+                        add_offset=0, limit=100, max_id=0, min_id=0, hash=0))
+                    batch = list(getattr(r2, "messages", []) or [])
+                    if not batch:
+                        break
+                    for mm in batch:
+                        mid = getattr(mm, "id", 0)
+                        doc = getattr(mm, "document", None) or getattr(mm, "video", None) or getattr(mm, "audio", None)
+                        if doc is not None:
+                            name = (getattr(doc, "file_name", "") or "").strip()
+                            if not name:
+                                name = (getattr(mm, "message", "") or "").strip()[:80] or f"msg-{mid}"
+                            files.append({"msg_id": mid, "name": name, "size": getattr(doc, "file_size", 0) or 0})
+                        seen += 1
+                    ids = [getattr(mm, "id", 0) for mm in batch]
+                    offset_id = min(ids)
+                    if seen >= 3000:
+                        break
             except Exception as x:
                 print(f"  topic {t.id} o'qishda xato: {x!r}")
             files.sort(key=lambda f: f["msg_id"])
