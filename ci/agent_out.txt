@@ -1,10 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 08:46 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 24 11:18 tool/agent/tg_session.session
 drive: token olindi
-  o'chirishda xato Milliarderning Mahluq Kuyovi: Expecting value: line 1 column 1 (char 0)
-  o'chirishda xato Barcha Erkaklar Qayerga Ketdi_: Expecting value: line 1 column 1 (char 0)
-  o'chirishda xato O‘yinga Tush: Expecting value: line 1 column 1 (char 0)
-  o'chirishda xato Xavfli Kelishuv va Qo‘shni Qiz: Expecting value: line 1 column 1 (char 0)
-reset: 0 ta obyekt Drive'dan o'chirildi
+reset: 10 ta obyekt Drive'dan o'chirildi
 tartib: 56 mavzu — oxirgi fayl sanasi bo'yicha, ichida fayllar sanasi bo'yicha
 drive: 'ABYSS Manga vip' papka id=1FmxrOtxn5w464ngw5mezWGgvXxcyFvXE
   papka: '2026-yil,29-iyn - Yovuzlar sevgisiga mahkum' (14 fayl)
@@ -635,38 +631,38 @@ drive: 'ABYSS Manga vip' papka id=1FmxrOtxn5w464ngw5mezWGgvXxcyFvXE
   OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 1782403350424 (1)_uz.pdf (8.5 MB)
   OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 23-bob_uz.pdf (9.1 MB)
   OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 24-bob_uz.pdf (9.8 MB)
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=78: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=79: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=80: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=81: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=82: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=83: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=84: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=85: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=86: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=87: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=88: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=89: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=90: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=91: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=92: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=93: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=94: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=95: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=96: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=97: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=99: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=100: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=101: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=102: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=103: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=104: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=213: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=308: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=616: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=695: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=696: HTTP Error 401: Unauthorized
-  XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=697: HTTP Error 401: Unauthorized
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 25-bob_uz.pdf (8.6 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 26-bob_uz.pdf (8.5 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 27-bob_uz.pdf (11.1 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 28-bob_uz.pdf (9.8 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 29-bob_uz.pdf (12.4 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 30-bob_uz.pdf (10.0 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 31-bob_uz.pdf (10.3 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 32-bob_uz.pdf (9.5 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 33-bob_uz.pdf (9.4 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 34-bob_uz.pdf (8.3 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 35-bob_uz.pdf (8.9 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 36-bob_uz.pdf (7.8 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 37-bob_uz.pdf (8.6 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 38-bob_uz.pdf (7.9 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 39-bob_uz.pdf (8.0 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 40-bob_uz.pdf (7.9 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 41-bob_uz.pdf (10.3 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 42-bob_uz.pdf (10.2 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 43-bob_uz.pdf (8.4 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 44-bob_uz.pdf (7.8 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 45-bob_uz.pdf (8.2 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 46-bob_uz.pdf (8.5 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 47-bob_uz.pdf (10.3 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 48-bob_uz.pdf (9.5 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 49-bob_uz.pdf (9.1 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 50-bob_uz.pdf (9.5 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 1782714440409 (1)_uz.pdf (9.2 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 1783086793628 (1).pdf (20.0 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 52-bob.pdf (21.3 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 53-bob.pdf (40.6 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 54-bob.pdf (47.0 MB)
+  OK 'Bu Qahramon Uchun Pul Hammasidan Ustun': 55-bob.pdf (45.1 MB)
   XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=709: HTTP Error 401: Unauthorized
   XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=710: HTTP Error 401: Unauthorized
   XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=731: HTTP Error 401: Unauthorized
@@ -704,44 +700,60 @@ drive: 'ABYSS Manga vip' papka id=1FmxrOtxn5w464ngw5mezWGgvXxcyFvXE
   XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=1471: HTTP Error 401: Unauthorized
   XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=1472: HTTP Error 401: Unauthorized
   XATO 'Bu Qahramon Uchun Pul Hammasidan Ustun' msg=1634: HTTP Error 401: Unauthorized
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3737, in <module>
-    abyss_run(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/abyss_sync.py", line 270, in run
-    asyncio.run(main())
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 190, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/abyss_sync.py", line 217, in main
-    fid = ensure_folder(cred, root_id, papka)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/abyss_sync.py", line 98, in ensure_folder
-    j = drive_api("POST", cred, "/drive/v3/files?fields=id",
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/abyss_sync.py", line 80, in drive_api
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 401: Unauthorized
+  papka: '2026-yil,28-avg - Avliyo xonim, g‘alati xayollaringizni bas qiling!' (35 fayl)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 1782609771096 (1).pdf (13.4 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 1782647608820 (1).pdf (12.5 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 1782712607991 (1).pdf (12.5 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 1782714465374 (1).pdf (14.0 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 1782815535775 (1).pdf (13.2 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 1782918224330 (1).pdf (11.1 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 46-bob.pdf (5.4 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 47-bob (2) (1).pdf (4.9 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 48-bob (1).pdf (5.0 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 49-bob (1).pdf (4.8 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 50-bob (1).pdf (5.3 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 51-bob (1).pdf (4.3 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 52-bob.pdf (5.8 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 53-bob.pdf (6.4 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 54-bob_uz.pdf (8.0 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': merged_uz.pdf (34.4 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 60-62 bob_uz.pdf (22.3 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': stitched_b64658 (1).jpg (14.1 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 64-bob abyss_mangauz.pdf (5.6 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 65-66 abyss_mangauz.pdf (24.0 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 67-68 abyss_mangauz.pdf (18.6 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 69-70 abyss_mangauz.pdf (24.7 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 71-72 abyss_mangauz.pdf (24.5 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 73-75 abyss_mangauz.pdf (39.1 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 77-78 abyss_mangauz.pdf (20.6 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 79-80 abyss_mangauz.pdf (21.6 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 81-82 abyss_mangauz.pdf (22.2 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 83-84 abyss_mangauz.pdf (22.6 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 85-86 abyss_mangauz.pdf (24.7 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 87-90 abyss_mangauz.pdf (38.8 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 91-95 abyss_mangauz.pdf (41.6 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 96-100 abyss_mangauz.pdf (38.2 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 101-105 abyss_mangauz.pdf (37.5 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 106-110 abyss_mangauz.pdf (40.5 MB)
+  OK 'Avliyo xonim, g‘alati xayollaringizni bas qiling!': 111-115 abyss_mangauz.pdf (31.0 MB)
+  papka: "2026-yil,30-avg - To'rt Kadrli Qahramon" (32 fayl)
+  OK "To'rt Kadrli Qahramon": Ch - 0 4 Cut Hero @Manga_Universe_uz.pdf (3.6 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 1 4 Cut Hero @Manga_Universe_uz.pdf (3.3 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 2 4 Cut Hero @Manga_Universe_uz.pdf (3.4 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 3 4 Cut Hero @Manga_Universe_uz.pdf (3.5 MB)
+  OK "To'rt Kadrli Qahramon": 4-bob_uz.pdf (3.9 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 5 4 Cut Hero @Manga_Universe_uz.pdf (3.7 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 6 4 Cut Hero @Manga_Universe_uz.pdf (5.1 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 7 4 Cut Hero @Manga_Universe_uz.pdf (3.0 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 8 4 Cut Hero @Manga_Universe_uz.pdf (3.0 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 9 4 Cut Hero @Manga_Universe_uz.pdf (3.7 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 10 4 Cut Hero @Manga_Universe_uz.pdf (3.4 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 11 4 Cut Hero @Manga_Universe_uz.pdf (3.2 MB)
+  OK "To'rt Kadrli Qahramon": 12-bob_uz.pdf (3.1 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 13 4 Cut Hero @Manga_Universe_uz.pdf (4.4 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 14 4 Cut Hero @Manga_Universe_uz.pdf (3.1 MB)
+  OK "To'rt Kadrli Qahramon": Ch - 15 4 Cut Hero @Manga_Universe_uz.pdf (4.1 MB)
+  OK "To'rt Kadrli Qahramon": 1783841047555 (2).pdf (4.3 MB)
+  OK "To'rt Kadrli Qahramon": 17-bob.pdf (46.9 MB)
+budget (70 min) tugadi — to'xtatildi
+YIG'INDI: yuklandi=701, xato=42, qoldi (holatda)
