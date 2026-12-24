@@ -1,7 +1,2 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:12 tool/agent/tg_session.session
-== dialoglar ichidan:
-  chat id=8713579655, type=ChatType.BOT, title='Abyssmanga', username=Abyssmangabot
-  (jami 691 dialog ko'rildi)
-== username sinash:
-  @abyss_manga TOPDI: id=-1001346299518, type=ChatType.CHANNEL, title='Made in Abyss Manga'
-  @abyssvip TOPDI: id=-1003454329372, type=ChatType.SUPERGROUP, title='@'
+-rw-r--r-- 1 runner runner 5120 Dec 24 07:15 tool/agent/tg_session.session
+get_chat XATO: ValueError('Peer id invalid: -1003454329372')
