@@ -1,5 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 05:20 tool/agent/tg_session.session
-dialoglar: 691
-5/1/126: manba 1280x720, 210.9 MB, 24.0 daqiqa
-== bridge orireg -> HTTP 200
-5/1/126: fayllar kanaliga msg=14431 -> {"height": 720, "msg_id": 14431, "ok": true, "origin": "orig_user_5_1_126_1798089671338.mp4", "target": "5/1/126"}
+-rw-r--r-- 1 runner runner 5120 Dec 24 05:22 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"ep": 126, "queued_at": 1797619378117, "state": "queued"}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"oldingi": 0}]}
