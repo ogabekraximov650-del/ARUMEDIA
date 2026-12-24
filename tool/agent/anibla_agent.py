@@ -3095,6 +3095,11 @@ def cmd_topics(spec):
     async def main():
         app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
         await app.start()
+        try:
+            async for _ in app.get_dialogs(limit=1000):
+                pass
+        except Exception:
+            pass
         offset = 0
         total = 0
         cand = None
