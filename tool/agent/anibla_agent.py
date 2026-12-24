@@ -3051,6 +3051,37 @@ def cmd_findgroup(spec):
     asyncio.run(main())
 
 
+def cmd_chatlist(key):
+    """Akkauntning barcha guruh/kanal dialoglari. a1 = kalit (bo'sh = hammasi)."""
+    import asyncio
+    key = (key or "").strip().lower()
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        n = 0
+        shown = 0
+        async for dl in app.get_dialogs(limit=2000):
+            n += 1
+            c = dl.chat
+            if getattr(c, "type", None) in ("bot", "private"):
+                continue
+            title = (getattr(c, "title", None) or "") 
+            un = (getattr(c, "username", "") or "")
+            if key and key not in title.lower() and key not in un.lower():
+                continue
+            forum = getattr(c, "is_forum", None)
+            members = getattr(c, "members_count", "?")
+            print(f"  id={c.id}, type={c.type}, forum={forum}, a'zo={members}, title={title!r}, username={un}")
+            shown += 1
+        print(f"  (jami {n} dialog, {shown} guruh/kanal)")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_groupinfo(spec):
     """Guruh haqida to'liq ma'lumot: forum mavzulari, oxirgi xabarlar, fayllar. a1 = {"chat": -1003454329372}"""
     import asyncio
@@ -3492,6 +3523,8 @@ if __name__ == "__main__":
         cmd_botmsgs(a1)
     elif mode == "wdiag":
         cmd_wdiag(a1)
+    elif mode == "chatlist":
+        cmd_chatlist(a1)
     elif mode == "findgroup":
         cmd_findgroup(a1)
     elif mode == "groupinfo":
