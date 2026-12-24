@@ -3098,7 +3098,7 @@ def cmd_topics(spec):
         offset = 0
         total = 0
         cand = None
-        for nm in ("GetForumTopicsRequest", "GetTopicsRequest"):
+        for nm in ("GetForumTopics", "GetForumTopicsRequest", "GetTopicsRequest"):
             cand = getattr(functions.channels, nm, None)
             if cand is not None:
                 print(f"  (ishlatilmoqda: channels.{nm})")
