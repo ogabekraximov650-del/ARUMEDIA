@@ -1,19 +1,2 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:28 tool/agent/tg_session.session
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3604, in <module>
-    cmd_topics(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3113, in cmd_topics
-    asyncio.run(main())
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 190, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3101, in main
-    r = await app.invoke(functions.channels.GetForumTopicsRequest(
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AttributeError: module 'pyrogram.raw.functions.channels' has no attribute 'GetForumTopicsRequest'. Did you mean: 'GetForumTopicsByID'?
+-rw-r--r-- 1 runner runner 5120 Dec 24 07:30 tool/agent/tg_session.session
+  MAVJUD: CreateForumTopic, DeleteTopicHistory, EditForumTopic, GetForumTopics, GetForumTopicsByID, ReorderPinnedForumTopics, UpdatePinnedForumTopic, create_forum_topic, delete_topic_history, edit_forum_topic, get_forum_topics, get_forum_topics_by_id, reorder_pinned_forum_topics, update_pinned_forum_topic
