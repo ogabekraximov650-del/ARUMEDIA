@@ -68,17 +68,25 @@ def get_access_token(cred):
 
 def drive_api(method, cred, path, body=None, headers=None, raw=None, timeout=120):
     url = f"https://www.googleapis.com{path}"
-    data = None
-    hdrs = {"Authorization": f"Bearer {cred['_access_token']}"}
-    if raw is not None:
-        data = raw
-        hdrs.update(headers or {})
-    elif body is not None:
-        data = json.dumps(body).encode()
-        hdrs["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.load(r)
+    for attempt in range(2):
+        data = None
+        hdrs = {"Authorization": f"Bearer {cred['_access_token']}"}
+        if raw is not None:
+            data = raw
+            hdrs.update(headers or {})
+        elif body is not None:
+            data = json.dumps(body).encode()
+            hdrs["Content-Type"] = "application/json"
+        req = urllib.request.Request(url, data=data, headers=hdrs, method=method)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                content = r.read()
+                return json.loads(content) if content.strip() else {}
+        except urllib.error.HTTPError as e:
+            if e.code == 401 and attempt == 0:
+                cred["_access_token"] = get_access_token(cred)
+                continue
+            raise
 
 
 def find_child(cred, parent, name):
@@ -216,6 +224,7 @@ def run(args):
                 papka = safe_name(f"{sana_prefiks(oxirgi)} - {title}") if oxirgi else safe_name(title)
                 fid = ensure_folder(cred, root_id, papka)
                 state["folders"][key] = fid
+                _save(state)
                 print(f"  papka: {papka!r} ({len(files)} fayl)")
             fid = state["folders"][key]
             for f in files:
@@ -246,6 +255,7 @@ def run(args):
                     os.remove(dl)
                     done.add(f"{tid}:{f['msg_id']}")
                     state["done"] = sorted(done)
+                    _save(state)
                     upl += 1
                     total += size
                     print(f"  OK {title!r}: {name} ({size/1e6:.1f} MB)")
