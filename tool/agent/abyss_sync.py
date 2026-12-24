@@ -109,19 +109,28 @@ def ensure_folder(cred, parent, name):
 
 
 def upload_file(cred, folder_id, name, path, size):
-    meta = json.dumps({"name": name, "parents": [folder_id]}).encode()
-    hdrs = {"Content-Type": "application/json", "X-Upload-Content-Length": str(size)}
-    req = urllib.request.Request(
-        "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id",
-        data=meta, headers={**hdrs, "Authorization": f"Bearer {cred['_access_token']}"}, method="POST")
-    with urllib.request.urlopen(req, timeout=60) as r:
-        ses = r.headers["Location"]
-    with open(path, "rb") as f:
-        data = f.read()
-    req2 = urllib.request.Request(ses, data=data, method="PUT",
-                                  headers={"Content-Length": str(size)})
-    with urllib.request.urlopen(req2, timeout=600) as r:
-        return json.load(r)["id"]
+    for attempt in range(3):
+        try:
+            meta = json.dumps({"name": name, "parents": [folder_id]}).encode()
+            hdrs = {"Content-Type": "application/json", "X-Upload-Content-Length": str(size)}
+            req = urllib.request.Request(
+                "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id",
+                data=meta, headers={**hdrs, "Authorization": f"Bearer {cred['_access_token']}"}, method="POST")
+            with urllib.request.urlopen(req, timeout=60) as r:
+                ses = r.headers["Location"]
+            with open(path, "rb") as f:
+                data = f.read()
+            req2 = urllib.request.Request(ses, data=data, method="PUT",
+                                          headers={"Content-Length": str(size)})
+            with urllib.request.urlopen(req2, timeout=600) as r:
+                content = r.read()
+                return json.loads(content)["id"] if content.strip() else "ok"
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403) and attempt < 2:
+                cred["_access_token"] = get_access_token(cred)
+                time.sleep(3)
+                continue
+            raise
 
 
 def wipe_folder(cred, folder_id):
@@ -160,6 +169,7 @@ def run(args):
 
     cred = load_drive_creds()
     cred["_access_token"] = get_access_token(cred)
+    cred["_tok_time"] = time.time()
     print("drive: token olindi")
 
     state_path = os.path.join(HERE, "abyss_state.json")
@@ -185,7 +195,11 @@ def run(args):
         return max(ds) if ds else 0
     def fkey(f):
         return (f.get("date") or f.get("msg_id") or 0)
-    inv = sorted([t for t in inv if t["title"] not in skip and t["files"]], key=tkey)
+    inv = [t for t in inv if t["title"] not in skip and t["files"]]
+    if d.get("after_ts"):
+        inv = [t for t in inv if max((f.get("date") or 0) for f in t["files"]) >= int(d["after_ts"])]
+        print(f"filtr: oxirgi fayl {d['after_ts']} dan keyin — {len(inv)} mavzu qoldi")
+    inv.sort(key=tkey)
     for t in inv:
         t["files"].sort(key=fkey)
     print(f"tartib: {len(inv)} mavzu — oxirgi fayl sanasi bo'yicha, ichida fayllar sanasi bo'yicha")
@@ -227,7 +241,11 @@ def run(args):
                 _save(state)
                 print(f"  papka: {papka!r} ({len(files)} fayl)")
             fid = state["folders"][key]
-            for f in files:
+            for idx, f in enumerate(files, 1):
+                if time.time() - cred["_tok_time"] > 3000:
+                    cred["_access_token"] = get_access_token(cred)
+                    cred["_tok_time"] = time.time()
+                    print("  drive: token yangilandi")
                 if f"{tid}:{f['msg_id']}" in done:
                     continue
                 if time.time() - t0 > budget * 60:
@@ -251,7 +269,7 @@ def run(args):
                     name = safe_name(f["name"]) or f"msg-{f['msg_id']}"
                     dl = await app.download_media(m, file_name=os.path.join(TMP_DIR, f"{tid}_{f['msg_id']}"))
                     size = os.path.getsize(dl)
-                    upload_file(cred, fid, name, dl, size)
+                    upload_file(cred, fid, f"{idx:03d} - {name}", dl, size)
                     os.remove(dl)
                     done.add(f"{tid}:{f['msg_id']}")
                     state["done"] = sorted(done)
