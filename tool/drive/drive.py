@@ -154,12 +154,13 @@ def load_credentials():
     if CREDENTIALS:
         return
     creds = json.loads(_decrypt(HERE / "creds.enc"))
-    CREDENTIALS.update(creds)
+    CREDENTIALS["DRIVE_CLIENT_ID"] = str(creds.get("client_id") or "")
+    CREDENTIALS["DRIVE_CLIENT_SECRET"] = str(creds.get("client_secret") or "")
     try:
         tok = json.loads(_decrypt(HERE / "drive_token.enc"))
-        CREDENTIALS["refresh_token"] = tok.get("refresh_token") or ""
+        CREDENTIALS["DRIVE_REFRESH_TOKEN"] = str(tok.get("refresh_token") or "")
     except (Fatal, FileNotFoundError):
-        CREDENTIALS["refresh_token"] = ""
+        CREDENTIALS["DRIVE_REFRESH_TOKEN"] = ""
     for v in CREDENTIALS.values():
         if v:
             print("::add-mask::" + v)
