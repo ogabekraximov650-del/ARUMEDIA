@@ -3177,25 +3177,32 @@ def cmd_tfiles(spec):
                         peer=peer, msg_id=t.id, offset_id=offset_id, offset_date=0,
                         add_offset=0, limit=100, max_id=0, min_id=0, hash=0))
                     batch = list(getattr(r2, "messages", []) or [])
-                    print(f"    DBG topic={t.id} offset={offset_id} natija={type(r2).__name__} xabarlar={len(batch)}")
                     if not batch:
                         break
-                    if batch:
-                        b0 = batch[0]
-                        print(f"    DBG birinchi: id={getattr(b0, 'id', '?')}, msg={(getattr(b0, 'message', '') or '')[:60]!r}, doc={getattr(b0, 'document', None) is not None}")
                     for mm in batch:
                         mid = getattr(mm, "id", 0)
-                        if mid % 1 == 0 and seen < 60:
-                            kinds = [k for k in ("document", "photo", "video", "audio", "webpage", "media") if getattr(mm, k, None) is not None]
-                            print(f"    MSG id={mid} turlar={kinds} matn={(getattr(mm, 'message', '') or '')[:50]!r}")
-                        doc = getattr(mm, "document", None) or getattr(mm, "video", None) or getattr(mm, "audio", None)
-                        if doc is not None:
-                            name = (getattr(doc, "file_name", "") or "").strip()
+                        media = getattr(mm, "media", None)
+                        doc = None
+                        photo = False
+                        if media is not None:
+                            mt = type(media).__name__
+                            if mt == "MessageMediaDocument":
+                                doc = getattr(media, "document", None)
+                            elif mt == "MessageMediaPhoto":
+                                photo = True
+                        if doc is not None or photo:
+                            name = ""
+                            if doc is not None:
+                                for att in getattr(doc, "attributes", []) or []:
+                                    if type(att).__name__ == "DocumentAttributeFilename":
+                                        name = (getattr(att, "file_name", "") or "").strip()
                             if not name:
                                 name = (getattr(mm, "message", "") or "").strip()[:80] or f"msg-{mid}"
-                            files.append({"msg_id": mid, "name": name, "size": getattr(doc, "file_size", 0) or 0})
+                            files.append({"msg_id": mid, "name": name, "size": (getattr(doc, "size", 0) if doc is not None else 0) or 0})
                         seen += 1
-                    ids = [getattr(mm, "id", 0) for mm in batch]
+                    ids = [getattr(mm, "id", 0) for mm in batch if getattr(mm, "id", 0) != t.id]
+                    if not ids:
+                        break
                     offset_id = min(ids)
                     if seen >= 3000:
                         break
