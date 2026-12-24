@@ -3082,6 +3082,37 @@ def cmd_chatlist(key):
     asyncio.run(main())
 
 
+def cmd_topics(spec):
+    """Forum mavzularini xom API orqali o'qish. a1 = {"chat": -100...}"""
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    c = str(d["chat"]).strip()
+    chat = int(c) if c.lstrip("-").isdigit() else c
+    from pyrogram import Client
+    from pyrogram.raw import functions
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        offset = 0
+        total = 0
+        while True:
+            r = await app.invoke(functions.channels.GetForumTopicsRequest(
+                channel=await app.resolve_peer(chat), offset_date=0, offset_id=0, offset_topic=offset, limit=100))
+            for t in r.topics:
+                total += 1
+                closed = getattr(t, "closed", None)
+                print(f"  topic_id={t.id}, yopiq={closed}, nom={getattr(t, 'title', '')!r}, oxirgi_msg={getattr(t, 'last_message_id', '?')}")
+            if len(r.topics) < 100:
+                break
+            offset = r.topics[-1].id
+        print(f"  (jami {total} mavzu)")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_gdump(spec):
     """Guruh tarixini yig'adi: fayl nomlari, o'lchamlari, captionlar. a1 = {"chat": -100..., "limit": 5000}"""
     import asyncio
@@ -3569,6 +3600,8 @@ if __name__ == "__main__":
         cmd_wdiag(a1)
     elif mode == "chatlist":
         cmd_chatlist(a1)
+    elif mode == "topics":
+        cmd_topics(a1)
     elif mode == "gdump":
         cmd_gdump(a1)
     elif mode == "findgroup":
