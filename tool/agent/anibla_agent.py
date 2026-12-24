@@ -3082,6 +3082,50 @@ def cmd_chatlist(key):
     asyncio.run(main())
 
 
+def cmd_gdump(spec):
+    """Guruh tarixini yig'adi: fayl nomlari, o'lchamlari, captionlar. a1 = {"chat": -100..., "limit": 5000}"""
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    chat = int(d["chat"]) if str(d["chat"]).lstrip("-").isdigit() else d["chat"]
+    limit = int(d.get("limit") or 5000)
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        names = {}
+        caps = {}
+        total_files = 0
+        total_size = 0
+        n = 0
+        async for m in app.get_chat_history(chat, limit=limit):
+            n += 1
+            doc = getattr(m, "document", None) or getattr(m, "video", None) or getattr(m, "audio", None)
+            if doc is None:
+                continue
+            name = (getattr(doc, "file_name", "") or "").strip()
+            sz = getattr(doc, "file_size", 0) or 0
+            total_files += 1
+            total_size += sz
+            if name:
+                names[name] = names.get(name, 0) + 1
+            c = (getattr(m, "caption", None) or getattr(m, "text", "") or "").strip()
+            if c:
+                caps[c] = caps.get(c, 0) + 1
+        print(f"xabarlar: {n}, fayllar: {total_files}, jami hajm: {total_size/1e6:.1f} MB")
+        print(f"unikal nomlar: {len(names)}, unikal captionlar: {len(caps)}")
+        print("== unikal fayl nomlari:")
+        for k in sorted(names)[:400]:
+            print(f"  {names[k]}x | {k}")
+        print("== unikal captionlar:")
+        for k in sorted(caps)[:200]:
+            print(f"  {caps[k]}x | {k[:120]}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_groupinfo(spec):
     """Guruh haqida to'liq ma'lumot: forum mavzulari, oxirgi xabarlar, fayllar. a1 = {"chat": -1003454329372}"""
     import asyncio
@@ -3525,6 +3569,8 @@ if __name__ == "__main__":
         cmd_wdiag(a1)
     elif mode == "chatlist":
         cmd_chatlist(a1)
+    elif mode == "gdump":
+        cmd_gdump(a1)
     elif mode == "findgroup":
         cmd_findgroup(a1)
     elif mode == "groupinfo":
