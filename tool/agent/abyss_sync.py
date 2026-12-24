@@ -116,6 +116,19 @@ def upload_file(cred, folder_id, name, path, size):
         return json.load(r)["id"]
 
 
+def wipe_folder(cred, folder_id):
+    q = urllib.parse.quote(f"'{folder_id}' in parents and trashed=false")
+    j = drive_api("GET", cred, f"/drive/v3/files?q={q}&fields=files(id,name,mimeType)&pageSize=1000")
+    n = 0
+    for f in j.get("files", []):
+        try:
+            drive_api("DELETE", cred, f"/drive/v3/files/{f['id']}")
+            n += 1
+        except Exception as e:
+            print(f"  o'chirishda xato {f['name']}: {str(e)[:80]}")
+    return n
+
+
 def safe_name(s):
     s = re.sub(r'[/?:*"<>|\\]', "_", s).strip()
     return s[:150] or "nomsiz"
@@ -132,12 +145,33 @@ def run(args):
     cred["_access_token"] = get_access_token(cred)
     print("drive: token olindi")
 
-    inv = json.load(open(os.path.join(HERE, "abyss_inventory.json"), encoding="utf-8"))
     state_path = os.path.join(HERE, "abyss_state.json")
-    state = {"folders": {}, "done": [], "failed": {}}
-    if os.path.exists(state_path):
-        state = json.load(open(state_path, encoding="utf-8"))
+    if d.get("reset"):
+        root_id0 = ensure_folder(cred, "root", root_name)
+        n = wipe_folder(cred, root_id0)
+        print(f"reset: {n} ta obyekt Drive'dan o'chirildi")
+        state = {"folders": {}, "done": [], "failed": {}}
+        _save(state)
+        if not d.get("sync"):
+            return
+
+    inv = json.load(open(os.path.join(HERE, "abyss_inventory.json"), encoding="utf-8"))
+    if not d.get("reset"):
+        state = {"folders": {}, "done": [], "failed": {}}
+        if os.path.exists(state_path):
+            state = json.load(open(state_path, encoding="utf-8"))
     done = set(state["done"])
+    # tartib: mavzular — oxirgi fayl sanasiga ko'ra (eng eski mavzu birinchi);
+    # fayllar — sana bo'yicha (eng eski fayl birinchi)
+    def tkey(topic):
+        ds = [f.get("date") or 0 for f in topic["files"]]
+        return max(ds) if ds else 0
+    def fkey(f):
+        return (f.get("date") or f.get("msg_id") or 0)
+    inv = sorted([t for t in inv if t["title"] not in skip and t["files"]], key=tkey)
+    for t in inv:
+        t["files"].sort(key=fkey)
+    print(f"tartib: {len(inv)} mavzu — oxirgi fayl sanasi bo'yicha, ichida fayllar sanasi bo'yicha")
 
     root_id = ensure_folder(cred, "root", root_name)
     print(f"drive: '{root_name}' papka id={root_id}")

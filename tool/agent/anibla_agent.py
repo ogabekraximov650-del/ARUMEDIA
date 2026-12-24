@@ -3209,7 +3209,9 @@ def cmd_tfiles(spec):
                                         name = (getattr(att, "file_name", "") or "").strip()
                             if not name:
                                 name = (getattr(mm, "message", "") or "").strip()[:80] or f"msg-{mid}"
-                            files.append({"msg_id": mid, "name": name, "size": (getattr(doc, "size", 0) if doc is not None else 0) or 0})
+                            dt = getattr(mm, "date", None)
+                            files.append({"msg_id": mid, "name": name, "size": (getattr(doc, "size", 0) if doc is not None else 0) or 0,
+                                          "date": (int(dt.timestamp()) if dt is not None and hasattr(dt, "timestamp") else int(getattr(mm, "date", 0) or 0))})
                         seen += 1
                     ids = [getattr(mm, "id", 0) for mm in batch if getattr(mm, "id", 0) != t.id]
                     if not ids:
