@@ -1,12 +1,39 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:24 tool/agent/tg_session.session
-guruh: id=-1004370181721, type=ChatType.SUPERGROUP, title='Aybss Manga Vip', forum=None, a'zolar=27
-mavzular o'qilmadi: AttributeError("'Client' object has no attribute 'get_forum_topics'")
-  xabar id=4015, media=yoq, fayl=
-  xabar id=4014, media=yoq, fayl=
-  xabar id=4013, media=bor, fayl=Chapter 35 A Dangerous Deal and The Girl
-  xabar id=4012, media=bor, fayl=Chapter 34 A Dangerous Deal and The Girl
-  xabar id=4011, media=bor, fayl=Chapter 33 A Dangerous Deal and The Girl
-  xabar id=4010, media=bor, fayl=Chapter 32 A Dangerous Deal and The Girl
-  xabar id=4009, media=bor, fayl=Chapter 31 A Dangerous Deal and The Girl
-  xabar id=4008, media=bor, fayl=Chapter 30 A Dangerous Deal and The Girl
-oxirgi 8 xabar ko'rildi
+-rw-r--r-- 1 runner runner 5120 Dec 24 07:26 tool/agent/tg_session.session
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/advanced/resolve_peer.py", line 62, in resolve_peer
+    return await self.storage.get_peer_by_id(peer_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/storage/sqlite_storage.py", line 142, in get_peer_by_id
+    raise KeyError(f"ID not found: {peer_id}")
+KeyError: 'ID not found: -1004370181721'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3573, in <module>
+    cmd_gdump(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3126, in cmd_gdump
+    asyncio.run(main())
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3102, in main
+    async for m in app.get_chat_history(chat, limit=limit):
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/messages/get_chat_history.py", line 101, in get_chat_history
+    messages = await get_chunk(
+               ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/messages/get_chat_history.py", line 37, in get_chunk
+    peer=await client.resolve_peer(chat_id),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/methods/advanced/resolve_peer.py", line 89, in resolve_peer
+    peer_type = utils.get_peer_type(peer_id)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/pyrogram/utils.py", line 246, in get_peer_type
+    raise ValueError(f"Peer id invalid: {peer_id}")
+ValueError: Peer id invalid: -1004370181721
