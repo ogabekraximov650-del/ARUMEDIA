@@ -1,2 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:15 tool/agent/tg_session.session
-get_chat XATO: ValueError('Peer id invalid: -1003454329372')
+-rw-r--r-- 1 runner runner 5120 Dec 24 07:17 tool/agent/tg_session.session
+guruh: id=-1003454329372, type=ChatType.SUPERGROUP, title='@', forum=None, a'zolar=1
+mavzular o'qilmadi: AttributeError("'Client' object has no attribute 'get_forum_topics'")
+  xabar id=2, media=yoq, fayl=
+  xabar id=1, media=yoq, fayl=
+oxirgi 2 xabar ko'rildi
