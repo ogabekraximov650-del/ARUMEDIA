@@ -1,2 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 05:32 tool/agent/tg_session.session
-noma'lum rejim: sqlq
+-rw-r--r-- 1 runner runner 5120 Dec 24 05:34 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+{"ok": true}
