@@ -1,7 +1,8 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 07:58 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 24 08:36 tool/agent/tg_session.session
 == inventar: 58 mavzu, tool/agent/abyss_inventory.json ga yozildi
   topic=1, fayl=0, hajm=0 MB, 'General'
   topic=175, fayl=153, hajm=105 MB, 'Chat'
+  topic=3242, fayl=49, hajm=347 MB, 'Malika Taslim Bo‘ladi', boblar 1-48, YO'Q: yoq
   topic=3646, fayl=35, hajm=343 MB, 'Xavfli Kelishuv va Qo‘shni Qiz', boblar 10-35, YO'Q: [12, 15, 17, 18, 21, 22, 23, 24, 25]
   topic=3961, fayl=33, hajm=312 MB, 'O‘yinga Tush', boblar 1-33, YO'Q: yoq
   topic=3726, fayl=37, hajm=314 MB, 'Barcha Erkaklar Qayerga Ketdi?', boblar 1-36, YO'Q: yoq
@@ -20,7 +21,6 @@
   topic=3328, fayl=5, hajm=31 MB, 'Qochib ketib', boblar 1-5, YO'Q: yoq
   topic=2531, fayl=36, hajm=264 MB, 'Bugundan boshlab birga vaqt o‘tkazamiz', boblar 44-45, YO'Q: yoq
   topic=2484, fayl=62, hajm=358 MB, 'Mahallaning mashhur go‘zallari', boblar 11-77, YO'Q: [30, 39, 49, 65, 66, 73]
-  topic=3242, fayl=46, hajm=325 MB, 'Malika Taslim Bo‘ladi', boblar 1-45, YO'Q: yoq
   topic=3157, fayl=45, hajm=512 MB, 'Giyohlar muhabbati', boblar 18-45, YO'Q: [23, 24, 25, 26, 27, 28, 29]
   topic=2941, fayl=51, hajm=455 MB, 'Qiz do‘stim allaqachon to‘liq o‘rgatib qo‘yilgan ekan', boblar 1-50, YO'Q: yoq
   topic=2802, fayl=48, hajm=514 MB, 'Men tinchgina ishlashni xohlayman', boblar 1-47, YO'Q: yoq
