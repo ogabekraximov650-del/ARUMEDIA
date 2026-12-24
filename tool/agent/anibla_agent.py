@@ -3128,6 +3128,77 @@ def cmd_topics(spec):
     asyncio.run(main())
 
 
+def cmd_tfiles(spec):
+    """Har forum mavzusidagi fayllar inventarizatsiyasi. a1 = {"chat": -100..., "topics": [id,...] yoki null}"""
+    import asyncio
+    import re
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    c = str(d["chat"]).strip()
+    chat = int(c) if c.lstrip("-").isdigit() else c
+    only = d.get("topics") or None
+    from pyrogram import Client
+    from pyrogram.raw import functions
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        try:
+            async for _ in app.get_dialogs(limit=1000):
+                pass
+        except Exception:
+            pass
+        peer = await app.resolve_peer(chat)
+        topics = []
+        offset = 0
+        while True:
+            r = await app.invoke(functions.channels.GetForumTopics(
+                channel=peer, offset_date=0, offset_id=0, offset_topic=offset, limit=100))
+            topics.extend(r.topics)
+            if len(r.topics) < 100:
+                break
+            offset = r.topics[-1].id
+        inv = []
+        for t in topics:
+            if only and t.id not in only:
+                continue
+            title = getattr(t, "title", "") or f"topic-{t.id}"
+            files = []
+            try:
+                async for m in app.get_chat_history(chat, limit=3000, reply_to_message_id=t.id):
+                    doc = getattr(m, "document", None) or getattr(m, "video", None) or getattr(m, "audio", None)
+                    if doc is None:
+                        continue
+                    name = (getattr(doc, "file_name", "") or "").strip()
+                    if not name:
+                        name = (getattr(m, "caption", "") or "").strip()[:80] or f"msg-{m.id}"
+                    files.append({"msg_id": m.id, "name": name, "size": getattr(doc, "file_size", 0) or 0})
+            except Exception as x:
+                print(f"  topic {t.id} o'qishda xato: {x!r}")
+            files.sort(key=lambda f: f["msg_id"])
+            inv.append({"topic_id": t.id, "title": title, "closed": bool(getattr(t, "closed", False)), "files": files})
+        with open("tool/agent/abyss_inventory.json", "w") as f:
+            json.dump(inv, f, ensure_ascii=False, indent=1)
+        print(f"== inventar: {len(inv)} mavzu, tool/agent/abyss_inventory.json ga yozildi")
+        for it in inv:
+            n = len(it["files"])
+            sz = sum(f["size"] for f in it["files"]) / 1e6
+            chs = set()
+            for f in it["files"]:
+                mm = re.search(r"chapter\s*[#/]?\s*(\d+)", f["name"], re.I)
+                if mm:
+                    chs.add(int(mm.group(1)))
+            miss = ""
+            if chs:
+                lo, hi = min(chs), max(chs)
+                missing = sorted(set(range(lo, hi + 1)) - chs)
+                miss = f", boblar {lo}-{hi}, YO'Q: {missing if missing else 'yoq'}"
+            print(f"  topic={it['topic_id']}, fayl={n}, hajm={sz:.0f} MB, {it['title']!r}{miss}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_gdump(spec):
     """Guruh tarixini yig'adi: fayl nomlari, o'lchamlari, captionlar. a1 = {"chat": -100..., "limit": 5000}"""
     import asyncio
@@ -3615,6 +3686,8 @@ if __name__ == "__main__":
         cmd_wdiag(a1)
     elif mode == "chatlist":
         cmd_chatlist(a1)
+    elif mode == "tfiles":
+        cmd_tfiles(a1)
     elif mode == "topics":
         cmd_topics(a1)
     elif mode == "gdump":
