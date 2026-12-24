@@ -3185,6 +3185,9 @@ def cmd_tfiles(spec):
                         print(f"    DBG birinchi: id={getattr(b0, 'id', '?')}, msg={(getattr(b0, 'message', '') or '')[:60]!r}, doc={getattr(b0, 'document', None) is not None}")
                     for mm in batch:
                         mid = getattr(mm, "id", 0)
+                        if mid % 1 == 0 and seen < 60:
+                            kinds = [k for k in ("document", "photo", "video", "audio", "webpage", "media") if getattr(mm, k, None) is not None]
+                            print(f"    MSG id={mid} turlar={kinds} matn={(getattr(mm, 'message', '') or '')[:50]!r}")
                         doc = getattr(mm, "document", None) or getattr(mm, "video", None) or getattr(mm, "audio", None)
                         if doc is not None:
                             name = (getattr(doc, "file_name", "") or "").strip()
