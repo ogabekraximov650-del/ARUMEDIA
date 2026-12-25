@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE epizod_db SET collage_file_id='', collage_key='' WHERE anime_id=5 AND season_id=1 AND epizod_id=495\", \"UPDATE frames_q SET attempts=0, error='', lease_until=0, runner='' WHERE anime_id=5 AND season_id=1 AND epizod_id=495\"]", "ts": 1798160000}
+{"mode": "frcheck", "arg1": "{\"targets\": \"5/1/273\"}", "ts": 1798161000}
