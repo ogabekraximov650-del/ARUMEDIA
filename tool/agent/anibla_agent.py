@@ -3053,6 +3053,41 @@ def cmd_findgroup(spec):
     asyncio.run(main())
 
 
+def cmd_chfind(key):
+    """Kanallarning oxirgi postlaridan 'Joylandi' topadi — e'lon kanalini aniqlash. a1 = "Joylandi"."""
+    import asyncio
+    from pyrogram import Client
+    from pyrogram.file_id import FileId
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        found = 0
+        async for dl in app.get_dialogs(limit=300):
+            c = dl.chat
+            if getattr(c, "type", None) not in ("channel", "supergroup"):
+                continue
+            try:
+                async for m in app.get_chat_history(c.id, limit=8):
+                    txt = (getattr(m, "text", "") or getattr(m, "caption", "") or "")
+                    if "Joylandi" in txt:
+                        t = getattr(c, "title", "") or ""
+                        un = getattr(c, "username", "") or ""
+                        print(f"  TOPDI: id={c.id}, title={t!r}, username=@{un}")
+                        print(f"    oxirgi post: {txt[:100]!r}")
+                        found += 1
+                        break
+            except Exception:
+                continue
+            if found >= 8:
+                break
+        print(f"(jami {found} kanalda topildi)")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_chatlist(key):
     """Akkauntning barcha guruh/kanal dialoglari. a1 = kalit (bo'sh = hammasi)."""
     import asyncio
@@ -3732,6 +3767,8 @@ if __name__ == "__main__":
         cmd_botmsgs(a1)
     elif mode == "wdiag":
         cmd_wdiag(a1)
+    elif mode == "chfind":
+        cmd_chfind(a1)
     elif mode == "chatlist":
         cmd_chatlist(a1)
     elif mode == "abysssync":
