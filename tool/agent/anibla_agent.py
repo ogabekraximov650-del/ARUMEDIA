@@ -1721,11 +1721,11 @@ def _vd_read(name, key):
 def _db_token():
     # Bazadagi AniBla tokeni (`app_config.anibla_token`) — yaroqli bo'lsa qaytadi.
     try:
-        d = bridge("sqlq", {"q": "SELECT key,value FROM app_config WHERE key='anibla_token' LIMIT 1"})
+        d = bridge("sqlq", {"q": "SELECT cfg_key,cfg_value FROM app_config WHERE cfg_key='anibla_token' LIMIT 1"})
     except Exception:  # noqa: BLE001
         return ""
     rows = d.get("rows") or []
-    tok = ((rows[0].get("value") or "") if rows else "").strip()
+    tok = ((rows[0].get("cfg_value") or "") if rows else "").strip()
     exp = _jwt_exp(tok) if tok else None
     if tok and exp and exp * 1000 > time.time() * 1000:
         return tok
