@@ -2714,6 +2714,31 @@ def cmd_upost(spec):
     asyncio.run(main())
 
 
+def cmd_frcheck(spec):
+    """Qismlar kadrlari buzilganmi tekshirish. a1 = {"targets": "5/1/271,..."}"""
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    targets = d.get("targets") or ""
+    bad = []
+    for t in [x.strip() for x in targets.split(",") if x.strip()]:
+        parts = t.split("/")
+        if len(parts) < 3:
+            continue
+        a, s, n = (int(x) for x in parts[:3])
+        r = bridge("sqlq", {"q": f"SELECT epizod_id FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number={n} ORDER BY epizod_id DESC LIMIT 1"})
+        row = (r.get("rows") or [None])[0]
+        if not row:
+            print(f"{t}: qism topilmadi")
+            continue
+        e = row["epizod_id"]
+        f = bridge("frames", {"anime_id": a, "season_id": s, "epizod_id": e})
+        if f.get("ok") and f.get("b64"):
+            print(f"{t}: ok ({f.get('size', 0)} bayt)")
+        else:
+            print(f"{t}: BUZUK ({f.get('error') or 'ok emas'})")
+            bad.append(t)
+    print("BUZUKLAR: " + (",".join(bad) if bad else "yo'q"))
+
+
 def cmd_udel(spec):
     """Akkaunt joylagan slaydshou postlarini kanaldan o'chirish.
 
@@ -3983,6 +4008,8 @@ if __name__ == "__main__":
         cmd_movie(jwt, a1, a2)
     elif mode == "vprobe":
         cmd_vprobe(jwt, a1)
+    elif mode == "frcheck":
+        cmd_frcheck(a1)
     elif mode == "udel":
         cmd_udel(a1)
     elif mode == "upost":
