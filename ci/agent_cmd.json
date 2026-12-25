@@ -1,1 +1,1 @@
-{"mode": "movie", "arg1": "naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish", "arg2": "7/3/1", "ts": 1798185000}
+{"mode": "sqlall", "arg1": "[\"SELECT id, target, status, queued_at FROM anibla_jobs ORDER BY id DESC LIMIT 5\"]", "ts": 1798186000}
