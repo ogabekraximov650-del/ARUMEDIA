@@ -1,6 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 16:26 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 16:27 tool/agent/tg_session.session
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
 {"error":"SQLite failure: `no such column: key`","ok":false}
 JWT: ombordagi token eskigan (exp=1798206075)
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": []}
+== qidiruv 'Sirli sarguzasht': 1 natija
+  slug=one-piece-sirli-sarguzasht | nom=One Piece: Sirli sarguzasht  | yil=? | tur=? | id=None
+== qidiruv 'One Piece: Sirli': 1 natija
+  slug=one-piece-sirli-sarguzasht | nom=One Piece: Sirli sarguzasht  | yil=? | tur=? | id=None
+== qidiruv 'One Piece movie': 0 natija
