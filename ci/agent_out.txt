@@ -1,5 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 24 18:14 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 09:00 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"attempts": 1, "ep": 126, "error": "", "runner": "51640850637-frames"}, {"attempts": 1, "ep": 127, "error": "", "runner": "51640850637-frames"}]}
+[0] {"ok": true, "rows": [{"jami": 60, "kadrsiz": 0}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"collage_file_id": "BQACAgIAAyEGAAMBaZ2GBwACOZlrLWAorDXAKErQ3JJq3C-M7RkXBQACx7MAAqFLaUl4GXMtsQAB94c9BA", "collage_key": "cbcfb68d6c6070d5644be678f6ac9632721f25d2ce98992a2a3a3c60a7872076", "ep": 126}, {"collage_file_id": "BQACAgIAAyEGAAMBaZ2GBwACOZhrLWAKcEIi0mEDhN5Ad7mim-0BywACxbMAAqFLaUnurlw6XtdO8T0E", "collage_key": "5e9b1f9f41ac3acf9349588b84067931cf9d4cb31d8c2238259b4b0868a224b1", "ep": 127}]}
+[1] {"ok": true, "rows": []}
