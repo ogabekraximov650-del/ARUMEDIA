@@ -1,24 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 16:30 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 16:32 tool/agent/tg_session.session
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
 {"error":"SQLite failure: `no such column: key`","ok":false}
 JWT: ombordagi token eskigan (exp=1798206075)
-  nomzod: slug=one-piece-sirli-sarguzasht | nom=One Piece: Sirli sarguzasht 
-tanlandi: one-piece-sirli-sarguzasht
-F: {"nomi": "One Piece: Sirli sarguzasht", "tavsif": "Luffi va uning “nakamalari” Anabara bandargohiga yetib keladi. Mahalli", "davlat": "Yaponiya", "studiya": "Toei Animation", "rejissyor": "Kounosuke Uda", "janrlar": "Syonen, Ekshen, Sarguzasht, Fantaziya", "yili": "2003", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749392013029-24900476.jpg"}
-== bridge sqlq -> HTTP 200
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1798216223805.jpg (59511 bayt): {"key": "4289561af30f436fa0335c8dedbc7fd99e9b209c67ab4a7dae133193ebdb1b97", "ok": true, "size": 59511}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798216226587.jpg (59511 bayt): {"key": "31561792adf2478a93981bb95ffeb83dc7982e9a9f76482e88118d902519953a", "ok": true, "size": 59511}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-yangi bo'lim: bolim_id=2
-== bridge season -> HTTP 200
-season: {"anime_id": 5, "bolim_id": 2, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 2}
-film video manzili topilmadi
+video: 
+video maydoni bo'sh
