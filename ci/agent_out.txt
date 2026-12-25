@@ -1,5 +1,136 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 11:16 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 11:18 tool/agent/tg_session.session
+bot: tugmalipost_bot
+kanal: @arumediatvuz (-1003809070081), 29 ta allaqachon joylangan
+== bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
-5/1/273: ok (2305712 bayt)
-BUZUKLAR: yo'q
+5/1/273: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/301: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/302: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/303: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/304: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/305: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/306: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/307: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/308: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/309: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/310: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/311: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/312: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/313: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/314: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/315: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/316: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/317: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/318: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/319: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/320: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/321: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/322: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/323: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/324: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/325: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/326: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/327: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/328: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/329: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/330: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/331: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/332: SLAYDSXOU JOYLANDI (10 kadr)
+TAYYOR: joylandi=33, xato/qoldi=0
