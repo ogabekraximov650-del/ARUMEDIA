@@ -1,5 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 11:06 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 11:16 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
-[0] {"ok": true}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true}
+== bridge frames -> HTTP 200
+5/1/273: ok (2305712 bayt)
+BUZUKLAR: yo'q
