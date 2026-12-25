@@ -1,14 +1,3 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 09:56 tool/agent/tg_session.session
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-== bridge frames -> HTTP 200
-5/1/271: JOYLANDI (epizod 493, 10 kadr)
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-== bridge frames -> HTTP 200
-5/1/272: JOYLANDI (epizod 494, 10 kadr)
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-== bridge frames -> HTTP 200
-5/1/273: kadrlar yo'q (epizod 495) — o'tkazildi
-TAYYOR: joylandi=2, xato=1
+-rw-r--r-- 1 runner runner 5120 Dec 25 10:27 tool/agent/tg_session.session
+topildi: 50 ta o'chiriladigan xabar
+O'CHIRILDI: 50 ta
