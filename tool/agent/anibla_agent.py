@@ -2889,6 +2889,36 @@ def cmd_frcheck(spec):
     print("BUZUKLAR: " + (",".join(bad) if bad else "yo'q"))
 
 
+def cmd_chrecent(spec):
+    """Kanalning oxirgi postlari: kim, qachon, nima. a1 = {"channel": "@arumediatvuz", "limit": 40}"""
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    channel = (d.get("channel") or "@arumediatvuz").strip()
+    limit = int(d.get("limit") or 40)
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        n = 0
+        async for m in app.get_chat_history(channel, limit=limit):
+            n += 1
+            fu = getattr(m, "from_user", None)
+            sender = (getattr(fu, "username", None) or getattr(fu, "first_name", "") or "?") if fu else "(kanal)"
+            isbot = getattr(fu, "is_bot", None) if fu else None
+            cap = (getattr(m, "caption", None) or getattr(m, "text", "") or "")
+            mg = getattr(m, "media_group_id", None)
+            svc = getattr(m, "service", None)
+            dt = getattr(m, "date", None)
+            ts = dt.strftime("%H:%M:%S") if dt is not None else "?"
+            print(f"  id={m.id} {ts} kim=@{sender} bot={isbot} albom={mg} servis={svc} matn={cap[:60]!r}")
+        print(f"(jami {n})")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_udel(spec):
     """Akkaunt joylagan slaydshou postlarini kanaldan o'chirish.
 
@@ -4162,6 +4192,8 @@ if __name__ == "__main__":
         cmd_ssbot(a1)
     elif mode == "frcheck":
         cmd_frcheck(a1)
+    elif mode == "chrecent":
+        cmd_chrecent(a1)
     elif mode == "udel":
         cmd_udel(a1)
     elif mode == "upost":

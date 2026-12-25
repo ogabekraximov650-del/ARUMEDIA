@@ -54,6 +54,7 @@ jobs:
           ARG3: ${{ github.event.inputs.arg3 }}
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          PYTHONUNBUFFERED: "1"
         run: |
           # Chiqish artefaktga yoziladi (log o'qishga ruxsat bo'lmasa ham natija ko'rinadi).
           set -o pipefail
