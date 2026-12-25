@@ -2714,6 +2714,38 @@ def cmd_upost(spec):
     asyncio.run(main())
 
 
+def cmd_udel(spec):
+    """Akkaunt joylagan slaydshou postlarini kanaldan o'chirish.
+
+    a1 = {"channel": "@arumediatvuz", "after_ts": 1798151000, "marker": "Tomosha qilish: https://t.me/arumediatvbot?start="}
+    """
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    channel = (d.get("channel") or "@arumediatvuz").strip()
+    after = int(d.get("after_ts") or 0)
+    marker = d.get("marker") or "Tomosha qilish: https://t.me/arumediatvbot?start="
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        ids = []
+        async for m in app.get_chat_history(channel, limit=500):
+            cap = (getattr(m, "caption", None) or getattr(m, "text", "") or "")
+            dt = getattr(m, "date", None)
+            ts = int(dt.timestamp()) if dt is not None and hasattr(dt, "timestamp") else 0
+            if marker in cap and ts >= after:
+                ids.append(m.id)
+        print(f"topildi: {len(ids)} ta o'chiriladigan xabar")
+        for i in range(0, len(ids), 50):
+            await app.delete_messages(channel, ids[i:i + 50])
+        await app.stop()
+        print(f"O'CHIRILDI: {len(ids)} ta")
+
+    asyncio.run(main())
+
+
 def cmd_slidepost(targets):
     """Kanalga slaydshou post: KETMA-KET, `slaydshoupost.md` dagilarni takrorlamaydi.
 
@@ -3951,6 +3983,8 @@ if __name__ == "__main__":
         cmd_movie(jwt, a1, a2)
     elif mode == "vprobe":
         cmd_vprobe(jwt, a1)
+    elif mode == "udel":
+        cmd_udel(a1)
     elif mode == "upost":
         cmd_upost(a1)
     elif mode == "slidepost":
