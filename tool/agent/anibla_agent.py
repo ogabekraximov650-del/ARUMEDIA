@@ -2636,7 +2636,8 @@ def cmd_upost(spec):
     import base64
 
     def frames_of(a, s, e):
-        c, t = http(f"{API_BASE.rstrip('/')}/api/epizods/{a}/{s}/{e}/frames")
+        c, t = http(f"{API_BASE.rstrip('/')}/api/epizods/{a}/{s}/{e}/frames",
+                     headers={"X-Encode-Token": ET})
         if c != 200:
             return None
         out = []
