@@ -2618,6 +2618,100 @@ def _ss_add(line):
         f.write(line + "\n")
 
 
+def cmd_upost(spec):
+    """Asosiy AKKAUNT bilan kanalga slaydshou-albom joylash.
+
+    a1 = {"targets": "5/1/271,5/1/272,...", "channel": "@arumediatvuz", "delay": 25}
+    Kadr oqimi: API_BASE/api/epizods/<a>/<s>/<e>/frames ([u32 uzunlik][JPEG]...).
+    """
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    targets = d.get("targets") or ""
+    channel = (d.get("channel") or "@arumediatvuz").strip()
+    delay = int(d.get("delay") or 25)
+    bot = (d.get("bot") or "arumediatvbot").strip().lstrip("@")
+    from pyrogram import Client
+    from pyrogram.types import InputMediaPhoto
+    api_id = int(os.environ["TG_API_ID"])
+    import base64
+
+    def frames_of(a, s, e):
+        c, t = http(f"{API_BASE.rstrip('/')}/api/epizods/{a}/{s}/{e}/frames")
+        if c != 200:
+            return None
+        out = []
+        pos = 0
+        while pos + 4 <= len(t):
+            n = int.from_bytes(t[pos:pos + 4], "big")
+            pos += 4
+            if n < 3 or pos + n > len(t):
+                break
+            out.append(t[pos:pos + n])
+            pos += n
+        return out or None
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        ok_n = 0
+        fail_n = 0
+        for t in [x.strip() for x in targets.split(",") if x.strip()]:
+            try:
+                parts = t.split("/")
+                a, s, n = (int(x) for x in parts[:3])
+                r = bridge("sqlq", {"q": f"SELECT e.epizod_id, e.epizod_number FROM epizod_db e WHERE e.anime_id={a} AND e.season_id={s} AND e.epizod_number={n} ORDER BY e.epizod_id DESC LIMIT 1"})
+                row = (r.get("rows") or [None])[0]
+                if not row:
+                    print(f"{t}: qism bazada topilmadi")
+                    fail_n += 1
+                    continue
+                e = row["epizod_id"]
+                r2 = bridge("sqlq", {"q": f"SELECT a.name AS anime, s2.nomi AS bolim, COALESCE(s2.tarjimon,'') AS tr FROM anime_db a, season_db s2 WHERE a.id={a} AND s2.anime_id={a} AND s2.season_id={s} LIMIT 1"})
+                info = (r2.get("rows") or [{}])[0]
+                fr = frames_of(a, s, e)
+                if not fr:
+                    print(f"{t}: kadrlar yo'q (epizod {e}) — o'tkazildi")
+                    fail_n += 1
+                    continue
+                fr = fr[:10]
+                import tempfile
+                tmpd = tempfile.mkdtemp(prefix="upost_")
+                paths = []
+                for i, b in enumerate(fr):
+                    fp = os.path.join(tmpd, f"f{i}.jpg")
+                    open(fp, "wb").write(b)
+                    paths.append(fp)
+                caption = f"{info.get('anime') or ''}\n{info.get('bolim') or ''} — {n}-qism Joylandi"
+                if info.get("tr"):
+                    caption += f"\nTarjimon: {info['tr']}"
+                caption += f"\n\U0001F4FA Tomosha qilish: https://t.me/{bot}?start={a}_{s}_{e}"
+                if len(paths) == 1:
+                    m = await app.send_photo(channel, paths[0], caption=caption)
+                else:
+                    media = [InputMediaPhoto(media=fp, caption=caption if i == 0 else None) for i, fp in enumerate(paths)]
+                    msgs = await app.send_media_group(channel, media)
+                    m = msgs[0]
+                for fp in paths:
+                    try:
+                        os.remove(fp)
+                    except Exception:
+                        pass
+                ok_n += 1
+                _ss_add(f"- U {t} — account bilan albom ({len(fr)} kadr) — {time.strftime('%Y-%m-%d %H:%M', time.gmtime())} UTC")
+                print(f"{t}: JOYLANDI (epizod {e}, {len(fr)} kadr)")
+                await asyncio.sleep(delay)
+            except Exception as x:
+                fail_n += 1
+                print(f"{t}: XATO {str(x)[:120]}")
+                en = type(x).__name__
+                if "FloodWait" in en:
+                    await asyncio.sleep(int(getattr(x, "value", 0) or 30) + 10)
+        await app.stop()
+        print(f"TAYYOR: joylandi={ok_n}, xato={fail_n}")
+
+    asyncio.run(main())
+
+
 def cmd_slidepost(targets):
     """Kanalga slaydshou post: KETMA-KET, `slaydshoupost.md` dagilarni takrorlamaydi.
 
@@ -3855,6 +3949,8 @@ if __name__ == "__main__":
         cmd_movie(jwt, a1, a2)
     elif mode == "vprobe":
         cmd_vprobe(jwt, a1)
+    elif mode == "upost":
+        cmd_upost(a1)
     elif mode == "slidepost":
         cmd_slidepost(a1)
     elif mode == "info":
