@@ -3043,6 +3043,18 @@ def cmd_slidepost(targets):
     print(f"TAYYOR: {ok_n} ta post")
 
 
+def cmd_adump(jwt, slug):
+    """AniBla movies/ va series/ detail to'liq JSONini chiqarish."""
+    for path in (f"movies/{enc(slug)}", f"series/{enc(slug)}"):
+        try:
+            d = anibla(path, jwt)
+        except SystemExit as e:
+            print(path, "XATO", e)
+            continue
+        print("==", path)
+        print(json.dumps(d, ensure_ascii=False)[:3000])
+
+
 def cmd_vprobe(jwt, slug):
     # Film/qism manzilini YUKLAMASDAN tekshirish: master -> variant tanlovi,
     # sifat zinapoyasi, ovoz yo'llari va davomiylik (foiz shundan hisoblanadi).
@@ -4239,6 +4251,8 @@ if __name__ == "__main__":
             print(f"#{r['id']} {r['state']:8} {r['target']:12} {r['caption'][:45]}")
     elif mode == "movie":
         cmd_movie(jwt, a1, a2)
+    elif mode == "adump":
+        cmd_adump(jwt, a1)
     elif mode == "vprobe":
         cmd_vprobe(jwt, a1)
     elif mode == "ssbot":
