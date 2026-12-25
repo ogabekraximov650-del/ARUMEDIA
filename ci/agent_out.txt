@@ -1,6 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 11:25 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 13:59 tool/agent/tg_session.session
+HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
+{"error":"SQLite failure: `no such column: key`","ok":false}
+JWT: ombordagi token eskigan (exp=1798206075)
 bot: tugmalipost_bot
-kanal: @arumediatvuz (-1003809070081), 31 ta allaqachon joylangan
+kanal: @arumediatvuz (-1003809070081), 0 ta allaqachon joylangan
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
@@ -12,6 +15,10 @@ kanal: @arumediatvuz (-1003809070081), 31 ta allaqachon joylangan
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
+5/1/273: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
 5/1/274: SLAYDSXOU JOYLANDI (10 kadr)
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
@@ -20,7 +27,7 @@ kanal: @arumediatvuz (-1003809070081), 31 ta allaqachon joylangan
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
-5/1/276: SLAYDSXOU JOYLANDI (10 kadr)
+5/1/276: XATO <urlopen error [Errno 104] Connection reset by peer>
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
@@ -72,7 +79,7 @@ kanal: @arumediatvuz (-1003809070081), 31 ta allaqachon joylangan
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
-5/1/289: SLAYDSXOU JOYLANDI (10 kadr)
+5/1/289: XATO <urlopen error [Errno 104] Connection reset by peer>
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
@@ -96,7 +103,7 @@ kanal: @arumediatvuz (-1003809070081), 31 ta allaqachon joylangan
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
-5/1/295: SLAYDSXOU JOYLANDI (10 kadr)
+5/1/295: XATO <urlopen error [Errno 104] Connection reset by peer>
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
@@ -120,9 +127,129 @@ kanal: @arumediatvuz (-1003809070081), 31 ta allaqachon joylangan
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
-5/1/301: SLAYDSXOU JOYLANDI (10 kadr)
+5/1/301: XATO <urlopen error [Errno 104] Connection reset by peer>
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge frames -> HTTP 200
 5/1/302: SLAYDSXOU JOYLANDI (10 kadr)
-TAYYOR: joylandi=31, xato/qoldi=0
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/303: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/304: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/305: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/306: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/307: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/308: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/309: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/310: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/311: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/312: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/313: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/314: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/315: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/316: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/317: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/318: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/319: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/320: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/321: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/322: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/323: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/324: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/325: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/326: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/327: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/328: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/329: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/330: SLAYDSXOU JOYLANDI (10 kadr)
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/331: XATO <urlopen error [Errno 104] Connection reset by peer>
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/332: SLAYDSXOU JOYLANDI (10 kadr)
+TAYYOR: joylandi=46, xato/qoldi=16
