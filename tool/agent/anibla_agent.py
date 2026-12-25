@@ -2864,6 +2864,53 @@ def cmd_ssbot(spec):
     print(f"TAYYOR: joylandi={ok_n}, xato/qoldi={fail_n}")
 
 
+def cmd_ssfix(spec):
+    """Kanaldagi bot postlarini ID oralig'i bilan o'chirish + kadrlar butunligini tekshirish.
+
+    a1 = {"channel": "@arumediatvuz", "del_from": 3714, "del_to": 3742, "targets": "5/1/271,..."}
+    """
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    channel = (d.get("channel") or "@arumediatvuz").strip()
+    del_from = int(d.get("del_from") or 0)
+    del_to = int(d.get("del_to") or 0)
+    if del_from and del_to:
+        from pyrogram import Client
+        api_id = int(os.environ["TG_API_ID"])
+
+        async def main():
+            app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+            await app.start()
+            ids = list(range(del_from, del_to + 1))
+            for i in range(0, len(ids), 50):
+                await app.delete_messages(channel, ids[i:i + 50])
+            await app.stop()
+            print(f"O'CHIRILDI: {len(ids)} ta ({del_from}-{del_to})")
+
+        asyncio.run(main())
+    targets = d.get("targets") or ""
+    bad = []
+    for t in [x.strip() for x in targets.split(",") if x.strip()]:
+        parts = t.split("/")
+        if len(parts) < 3:
+            continue
+        a, s, n = (int(x) for x in parts[:3])
+        r = bridge("sqlq", {"q": f"SELECT epizod_id FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number={n} ORDER BY epizod_id DESC LIMIT 1"})
+        row = (r.get("rows") or [None])[0]
+        if not row:
+            print(f"{t}: qism topilmadi")
+            bad.append(t)
+            continue
+        e = row["epizod_id"]
+        f = bridge("frames", {"anime_id": a, "season_id": s, "epizod_id": e})
+        if f.get("ok") and f.get("b64"):
+            print(f"{t}: ok ({f.get('size', 0)} bayt)")
+        else:
+            print(f"{t}: BUZUK ({f.get('error') or 'ok emas'})")
+            bad.append(t)
+    print("BUZUKLAR: " + (",".join(bad) if bad else "yo'q"))
+
+
 def cmd_frcheck(spec):
     """Qismlar kadrlari buzilganmi tekshirish. a1 = {"targets": "5/1/271,..."}"""
     d = json.loads(spec) if isinstance(spec, str) else spec
@@ -4190,6 +4237,8 @@ if __name__ == "__main__":
         cmd_vprobe(jwt, a1)
     elif mode == "ssbot":
         cmd_ssbot(a1)
+    elif mode == "ssfix":
+        cmd_ssfix(a1)
     elif mode == "frcheck":
         cmd_frcheck(a1)
     elif mode == "chrecent":
