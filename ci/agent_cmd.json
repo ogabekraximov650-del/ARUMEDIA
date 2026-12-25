@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT season_id, bolim_id, nomi, turi, yili FROM season_db WHERE anime_id=5 ORDER BY season_id LIMIT 10\", \"SELECT id, name, davlat, yili FROM anime_db WHERE name LIKE '%sarguzasht%' OR name LIKE '%Sarguzasht%' LIMIT 5\"]", "ts": 1798172000}
+{"mode": "sqlall", "arg1": "[\"SELECT id, name FROM anime_db WHERE name LIKE '%sarguzasht%' OR name LIKE '%Sarguzasht%' LIMIT 5\"]", "ts": 1798173000}
