@@ -92,6 +92,48 @@ def cmd_probe(jwt, arg):
     print("== Bizning ilova:", json.dumps(d2, ensure_ascii=False)[:4000])
 
 
+def cmd_vidtest(jwt, q):
+    """Bir nechta filmning video maydonini tekshirish (ulanish sinovi).
+
+    a1 = "qidiruv so'rovi" — topilgan filmlar (kind=movie) bo'yicha movies/<slug>
+    olinadi va video maydoni chop etiladi.
+    """
+    import datetime
+    exp = _jwt_exp(jwt)
+    now = time.time()
+    if exp:
+        try:
+            print(f"JWT exp={exp}, hozir={int(now)} -> "
+                  f"{'YAROQLI' if float(exp) > now else 'ESKIRGAN'}")
+        except Exception:
+            print("JWT exp o'qilmadi")
+    else:
+        print("JWT exp maydoni yo'q")
+    d = anibla(f"media/mobile?search={enc(q)}&limit=30&page=1")
+    rows = d.get("data", [])
+    if isinstance(rows, dict):
+        rows = rows.get("rows", rows.get("data", []))
+    n = 0
+    for it in rows:
+        kind = str(it.get("kind") or it.get("type") or "")
+        if "movie" not in kind.lower() and "film" not in kind.lower():
+            continue
+        slug = it.get("slug") or ""
+        if not slug:
+            continue
+        n += 1
+        if n > 6:
+            break
+        try:
+            det = (anibla(f"movies/{enc(slug)}", jwt).get("data") or {})
+        except SystemExit as e:
+            print(f"{slug}: XATO {e}")
+            continue
+        v = det.get("video")
+        vs = "YO'Q (null)" if not v else f"BOR ({str(v)[:80]})"
+        print(f"{slug}: video = {vs}")
+
+
 def cmd_moviekeys(jwt, slug):
     """AniBla film/serial detailidagi video maydonlarini ko'rsatish (diagnostika).
 
@@ -4118,6 +4160,8 @@ if __name__ == "__main__":
         cmd_purge(a1, a2)
     elif mode == "meta":
         cmd_meta(jwt, a1)
+    elif mode == "vidtest":
+        cmd_vidtest(jwt, a1)
     elif mode == "moviekeys":
         cmd_moviekeys(jwt, a1)
     elif mode == "addanime":
