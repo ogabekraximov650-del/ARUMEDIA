@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT id, name FROM anime_db WHERE name LIKE '%sarguzasht%' OR name LIKE '%Sarguzasht%' LIMIT 5\"]", "ts": 1798173000}
+{"mode": "search", "arg1": "Sirli sarguzasht|One Piece: Sirli|One Piece movie", "ts": 1798174000}
