@@ -2628,7 +2628,9 @@ def cmd_slidepost(targets):
     print(f"slaydshoupost.md: {len(done)} ta joylangan")
     ok_n = 0
     for t in [x.strip() for x in (targets or "").split(",") if x.strip()]:
-        if t in done:
+        force = t.startswith("!")
+        t = t.lstrip("!")
+        if t in done and not force:
             print(f"{t}: allaqachon joylangan — o'tkazildi")
             continue
         parts = t.split("/")
@@ -2636,7 +2638,7 @@ def cmd_slidepost(targets):
             print(f"{t}: target noto'g'ri (anime/bo'lim/qism kerak)")
             continue
         a, s, n = (int(x) for x in parts[:3])
-        d = bridge("slidepost", {"target": t})
+        d = bridge("slidepost", {"target": t, **({"force": True} if force else {})})
         if not (d.get("posted") or d.get("already")):
             print(f"{t}: JOYLANDI EMAS — {json.dumps(d, ensure_ascii=False)[:300]}")
             continue

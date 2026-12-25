@@ -364,11 +364,12 @@ async fn slidepost(env: &Env, b: &Value) -> Result<Response> {
     let Some(e) = e else {
         return json_resp(&json!({"error": format!("{n}-qism bazada topilmadi")}), 404);
     };
+    let force = b["force"].as_bool().unwrap_or(false);
     let done = turso_exec(env,
         "SELECT epizod_id FROM announced WHERE anime_id=? AND season_id=? AND epizod_id=? LIMIT 1",
         vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await
         .ok().and_then(|r| first_row(&r)).is_some();
-    if done {
+    if done && !force {
         return ok(json!({"ok": true, "already": true, "epizod": e, "number": n}));
     }
     match announce::repost(env, a, s, e).await {
