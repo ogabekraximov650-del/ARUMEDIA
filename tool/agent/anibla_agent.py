@@ -2762,16 +2762,22 @@ def cmd_ssbot(spec):
             parts.append(b"\r\n")
         parts.append(f"--{bnd}--\r\n".encode())
         body = b"".join(parts)
-        req = urllib.request.Request(api + "/sendRichMessage", data=body, method="POST",
-                                     headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
-        try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                return json.load(r)
-        except urllib.error.HTTPError as e:
+        last_err = None
+        for attempt in range(4):
+            req = urllib.request.Request(api + "/sendRichMessage", data=body, method="POST",
+                                         headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
             try:
-                return json.load(e)
-            except Exception:
-                return {"ok": False, "description": f"HTTP {e.code}"}
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as e:
+                try:
+                    return json.load(e)
+                except Exception:
+                    return {"ok": False, "description": f"HTTP {e.code}"}
+            except Exception as ex:
+                last_err = ex
+                time.sleep(4)
+        return {"ok": False, "description": f"tarmoq: {last_err}"}
 
     def get_chat_id():
         c, t = http(api + "/getMe")
