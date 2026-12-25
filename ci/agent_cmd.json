@@ -1,1 +1,1 @@
-{"mode": "unqueue", "arg1": "5/2/1", "ts": 1798188000}
+{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET state='failed', error='bekor qilindi \\u2014 dublyur (foydalanuvchi buyrug'i)' WHERE id=3530 AND target='5/2/1'\"]", "ts": 1798189000}
