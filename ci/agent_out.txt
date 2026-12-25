@@ -1,24 +1,39 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 19:21 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 19:23 tool/agent/tg_session.session
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
 {"error":"SQLite failure: `no such column: key`","ok":false}
 JWT: ombordagi token eskigan (exp=1798206075)
-  nomzod: slug=naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish | nom=Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish
-tanlandi: naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish
-F: {"nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "tavsif": "Ninja jamoasi yana ish topadi! Ammo topshiriqni e'lon qilishdan oldin,", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Tensai Okamura", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2004", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749373513816-326473080.jpg"}
-== bridge sqlq -> HTTP 200
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1798226499234.jpg (100813 bayt): {"key": "a4d2e376af5a40d2a0ddf0773b6fb7a9fc597ee0bc1845d7a990a4944b29315c", "ok": true, "size": 100813}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798226503220.jpg (100813 bayt): {"key": "a9556dcf97b3457fb83ab654c1a661ed97b9dde642274fa49b0340b7ee5cb1bd", "ok": true, "size": 100813}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-yangi bo'lim: bolim_id=3
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 3, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 3}
-film video manzili topilmadi
+movies/naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish: kalitlar = ['__v', '_id', 'age', 'categories', 'country', 'cover', 'createdAt', 'creators', 'director', 'duration', 'for_only_mdh', 'genres', 'home_boosted_at', 'images', 'keywords', 'published_year', 'ru', 'slug', 'studio', 'thumbnail', 'timer_id', 'trailer', 'type', 'updatedAt', 'uz', 'video']
+series/naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish: bo'sh
+  movies/naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish:video = null
+HTTP 404 https://anibla.uz/api/backend/api/v1/episodes/naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish
+{"message":"Cannot GET /api/v1/episodes/naruto-1-katta-vazifa-qor-mamlakati-malikasini-himoya-qilish","error":"Not Found","statusCode":404}
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 4122, in <module>
+    cmd_moviekeys(jwt, a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 118, in cmd_moviekeys
+    ep = anibla(f"episodes/{enc(slug)}", jwt)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 63, in anibla
+    c, t = http(API + "/" + path, headers=h)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
