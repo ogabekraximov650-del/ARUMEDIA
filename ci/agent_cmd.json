@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT id, target, state FROM anibla_jobs ORDER BY id DESC LIMIT 5\"]", "ts": 1798187000}
+{"mode": "unqueue", "arg1": "5/2/1", "ts": 1798188000}
