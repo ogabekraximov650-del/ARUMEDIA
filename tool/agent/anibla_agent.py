@@ -2714,6 +2714,156 @@ def cmd_upost(spec):
     asyncio.run(main())
 
 
+def cmd_ssbot(spec):
+    """Actions'dan BOT bilan haqiqiy slaydshou (sendRichMessage: kadrlar + tugma).
+
+    a1 = {"targets": "5/1/271,...", "channel": "@arumediatvuz", "delay": 300, "budget_min": 72}
+    Token: tool/agent/ssbot_token.enc (ENCODE_TOKEN bilan shifrlangan).
+    Faqat slaydshou — xato bo'lsa albom/poster tushirilmaydi.
+    """
+    import asyncio
+    import subprocess
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    targets = d.get("targets") or ""
+    channel = (d.get("channel") or "@arumediatvuz").strip()
+    delay = int(d.get("delay") or 300)
+    budget = int(d.get("budget_min") or 72)
+    bot = (d.get("bot") or "arumediatvbot").strip().lstrip("@")
+
+    env = dict(os.environ)
+    env["K"] = (os.environ.get("ENCODE_TOKEN") or "").strip()
+    tok = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                          "-pass", "env:K", "-in", "tool/agent/ssbot_token.enc"],
+                         capture_output=True, env=env)
+    if tok.returncode != 0:
+        raise SystemExit("ssbot tokeni ochilmadi")
+    token = tok.stdout.decode().strip()
+    api = f"https://api.telegram.org/bot{token}"
+
+    def tg_rich(channel_id, frames, lines, url):
+        import io
+        import uuid
+        bnd = uuid.uuid4().hex
+        blocks = [{"type": "slideshow",
+                   "blocks": [{"type": "photo", "photo": {"type": "photo", "media": f"attach://f{i}"}}
+                              for i in range(len(frames))]}]
+        for l in lines:
+            blocks.append({"type": "paragraph", "text": l})
+        blocks.append({"type": "buttons", "buttons": [{"text": "Tomosha qilish", "url": url, "style": "primary"}]})
+        rich = json.dumps({"blocks": blocks}, ensure_ascii=False)
+        parts = []
+        def field(name, value):
+            parts.append(f'--{bnd}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
+        field("chat_id", str(channel_id))
+        field("rich_message", rich)
+        for i, fr in enumerate(frames):
+            parts.append(f'--{bnd}\r\nContent-Disposition: form-data; name="f{i}"; filename="frame{i}.jpg"\r\nContent-Type: image/jpeg\r\n\r\n'.encode())
+            parts.append(fr)
+            parts.append(b"\r\n")
+        parts.append(f"--{bnd}--\r\n".encode())
+        body = b"".join(parts)
+        req = urllib.request.Request(api + "/sendRichMessage", data=body, method="POST",
+                                     headers={"Content-Type": f"multipart/form-data; boundary={bnd}"})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            try:
+                return json.load(e)
+            except Exception:
+                return {"ok": False, "description": f"HTTP {e.code}"}
+
+    def get_chat_id():
+        c, t = http(api + "/getMe")
+        me = json.loads(t)
+        print("bot:", me.get("result", {}).get("username"))
+        c, t = http(api + f"/sendMessage?chat_id={urllib.parse.quote(channel)}&text=.&disable_notification=true")
+        j = json.loads(t)
+        if not j.get("ok"):
+            return None, j
+        mid = j["result"]["message_id"]
+        http(api + f"/deleteMessage?chat_id={j['result']['chat']['id']}&message_id={mid}")
+        return j["result"]["chat"]["id"], {"ok": True}
+
+    done = set()
+    if SS_FILE.exists():
+        for ln in SS_FILE.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\s*-\s*R\s+(\d+/\d+/\d+)", ln)
+            if m:
+                done.add(m.group(1))
+
+    import base64
+
+    def frames_of(a, s, e):
+        f = bridge("frames", {"anime_id": a, "season_id": s, "epizod_id": e})
+        if not f.get("ok") or not f.get("b64"):
+            return None
+        t = base64.b64decode(f["b64"])
+        out = []
+        pos = 0
+        while pos + 4 <= len(t):
+            n = int.from_bytes(t[pos:pos + 4], "big")
+            pos += 4
+            if n < 3 or pos + n > len(t):
+                break
+            out.append(t[pos:pos + n])
+            pos += n
+        return out or None
+
+    chat_id, st = get_chat_id()
+    if not chat_id:
+        print(f"kanalga yozib bo'lmadi: {json.dumps(st, ensure_ascii=False)[:300]}")
+        return
+    print(f"kanal: {channel} ({chat_id}), {len(done)} ta allaqachon joylangan")
+    t0 = time.time()
+    ok_n = 0
+    fail_n = 0
+    for t in [x.strip() for x in targets.split(",") if x.strip()]:
+        if t in done:
+            continue
+        if time.time() - t0 > budget * 60:
+            print("budget tugadi — keyingi run davom ettiradi")
+            break
+        try:
+            parts = t.split("/")
+            a, s, n = (int(x) for x in parts[:3])
+            r = bridge("sqlq", {"q": f"SELECT epizod_id FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number={n} ORDER BY epizod_id DESC LIMIT 1"})
+            row = (r.get("rows") or [None])[0]
+            if not row:
+                print(f"{t}: qism topilmadi")
+                continue
+            e = row["epizod_id"]
+            r2 = bridge("sqlq", {"q": f"SELECT a.name AS anime, s2.nomi AS bolim, s2.bolim_id AS bid, COALESCE(s2.tarjimon,'') AS tr FROM anime_db a, season_db s2 WHERE a.id={a} AND s2.anime_id={a} AND s2.season_id={s} LIMIT 1"})
+            info = (r2.get("rows") or [{}])[0]
+            fr = frames_of(a, s, e)
+            if not fr:
+                print(f"{t}: kadrlar yo'q (epizod {e}) — SLAYDSXOU SIFATIDA JOYLANMADI")
+                fail_n += 1
+                continue
+            fr = fr[:10]
+            lines = [info.get("anime") or "",
+                     f"{int(info.get('bid') or 1)}-bo'lim {n}-qism Joylandi"]
+            if info.get("tr"):
+                lines.append(f"Tarjimon: {info['tr']}")
+            url = f"https://t.me/{bot}?start={a}_{s}_{e}"
+            j = tg_rich(chat_id, fr, lines, url)
+            if j.get("ok"):
+                ok_n += 1
+                _ss_add(f"- R {t} — ssbot slaydshou ({len(fr)} kadr) — {time.strftime('%Y-%m-%d %H:%M', time.gmtime())} UTC")
+                print(f"{t}: SLAYDSXOU JOYLANDI ({len(fr)} kadr)")
+                time.sleep(delay)
+            else:
+                fail_n += 1
+                print(f"{t}: XATO {json.dumps(j, ensure_ascii=False)[:200]}")
+                ra = (j.get("parameters") or {}).get("retry_after")
+                if ra:
+                    time.sleep(int(ra) + 5)
+        except Exception as x:
+            fail_n += 1
+            print(f"{t}: XATO {str(x)[:150]}")
+    print(f"TAYYOR: joylandi={ok_n}, xato/qoldi={fail_n}")
+
+
 def cmd_frcheck(spec):
     """Qismlar kadrlari buzilganmi tekshirish. a1 = {"targets": "5/1/271,..."}"""
     d = json.loads(spec) if isinstance(spec, str) else spec
@@ -4008,6 +4158,8 @@ if __name__ == "__main__":
         cmd_movie(jwt, a1, a2)
     elif mode == "vprobe":
         cmd_vprobe(jwt, a1)
+    elif mode == "ssbot":
+        cmd_ssbot(a1)
     elif mode == "frcheck":
         cmd_frcheck(a1)
     elif mode == "udel":
