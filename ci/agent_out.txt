@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 09:43 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 09:45 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 HTTP 403 https://arumediatv.uzcom.workers.dev/api/epizods/5/1/493/frames
