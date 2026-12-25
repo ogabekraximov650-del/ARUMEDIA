@@ -2636,10 +2636,11 @@ def cmd_upost(spec):
     import base64
 
     def frames_of(a, s, e):
-        c, t = http(f"{API_BASE.rstrip('/')}/api/epizods/{a}/{s}/{e}/frames",
-                     headers={"X-Encode-Token": ET})
-        if c != 200:
+        d = bridge("frames", {"anime_id": a, "season_id": s, "epizod_id": e})
+        if not d.get("ok") or not d.get("b64"):
             return None
+        import base64 as _b64
+        t = _b64.b64decode(d["b64"])
         out = []
         pos = 0
         while pos + 4 <= len(t):

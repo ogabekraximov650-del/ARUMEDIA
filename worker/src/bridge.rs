@@ -44,6 +44,13 @@ pub(crate) async fn route(mut req: Request, env: &Env) -> Result<Response> {
         "season" => add_season(env, &b).await,
         "queue" => queue(env, &b).await,
         "slidepost" => slidepost(env, &b).await,
+        "frames" => {
+            let (a, s, e) = (jint(&b, "anime_id"), jint(&b, "season_id"), jint(&b, "epizod_id"));
+            match announce::frames_packed(env, a, s, e).await {
+                Some(bytes) => ok(json!({"ok": true, "b64": b64_bytes(&bytes), "size": bytes.len()})),
+                None => ok(json!({"ok": false, "error": "kadrlar yo'q"})),
+            }
+        }
         "status" => status(env).await,
         "token" => set_token(env, &b).await,
         "peak_search" => peak_search(env, &b).await,
@@ -92,6 +99,34 @@ pub(crate) async fn route(mut req: Request, env: &Env) -> Result<Response> {
 // barcha rasmlar qatorida) YANGI kanalga shifrlangan hujjat sifatida
 // tushadi (`vd::small_admin` → `store_small`). Himoya: xuddi shu
 // `X-Encode-Token`; faqat ommaviy rasm nomlari qabul qilinadi.
+
+fn b64_bytes(input: &[u8]) -> String {
+    const T: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::new();
+    let mut i = 0;
+    while i + 3 <= input.len() {
+        let n = ((input[i] as u32) << 16) | ((input[i + 1] as u32) << 8) | input[i + 2] as u32;
+        out.push(T[(n >> 18) as usize & 63] as char);
+        out.push(T[(n >> 12) as usize & 63] as char);
+        out.push(T[(n >> 6) as usize & 63] as char);
+        out.push(T[n as usize & 63] as char);
+        i += 3;
+    }
+    let rem = input.len() - i;
+    if rem == 1 {
+        let n = (input[i] as u32) << 16;
+        out.push(T[(n >> 18) as usize & 63] as char);
+        out.push(T[(n >> 12) as usize & 63] as char);
+        out.push_str("==");
+    } else if rem == 2 {
+        let n = ((input[i] as u32) << 16) | ((input[i + 1] as u32) << 8);
+        out.push(T[(n >> 18) as usize & 63] as char);
+        out.push(T[(n >> 12) as usize & 63] as char);
+        out.push(T[(n >> 6) as usize & 63] as char);
+        out.push('=');
+    }
+    out
+}
 
 fn b64_decode(s: &str) -> Vec<u8> {
     const T: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";

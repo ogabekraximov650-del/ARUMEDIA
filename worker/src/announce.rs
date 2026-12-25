@@ -383,6 +383,17 @@ async fn stored_collage(env: &Env, a: i64, s: i64, e: i64) -> Option<Vec<Vec<u8>
     split_frames(&decrypt(&bytes, &key)).ok()
 }
 
+/// Qism kadrlari YOYILGAN holda, bitta buferda (`[u32 uzunlik][JPEG]...`) — bridge `frames` akti uchun.
+pub(crate) async fn frames_packed(env: &Env, a: i64, s: i64, e: i64) -> Option<Vec<u8>> {
+    let frames = stored_collage(env, a, s, e).await?;
+    let mut out: Vec<u8> = Vec::with_capacity(frames.iter().map(|f| f.len() + 4).sum());
+    for f in &frames {
+        out.extend_from_slice(&(f.len() as u32).to_be_bytes());
+        out.extend_from_slice(f);
+    }
+    Some(out)
+}
+
 /// `GET /api/epizods/<a>/<s>/<e>/frames`: qismning saqlangan kadrlari (ilova/veb "Kadrlar" oynasi). Javob: `[4 bayt uzunlik (big-endian)][JPEG]` takrori.
 /// Kadrlar o'zgarmaydi — kesh uzoq. Yo'q bo'lsa 404.
 pub(crate) async fn frames_stream(env: &Env, a: i64, s: i64, e: i64) -> Result<Response> {
