@@ -69,3 +69,4 @@ Agent shu faylga qarab takror joylamaydi — faqat yo'qlarini joylaydi.
 - 5/1/295 — One Piece · One Piece · 295-qism — joylandi — 2026-12-25 09:22 UTC
 - U 5/1/271 — account bilan albom (10 kadr) — 2026-12-25 09:56 UTC
 - U 5/1/272 — account bilan albom (10 kadr) — 2026-12-25 09:57 UTC
+- R 5/1/271 — ssbot slaydshou (10 kadr) — 2026-12-25 10:44 UTC

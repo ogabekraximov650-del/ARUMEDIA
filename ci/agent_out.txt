@@ -1,3 +1,1 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 10:27 tool/agent/tg_session.session
-topildi: 50 ta o'chiriladigan xabar
-O'CHIRILDI: 50 ta
+-rw-r--r-- 1 runner runner 5120 Dec 25 10:44 tool/agent/tg_session.session
