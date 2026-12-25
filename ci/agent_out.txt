@@ -1,42 +1,189 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 10:58 tool/agent/tg_session.session
-  id=3742 10:55:51 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3741 10:55:44 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3740 10:55:36 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3739 10:55:28 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3738 10:55:20 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3737 10:55:12 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3736 10:55:05 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3735 10:54:56 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3734 10:54:49 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3733 10:54:41 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3732 10:54:34 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3731 10:54:26 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3730 10:54:18 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3729 10:54:10 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3728 10:54:02 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3727 10:53:55 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3726 10:53:47 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3725 10:53:39 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3724 10:53:31 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3723 10:53:23 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3722 10:53:14 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3721 10:53:07 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3720 10:52:59 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3719 10:52:50 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3718 10:52:42 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3717 10:52:34 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3716 10:52:25 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3715 10:52:16 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3714 10:51:39 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3014 06:51:25 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3013 06:51:21 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3012 06:51:16 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3011 06:51:11 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3010 06:51:06 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3009 06:51:01 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3008 06:50:55 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3007 06:50:50 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3006 06:50:45 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3005 06:50:39 kim=@(kanal) bot=None albom=None servis=None matn=''
-  id=3004 06:50:00 kim=@(kanal) bot=None albom=None servis=None matn=''
-(jami 40)
+-rw-r--r-- 1 runner runner 5120 Dec 25 11:03 tool/agent/tg_session.session
+O'CHIRILDI: 29 ta (3714-3742)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/271: ok (1479406 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/272: ok (1758105 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/273: BUZUK (kadrlar yo'q)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/274: ok (2426879 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/275: ok (3314971 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/276: ok (1672774 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/277: ok (1543896 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/278: ok (1614381 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/279: ok (1326064 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/280: ok (1389625 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/281: ok (1226374 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/282: ok (1499616 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/283: ok (1489770 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/284: ok (1624745 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/285: ok (1378331 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/286: ok (1542081 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/287: ok (1470355 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/288: ok (1398891 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/289: ok (1540522 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/290: ok (1402820 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/291: ok (1787534 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/292: ok (1510471 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/293: ok (1367621 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/294: ok (1549643 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/295: ok (1454298 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/296: ok (1827128 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/297: ok (1714388 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/298: ok (1373626 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/299: ok (1508339 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/300: ok (1363987 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/301: ok (1534445 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/302: ok (1453320 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/303: ok (1670419 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/304: ok (1339387 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/305: ok (1506474 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/306: ok (1656656 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/307: ok (1588773 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/308: ok (1639547 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/309: ok (1457464 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/310: ok (2529563 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/311: ok (1460437 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/312: ok (2375428 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/313: ok (2755185 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/314: ok (2861310 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/315: ok (2824373 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/316: ok (1607747 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/317: ok (1504430 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/318: ok (1658332 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/319: ok (1391196 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/320: ok (1425968 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/321: ok (1655501 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/322: ok (1900806 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/323: ok (2680907 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/324: ok (1752607 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/325: ok (1457020 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/326: ok (1676951 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/327: ok (1307269 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/328: ok (1320151 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/329: ok (1543417 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/330: ok (1621407 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/331: ok (1602868 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+5/1/332: ok (1412199 bayt)
+BUZUKLAR: 5/1/273
