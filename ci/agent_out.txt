@@ -1,17 +1,14 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 09:45 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 09:56 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
-HTTP 403 https://arumediatv.uzcom.workers.dev/api/epizods/5/1/493/frames
-{"error":"forbidden"}
-5/1/271: XATO HTTP Error 403: Forbidden
+== bridge frames -> HTTP 200
+5/1/271: JOYLANDI (epizod 493, 10 kadr)
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
-HTTP 403 https://arumediatv.uzcom.workers.dev/api/epizods/5/1/494/frames
-{"error":"forbidden"}
-5/1/272: XATO HTTP Error 403: Forbidden
+== bridge frames -> HTTP 200
+5/1/272: JOYLANDI (epizod 494, 10 kadr)
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
-HTTP 403 https://arumediatv.uzcom.workers.dev/api/epizods/5/1/495/frames
-{"error":"forbidden"}
-5/1/273: XATO HTTP Error 403: Forbidden
-TAYYOR: joylandi=0, xato=3
+== bridge frames -> HTTP 200
+5/1/273: kadrlar yo'q (epizod 495) — o'tkazildi
+TAYYOR: joylandi=2, xato=1

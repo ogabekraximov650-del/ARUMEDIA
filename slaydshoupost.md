@@ -67,3 +67,5 @@ Agent shu faylga qarab takror joylamaydi — faqat yo'qlarini joylaydi.
 - 5/1/293 — One Piece · One Piece · 293-qism — joylandi — 2026-12-25 09:22 UTC
 - 5/1/294 — One Piece · One Piece · 294-qism — joylandi — 2026-12-25 09:22 UTC
 - 5/1/295 — One Piece · One Piece · 295-qism — joylandi — 2026-12-25 09:22 UTC
+- U 5/1/271 — account bilan albom (10 kadr) — 2026-12-25 09:56 UTC
+- U 5/1/272 — account bilan albom (10 kadr) — 2026-12-25 09:57 UTC
