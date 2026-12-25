@@ -1,2 +1,17 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 09:39 tool/agent/tg_session.session
-(jami 0 kanalda topildi)
+-rw-r--r-- 1 runner runner 5120 Dec 25 09:43 tool/agent/tg_session.session
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+HTTP 403 https://arumediatv.uzcom.workers.dev/api/epizods/5/1/493/frames
+{"error":"forbidden"}
+5/1/271: XATO HTTP Error 403: Forbidden
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+HTTP 403 https://arumediatv.uzcom.workers.dev/api/epizods/5/1/494/frames
+{"error":"forbidden"}
+5/1/272: XATO HTTP Error 403: Forbidden
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+HTTP 403 https://arumediatv.uzcom.workers.dev/api/epizods/5/1/495/frames
+{"error":"forbidden"}
+5/1/273: XATO HTTP Error 403: Forbidden
+TAYYOR: joylandi=0, xato=3
