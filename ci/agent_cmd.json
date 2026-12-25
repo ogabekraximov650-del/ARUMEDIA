@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET state='failed', error='bekor qilindi dublyur' WHERE id=3530 AND target='5/2/1'\", \"SELECT id, target, state FROM anibla_jobs WHERE id IN (3530, 3531) ORDER BY id\"]", "ts": 1798190000}
+{"mode": "addanime", "arg1": "Yurar qala|Yurar qal'a|Howl", "arg2": "2004", "ts": 1798191000}
