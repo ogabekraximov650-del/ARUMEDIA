@@ -1,7 +1,28 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 19:41 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 19:53 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
+qidiruv 'Yurar qala': 0 natija
+qidiruv 'Yurar qal'a': 1 natija
+anime: Yurar qal'a | slug: yurar-qal-a
+movies/yurar-qal-a -> {"nomi": "Yurar qal'a", "tavsif": "O'n sakkiz yoshli shapka ustasi Sofi tinch va betakror shaha", "davlat": "Yaponiya", "studiya": "Studio Ghibli", "rejissyor": "Hayao Miyazaki", "janrlar": "Sarguzasht, Drama, Fantaziya, Romantika, Bolalar uchun", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1749319657061-201771987.jpg"}
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1798228394550.jpg (60780 bayt): {"key": "89cc72d3c6754d4fbabd4ea6b5d0fff048edaffbec794a068086d13b60cdffa3", "ok": true, "size": 60780}
 == bridge sqlq -> HTTP 200
-[0] {"ok": true}
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"id": 3531, "state": "queued", "target": "7/3/1"}]}
+== bridge anime -> HTTP 200
+anime: {"anime_id": 8, "name": "Yurar qal'a", "ok": true}
+== bridge sqlq -> HTTP 200
+translator_id: 1
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 8, "bolim_id": 1, "janrlar": ["Bolalar uchun", "Drama", "Fantaziya", "Romantika", "Sarguzasht"], "ok": true, "season_id": 1}
+== bridge sqlq -> HTTP 200
+anime_db: [{"id": 8, "name": "Yurar qal'a", "photo_url": "anime_1798228394550.jpg"}]
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 8, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Bolalar uchun, Drama, Fantaziya, Romantika, Sarguzasht", "nomi": "Yurar qal'a", "photo_url": "anime_1798228394550.jpg", "rejissyor": "Hayao Miyazaki", "season_id": 1, "studio": "Studio Ghibli", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 828, "turi": "Film", "yili": "2004", "yosh": 6}]
+variant: 1036p, 5550 kbit/s
+== bridge queue -> HTTP 200
+queue: {"episode": 1, "id": 3532, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "8/1/1"}
