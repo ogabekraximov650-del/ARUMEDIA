@@ -1,8 +1,461 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 15:40 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 25 15:41 tool/agent/tg_session.session
 HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
 {"error":"SQLite failure: `no such column: key`","ok":false}
 JWT: ombordagi token eskigan (exp=1798206075)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"id": 7, "name": "Naruto"}]}
+== bridge frames -> HTTP 200
+7/2/1: ok (904980 bayt)
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"anime_id": 7, "bolim_id": 1, "nomi": "Naruto", "season_id": 1}, {"anime_id": 7, "bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2}]}
+== bridge frames -> HTTP 200
+7/2/2: ok (983120 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/3: ok (784897 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/4: ok (545339 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/5: ok (635435 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/6: ok (765109 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/7: ok (1212993 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/8: ok (815338 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/9: ok (751917 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/10: ok (737696 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/11: ok (1196204 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/12: ok (297780 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/13: ok (514389 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/14: ok (451536 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/15: ok (1074280 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/16: ok (659842 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/17: ok (580549 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/18: ok (595925 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/19: ok (503075 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/20: ok (526625 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/21: ok (670947 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/22: ok (565206 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/23: ok (564851 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/24: ok (747819 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/25: ok (649854 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/26: ok (629716 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/27: ok (658945 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/28: ok (663634 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/29: ok (682433 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/30: ok (665323 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/31: ok (696350 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/32: ok (1326528 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/33: ok (1132665 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/34: ok (1067092 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/35: ok (1181420 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/36: ok (819572 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/37: ok (1158113 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/38: ok (1083707 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/39: ok (694342 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/40: ok (698103 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/41: ok (621925 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/42: ok (712033 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/43: ok (780032 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/44: ok (693402 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/45: ok (676969 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/46: ok (778670 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/47: ok (636061 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/48: ok (605605 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/49: ok (678671 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/50: ok (683140 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/51: ok (714268 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/52: ok (691816 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/53: ok (748412 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/54: ok (969432 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/55: ok (1375638 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/56: ok (1116219 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/57: ok (633048 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/58: ok (695254 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/59: ok (930813 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/60: ok (1150396 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/61: ok (660628 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/62: ok (1509462 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/63: ok (1514875 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/64: ok (358295 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/65: ok (804088 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/66: ok (946814 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/67: ok (959630 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/68: ok (922114 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/69: ok (892525 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/70: ok (749318 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/71: ok (787800 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/72: ok (611500 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/73: ok (871172 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/74: ok (829713 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/75: ok (974056 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/76: ok (834392 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/77: ok (896969 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/78: ok (890488 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/79: ok (863855 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/80: ok (813836 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/81: ok (824032 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/82: ok (628346 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/83: ok (936937 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/84: ok (983779 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/85: ok (798131 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/86: ok (830924 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/87: ok (917427 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/88: ok (787020 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/89: ok (831336 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/90: ok (804260 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/91: ok (772876 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/92: ok (836017 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/93: ok (885944 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/94: ok (768589 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/95: ok (1021429 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/96: ok (794432 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/97: ok (1012249 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/98: ok (982526 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/99: ok (587671 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/100: ok (762601 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/101: ok (603198 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/102: ok (587298 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/103: ok (889956 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/104: ok (939577 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/105: ok (890966 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/106: ok (597457 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/107: ok (782949 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/108: ok (610470 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/109: ok (730616 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/110: ok (602329 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/111: ok (741908 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/112: ok (719754 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/113: ok (861638 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/114: ok (698041 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/115: ok (1320333 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/116: ok (735425 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/117: ok (953798 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/118: ok (727783 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/119: ok (791058 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/120: ok (688078 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/121: ok (896957 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/122: ok (853461 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/123: ok (600367 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/124: ok (823806 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/125: ok (1262970 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/126: ok (1343889 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/127: ok (1318803 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/128: ok (643442 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/129: ok (915312 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/130: ok (698643 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/131: ok (618997 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/132: ok (720217 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/133: ok (857577 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/134: ok (923993 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/135: ok (586603 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/136: ok (640316 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/137: ok (665511 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/138: ok (734142 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/139: ok (696917 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/140: ok (789110 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/141: ok (654039 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/142: ok (1041873 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/143: ok (1327696 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/144: ok (706423 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/145: ok (991975 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/146: ok (674300 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/147: ok (742899 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/148: ok (738030 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/149: ok (768876 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/150: ok (619441 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/151: ok (792138 bayt)
+== bridge sqlq -> HTTP 200
+== bridge frames -> HTTP 200
+7/2/152: ok (906877 bayt)
+BUZUKLAR: yo'q
