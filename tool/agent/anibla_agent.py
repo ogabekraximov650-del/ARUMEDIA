@@ -3052,7 +3052,19 @@ def cmd_adump(jwt, slug):
             print(path, "XATO", e)
             continue
         print("==", path)
-        print(json.dumps(d, ensure_ascii=False)[:3000])
+        s = json.dumps(d, ensure_ascii=False)
+        print("uzunlik:", len(s))
+        def walk(o, pre=""):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    kk = f"{pre}.{k}" if pre else k
+                    if isinstance(v, (dict, list)):
+                        walk(v, kk)
+                    else:
+                        sv = str(v)
+                        if any(w in k.lower() for w in ("video", "file", "url", "link", "src", "hls", "mp4", "m3u8", "path")) or "http" in sv or ".m3u8" in sv or ".mp4" in sv:
+                            print(f"  {kk} = {sv[:150]}")
+        walk(d)
 
 
 def cmd_vprobe(jwt, slug):
