@@ -3014,6 +3014,70 @@ def cmd_chrecent(spec):
     asyncio.run(main())
 
 
+def _drive_access():
+    """Drive access token (creds.enc + drive_token.enc, ENCODE_TOKEN bilan ochiladi)."""
+    import subprocess
+    env = dict(os.environ)
+    env["K"] = (os.environ.get("ENCODE_TOKEN") or "").strip()
+    def dec(fn):
+        r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                            "-pass", "env:K", "-in", fn], capture_output=True, env=env)
+        return json.loads(r.stdout.decode())
+    creds = dec("tool/drive/creds.enc")
+    tok = dec("tool/drive/drive_token.enc")
+    body = urllib.parse.urlencode({
+        "client_id": creds.get("client_id") or creds.get("DRIVE_CLIENT_ID"),
+        "client_secret": creds.get("client_secret") or creds.get("DRIVE_CLIENT_SECRET"),
+        "refresh_token": tok.get("refresh_token") or tok.get("DRIVE_REFRESH_TOKEN"),
+        "grant_type": "refresh_token",
+    }).encode()
+    req = urllib.request.Request("https://oauth2.googleapis.com/token", data=body, method="POST",
+                                 headers={"Content-Type": "application/x-www-form-urlencoded"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        j = json.load(r)
+    return j["access_token"]
+
+
+def drv_req(token, path, body=None, method="GET", ctype="application/json", raw=None, timeout=120):
+    h = {"Authorization": f"Bearer {token}"}
+    if raw is None:
+        data = json.dumps(body).encode() if body is not None else None
+    else:
+        data = raw
+    if data is not None:
+        h["Content-Type"] = ctype
+    req = urllib.request.Request(f"https://www.googleapis.com/drive/v3/{path}", data=data, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r), r.status
+    except urllib.error.HTTPError as e:
+        try:
+            return json.load(e), e.code
+        except Exception:
+            return {"error": f"HTTP {e.code}"}, e.code
+
+
+def cmd_drvls(spec):
+    """Drive papkalarini ro'yxati. a1 = {"parent": "root", "prefix": ""}"""
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    parent = d.get("parent") or "root"
+    prefix = (d.get("prefix") or "").lower()
+    token = _drive_access()
+    print("token olindi")
+    FOLDER = "application/vnd.google-apps.folder"
+    q = urllib.parse.quote(f"mimeType = '{FOLDER}' and '{parent}' in parents and trashed = false")
+    j, c = drv_req(token, f"files?q={q}&fields=files(id,name)&pageSize=200")
+    if c != 200:
+        print("XATO:", json.dumps(j)[:200])
+        return
+    for f in j.get("files", []):
+        if prefix and prefix not in f["name"].lower():
+            continue
+        q2 = urllib.parse.quote(f"'{f['id']}' in parents and trashed = false")
+        j2, _ = drv_req(token, f"files?q={q2}&fields=files(id)&pageSize=1000")
+        print(f"  PAPKA {f['id']} {f['name']!r} — {len(j2.get('files', []))} fayl")
+
+
 def cmd_abyssscan(spec):
     """Abyss (manga VIP) guruhini topib, mavzular va fayllarni ko'rsatish.
 
@@ -4418,6 +4482,8 @@ if __name__ == "__main__":
         cmd_frcheck(a1)
     elif mode == "chrecent":
         cmd_chrecent(a1)
+    elif mode == "drvls":
+        cmd_drvls(a1)
     elif mode == "abyssscan":
         cmd_abyssscan(a1)
     elif mode == "udel":
