@@ -3078,6 +3078,196 @@ def cmd_drvls(spec):
         print(f"  PAPKA {f['id']} {f['name']!r} — {len(j2.get('files', []))} fayl")
 
 
+def cmd_abyssup(spec):
+    """Abyss forumdan YANGI boblarni Drive'ga yuklash (faqat Drive'da yo'qlari).
+
+    a1 = {"chat": -1004370181721, "root": "<Drive papka id>",
+          "since": "2026-12-20", "dry": false}
+    Papka nomlari: "2026-yil,<kun>-<oy> - <manga>". Yangi bob yuklanganda papka
+    nomi oldiga V1 (keyingi safar V2, ...) qo'yiladi.
+    """
+    import asyncio
+    import datetime
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    chat = int(d["chat"])
+    root = d["root"]
+    dry = bool(d.get("dry"))
+    since = d.get("since") or "2026-12-20"
+    y, m, dd = (int(x) for x in since.split("-"))
+    cutoff = int(datetime.datetime(y, m, dd, tzinfo=datetime.timezone.utc).timestamp())
+    from pyrogram import Client
+    from pyrogram.raw import functions
+    api_id = int(os.environ["TG_API_ID"])
+    FOLDER = "application/vnd.google-apps.folder"
+    OY = {1: "yan", 2: "fev", 3: "mar", 4: "apr", 5: "may", 6: "iyn",
+          7: "iyl", 8: "avg", 9: "sen", 10: "okt", 11: "noy", 12: "dek"}
+
+    def drv_upload(token, path, name, parent):
+        j, c = drv_req(token, "files", {"name": name, "parents": [parent]}, method="POST")
+        if c != 200:
+            return None, f"meta: {json.dumps(j)[:120]}"
+        fid = j.get("id")
+        # resumable sessiya
+        import uuid
+        bnd = uuid.uuid4().hex
+        meta = json.dumps({"name": name, "parents": [parent]})
+        body = (f"--{bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n"
+                f"--{bnd}\r\nContent-Type: application/pdf\r\n\r\n").encode() \
+               + open(path, "rb").read() + f"\r\n--{bnd}--".encode()
+        req = urllib.request.Request(
+            f"https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=false",
+            data=body, method="POST",
+            headers={"Authorization": f"Bearer {token}",
+                     "Content-Type": f"multipart/related; boundary={bnd}"})
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                res = json.load(r)
+                return res.get("id"), res.get("webViewLink") or res.get("id")
+        except urllib.error.HTTPError as e:
+            try:
+                return None, json.dumps(json.load(e))[:150]
+            except Exception:
+                return None, f"HTTP {e.code}"
+
+    def bump_name(token, fid, cur):
+        m = re.match(r"^V(\d+)\s+(.*)$", cur)
+        new = f"V{int(m.group(1)) + 1} {m.group(2)}" if m else f"V1 {cur}"
+        j, c = drv_req(token, f"files/{fid}", {"name": new}, method="PATCH")
+        return (c == 200), new
+
+    async def main():
+        token = _drive_access()
+        print("drive token ok")
+        # Drive'dagi mavjud papkalar (nom -> id, fayllar ro'yxati)
+        q = urllib.parse.quote(f"mimeType = '{FOLDER}' and '{root}' in parents and trashed = false")
+        j, _ = drv_req(token, f"files?q={q}&fields=files(id,name)&pageSize=200")
+        drv_folders = {}
+        for f in j.get("files", []):
+            base = re.sub(r"^(V\d+\s+)?\d{4}-yil,\d+-\w+\s*-\s*", "", f["name"])
+            drv_folders[base] = f
+        print(f"drive: {len(drv_folders)} manga papka")
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        try:
+            async for _ in app.get_dialogs(limit=1000):
+                pass
+        except Exception:
+            pass
+        peer = await app.resolve_peer(chat)
+        topics = []
+        offset = 0
+        while True:
+            r = await app.invoke(functions.channels.GetForumTopics(
+                channel=peer, offset_date=0, offset_id=0, offset_topic=offset, limit=100))
+            topics.extend(r.topics)
+            if len(r.topics) < 100:
+                break
+            offset = r.topics[-1].id
+        print(f"forum: {len(topics)} mavzu")
+        _repl = getattr(functions.messages, "GetRepliesRequest", None) or getattr(functions.messages, "GetReplies", None)
+        total_up = 0
+        for t in topics:
+            if not getattr(t, "title", None):
+                continue
+            title = t.title.strip()
+            await asyncio.sleep(2)
+            new_files = []
+            offset_id = 0
+            for _page in range(6):
+                try:
+                    r2 = await app.invoke(_repl(peer=peer, msg_id=t.id, offset_id=offset_id, offset_date=0,
+                                               add_offset=0, limit=100, max_id=0, min_id=0, hash=0))
+                except Exception as fw:
+                    if "FloodWait" in type(fw).__name__:
+                        await asyncio.sleep(int(getattr(fw, "value", 0) or 30) + 5)
+                        continue
+                    break
+                batch = list(getattr(r2, "messages", []) or [])
+                if not batch:
+                    break
+                stop = False
+                for mm in batch:
+                    dt = getattr(mm, "date", None)
+                    ts = int(dt.timestamp()) if dt is not None else 0
+                    if ts and ts < cutoff:
+                        stop = True
+                        continue
+                    media = getattr(mm, "media", None)
+                    doc = getattr(media, "document", None) if media is not None else None
+                    if doc is None:
+                        continue
+                    name = ""
+                    for att in getattr(doc, "attributes", []) or []:
+                        if type(att).__name__ == "DocumentAttributeFilename":
+                            name = (getattr(att, "file_name", "") or "").strip()
+                    if name:
+                        new_files.append({"msg_id": mm.id, "name": name, "size": getattr(doc, "size", 0) or 0, "ts": ts})
+                ids = [getattr(mm, "id", 0) for mm in batch if getattr(mm, "id", 0) != t.id]
+                if not ids or stop:
+                    break
+                offset_id = min(ids)
+            if not new_files:
+                continue
+            new_files.sort(key=lambda f: f["msg_id"])
+            fd = drv_folders.get(title)
+            if fd:
+                q2 = urllib.parse.quote(f"'{fd['id']}' in parents and trashed = false")
+                j2, _ = drv_req(token, f"files?q={q2}&fields=files(name)&pageSize=500")
+                have = {f["name"] for f in j2.get("files", [])}
+                todo = [f for f in new_files if f["name"] not in have]
+                fid, fname = fd["id"], fd["name"]
+            else:
+                todo = new_files
+                today = datetime.datetime.now(datetime.timezone.utc)
+                fname = f"2026-yil,{today.day}-{OY[today.month]} - {title}"
+                j3, c3 = drv_req(token, "files", {"name": fname, "mimeType": FOLDER, "parents": [root]}, method="POST")
+                if c3 != 200:
+                    print(f"  !! {title}: papka yaratilmadi {json.dumps(j3)[:100]}")
+                    continue
+                fid = j3["id"]
+                have = set()
+            print(f"MAVZU {title!r}: yangi {len(new_files)}, yuklanadi {len(todo)}")
+            for f in new_files[:6]:
+                print(f"    {datetime.datetime.fromtimestamp(f['ts'], datetime.timezone.utc).strftime('%d-%k %H:%M')} {f['name'][:60]!r} {f['size'] // 1000000}MB")
+            if dry or not todo:
+                continue
+            ok_n = 0
+            for f in todo:
+                try:
+                    msg = await app.get_messages(chat, f["msg_id"])
+                    if not msg or not getattr(msg, "document", None):
+                        print(f"    !! msg {f['msg_id']} o'qilmadi")
+                        continue
+                    import tempfile
+                    tmp = tempfile.mkdtemp(prefix="abyss_")
+                    dst = os.path.join(tmp, f["name"].replace("/", "_")[:140])
+                    srcf = await app.download_media(msg, file_name=dst)
+                    if not srcf:
+                        print(f"    !! yuklab olinmadi: {f['name'][:50]}")
+                        continue
+                    rid, res = drv_upload(token, srcf, f["name"].replace("/", "_")[:140], fid)
+                    if rid:
+                        ok_n += 1
+                        total_up += 1
+                        print(f"    YUKLANDI: {f['name'][:60]!r} -> {res}")
+                    else:
+                        print(f"    XATO {f['name'][:40]!r}: {res}")
+                    try:
+                        os.remove(srcf)
+                    except Exception:
+                        pass
+                    await asyncio.sleep(3)
+                except Exception as ex:
+                    print(f"    XATO msg {f['msg_id']}: {str(ex)[:100]}")
+            if ok_n:
+                bok, newn = bump_name(token, fid, fname)
+                print(f"    papka nomi: {fname!r} -> {newn!r} ({'ok' if bok else 'XATO'})")
+        await app.stop()
+        print(f"TAYYOR: jami yuklandi {total_up} fayl{' (sinov, yuklanmadi)' if dry else ''}")
+
+    asyncio.run(main())
+
+
 def cmd_abyssscan(spec):
     """Abyss (manga VIP) guruhini topib, mavzular va fayllarni ko'rsatish.
 
@@ -4482,6 +4672,8 @@ if __name__ == "__main__":
         cmd_frcheck(a1)
     elif mode == "chrecent":
         cmd_chrecent(a1)
+    elif mode == "abyssup":
+        cmd_abyssup(a1)
     elif mode == "drvls":
         cmd_drvls(a1)
     elif mode == "abyssscan":
