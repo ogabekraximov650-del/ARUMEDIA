@@ -1,24 +1,68 @@
--rw-r--r-- 1 runner runner 5120 Dec 26 13:37 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 26 13:39 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 drive token ok
 drive: 19 manga papka
 forum: 58 mavzu
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 4676, in <module>
-    cmd_abyssup(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3268, in cmd_abyssup
-    asyncio.run(main())
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 190, in run
-    return runner.run(main)
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 118, in run
-    return self._loop.run_until_complete(task)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
-    return future.result()
-           ^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3191, in main
-    ts = int(dt.timestamp()) if dt is not None else 0
-             ^^^^^^^^^^^^
-AttributeError: 'int' object has no attribute 'timestamp'
+MAVZU 'Chat': yangi 6, yuklanadi 6
+    20-11 11:42 'sticker.webm' 0MB
+    21-11 11:43 'Ch - 1 Without A Daoist Partner, I Will @Manga_Universe.pdf' 9MB
+    21-11 11:43 'Ch - 2 Without A Daoist Partner, I Will @Manga_Universe.pdf' 8MB
+    21-11 11:43 'Ch - 3 Without A Daoist Partner, I Will @Manga_Universe.pdf' 8MB
+    21-11 11:43 'Ch - 4 Without A Daoist Partner, I Will @Manga_Universe.pdf' 7MB
+    21-11 11:43 'Ch - 5 Without A Daoist Partner, I Will @Manga_Universe.pdf' 8MB
+MAVZU 'Boshqa Dunyodagi Mutlaq Gipnoz': yangi 20, yuklanadi 20
+    20- 9 09:25 'Ch-011 Absolute Hypnosis in Anot.pdf' 4MB
+    20- 9 09:25 'Ch-012 Absolute Hypnosis in Anot.pdf' 6MB
+    20- 9 09:25 'Ch-013 Absolute Hypnosis in Anot.pdf' 5MB
+    20- 9 09:25 'Ch-014 Absolute Hypnosis in Anot.pdf' 6MB
+    20- 9 09:25 'Ch-015 Absolute Hypnosis in Anot.pdf' 5MB
+    20- 9 09:25 'Ch-016 Absolute Hypnosis in Anot.pdf' 6MB
+MAVZU 'O‘yinga Tush': yangi 126, yuklanadi 126
+    22-13 13:06 'Chapter 1.pdf' 14MB
+    22-13 13:28 'Chapter 2.pdf' 10MB
+    22-13 13:28 'Chapter 3.pdf' 11MB
+    23- 9 09:31 'Chapter 4.pdf' 7MB
+    23- 9 09:31 'Chapter 5.pdf' 9MB
+    23- 9 09:31 'Chapter 6.pdf' 8MB
+MAVZU 'Malika Taslim Bo‘ladi': yangi 4, yuklanadi 4
+    24- 8 08:23 'Chapter 46 Ero The Princess Submits.pdf' 7MB
+    24- 8 08:23 'Chapter 47 Ero The Princess Submits.pdf' 7MB
+    24- 8 08:23 'Chapter 48 Ero The Princess Submits.pdf' 7MB
+    24- 8 08:23 'sticker.webp' 0MB
+MAVZU 'Xavfli Kelishuv va Qo‘shni Qiz': yangi 10, yuklanadi 10
+    23-13 13:54 'Chapter 26_4c767e.pdf' 9MB
+    23-13 13:54 'Chapter 27_327c92.pdf' 8MB
+    23-13 13:54 'Chapter 28 A Dangerous Deal and The Girl.pdf' 8MB
+    23-13 13:54 'Chapter 29 A Dangerous Deal and The Girl.pdf' 7MB
+    23-13 13:54 'Chapter 30 A Dangerous Deal and The Girl.pdf' 7MB
+    23-13 13:54 'Chapter 31 A Dangerous Deal and The Girl.pdf' 8MB
+MAVZU 'Barcha Erkaklar Qayerga Ketdi?': yangi 27, yuklanadi 27
+    22- 6 06:06 'Chapter 11 Where Did All the Men Go.pdf' 8MB
+    22- 6 06:06 'Chapter 12 Where Did All the Men Go.pdf' 8MB
+    22- 6 06:06 'Chapter 13 Where Did All the Men Go.pdf' 8MB
+    22- 6 06:06 'Chapter 14 Where Did All the Men Go.pdf' 9MB
+    22- 6 06:06 'Chapter 15 Where Did All the Men Go.pdf' 7MB
+    22- 6 06:06 'Chapter 16 Where Did All the Men Go.pdf' 12MB
+MAVZU 'Milliarderning Mahluq Kuyovi': yangi 21, yuklanadi 21
+    20-12 12:45 'Chapter 81 The Billionaires Monster Cock.pdf' 9MB
+    20-12 12:45 'Chapter 82 The Billionaires Monster Cock.pdf' 6MB
+    20-12 12:45 'Chapter 83 The Billionaire s Monster Cock Son-In-Law.pdf' 7MB
+    20-12 12:45 'Chapter 84 The Billionaires Monster Cock.pdf' 7MB
+    20-12 12:48 'Chapter 85 The Billionaires Monster Cock.pdf' 8MB
+    20-12 12:48 'Chapter 86 The Billionaires Monster Cock.pdf' 9MB
+MAVZU 'Yoz faslida': yangi 10, yuklanadi 10
+    21-12 12:33 'Chapter 36 - In The Summer.pdf' 6MB
+    21-12 12:33 'Chapter 37 - In The Summer.pdf' 6MB
+    21-12 12:33 'Chapter 38 - In The Summer.pdf' 5MB
+    21-12 12:33 'Chapter 39 - In The Summer.pdf' 5MB
+    21-12 12:33 'Chapter 40 - In The Summer.pdf' 5MB
+    21-12 12:33 'Chapter 41 - In The Summer.pdf' 7MB
+MAVZU 'Qul Kundaligi': yangi 36, yuklanadi 36
+    20- 7 07:59 'Chapter 11 Slave Diary.pdf' 2MB
+    20- 7 07:59 'Chapter 12 Slave Diary.pdf' 3MB
+    20- 7 07:59 'Chapter 13 Slave Diary.pdf' 3MB
+    20- 7 07:59 'Chapter 14 Slave Diary.pdf' 2MB
+    20- 7 07:59 'Chapter 15 Slave Diary.pdf' 3MB
+    20- 7 07:59 'Chapter 16 Slave Diary.pdf' 2MB
+TAYYOR: jami yuklandi 0 fayl (sinov, yuklanmadi)
