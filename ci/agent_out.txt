@@ -1,23 +1,24 @@
--rw-r--r-- 1 runner runner 5120 Dec 26 13:35 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 26 13:37 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-token olindi
-  PAPKA 15v35a2M_o8HUP0_fH1jDmE8t4ZKyAow9 '2026-yil,19-dek - Ajoyib yangi dunyo.' — 1 fayl
-  PAPKA 1M39hW_UkctSvxyehClz7L9NY9dT_WoNy '2026-yil,17-dek - Men Xotinim Bilan Ajrashdim' — 58 fayl
-  PAPKA 1LnG69hwFeqGFK9PdSV8BDDyTpqC6mPGg '2026-yil,17-dek - Men sizni himoya qilaman' — 57 fayl
-  PAPKA 1Jalh33en7hw-CQ6HqT5auLCZXR_iuabw '2026-yil,15-dek - Uning Yuragini Zabt Et' — 48 fayl
-  PAPKA 1dOrFQhFy8_CmL1JXkUdKcXxpaU02-mia '2026-yil,13-dek - Professorning yashirin akkaunti' — 34 fayl
-  PAPKA 1CHubUqd_F69A5NVs1NZqKkKYW-a_F4dh '2026-yil,12-dek - Fitness' — 55 fayl
-  PAPKA 1W9rjGT7T7QxmfWbNTM6Sql94VHWtJFaz '2026-yil,9-dek - Namjuga omad kulib boqsin!' — 45 fayl
-  PAPKA 1dPBqCILj9FjNZNSlsK0cdMeBddHgKlmw '2026-yil,8-dek - Qayta tug‘ilgan jangchining hukmronligi' — 5 fayl
-  PAPKA 1cx27JaVnzQO4ZULF3A9dol4tW1pJneCU '2026-yil,8-dek - Qochib ketib' — 5 fayl
-  PAPKA 1S3CUUPwFX-QuGDiJb-yF4T8PMPaXfNQd '2026-yil,8-dek - Bugundan boshlab birga vaqt o‘tkazamiz' — 36 fayl
-  PAPKA 1vrz-F9XqzqY0zW1bdPlMR4YcKUI7MEOd '2026-yil,8-dek - Mahallaning mashhur go‘zallari' — 61 fayl
-  PAPKA 1mlRp8fT1o41dga4XNcnDfliVyQwXTMTD '2026-yil,6-dek - Giyohlar muhabbati' — 45 fayl
-  PAPKA 1S9mvRijL0ZComCQeojP0T2kfxUq6i8Jt '2026-yil,5-dek - Qiz do‘stim allaqachon to‘liq o‘rgatib qo‘yilgan ekan' — 50 fayl
-  PAPKA 1ez3XEDaHoiM0yCxCdo4M7Kqb9jFLHThj '2026-yil,4-dek - Men tinchgina ishlashni xohlayman' — 47 fayl
-  PAPKA 1w6-t7uvNv8bqu-SGDwG_FZR1HF6Zc1ca '2026-yil,3-dek - Tor ko‘cha hikoyasi' — 47 fayl
-  PAPKA 1XYM8ge8AfQIntC8GYnWejBmeNAXDY3iR '2026-yil,3-dek - Dunyo cho‘qqisida' — 46 fayl
-  PAPKA 1f_3X3ABu6cnnDnaqXo8fInnqmTGqC6_M '2026-yil,2-dek - Hovuzdagi bazm' — 35 fayl
-  PAPKA 1P-l34G_YrjDP-8u8qTABoWCuOY4kkzqb '2026-yil,30-noy - Pul o‘yinlari' — 35 fayl
-  PAPKA 1Qby_7MWtCwD3nfp-DFFCz2VDZmUCi2jZ '2026-yil,28-noy - Apokalipsis Akademiyasining Isyonkori' — 4 fayl
+drive token ok
+drive: 19 manga papka
+forum: 58 mavzu
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 4676, in <module>
+    cmd_abyssup(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3268, in cmd_abyssup
+    asyncio.run(main())
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3191, in main
+    ts = int(dt.timestamp()) if dt is not None else 0
+             ^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'timestamp'
