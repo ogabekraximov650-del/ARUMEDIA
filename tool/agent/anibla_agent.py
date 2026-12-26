@@ -3097,7 +3097,17 @@ def cmd_abyssscan(spec):
                     except Exception as ex:
                         print(f"    mavzu o'qilmadi: {str(ex)[:80]}")
             except Exception as ex:
-                print(f"guruh o'qilmadi: {str(ex)[:120]}")
+                print(f"mavzular o'qilmadi: {str(ex)[:120]}")
+            n2 = 0
+            async for m in app.get_chat_history(c.id, limit=30):
+                n2 += 1
+                doc = getattr(getattr(m, "document", None), "file_name", "") or ""
+                cap = (getattr(m, "caption", None) or getattr(m, "text", "") or "")[:70]
+                dt = getattr(m, "date", None)
+                ts = dt.strftime("%m-%d %H:%M") if dt is not None else "?"
+                kind = "fayl" if getattr(m, "document", None) else ("media" if getattr(m, "media", None) else "matn")
+                print(f"  XABOR {ts} id={m.id} {kind} {doc!r} matn={cap!r}")
+            print(f"(oxirgi {n2} xabar)")
         await app.stop()
 
     asyncio.run(main())
