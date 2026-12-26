@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 26 13:24 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 26 13:26 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 resolve: @abyssvip -> id=-1003454329372 '@'
@@ -7,4 +7,7 @@ GURUH: id=-1003454329372 title='@' username=@abyssvip
 channel topic fn: ['CreateForumTopic', 'DeleteTopicHistory', 'EditForumTopic', 'GetForumTopics', 'GetForumTopicsByID', 'ReorderPinnedForumTopics', 'UpdatePinnedForumTopic', 'create_forum_topic', 'delete_topic_history', 'edit_forum_topic', 'get_forum_topics', 'get_forum_topics_by_id', 'reorder_pinned_forum_topics', 'update_pinned_forum_topic']
 messages topic fn: []
 params: ['channel', 'offset_date', 'offset_id', 'offset_topic', 'limit', 'q']
-guruh o'qilmadi: Telegram says: [400 Bad Request] - [400 CHANNEL_FORUM_MISSING] (caused by "channels.GetForumTopics")
+mavzular o'qilmadi: Telegram says: [400 Bad Request] - [400 CHANNEL_FORUM_MISSING] (caused by "channels.GetForumTopics")
+  XABOR 06-09 20:07 id=2 matn '' matn='A'
+  XABOR 06-09 20:07 id=1 matn '' matn=''
+(oxirgi 2 xabar)
