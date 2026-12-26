@@ -3188,7 +3188,12 @@ def cmd_abyssup(spec):
                 stop = False
                 for mm in batch:
                     dt = getattr(mm, "date", None)
-                    ts = int(dt.timestamp()) if dt is not None else 0
+                    if dt is None:
+                        ts = 0
+                    elif isinstance(dt, int):
+                        ts = dt
+                    else:
+                        ts = int(dt.timestamp())
                     if ts and ts < cutoff:
                         stop = True
                         continue
