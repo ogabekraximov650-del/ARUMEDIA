@@ -3032,10 +3032,21 @@ def cmd_abyssscan(spec):
         await app.start()
         from pyrogram.raw import functions
         found = []
-        async for dl in app.get_dialogs(limit=300):
+        seen = set()
+        for un in (d.get("usernames") or ["abyssvip", "abyss_vip", "abyssmanga", "abyss_manga_vip", "abyssmangavip"]):
+            try:
+                c = await app.get_chat(un)
+                if c.id not in seen:
+                    seen.add(c.id)
+                    found.append(c)
+                    print(f"resolve: @{un} -> id={c.id} {getattr(c, 'title', '')!r}")
+            except Exception as ex:
+                print(f"resolve @{un}: {str(ex)[:60]}")
+        async for dl in app.get_dialogs(limit=1000):
             c = dl.chat
             t = ((getattr(c, "title", "") or "") + " " + (getattr(c, "username", "") or "")).lower()
-            if q in t and getattr(c, "type", None) in ("supergroup", "channel"):
+            if q in t and getattr(c, "type", None) in ("supergroup", "channel") and c.id not in seen:
+                seen.add(c.id)
                 found.append(c)
         print(f"topilgan guruhlar: {len(found)}")
         for c in found:
