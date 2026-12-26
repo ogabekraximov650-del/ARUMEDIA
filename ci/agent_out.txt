@@ -1,28 +1,48 @@
--rw-r--r-- 1 runner runner 5120 Dec 25 19:53 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 26 00:40 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-qidiruv 'Yurar qala': 0 natija
-qidiruv 'Yurar qal'a': 1 natija
-anime: Yurar qal'a | slug: yurar-qal-a
-movies/yurar-qal-a -> {"nomi": "Yurar qal'a", "tavsif": "O'n sakkiz yoshli shapka ustasi Sofi tinch va betakror shaha", "davlat": "Yaponiya", "studiya": "Studio Ghibli", "rejissyor": "Hayao Miyazaki", "janrlar": "Sarguzasht, Drama, Fantaziya, Romantika, Bolalar uchun", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1749319657061-201771987.jpg"}
+qidiruv 'Bleach': 2 natija
+  nomzod: None | ? |  | bleach-ming-yillik-qonli-urush
+  nomzod: None | ? |  | bleach
+tanlandi: None |  | bleach
+serial: Bleach | slug: bleach
+F: {"nomi": "Bleach", "tavsif": "Ichigo Kurosaki bolaligidan o'liklarning ruhlari va ruhlarini ko'rgan.", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Noriyuki Abe", "janrlar": "Syonen, Ekshen, Sarguzasht, G'ayrioddiy, Fantastika, Komediya, Maktab,", "yili": "2004", "holati": "Tugallangan", "yosh": "15", "thumb": "uploads/1749041568957-547808697.jpg"}
 == bridge vdsmall -> HTTP 200
-vdsmall anime_1798228394550.jpg (60780 bayt): {"key": "89cc72d3c6754d4fbabd4ea6b5d0fff048edaffbec794a068086d13b60cdffa3", "ok": true, "size": 60780}
+vdsmall anime_1798245656088.jpg (73847 bayt): {"key": "27af1b9d40784a4c9b6a948ce90ba44a0d64949ed61144b79353c9edd48e4d47", "ok": true, "size": 73847}
 == bridge sqlq -> HTTP 200
 vd_queue: ready
 ombor: bayt-bayt to'g'ri
 == bridge sqlq -> HTTP 200
 == bridge anime -> HTTP 200
-anime: {"anime_id": 8, "name": "Yurar qal'a", "ok": true}
-== bridge sqlq -> HTTP 200
-translator_id: 1
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
+anime: {"anime_id": 9, "name": "Bleach", "ok": true}
 == bridge season -> HTTP 200
-season: {"anime_id": 8, "bolim_id": 1, "janrlar": ["Bolalar uchun", "Drama", "Fantaziya", "Romantika", "Sarguzasht"], "ok": true, "season_id": 1}
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 8, "name": "Yurar qal'a", "photo_url": "anime_1798228394550.jpg"}]
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 8, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Bolalar uchun, Drama, Fantaziya, Romantika, Sarguzasht", "nomi": "Yurar qal'a", "photo_url": "anime_1798228394550.jpg", "rejissyor": "Hayao Miyazaki", "season_id": 1, "studio": "Studio Ghibli", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 828, "turi": "Film", "yili": "2004", "yosh": 6}]
-variant: 1036p, 5550 kbit/s
+season: {"anime_id": 9, "bolim_id": 1, "janrlar": ["Ekshen", "Fantastika", "G'ayrioddiy", "Komediya", "Maktab", "Sarguzasht", "Super kuch", "Syonen"], "ok": true, "season_id": 1}
+anime #9, bo'lim #1 yaratildi — qismlar yig'ilmoqda
+  fasl '1': 366 qism (yangi 366)
+jami 366 qism, 1..366
+variant: 1080p, 6177 kbit/s
 == bridge queue -> HTTP 200
-queue: {"episode": 1, "id": 3532, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "8/1/1"}
+variant: 1080p, 5959 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 6201 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5750 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 6283 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5778 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 6303 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 5550 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 6324 kbit/s
+== bridge queue -> HTTP 200
+variant: 1080p, 6135 kbit/s
+== bridge queue -> HTTP 200
+  ... 10 qism navbatga (10-qism, 41 s)
+TAYYOR: 10 qism navbatga qo'yildi
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 9, "bolim_id": 1, "davlat": "Yaponiya", "janri": "Ekshen, Fantastika, G'ayrioddiy, Komediya, Maktab, Sarguzasht, Super kuch, Syonen", "nomi": "Bleach", "photo_url": "anime_1798245656088.jpg", "rejissyor": "Noriyuki Abe", "season_id": 1, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 831, "turi": "TV", "yili": "2004", "yosh": 15}]
+== bridge sqlq -> HTTP 200
+navbatdagi qismlar: [{"n": 10}]
