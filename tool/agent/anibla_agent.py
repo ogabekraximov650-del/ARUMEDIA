@@ -3014,6 +3014,64 @@ def cmd_chrecent(spec):
     asyncio.run(main())
 
 
+def cmd_abyssscan(spec):
+    """Abyss (manga VIP) guruhini topib, mavzular va fayllarni ko'rsatish.
+
+    a1 = {"q": "abyss", "topics": 25, "per_topic": 2}
+    """
+    import asyncio
+    d = json.loads(spec) if isinstance(spec, str) else spec
+    q = (d.get("q") or "abyss").lower()
+    ntopics = int(d.get("topics") or 25)
+    per = int(d.get("per_topic") or 2)
+    from pyrogram import Client
+    api_id = int(os.environ["TG_API_ID"])
+
+    async def main():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"], workdir="tool/agent", no_updates=True)
+        await app.start()
+        from pyrogram.raw import functions
+        found = []
+        async for dl in app.get_dialogs(limit=300):
+            c = dl.chat
+            t = ((getattr(c, "title", "") or "") + " " + (getattr(c, "username", "") or "")).lower()
+            if q in t and getattr(c, "type", None) in ("supergroup", "channel"):
+                found.append(c)
+        print(f"topilgan guruhlar: {len(found)}")
+        for c in found:
+            print(f"GURUH: id={c.id} title={getattr(c, 'title', '')!r} username=@{getattr(c, 'username', '')}")
+        for c in found[:2]:
+            try:
+                peer = await app.resolve_peer(c.id)
+                r = await app.invoke(functions.channels.GetTopicsRequest(
+                    channel=peer, offset_date=0, offset_id=0, offset_topic=0, limit=ntopics))
+                topics = getattr(r, "topics", [])
+                print(f"== {getattr(c, 'title', '')}: {len(topics)} mavzu")
+                for t in topics:
+                    if not hasattr(t, "title"):
+                        continue
+                    print(f"  MAVZU id={t.id} {t.title!r}")
+                    try:
+                        rp = await app.invoke(functions.messages.GetRepliesRequest(
+                            peer=peer, msg_id=t.id, offset_date=0, offset_id=0, add_offset=0, limit=per, max_id=0, min_id=0, hash=0))
+                        for m in getattr(rp, "messages", []):
+                            media = getattr(m, "media", None)
+                            doc = getattr(media, "document", None) if media else None
+                            name = ""
+                            for attr in (getattr(doc, "attributes", []) if doc else []):
+                                if hasattr(attr, "file_name"):
+                                    name = attr.file_name
+                            kind = "hujjat" if doc else ("media" if media else "matn")
+                            print(f"    msg={m.id} {kind} {name!r}")
+                    except Exception as ex:
+                        print(f"    mavzu o'qilmadi: {str(ex)[:80]}")
+            except Exception as ex:
+                print(f"guruh o'qilmadi: {str(ex)[:120]}")
+        await app.stop()
+
+    asyncio.run(main())
+
+
 def cmd_udel(spec):
     """Akkaunt joylagan slaydshou postlarini kanaldan o'chirish.
 
@@ -4319,6 +4377,8 @@ if __name__ == "__main__":
         cmd_frcheck(a1)
     elif mode == "chrecent":
         cmd_chrecent(a1)
+    elif mode == "abyssscan":
+        cmd_abyssscan(a1)
     elif mode == "udel":
         cmd_udel(a1)
     elif mode == "upost":
