@@ -1,1 +1,1 @@
-{"mode": "unqueue", "arg1": "9/1/99", "ts": 1798196000}
+{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET state='failed', error='olib tashlandi' WHERE target='9/1/99' AND state='running'\"]", "ts": 1798197000}
