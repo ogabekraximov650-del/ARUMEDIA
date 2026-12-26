@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET state='failed', error='olib tashlandi' WHERE target='9/1/99' AND state='running'\"]", "ts": 1798197000}
+{"mode": "abyssscan", "arg1": "{\"q\": \"abyss\", \"topics\": 25, \"per_topic\": 2}", "ts": 1798198000}
