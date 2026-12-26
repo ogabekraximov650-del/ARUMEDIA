@@ -1,4 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Dec 26 13:19 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 26 13:20 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-topilgan guruhlar: 0
+resolve: @abyssvip -> id=-1003454329372 '@'
+resolve @abyss_vip: Telegram says: [400 USERNAME_NOT_OCCUPIED] - The username is
+resolve @abyssmanga: Telegram says: [400 USERNAME_INVALID] - The username is inva
+resolve @abyss_manga_vip: Telegram says: [400 USERNAME_NOT_OCCUPIED] - The username is
+resolve @abyssmangavip: Telegram says: [400 USERNAME_NOT_OCCUPIED] - The username is
+topilgan guruhlar: 1
+GURUH: id=-1003454329372 title='@' username=@abyssvip
+guruh o'qilmadi: module 'pyrogram.raw.functions.channels' has no attribute 'GetTopicsRequest'
