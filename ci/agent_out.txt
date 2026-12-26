@@ -1,48 +1,125 @@
--rw-r--r-- 1 runner runner 5120 Dec 26 00:40 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 26 05:24 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-qidiruv 'Bleach': 2 natija
-  nomzod: None | ? |  | bleach-ming-yillik-qonli-urush
-  nomzod: None | ? |  | bleach
-tanlandi: None |  | bleach
-serial: Bleach | slug: bleach
-F: {"nomi": "Bleach", "tavsif": "Ichigo Kurosaki bolaligidan o'liklarning ruhlari va ruhlarini ko'rgan.", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Noriyuki Abe", "janrlar": "Syonen, Ekshen, Sarguzasht, G'ayrioddiy, Fantastika, Komediya, Maktab,", "yili": "2004", "holati": "Tugallangan", "yosh": "15", "thumb": "uploads/1749041568957-547808697.jpg"}
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1798245656088.jpg (73847 bayt): {"key": "27af1b9d40784a4c9b6a948ce90ba44a0d64949ed61144b79353c9edd48e4d47", "ok": true, "size": 73847}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-== bridge anime -> HTTP 200
-anime: {"anime_id": 9, "name": "Bleach", "ok": true}
-== bridge season -> HTTP 200
-season: {"anime_id": 9, "bolim_id": 1, "janrlar": ["Ekshen", "Fantastika", "G'ayrioddiy", "Komediya", "Maktab", "Sarguzasht", "Super kuch", "Syonen"], "ok": true, "season_id": 1}
-anime #9, bo'lim #1 yaratildi — qismlar yig'ilmoqda
-  fasl '1': 366 qism (yangi 366)
-jami 366 qism, 1..366
-variant: 1080p, 6177 kbit/s
+fasl '1': 366 qism, 11-50 qo'shiladi
+variant: 1080p, 5922 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5959 kbit/s
+#11: navbatga qo'yildi (dup=False)
+variant: 1080p, 5922 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 6201 kbit/s
+#12: navbatga qo'yildi (dup=False)
+variant: 1080p, 6282 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5750 kbit/s
+#13: navbatga qo'yildi (dup=False)
+variant: 1080p, 5428 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 6283 kbit/s
+#14: navbatga qo'yildi (dup=False)
+variant: 1080p, 6206 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5778 kbit/s
+#15: navbatga qo'yildi (dup=False)
+variant: 1080p, 6353 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 6303 kbit/s
+#16: navbatga qo'yildi (dup=False)
+variant: 1080p, 6373 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 5550 kbit/s
+#17: navbatga qo'yildi (dup=False)
+variant: 1080p, 6349 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 6324 kbit/s
+#18: navbatga qo'yildi (dup=False)
+variant: 1080p, 6290 kbit/s
 == bridge queue -> HTTP 200
-variant: 1080p, 6135 kbit/s
+#19: navbatga qo'yildi (dup=False)
+variant: 1080p, 6358 kbit/s
 == bridge queue -> HTTP 200
-  ... 10 qism navbatga (10-qism, 41 s)
-TAYYOR: 10 qism navbatga qo'yildi
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 9, "bolim_id": 1, "davlat": "Yaponiya", "janri": "Ekshen, Fantastika, G'ayrioddiy, Komediya, Maktab, Sarguzasht, Super kuch, Syonen", "nomi": "Bleach", "photo_url": "anime_1798245656088.jpg", "rejissyor": "Noriyuki Abe", "season_id": 1, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 831, "turi": "TV", "yili": "2004", "yosh": 15}]
-== bridge sqlq -> HTTP 200
-navbatdagi qismlar: [{"n": 10}]
+#20: navbatga qo'yildi (dup=False)
+variant: 1080p, 6357 kbit/s
+== bridge queue -> HTTP 200
+#21: navbatga qo'yildi (dup=False)
+variant: 1080p, 6250 kbit/s
+== bridge queue -> HTTP 200
+#22: navbatga qo'yildi (dup=False)
+variant: 1080p, 6321 kbit/s
+== bridge queue -> HTTP 200
+#23: navbatga qo'yildi (dup=False)
+variant: 1080p, 6347 kbit/s
+== bridge queue -> HTTP 200
+#24: navbatga qo'yildi (dup=False)
+variant: 1080p, 5206 kbit/s
+== bridge queue -> HTTP 200
+#25: navbatga qo'yildi (dup=False)
+variant: 1080p, 6310 kbit/s
+== bridge queue -> HTTP 200
+#26: navbatga qo'yildi (dup=False)
+variant: 1080p, 6330 kbit/s
+== bridge queue -> HTTP 200
+#27: navbatga qo'yildi (dup=False)
+variant: 1080p, 6116 kbit/s
+== bridge queue -> HTTP 200
+#28: navbatga qo'yildi (dup=False)
+variant: 1080p, 6392 kbit/s
+== bridge queue -> HTTP 200
+#29: navbatga qo'yildi (dup=False)
+variant: 1080p, 6371 kbit/s
+== bridge queue -> HTTP 200
+#30: navbatga qo'yildi (dup=False)
+variant: 1080p, 5999 kbit/s
+== bridge queue -> HTTP 200
+#31: navbatga qo'yildi (dup=False)
+variant: 1080p, 6435 kbit/s
+== bridge queue -> HTTP 200
+#32: navbatga qo'yildi (dup=False)
+variant: 1080p, 6395 kbit/s
+== bridge queue -> HTTP 200
+#33: navbatga qo'yildi (dup=False)
+variant: 1080p, 6411 kbit/s
+== bridge queue -> HTTP 200
+#34: navbatga qo'yildi (dup=False)
+variant: 1080p, 6339 kbit/s
+== bridge queue -> HTTP 200
+#35: navbatga qo'yildi (dup=False)
+variant: 1080p, 6438 kbit/s
+== bridge queue -> HTTP 200
+#36: navbatga qo'yildi (dup=False)
+variant: 1080p, 6230 kbit/s
+== bridge queue -> HTTP 200
+#37: navbatga qo'yildi (dup=False)
+variant: 1080p, 5413 kbit/s
+== bridge queue -> HTTP 200
+#38: navbatga qo'yildi (dup=False)
+variant: 1080p, 5719 kbit/s
+== bridge queue -> HTTP 200
+#39: navbatga qo'yildi (dup=False)
+variant: 1080p, 6384 kbit/s
+== bridge queue -> HTTP 200
+#40: navbatga qo'yildi (dup=False)
+variant: 1080p, 6281 kbit/s
+== bridge queue -> HTTP 200
+#41: navbatga qo'yildi (dup=False)
+variant: 1080p, 6360 kbit/s
+== bridge queue -> HTTP 200
+#42: navbatga qo'yildi (dup=False)
+variant: 1080p, 6394 kbit/s
+== bridge queue -> HTTP 200
+#43: navbatga qo'yildi (dup=False)
+variant: 1080p, 6357 kbit/s
+== bridge queue -> HTTP 200
+#44: navbatga qo'yildi (dup=False)
+variant: 1080p, 6354 kbit/s
+== bridge queue -> HTTP 200
+#45: navbatga qo'yildi (dup=False)
+variant: 1080p, 6340 kbit/s
+== bridge queue -> HTTP 200
+#46: navbatga qo'yildi (dup=False)
+variant: 1080p, 6382 kbit/s
+== bridge queue -> HTTP 200
+#47: navbatga qo'yildi (dup=False)
+variant: 1080p, 6382 kbit/s
+== bridge queue -> HTTP 200
+#48: navbatga qo'yildi (dup=False)
+variant: 1080p, 6357 kbit/s
+== bridge queue -> HTTP 200
+#49: navbatga qo'yildi (dup=False)
+variant: 852p, 2394 kbit/s
+== bridge queue -> HTTP 200
+#50: navbatga qo'yildi (dup=False)
+TAYYOR: 40/40
