@@ -3103,26 +3103,31 @@ def cmd_abyssup(spec):
           7: "iyl", 8: "avg", 9: "sen", 10: "okt", 11: "noy", 12: "dek"}
 
     def drv_upload(token, path, name, parent):
-        j, c = drv_req(token, "files", {"name": name, "parents": [parent]}, method="POST")
-        if c != 200:
-            return None, f"meta: {json.dumps(j)[:120]}"
-        fid = j.get("id")
-        # resumable sessiya
-        import uuid
-        bnd = uuid.uuid4().hex
-        meta = json.dumps({"name": name, "parents": [parent]})
-        body = (f"--{bnd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n{meta}\r\n"
-                f"--{bnd}\r\nContent-Type: application/pdf\r\n\r\n").encode() \
-               + open(path, "rb").read() + f"\r\n--{bnd}--".encode()
+        data = open(path, "rb").read()
         req = urllib.request.Request(
-            f"https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&supportsAllDrives=false",
-            data=body, method="POST",
+            "https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable",
+            data=json.dumps({"name": name, "parents": [parent]}).encode(), method="POST",
             headers={"Authorization": f"Bearer {token}",
-                     "Content-Type": f"multipart/related; boundary={bnd}"})
+                     "Content-Type": "application/json",
+                     "X-Upload-Content-Type": "application/pdf",
+                     "X-Upload-Content-Length": str(len(data))})
         try:
-            with urllib.request.urlopen(req, timeout=600) as r:
-                res = json.load(r)
-                return res.get("id"), res.get("webViewLink") or res.get("id")
+            with urllib.request.urlopen(req, timeout=120) as r:
+                loc = r.headers.get("Location")
+            if not loc:
+                return None, "resumable sessiya ocha olmadi"
+            req2 = urllib.request.Request(loc, data=data, method="PUT",
+                                          headers={"Content-Type": "application/pdf"})
+            for attempt in range(4):
+                try:
+                    with urllib.request.urlopen(req2, timeout=600) as r2:
+                        res = json.load(r2)
+                        return res.get("id"), res.get("webViewLink") or res.get("id")
+                except Exception as ex:
+                    if attempt == 3:
+                        return None, str(ex)[:120]
+                    time.sleep(5)
+            return None, "yuklanmadi"
         except urllib.error.HTTPError as e:
             try:
                 return None, json.dumps(json.load(e))[:150]
@@ -3166,10 +3171,14 @@ def cmd_abyssup(spec):
         print(f"forum: {len(topics)} mavzu")
         _repl = getattr(functions.messages, "GetRepliesRequest", None) or getattr(functions.messages, "GetReplies", None)
         total_up = 0
+        t_start = time.time()
+        budget = int(d.get("budget_min") or 70) * 60
         for t in topics:
             if not getattr(t, "title", None):
                 continue
             title = t.title.strip()
+            if title.lower() in ("chat", "general", "voice chat", "voice chat 2"):
+                continue
             await asyncio.sleep(2)
             new_files = []
             offset_id = 0
@@ -3205,7 +3214,7 @@ def cmd_abyssup(spec):
                     for att in getattr(doc, "attributes", []) or []:
                         if type(att).__name__ == "DocumentAttributeFilename":
                             name = (getattr(att, "file_name", "") or "").strip()
-                    if name:
+                    if name and name.lower().endswith((".pdf", ".cbz", ".zip", ".rar", ".epub")):
                         new_files.append({"msg_id": mm.id, "name": name, "size": getattr(doc, "size", 0) or 0, "ts": ts})
                 ids = [getattr(mm, "id", 0) for mm in batch if getattr(mm, "id", 0) != t.id]
                 if not ids or stop:
@@ -3236,6 +3245,9 @@ def cmd_abyssup(spec):
                 print(f"    {datetime.datetime.fromtimestamp(f['ts'], datetime.timezone.utc).strftime('%d-%k %H:%M')} {f['name'][:60]!r} {f['size'] // 1000000}MB")
             if dry or not todo:
                 continue
+            if time.time() - t_start > budget:
+                print("byudjet tugadi — keyingi run davom ettiradi")
+                break
             ok_n = 0
             for f in todo:
                 try:
