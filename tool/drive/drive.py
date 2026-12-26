@@ -231,6 +231,26 @@ def folder_id(path: str) -> str:
     return parent
 
 
+def bump_folder_version(fid: str):
+    """Papkani versiya prefiksi bilan qayta nomlaydi: V1 nom -> V2 nom; versiyasiz -> V1 nom.
+    Har yuklashdan keyin chaqiriladi — papka Drive ro'yxatida tepaga chiqadi."""
+    import re
+    try:
+        j, _ = drive_req(f"https://www.googleapis.com/drive/v3/files/{fid}?fields=id,name")
+        name = (j.get("name") or "").strip()
+        if not name:
+            return
+        m = re.match(r"^V(\d+)\s+(.*)$", name)
+        if m:
+            new_name = f"V{int(m.group(1)) + 1} {m.group(2)}"
+        else:
+            new_name = f"V1 {name}"
+        drive_req(f"https://www.googleapis.com/drive/v3/files/{fid}", {"name": new_name}, method="PATCH")
+        log(f"  papka nomi yangilandi: {name!r} -> {new_name!r}")
+    except Exception as ex:  # noqa: BLE001
+        log(f"  papka nomini yangilashda xato (yuklashga ta'sir qilmaydi): {ex}")
+
+
 def safe_name(s: str) -> str:
     out = "".join(c if c not in '\\/:*?"<>|' else "_" for c in s).strip()
     return out[:150] or "fayl"
@@ -347,6 +367,8 @@ async def process(app, r, runner):
         api("check", ident)   # admin shu orada o'chirgan bo'lsa — yuklanmaydi
         fid, link = upload(src, drive_name, parent, live)
         live.done(f"Drive'ga qo'yildi: {link}")
+        if folder and parent != "root":
+            bump_folder_version(parent)
         api("finish", {**ident, "ok": True, "link": link, "size": src_size, "src_size": src_size})
         log(f"  ✅ Drive #{jid} yuklandi: {link}")
     except Lost:
