@@ -3054,8 +3054,28 @@ def cmd_abyssscan(spec):
         for c in found[:2]:
             try:
                 peer = await app.resolve_peer(c.id)
-                r = await app.invoke(functions.channels.GetTopicsRequest(
-                    channel=peer, offset_date=0, offset_id=0, offset_topic=0, limit=ntopics))
+                ch = [a for a in dir(functions.channels) if "opic" in a.lower()]
+                ms = [a for a in dir(functions.messages) if "opic" in a.lower() or "orumb" in a.lower()]
+                print(f"channel topic fn: {ch}")
+                print(f"messages topic fn: {ms}")
+                GetTopics = getattr(functions.channels, "GetTopicsRequest", None) \
+                    or getattr(functions.messages, "GetTopicsRequest", None) \
+                    or getattr(functions.channels, "GetForumTopicsRequest", None) \
+                    or getattr(functions.messages, "GetForumTopicsRequest", None)
+                if GetTopics is None:
+                    print("mavzu funksiyasi topilmadi")
+                    continue
+                import inspect
+                print("params:", list(inspect.signature(GetTopics.__init__).parameters)[1:])
+                kw = {}
+                for pn in ("offset_date", "offset_id", "offset_topic", "limit"):
+                    if pn in inspect.signature(GetTopics.__init__).parameters:
+                        kw[pn] = (ntopics if pn == "limit" else 0)
+                if "channel" in inspect.signature(GetTopics.__init__).parameters:
+                    kw["channel"] = peer
+                elif "peer" in inspect.signature(GetTopics.__init__).parameters:
+                    kw["peer"] = peer
+                r = await app.invoke(GetTopics(**kw))
                 topics = getattr(r, "topics", [])
                 print(f"== {getattr(c, 'title', '')}: {len(topics)} mavzu")
                 for t in topics:
