@@ -1,16 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 26 13:39 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 26 13:43 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 drive token ok
-drive: 19 manga papka
+drive: 28 manga papka
 forum: 58 mavzu
-MAVZU 'Chat': yangi 6, yuklanadi 6
-    20-11 11:42 'sticker.webm' 0MB
-    21-11 11:43 'Ch - 1 Without A Daoist Partner, I Will @Manga_Universe.pdf' 9MB
-    21-11 11:43 'Ch - 2 Without A Daoist Partner, I Will @Manga_Universe.pdf' 8MB
-    21-11 11:43 'Ch - 3 Without A Daoist Partner, I Will @Manga_Universe.pdf' 8MB
-    21-11 11:43 'Ch - 4 Without A Daoist Partner, I Will @Manga_Universe.pdf' 7MB
-    21-11 11:43 'Ch - 5 Without A Daoist Partner, I Will @Manga_Universe.pdf' 8MB
 MAVZU 'Boshqa Dunyodagi Mutlaq Gipnoz': yangi 20, yuklanadi 20
     20- 9 09:25 'Ch-011 Absolute Hypnosis in Anot.pdf' 4MB
     20- 9 09:25 'Ch-012 Absolute Hypnosis in Anot.pdf' 6MB
@@ -18,18 +11,168 @@ MAVZU 'Boshqa Dunyodagi Mutlaq Gipnoz': yangi 20, yuklanadi 20
     20- 9 09:25 'Ch-014 Absolute Hypnosis in Anot.pdf' 6MB
     20- 9 09:25 'Ch-015 Absolute Hypnosis in Anot.pdf' 5MB
     20- 9 09:25 'Ch-016 Absolute Hypnosis in Anot.pdf' 6MB
-MAVZU 'O‘yinga Tush': yangi 126, yuklanadi 126
+    YUKLANDI: 'Ch-011 Absolute Hypnosis in Anot.pdf' -> 1Ybgu9mtPaNfLl1yfqvywodLQwC_MhtPJ
+    YUKLANDI: 'Ch-012 Absolute Hypnosis in Anot.pdf' -> 1M31QIRUVds_U7nFPak5unVJ6Ev5j_H8X
+    YUKLANDI: 'Ch-013 Absolute Hypnosis in Anot.pdf' -> 1b3Ah1ldRQZB4LPpTAKv3xPM7JX0u3Rfw
+    YUKLANDI: 'Ch-014 Absolute Hypnosis in Anot.pdf' -> 1gseAc3cVvkAzP0vnCzs6lvqt4YX3JuYo
+    YUKLANDI: 'Ch-015 Absolute Hypnosis in Anot.pdf' -> 1yLCdAjBm102w3hNUBYp2QN5xjNy999Ok
+    YUKLANDI: 'Ch-016 Absolute Hypnosis in Anot.pdf' -> 1GSzZQDHoQOumGF3yU4GdybyhQaEw445R
+    YUKLANDI: 'Ch-017 Absolute Hypnosis in Anot.pdf' -> 1IicPKsa6m1NsKUQka7eBkR_rtSsDM-Wu
+    YUKLANDI: 'Ch-018 Absolute Hypnosis in Anot.pdf' -> 1wIdRWyDmwWyGNz81LeV_DTj7zIWwFlC9
+    YUKLANDI: 'Ch-019 Absolute Hypnosis in Anot.pdf' -> 1ER6BGMlAy86or0tmTvzqEJ6tNW4S8-bB
+    YUKLANDI: 'Ch-020 Absolute Hypnosis in Anot.pdf' -> 1zCl_ftUu9-S_J1FQ9-6awyxKmW59eVJ1
+    YUKLANDI: 'Ch-021 Absolute Hypnosis in Anot.pdf' -> 1oAfnvPRuid2VR4p0xZuA7tCm2BkFDYV7
+    YUKLANDI: 'Ch-022 Absolute Hypnosis in Anot.pdf' -> 19P0a6DCtUixpO4bwum6Aift5BUCk34ZP
+    YUKLANDI: 'Ch-023 Absolute Hypnosis in Anot.pdf' -> 1_l4CVOTvdr_hUmz0FgT0t4gY56JPxG8O
+    YUKLANDI: 'Ch-024 Absolute Hypnosis in Anot.pdf' -> 111LHHJnDER8d6VdDtEQj2JTLdMnwOc_M
+    YUKLANDI: 'Ch-025 Absolute Hypnosis in Anot.pdf' -> 1CMRdy4Qc7rseCl3RDYE-yQdf_LiYVPvS
+    YUKLANDI: 'Ch-026 Absolute Hypnosis in Anot.pdf' -> 1cy320cBhq0xg6Lpq6cmk3HO9NkmAjzA6
+    YUKLANDI: 'Ch-027 Absolute Hypnosis in Anot.pdf' -> 12a50TNmFC6_KpyREbbMvpVbB7z8KwfOs
+    YUKLANDI: 'Ch-028 Absolute Hypnosis in Anot.pdf' -> 1ArzKlZ0auw7lHz2wyr58e4J5amTVU2A7
+    YUKLANDI: 'Ch-029 Absolute Hypnosis in Anot.pdf' -> 1AStLpJNufwq5usnWULpSu_t9ya1zW6R0
+    YUKLANDI: 'Ch-030 Absolute Hypnosis in Anot.pdf' -> 1AAM-n-tRnbE8IgyHMuQMFEZq9F9Oivda
+    papka nomi: '2026-yil,26-dek - Boshqa Dunyodagi Mutlaq Gipnoz' -> 'V1 2026-yil,26-dek - Boshqa Dunyodagi Mutlaq Gipnoz' (ok)
+MAVZU 'O‘yinga Tush': yangi 125, yuklanadi 125
     22-13 13:06 'Chapter 1.pdf' 14MB
     22-13 13:28 'Chapter 2.pdf' 10MB
     22-13 13:28 'Chapter 3.pdf' 11MB
     23- 9 09:31 'Chapter 4.pdf' 7MB
     23- 9 09:31 'Chapter 5.pdf' 9MB
     23- 9 09:31 'Chapter 6.pdf' 8MB
-MAVZU 'Malika Taslim Bo‘ladi': yangi 4, yuklanadi 4
+    YUKLANDI: 'Chapter 1.pdf' -> 199MyPpCg74iL3zboPRUw7Y96GAhiY4dG
+    YUKLANDI: 'Chapter 2.pdf' -> 1X6by3PfIJE2D4VFJG6gK3e_OfYMvj5v3
+    YUKLANDI: 'Chapter 3.pdf' -> 1ksFKt4RKYaPtkXcXl-o3QtmmVD9qRt_e
+    YUKLANDI: 'Chapter 4.pdf' -> 1N3eg4AW1hMtSDMxshlpgSSPssiqGcLyV
+    YUKLANDI: 'Chapter 5.pdf' -> 1V3I4byGK_jYVywaq7ZN7V3eKmGMrtXEX
+    YUKLANDI: 'Chapter 6.pdf' -> 1HFuDrxtliUp7_oGKAb5gbGI5rWPQeQG4
+    YUKLANDI: 'Chapter 7.pdf' -> 1r9wPD9Xq4Y_s1fTk8HWUKYCw2tWfl9qO
+    YUKLANDI: 'Chapter 8.pdf' -> 1AMO411k9kVTr3CUnqfOMSr12Tc6ImvMK
+    YUKLANDI: 'Chapter 9.pdf' -> 1Sbqa1yqrzriA2KNlQ6stb969gh19xH40
+    YUKLANDI: 'Chapter 10.pdf' -> 1MFfFL9jxVBYmwXshYUySUtHGUeFHN0hR
+    YUKLANDI: 'Chapter 11.pdf' -> 1tnmckDEcsz3Q1tlCZdgUIpE60CIhYC0L
+    YUKLANDI: 'Chapter 12.pdf' -> 1CeH58oiI9lcUGIBzxFDb9sqUaOEdELpZ
+    YUKLANDI: 'Chapter 13.pdf' -> 1rTIWtt1W-ON1ap3oNYaFAc1e92P0L3bs
+    YUKLANDI: 'Chapter 14.pdf' -> 1zd6edRJXlB8ON8KvZoOCOXj0vYxzIUkT
+    YUKLANDI: 'Chapter 15.pdf' -> 1jY5duWU49znUznowB0glsQ8FW-k04mxS
+    YUKLANDI: 'Chapter 16.pdf' -> 1rLeMMUafeagQGiONdhJ5GeWSmzwobxtY
+    YUKLANDI: 'Chapter 17.pdf' -> 1CDZIJSDFcq6Jl4McYSDkFGdVw2gNQSgD
+    YUKLANDI: 'Chapter 18.pdf' -> 1noPCTu2yYspI18INaN3yBehiKI_7pn1T
+    YUKLANDI: 'Chapter 19.pdf' -> 1AciYX9g4IkxRA4Hty8oSclzfQ3vzdhtm
+    YUKLANDI: 'Chapter 20.pdf' -> 1mCTwgCaccg7iy0N5NiAewtxt0-aSKCZM
+    YUKLANDI: 'Chapter 21.pdf' -> 1V8wy7LYI-WcKNpGfsvRmdrJGU1mJgdi6
+    YUKLANDI: 'Chapter 22.pdf' -> 1UnvpOfyzYEdb7YGJ6hbrYV1w6h8_b5LR
+    YUKLANDI: 'Chapter 23.pdf' -> 18Bu-0m7I6VM9a2DYPxyMRGj6cTpJwdLD
+    YUKLANDI: 'Chapter 24.pdf' -> 115Reg8MGelKVZDE7xWv-OViTdhmJuWye
+    YUKLANDI: 'Chapter 25.pdf' -> 1J6hdOogsPCMKuypkLfI5JG7yJs3coPbS
+    YUKLANDI: 'Chapter 26 - Set It!.pdf' -> 1S8TgKIaNf_KGRLgiCJ0hvgwpaVLyT3et
+    YUKLANDI: 'Chapter 27 - Set It!.pdf' -> 1dsApZuyY1C-anWut1of-K4NRbAlgUs00
+    YUKLANDI: 'Chapter 28.pdf' -> 1Fhxy1SPqAh6f-vxF_1fIaMxKivu11hX_
+    YUKLANDI: 'Chapter 29.pdf' -> 1usDAiqYwhHyXKtfxxJSkwJ4rUBi7LZ7m
+    YUKLANDI: 'Chapter 30 - Set It!.pdf' -> 1vx-WOj2DrjmWwEEt-11k_99JkrCgqX-o
+    YUKLANDI: 'Chapter 31.pdf' -> 107k4iQyTA_O0iOsqrpwDCZLZ0kEk8Nuo
+    YUKLANDI: 'Chapter 32.cbz.pdf' -> 1JzWgsQZPdiB7qAYxA20o5eNsVhPdXpjS
+    YUKLANDI: 'Chapter 33.cbz.pdf' -> 1PJZCIOKqhQ4552OjGin67WeHWD7HU38d
+    YUKLANDI: 'Chapter 34.pdf' -> 1V-9EMTh3uD37CpFUNVq1CfbAEv4l2aWG
+    YUKLANDI: 'Chapter 35.pdf' -> 19rYTT86akxHYDDzm1Qo3MMjoF81mk665
+    YUKLANDI: 'Chapter 36.pdf' -> 1XPpDcS_402J7yLN2YIpP3lfVOynFZwTj
+    YUKLANDI: 'Chapter 37 - Set It!.pdf' -> 1LhIQDPCkat1tkg2LbNH8A9U9w3zA7vfF
+    YUKLANDI: 'Chapter 38 - Set It!.pdf' -> 11q67Ujt5d_ceBp1o14oPBgJHIumqzDEf
+    YUKLANDI: 'Chapter 39 - Set It!.pdf' -> 1Gv5XOBUtMCQ7LSoGvsPnKxUmJ5DyfFtq
+    YUKLANDI: 'Chapter 40 - Set It!.pdf' -> 1hV0cvMkpWZRWuCmD5DkpyP5F5zlT5Ec-
+    YUKLANDI: 'Chapter 41 - Set It!.pdf' -> 1wSGCnjvXCXELGwX6UDR4BFnjAlO4Lfa6
+    YUKLANDI: 'Chapter 42 - Set It!.pdf' -> 1JXyhtq4qs5Q5bdlsNhmoDkmI_uWn7_9n
+    YUKLANDI: 'Chapter 43 - Set It!.pdf' -> 1YHMuXEu81USAYtwIFVtwgoYhTAB_Tiey
+    YUKLANDI: 'Chapter 44 - Set It!.pdf' -> 1G5NBIIiNpWO2frTrDRWDMAHEeadY1Pro
+    YUKLANDI: 'Chapter 45 - Set It!.pdf' -> 1MtVbDtG312gUBJ05ESo_Qqm1Xuqtbtve
+    YUKLANDI: 'Chapter 46 - Set It!.pdf' -> 1m2P2wTqfVsH_lQyY4kPBTxKj4K-0E6sk
+    YUKLANDI: 'Chapter 47.pdf' -> 1nC8MxrRQ05T_SYI__wnGw-0vkX_Y2oIn
+    YUKLANDI: 'Chapter 48.pdf' -> 1hEDr3L6CgtI8vi6d3FK--vb-p4k9GHKV
+    YUKLANDI: 'Chapter 49.pdf' -> 10w1uBkyFH6A3ZnXpVvqcxo8tc0RYAUYq
+    YUKLANDI: 'Ch-050 Set It!.pdf' -> 1V5TKU8WvL4YO6K5T1n8z9Emb7FwTEOea
+    YUKLANDI: 'Chapter 51.pdf' -> 1pMabFxaPRXb_84wNyQGSLpL7SS8hgsv5
+    YUKLANDI: 'Chapter 52.pdf' -> 1HYjb9rGhdH-YinP8odOv6ppsu3LQB7b1
+    YUKLANDI: 'Chapter 53.pdf' -> 12457N4FXVcqwn6AxBnnN5pCQs8A4C9r4
+    YUKLANDI: 'Chapter 54.pdf' -> 1w2Pm9mqcM53TjasOVuStaPKKcEM8Y_NB
+    YUKLANDI: 'Chapter 55.pdf' -> 105WLqyhAW0if6sGeMfeO_6AxSvxCbk3a
+    YUKLANDI: 'Chapter 57.pdf' -> 1v-kdChLa7YPF_HPvBFbmSHbf2mGrf_ym
+    YUKLANDI: 'Chapter 58.pdf' -> 1nu2s0XlKVCvwPMpx6syyZkHM3uQmsdxj
+    YUKLANDI: 'Chapter 59.pdf' -> 1WbNyXDtWaswyZ7bkUytowkUa0yQgjhji
+    YUKLANDI: 'Chapter 60.pdf' -> 1ukGtsXDhXPfmgxTl_9mgk9eiwSFBfNQx
+    YUKLANDI: 'Chapter 61.pdf' -> 1vG215r9Xp1u0PE4g3hLXKVx_HSCZ_tAX
+    YUKLANDI: 'Chapter 62.pdf' -> 1Hfl1J69iE5QjMSHUQ1IxpxWDthcBjxlr
+    YUKLANDI: 'Ch-063 Set It!.pdf' -> 1JySmJXeC-fhbCEITb7pAVW3KBdH_bF8k
+    YUKLANDI: 'Chapter 64.pdf' -> 1gFoD4YZp_JU9ujafcBEVVmG80ZlHvXim
+    YUKLANDI: 'Ch-065 Set It!.pdf' -> 1blsQl4uJw25NV3BwchokgZ-lZqJucUKt
+    YUKLANDI: 'Chapter 66.pdf' -> 1Gf8mW1ZpIDYYqVZLfeC0rVX8my0-6TMO
+    YUKLANDI: 'Chapter 67.pdf' -> 1I1RpTO2OcEI4iD6AE9aELpGb61UoswYl
+    YUKLANDI: 'Chapter 68.pdf' -> 1ufPnLPicpfmGyy76Irpfs2dL5we0OhSX
+    YUKLANDI: 'Ch-069 Set It!.pdf' -> 1Bfrhv7ThRpFUTLpxQB4gOrnrYeqzQwVV
+    YUKLANDI: 'Ch-070 Set It!.pdf' -> 1hp9DCU0K773mtbZN336oDl6ntho3Z22V
+    YUKLANDI: 'Ch-071 Set It!.pdf' -> 1Va4N_BSxXVNF6tKj6-5PwyGmErwyhoy2
+    YUKLANDI: 'Ch-072 Set It!.pdf' -> 1dOclH32UvvX8KAjsn4ZXY_T53u_EQIjS
+    YUKLANDI: 'Chapter 73_e120a8.pdf' -> 1kEs7zvJ3G4QrjN_YTHfLHZbTo-O5ejMo
+    YUKLANDI: 'Chapter 74 Set It.pdf' -> 1Cefda3-w8yMWWXwj9r6Znw2msCDU7UXM
+    YUKLANDI: 'Chapter 75 Set It.pdf' -> 1s8ZPVtNzvvjaiklIr68rOyRHRKBmTZ34
+    YUKLANDI: 'Chapter 76 Set It.pdf' -> 1gAXet-QHN3cJ1yOVouic6yZKHIVurlD5
+    YUKLANDI: 'Chapter 77 Set It.pdf' -> 1M_ebAa89aPwEOL0qSdOfWcSTheH3qhdH
+    YUKLANDI: 'Chapter 78 Set It.pdf' -> 12U7-ROyMJKAuipZTxtS6sON5XIbcQQOK
+    YUKLANDI: 'Chapter 79 Set It.pdf' -> 18f0n-1I08LpXsnJYCedx-RvsWtx_M4Vv
+    YUKLANDI: 'Chapter 80 Set It.pdf' -> 1RfmgwBnyrwCxAABGeOBYFvbNAYEY1v6b
+    YUKLANDI: 'Chapter 81 Set It!.pdf' -> 1G9GN3fXloulzJ3ZPsf8f4Sakbnp6meBl
+    YUKLANDI: 'Chapter 82 Set It.pdf' -> 1tnRW371EvMgVcfQuMHngK9hmDZKqnIJ2
+    YUKLANDI: 'Chapter 83_6d7e25.pdf' -> 1NcfhaVK_ef1mNts58yf8RDpp_-trELDC
+    YUKLANDI: 'Chapter 84_cf88f1.pdf' -> 1wLWxG7TdSTgBRrQIDLgcFqpqj6VOGOvG
+    YUKLANDI: 'Chapter 85_9fd717.pdf' -> 1jDKyJ16HgUCRNYoImgzVpTLIV89os3HM
+    YUKLANDI: 'Chapter 86_4a3c9f.pdf' -> 1dCAv50d0jjy8HT4ePTau3RwBLyPxJDip
+    YUKLANDI: 'Chapter 87_200420.pdf' -> 1BnG1wDWRMbhsOgdRQvecThrHOY8OtK-K
+    YUKLANDI: 'Chapter 88 Set It.pdf' -> 1S3_mR2OeiGOZLZ2SRZ5jlXI-deI_4Woq
+    YUKLANDI: 'Chapter 89 Set It.pdf' -> 1ZQbR0ZuuZV6KR4nY1GJCpxNBb65OwTqb
+    YUKLANDI: 'Chapter 90 Set It.pdf' -> 1d9Wnk3CGQ6pEvgQu2-Ftcey0fsamAHQm
+    YUKLANDI: 'Chapter 91 Set It.pdf' -> 1L5Bv5wt8-u66_XZwuXGdaEH48FwIkhkq
+    YUKLANDI: 'Chapter 92 Set It.pdf' -> 1V6yi8fg_OZ_6PMmDGFr4pjfqXtdrAt0B
+    YUKLANDI: 'Chapter 93 Set It.pdf' -> 1OKuc03gJGwGVzU16McroYeyPOXMW7UX5
+    YUKLANDI: 'Chapter 94 Set It.pdf' -> 1BZYxJ4CF7cnPNy5SsJOrHFiJ8Iq5kdJF
+    YUKLANDI: 'Chapter 95 Set It.pdf' -> 15CTKIYIhv_QJJbEbIAsUU4e7gaHO9N5z
+    YUKLANDI: 'Chapter 96 Set It.pdf' -> 1v_qa7IYVfmeFwd9lyArmHQSyy_ujIaPG
+    YUKLANDI: 'Chapter 97 Set It.pdf' -> 1sHl-xbZPiyQDE5wBjGM9qf5uM7mzHePf
+    YUKLANDI: 'Chapter 98 Set It.pdf' -> 1UQ_aHbLlMt5I4U7-4rdKDfPS-oN5nJhX
+    YUKLANDI: 'Chapter 99_9ff722.pdf' -> 1jHpX92vxcrSYb5yZLXSmPgLn0l0IzvzG
+    YUKLANDI: 'Chapter 100_ceb5ce.pdf' -> 1baXbTrbWRHmlLnSromW1wF4VmglOQ_9m
+    YUKLANDI: 'Chapter 101_be14c4.pdf' -> 1IdCkPOfCvtG2aghRTg6yS2f_WaM5ZPR6
+    YUKLANDI: 'Chapter 102_b9a523.pdf' -> 1C2v9Y0GrQYnENom6z_MLSSrz-DYVogWW
+    YUKLANDI: 'Chapter 103_4cc3f6.pdf' -> 1vquE000HSwoZjpikKwMow5VM8r4aLM33
+    YUKLANDI: 'Chapter 104_0fa483.pdf' -> 1zBudob_Z7w3wJ8cfqyvrn5fquEZ2kOWb
+    YUKLANDI: 'Chapter 105_4d2617.pdf' -> 1WvVpgcWZNFwDRIPPTZmtx9IQLj3SZx5D
+    YUKLANDI: 'Chapter 106_3dd856.pdf' -> 1l9Ai2Hg4GxQUJiqSz-8M6Z0quH1vZVWn
+    YUKLANDI: 'Chapter 107_8e2274.pdf' -> 1mxn6_4hH0r5Pv08VGemiAJpoWxzxT2Kx
+    YUKLANDI: 'Chapter 108_06094b.pdf' -> 1bAAeJNQIWKxpo7vuaSUaxQYZDFn-htlL
+    YUKLANDI: 'Chapter 109 Set It!.pdf' -> 1kc4jGrhq7ABpwH2Iohh-0zYOS-sk0RiX
+    YUKLANDI: 'Chapter 110 Set It!.pdf' -> 1hClXSEdOaRAZKswfPKHqA_gYx7ylx7iM
+    YUKLANDI: 'Chapter 111 Set It!.pdf' -> 1v9789yHwzEMdxUR-cEQ95m2S_7_PzJeP
+    YUKLANDI: 'Chapter 112 Set It!.pdf' -> 1c-WPg4hFsofAsqUQww-LhlW_PlAQYRPf
+    YUKLANDI: 'Chapter 113 Set It!.pdf' -> 1E1_dwlTRpSaRDAE0fc2lzf7cs2tdPPFx
+    YUKLANDI: 'Chapter 114 Set It!.pdf' -> 1dGG5o5jJiLW9Nbu-Kwlb-JoL5dqiNl4R
+    YUKLANDI: 'Chapter 115 Set It!.pdf' -> 1gptuzljfsZUpK2N87k8zwfZrnIPjL0qX
+    YUKLANDI: 'Chapter 116 Set It!.pdf' -> 1SYgN5OCD1gfuwElKx4NgV2b2iGlIkxOd
+    YUKLANDI: 'Chapter 117 Set It!.pdf' -> 1ZCaQc4JW-imBUqADZnFkMjGjIIxLevsX
+    YUKLANDI: 'Chapter 118 Set It!.pdf' -> 1LeK5sswDOCGgLy1PiWCQpVuGW-H2KoHt
+    YUKLANDI: 'Chapter 119 Set It!.pdf' -> 1LV3lMUbw0ecinlY8fsfCYr14d9V77kXp
+    YUKLANDI: 'Chapter 120 Set It!.pdf' -> 1FYsmAf8lClPnBo-kYvsdC2SR8BBK-UG1
+    YUKLANDI: 'Chapter 121 Set It!.pdf' -> 1W20WZzQH9hyJChfzdGrzy7-arz3E1wEj
+    YUKLANDI: 'Chapter 122 Set It!.pdf' -> 1erKvnwRlu6UVzaZHM_064XcwS-B_MrQF
+    YUKLANDI: 'Chapter 123 Set It!.pdf' -> 1hQUmaSi3JSRQePLZngnZV5BDm1RGDRoR
+    YUKLANDI: 'Chapter 124 Set It!.pdf' -> 1ROBQF2Q2KeIjqbgweg_Dop0WhhFoew6z
+    YUKLANDI: 'Chapter 125 Set It!.pdf' -> 1Ur-TQrMgr-rtXveX7QrbeCAj__cFS5jb
+    YUKLANDI: 'Chapter 126 Set It!.pdf' -> 1jZ3ohUssv0EXTPhYyRErAAUt8Vvxkpy4
+    papka nomi: '2026-yil,26-dek - O‘yinga Tush' -> 'V1 2026-yil,26-dek - O‘yinga Tush' (ok)
+MAVZU 'Malika Taslim Bo‘ladi': yangi 3, yuklanadi 3
     24- 8 08:23 'Chapter 46 Ero The Princess Submits.pdf' 7MB
     24- 8 08:23 'Chapter 47 Ero The Princess Submits.pdf' 7MB
     24- 8 08:23 'Chapter 48 Ero The Princess Submits.pdf' 7MB
-    24- 8 08:23 'sticker.webp' 0MB
+    YUKLANDI: 'Chapter 46 Ero The Princess Submits.pdf' -> 1ixBqorfP1H9TVZAAfZw1VLhlmNwEhWTI
+    YUKLANDI: 'Chapter 47 Ero The Princess Submits.pdf' -> 10Wd5gNTjTQUQgNZXSJaDv04tdy9Ut0fI
+    YUKLANDI: 'Chapter 48 Ero The Princess Submits.pdf' -> 1QtEiNuDn8hKeXCEdhlAcbZxKijl-FZpU
+    papka nomi: '2026-yil,26-dek - Malika Taslim Bo‘ladi' -> 'V1 2026-yil,26-dek - Malika Taslim Bo‘ladi' (ok)
 MAVZU 'Xavfli Kelishuv va Qo‘shni Qiz': yangi 10, yuklanadi 10
     23-13 13:54 'Chapter 26_4c767e.pdf' 9MB
     23-13 13:54 'Chapter 27_327c92.pdf' 8MB
@@ -37,20 +180,79 @@ MAVZU 'Xavfli Kelishuv va Qo‘shni Qiz': yangi 10, yuklanadi 10
     23-13 13:54 'Chapter 29 A Dangerous Deal and The Girl.pdf' 7MB
     23-13 13:54 'Chapter 30 A Dangerous Deal and The Girl.pdf' 7MB
     23-13 13:54 'Chapter 31 A Dangerous Deal and The Girl.pdf' 8MB
-MAVZU 'Barcha Erkaklar Qayerga Ketdi?': yangi 27, yuklanadi 27
+    YUKLANDI: 'Chapter 26_4c767e.pdf' -> 1oDnPB7p2OL3njZC0vpzCW4GRpsZJ398h
+    YUKLANDI: 'Chapter 27_327c92.pdf' -> 1l4JTKGvZGwmoSW7ge1uo1VAe4VFDtKDW
+    YUKLANDI: 'Chapter 28 A Dangerous Deal and The Girl.pdf' -> 14nqs22zE1cn3Xat0bHzP9L3_lf2_3J7k
+    YUKLANDI: 'Chapter 29 A Dangerous Deal and The Girl.pdf' -> 1XRx1h7pJ-1Iu6Wa9-yOMcT8fil3ZgnOP
+    YUKLANDI: 'Chapter 30 A Dangerous Deal and The Girl.pdf' -> 1YLzv9SLkraS0UyHTugWX48c5l-xdTVwx
+    YUKLANDI: 'Chapter 31 A Dangerous Deal and The Girl.pdf' -> 1sDRZQVdUs_mNNlqkQbdB4ceRHjY850zl
+    YUKLANDI: 'Chapter 32 A Dangerous Deal and The Girl.pdf' -> 1fZ-QW5R4b-42oU14D8Lxpb8XVHwOk8Po
+    YUKLANDI: 'Chapter 33 A Dangerous Deal and The Girl.pdf' -> 1okvY0tl-wqmv0_64KSVTtQ3lPyOuULob
+    YUKLANDI: 'Chapter 34 A Dangerous Deal and The Girl.pdf' -> 1P4LK-RWCWjLTh7YZVn9IerTi0OVrtKKJ
+    YUKLANDI: 'Chapter 35 A Dangerous Deal and The Girl.pdf' -> 1P8ViUq18NqcNwmuSO2ffzxYmxrrIVH7u
+    papka nomi: '2026-yil,26-dek - Xavfli Kelishuv va Qo‘shni Qiz' -> 'V1 2026-yil,26-dek - Xavfli Kelishuv va Qo‘shni Qiz' (ok)
+MAVZU 'Barcha Erkaklar Qayerga Ketdi?': yangi 26, yuklanadi 26
     22- 6 06:06 'Chapter 11 Where Did All the Men Go.pdf' 8MB
     22- 6 06:06 'Chapter 12 Where Did All the Men Go.pdf' 8MB
     22- 6 06:06 'Chapter 13 Where Did All the Men Go.pdf' 8MB
     22- 6 06:06 'Chapter 14 Where Did All the Men Go.pdf' 9MB
     22- 6 06:06 'Chapter 15 Where Did All the Men Go.pdf' 7MB
     22- 6 06:06 'Chapter 16 Where Did All the Men Go.pdf' 12MB
-MAVZU 'Milliarderning Mahluq Kuyovi': yangi 21, yuklanadi 21
+    YUKLANDI: 'Chapter 11 Where Did All the Men Go.pdf' -> 1CMSRRVksULGG9Y5gD937HG-ZPPw088kj
+    YUKLANDI: 'Chapter 12 Where Did All the Men Go.pdf' -> 1U0TQuMynjj_NvwZzsxV1Pvn2rvr5HmK6
+    YUKLANDI: 'Chapter 13 Where Did All the Men Go.pdf' -> 1cP0RVpKyxUD2uuUQUYEsA-9TsmFVKJD-
+    YUKLANDI: 'Chapter 14 Where Did All the Men Go.pdf' -> 1KLtHOUrEGs4YBIOGGbsGU5OBOdaH6Zv0
+    YUKLANDI: 'Chapter 15 Where Did All the Men Go.pdf' -> 1mADEGQzqa0os5RBEEwgn0E7iyIxN-rNc
+    YUKLANDI: 'Chapter 16 Where Did All the Men Go.pdf' -> 1c_uOqg6EIPJzFom99OtPpg-jslELBljK
+    YUKLANDI: 'Chapter 17 Where Did All the Men Go.pdf' -> 1CxvAs0rQbeHZrALo39oVpSb8nW2uCHIB
+    YUKLANDI: 'Chapter 18 Where Did All the Men Go.pdf' -> 1z48AS3bpV6YSwplVlIdQK0q88NVRDTPr
+    YUKLANDI: 'Chapter 19 Where Did All the Men Go.pdf' -> 1sX9cnaFG4U9qk5tcNNoZ8hFeUNWcwHxn
+    YUKLANDI: 'Chapter 20 Where Did All the Men Go.pdf' -> 1eFaBJu7eAZhw5xC5tm3yp683vaLnohAk
+    YUKLANDI: 'Chapter 21 Where Did All the Men Go.pdf' -> 1JzEjd1YRD9jjSwGhWoop2Ajs7gwQxjby
+    YUKLANDI: 'Chapter 22 Where Did All the Men Go.pdf' -> 1-8UOf0bV2zQVYYaX2KlA_9HG29Yu_T_s
+    YUKLANDI: 'Chapter 23 Where Did All the Men Go.pdf' -> 1rMJHQBk3fEChp3Q-089iceEtuEjIFBX1
+    YUKLANDI: 'Chapter 24 Where Did All the Men Go.pdf' -> 1ORewicROxbnZvGNd-N31G41KS_QvW9_P
+    YUKLANDI: 'Chapter 25 Where Did All the Men Go.pdf' -> 1wO9sEA6PZjThBQOZyo5mjTjNA8_bnbE5
+    YUKLANDI: 'Chapter 26 Where Did All the Men Go.pdf' -> 1Y3aTQU2F0Y61dyTPKYLDfyMiLrD63lh2
+    YUKLANDI: 'Chapter 27 Where Did All the Men Go.pdf' -> 1WGiFEhxo9fF8F8St0UBopmDRsa7oHTpW
+    YUKLANDI: 'Chapter 28 Where Did All the Men Go.pdf' -> 1NO_DBGtoQu4AeFUqMEDO353Fq9R5hAim
+    YUKLANDI: 'Chapter 29 Where Did All the Men Go.pdf' -> 1tGWpFsSAMtjz_nwqk_FL0bXJiyE6E-Gw
+    YUKLANDI: 'Chapter 30 Where Did All the Men Go.pdf' -> 1rq15sh0QBZB-kyv2JvZQB5eOhuRpVr2I
+    YUKLANDI: 'Chapter 31 Where Did All the Men Go.pdf' -> 1GIcb5igCHMcWJNvlbhZgglyI0N2DbpN4
+    YUKLANDI: 'Chapter 32 Where Did All the Men Go.pdf' -> 1K62s9NmvK-2j4F7x5BQ15M4WGKyIwioX
+    YUKLANDI: 'Chapter 33 Where Did All the Men Go.pdf' -> 1AyaAFQ9UXSvShEi1mPy8OZR822nbV3AL
+    YUKLANDI: 'Chapter 34 Where Did All the Men Go.pdf' -> 1iAYa1pamGKFYNZXNvkIcr5ZK532YMwQe
+    YUKLANDI: 'Chapter 35 Where Did All the Men Go.pdf' -> 12-3znRZ06Oyupp31GNW_yYoc4A7QNt__
+    YUKLANDI: 'Chapter 36 Where Did All the Men Go.pdf' -> 1KxrzrTU_4pTcQ9FHbzu4_d5BD-eE-R7F
+    papka nomi: '2026-yil,26-dek - Barcha Erkaklar Qayerga Ketdi?' -> 'V1 2026-yil,26-dek - Barcha Erkaklar Qayerga Ketdi?' (ok)
+MAVZU 'Milliarderning Mahluq Kuyovi': yangi 20, yuklanadi 20
     20-12 12:45 'Chapter 81 The Billionaires Monster Cock.pdf' 9MB
     20-12 12:45 'Chapter 82 The Billionaires Monster Cock.pdf' 6MB
     20-12 12:45 'Chapter 83 The Billionaire s Monster Cock Son-In-Law.pdf' 7MB
     20-12 12:45 'Chapter 84 The Billionaires Monster Cock.pdf' 7MB
     20-12 12:48 'Chapter 85 The Billionaires Monster Cock.pdf' 8MB
     20-12 12:48 'Chapter 86 The Billionaires Monster Cock.pdf' 9MB
+    YUKLANDI: 'Chapter 81 The Billionaires Monster Cock.pdf' -> 1AdS9ZwtYORYdam3Yu2mC1eWkD-IP0RlB
+    YUKLANDI: 'Chapter 82 The Billionaires Monster Cock.pdf' -> 1rHmtpZiXOLs8OSsO6VXyfs3zfGC2wu3d
+    YUKLANDI: 'Chapter 83 The Billionaire s Monster Cock Son-In-Law.pdf' -> 1w-0oUJuRtw27QgJzsWHA8vFVKPT8MnSw
+    YUKLANDI: 'Chapter 84 The Billionaires Monster Cock.pdf' -> 1_62SDsEQK5yDDRSqyi02PpVNLL2Owadj
+    YUKLANDI: 'Chapter 85 The Billionaires Monster Cock.pdf' -> 1G8kJ6B5pnHZUIW89FJPXmGSRapGmwR5a
+    YUKLANDI: 'Chapter 86 The Billionaires Monster Cock.pdf' -> 1f8mMhVbsNS0qjYY5e5U5j8zlAhX5Ecml
+    YUKLANDI: 'Chapter 87 The Billionaires Monster Cock.pdf' -> 1Yi-lvSdsvaWq04XaX8CYZkCOCZym0hr0
+    YUKLANDI: 'Chapter 88 The Billionaires Monster Cock.pdf' -> 14UaIEyLDJkBaCz19NFO0gRHWQB9rXIf_
+    YUKLANDI: 'Chapter 89 The Billionaires Monster Cock.pdf' -> 1sCX79QfxDmejDkVsgc-lWTW7GlZfkWt9
+    YUKLANDI: 'Chapter 90 The Billionaires Monster Cock.pdf' -> 12SaUPWnqSYgyNNi6Ri9U0_CUMvgjnINv
+    YUKLANDI: 'Chapter 91 The Billionaires Monster Cock.pdf' -> 1a_HL92IFmiizL5v7bIJ7KcLuKRg3un4w
+    YUKLANDI: 'Chapter 92 The Billionaires Monster Cock.pdf' -> 19RGg2Kdfu6_3f6RxHGhSCc9sC82xfPF9
+    YUKLANDI: 'Chapter 93 The Billionaires Monster Cock.pdf' -> 1GBEGUq5mW-2QMZkqWHPoldUb-JDHTlXj
+    YUKLANDI: 'Chapter 94 The Billionaires Monster Cock.pdf' -> 1d2IcXI0FdDTI9PID_wm07NNeq88vZZVl
+    YUKLANDI: 'Chapter 95 The Billionaires Monster Cock.pdf' -> 1sTYfFfitQdVnCtwaSV3Pp_fZczo6S2Me
+    YUKLANDI: 'Chapter 96 The Billionaires Monster Cock.pdf' -> 1zCeU4i3WHqw9xW80hKsqeepjOTTHIoSb
+    YUKLANDI: 'Chapter 97 The Billionaires Monster Cock.pdf' -> 1GCo0m0HpH0ImgbmtZWtl6ue0zg_oRVYK
+    YUKLANDI: 'Chapter 98 The Billionaires Monster Cock.pdf' -> 12yA6r7moR398zffr6KH59XsWO14RX0Bm
+    YUKLANDI: 'Chapter 99 The Billionaires Monster Cock.pdf' -> 1kXcVKGYvEWmk4kq9jCJVZ1YJmwS8ZyRD
+    YUKLANDI: 'Chapter 100 The Billionaire s Monster Cock.pdf' -> 1qO7dHGD8bmCslmHxAD0BnEuKsGkinMbL
+    papka nomi: '2026-yil,26-dek - Milliarderning Mahluq Kuyovi' -> 'V1 2026-yil,26-dek - Milliarderning Mahluq Kuyovi' (ok)
 MAVZU 'Yoz faslida': yangi 10, yuklanadi 10
     21-12 12:33 'Chapter 36 - In The Summer.pdf' 6MB
     21-12 12:33 'Chapter 37 - In The Summer.pdf' 6MB
@@ -58,11 +260,58 @@ MAVZU 'Yoz faslida': yangi 10, yuklanadi 10
     21-12 12:33 'Chapter 39 - In The Summer.pdf' 5MB
     21-12 12:33 'Chapter 40 - In The Summer.pdf' 5MB
     21-12 12:33 'Chapter 41 - In The Summer.pdf' 7MB
-MAVZU 'Qul Kundaligi': yangi 36, yuklanadi 36
+    YUKLANDI: 'Chapter 36 - In The Summer.pdf' -> 1DhyXUt5lS0TCjiK7MOO-l3uAxbT84aMK
+    YUKLANDI: 'Chapter 37 - In The Summer.pdf' -> 1xjdiJ6MGIPvmS0SLcGoG2LRuiQV1SAUi
+    YUKLANDI: 'Chapter 38 - In The Summer.pdf' -> 1Ara0lBuipdRSCvvmeknAyxpwHpFGHjGY
+    YUKLANDI: 'Chapter 39 - In The Summer.pdf' -> 1Vr0WZe4b5WwlT9aD_6L3qipzA0q8sEH7
+    YUKLANDI: 'Chapter 40 - In The Summer.pdf' -> 1NA7basVBTaHnuwArfxQurBhTimcK_ap8
+    YUKLANDI: 'Chapter 41 - In The Summer.pdf' -> 1Oivkug7vmQezFrYIytwMjgUSR0UNAqbr
+    YUKLANDI: 'Chapter 42 - In The Summer.pdf' -> 1cG3GimyHqZwpvGwnhVPwlObbYo8SO008
+    YUKLANDI: 'Chapter 43 - In The Summer.pdf' -> 1X0kLduwCqXgl6gLEJyP8b3Wrx2alYtTt
+    YUKLANDI: 'Chapter 44 - In The Summer.pdf' -> 106Pvw-JGXdSDMWxnkNPv2N7ts2AAAXs3
+    YUKLANDI: 'Chapter 45 - In The Summer.pdf' -> 1quuFZbex0PXO9cTarNZ3c0W4vzco-HSJ
+    papka nomi: '2026-yil,26-dek - Yoz faslida' -> 'V1 2026-yil,26-dek - Yoz faslida' (ok)
+MAVZU 'Qul Kundaligi': yangi 35, yuklanadi 35
     20- 7 07:59 'Chapter 11 Slave Diary.pdf' 2MB
     20- 7 07:59 'Chapter 12 Slave Diary.pdf' 3MB
     20- 7 07:59 'Chapter 13 Slave Diary.pdf' 3MB
     20- 7 07:59 'Chapter 14 Slave Diary.pdf' 2MB
     20- 7 07:59 'Chapter 15 Slave Diary.pdf' 3MB
     20- 7 07:59 'Chapter 16 Slave Diary.pdf' 2MB
-TAYYOR: jami yuklandi 0 fayl (sinov, yuklanmadi)
+    YUKLANDI: 'Chapter 11 Slave Diary.pdf' -> 1GlvE0lXsHTXsaNJiFFZMhHW3_t1-Sf6e
+    YUKLANDI: 'Chapter 12 Slave Diary.pdf' -> 1EBHB52Whc5-yMgIS8TsbVaUj7vGc0axy
+    YUKLANDI: 'Chapter 13 Slave Diary.pdf' -> 1TYkHMpZzZMK01IymBzH9VEmobjDExTnK
+    YUKLANDI: 'Chapter 14 Slave Diary.pdf' -> 1lvpro0eTkmavwxicznFlZXMmeJzS-B_8
+    YUKLANDI: 'Chapter 15 Slave Diary.pdf' -> 1n-N7jKV3XHt7kZQ4goZRYqypz8T-qMPN
+    YUKLANDI: 'Chapter 16 Slave Diary.pdf' -> 1UDKugdN0wkiVOZ6mIBGl7ICjCAljBCLt
+    YUKLANDI: 'Chapter 17 Slave Diary.pdf' -> 13-9jdGBSOP3jihGoD7zwl0c4ty8C-mte
+    YUKLANDI: 'Chapter 18 Slave Diary.pdf' -> 1bh2IzOJYyPouoLJM7xZbWYoSBhBWIV74
+    YUKLANDI: 'Chapter 19 Slave Diary.pdf' -> 1Iu9Bq3mPe5w9v5WkuElpNGB4ynu5D3rU
+    YUKLANDI: 'Chapter 20 Slave Diary.pdf' -> 17jmafqQpPKwcl9Pi8isWRcByzWr-X9bb
+    YUKLANDI: 'Chapter 21 Slave Diary.pdf' -> 1mghpXHqV04yJ9nxWoecpnZ59n3o5Xrm3
+    YUKLANDI: 'Chapter 22 Slave Diary.pdf' -> 1V3T3rhObjwPejssPra2uT4ELyxSYj_HY
+    YUKLANDI: 'Chapter 23 Slave Diary.pdf' -> 1f0Q7nNREGOq9Kzgj9ugc8pbvbbF8JERx
+    YUKLANDI: 'Chapter 24 Slave Diary.pdf' -> 1ttRnh6eBjIk170KiKbZCAxTs-F2x-vfm
+    YUKLANDI: 'Chapter 25 Slave Diary.pdf' -> 1vRBysfIdS1kN_X2nRR13O0nv-g2747q4
+    YUKLANDI: 'Chapter 26 Slave Diary.pdf' -> 1_9S5d2Gk1qYI0ApCHAGgTbgWWIPPJSmP
+    YUKLANDI: 'Chapter 27 Slave Diary.pdf' -> 1_9f7PDZDnLdg10QNZWgGxKOl3qecKzOo
+    YUKLANDI: 'Chapter 28 Slave Diary.pdf' -> 1pOSIU29FRpaHlHjNb_z2CgGR7kqdVCVz
+    YUKLANDI: 'Chapter 29 Slave Diary.pdf' -> 1Qbuf4eEUvx_Jj8QYf5CJ9PqwgiV034VS
+    YUKLANDI: 'Chapter 30 Slave Diary.pdf' -> 1IliJOrpS93w_0_MRR_zeGB3eULk50Zev
+    YUKLANDI: 'Chapter 31 Slave Diary.pdf' -> 1yiVxEIlGN-ZhFeqcLrQrYt1DR-XHFHwg
+    YUKLANDI: 'Chapter 32 Slave Diary.pdf' -> 1AyHhduxk8g6van51u-KLTzlhWzqdCNDC
+    YUKLANDI: 'Chapter 33 Slave Diary.pdf' -> 1x0fEXuwapxrMzeaeucknqaSTMxR0QmMW
+    YUKLANDI: 'Chapter 34 Slave Diary.pdf' -> 1j_5FHnT0BCmwmsrV4SDCg32fyBrkTbEN
+    YUKLANDI: 'Chapter 35 Slave Diary.pdf' -> 1nw3NuPmnKYV4d4hmpLGhuF1heRGw4dn_
+    YUKLANDI: 'Chapter 36 Slave Diary.pdf' -> 1jy4iwtsetolKp7qeizCWU8XgijnuDF7A
+    YUKLANDI: 'Chapter 37 Slave Diary.pdf' -> 15ty-tCzWIr_KSVT3y7EI6oVNMK_jhOG6
+    YUKLANDI: 'Chapter 38 Slave Diary.pdf' -> 1_gvlfXT1dJM_LgQ4iM8diESpm6Jx1Sxy
+    YUKLANDI: 'Chapter 39 Slave Diary.pdf' -> 1S9ZSz5s1WQcX8_f-Edyo2Pv9onuAyVBN
+    YUKLANDI: 'Chapter 40 Slave Diary.pdf' -> 1ShFvA5fwKmQHzlpC_pRskJdTtRF6Fmjf
+    YUKLANDI: 'Chapter 41 Slave Diary.pdf' -> 1nVWktPEktZvyQcQplUkpGsRQdg4M4ARU
+    YUKLANDI: 'Chapter 42 Slave Diary.pdf' -> 1xbiJxOHNFFPniQLSmjRKkbxiFfMJ55Sq
+    YUKLANDI: 'Chapter 43 Slave Diary.pdf' -> 1PNtgS5e1hvJMKB6au-iwzGsNnQwk9CQU
+    YUKLANDI: 'Chapter 44 Slave Diary.pdf' -> 1__JvhZH6JnafjUPCz5xi8dPonlePCADh
+    YUKLANDI: 'Chapter 45 Slave Diary.pdf' -> 1k3qHAde_K1NwNFbeAznlNUjzGue3kBPT
+    papka nomi: '2026-yil,26-dek - Qul Kundaligi' -> 'V1 2026-yil,26-dek - Qul Kundaligi' (ok)
+TAYYOR: jami yuklandi 249 fayl
