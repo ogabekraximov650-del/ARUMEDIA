@@ -3058,10 +3058,10 @@ def cmd_abyssscan(spec):
                 ms = [a for a in dir(functions.messages) if "opic" in a.lower() or "orumb" in a.lower()]
                 print(f"channel topic fn: {ch}")
                 print(f"messages topic fn: {ms}")
-                GetTopics = getattr(functions.channels, "GetTopicsRequest", None) \
-                    or getattr(functions.messages, "GetTopicsRequest", None) \
-                    or getattr(functions.channels, "GetForumTopicsRequest", None) \
-                    or getattr(functions.messages, "GetForumTopicsRequest", None)
+                GetTopics = getattr(functions.channels, "GetForumTopics", None) \
+                    or getattr(functions.messages, "GetForumTopics", None) \
+                    or getattr(functions.channels, "GetTopicsRequest", None) \
+                    or getattr(functions.channels, "GetTopics", None)
                 if GetTopics is None:
                     print("mavzu funksiyasi topilmadi")
                     continue
