@@ -1,13 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 26 13:26 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 26 13:33 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-resolve: @abyssvip -> id=-1003454329372 '@'
-topilgan guruhlar: 1
-GURUH: id=-1003454329372 title='@' username=@abyssvip
-channel topic fn: ['CreateForumTopic', 'DeleteTopicHistory', 'EditForumTopic', 'GetForumTopics', 'GetForumTopicsByID', 'ReorderPinnedForumTopics', 'UpdatePinnedForumTopic', 'create_forum_topic', 'delete_topic_history', 'edit_forum_topic', 'get_forum_topics', 'get_forum_topics_by_id', 'reorder_pinned_forum_topics', 'update_pinned_forum_topic']
-messages topic fn: []
-params: ['channel', 'offset_date', 'offset_id', 'offset_topic', 'limit', 'q']
-mavzular o'qilmadi: Telegram says: [400 Bad Request] - [400 CHANNEL_FORUM_MISSING] (caused by "channels.GetForumTopics")
-  XABOR 06-09 20:07 id=2 matn '' matn='A'
-  XABOR 06-09 20:07 id=1 matn '' matn=''
-(oxirgi 2 xabar)
+token olindi
+  PAPKA 1FmxrOtxn5w464ngw5mezWGgvXxcyFvXE 'ABYSS Manga vip' — 19 fayl
+  PAPKA 1cZsGM6xgCqzoXRUEKgF6SjBt9IoYMPzL '12-qism' — 1 fayl
+  PAPKA 1zwVQJwgqzEscHNd1kr-jjEpm1iU26HS_ '11-qism' — 1 fayl
