@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 17:57 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 17:59 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
@@ -9,4 +9,18 @@ yangi bo'lim: bolim_id=7
   nomzod: slug=naruto-5-rishtalar | nom=Naruto 5: Rishtalar | yil=None
 tanlandi: naruto-5-rishtalar
 F: {"nomi": "Naruto 5: Rishtalar", "tavsif": "Sirli ninja jamoasi Konohaga hujum qiladi va qishloqqa katta zarar yet", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hajime Kamegaki", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2008", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749379221110-890418497.jpg"}
-DRY: bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall season_1798394360047.jpg (52756 bayt): {"key": "24709e055d184036bef8188b255f5b29db3ad05283204c4da9cc2077b63e3c6c", "ok": true, "size": 52756}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 7, "bolim_id": 7, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 7}
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 7, "bolim_id": 7, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "Naruto 5: Rishtalar", "photo_url": "season_1798394360047.jpg", "season_id": 7, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 467, "turi": "Film", "yili": "2008", "yosh": 13}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
