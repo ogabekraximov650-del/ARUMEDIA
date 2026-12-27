@@ -1,26 +1,12 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 16:10 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 17:31 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
+qidiruv 'Soniyasiga 5 santimetr': 1 natija
+  nomzod: slug=soniyasiga-5-santimetr | nom=Soniyasiga 5 santimetr  | yil=None
+anime: Soniyasiga 5 santimetr | slug: soniyasiga-5-santimetr
 == bridge sqlq -> HTTP 200
-anime_db: [{"id": 7, "name": "Naruto"}]
+bir xil nomli anime: []
 == bridge sqlq -> HTTP 200
-mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "Film", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "Film", "yili": "2005"}]
-yangi bo'lim: bolim_id=5
-  nomzod: slug=naruto-3-katta-to-polon-mikazuki-orolidagi-hayvonlar-qozg-oloni | nom=Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni  | yil=None
-tanlandi: naruto-3-katta-to-polon-mikazuki-orolidagi-hayvonlar-qozg-oloni
-F: {"nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "tavsif": "Naruto , Kakashi , Sakura va Rok Liga vazifa berildi: shahzoda Michiru", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Toshiyuki Tsuru", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2006", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749376760705-61618561.jpg"}
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798387815950.jpg (107599 bayt): {"key": "82512a058ae641b090b14ea8fc847ace4ab8f2ce581e47b1953e8ed1a94dc80c", "ok": true, "size": 107599}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 5, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 5}
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 7, "bolim_id": 5, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "photo_url": "season_1798387815950.jpg", "season_id": 5, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 1097, "turi": "Film", "yili": "2006", "yosh": 13}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+o'xshash nomli anime ('Soniyasiga'): []
+movies/soniyasiga-5-santimetr -> {"nomi": "Soniyasiga 5 santimetr", "tavsif": "Ikki kishi bir-birini sevsa nima bo'ladi, lekin taqdir ular ", "davlat": "Yaponiya", "studiya": "Comix Wave films", "rejissyor": "Makoto Shinkai", "janrlar": "Drama, Romantika", "yili": "", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749327345031-131234147.jpg"}
+DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
