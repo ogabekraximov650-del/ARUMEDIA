@@ -889,6 +889,112 @@ def cmd_filmadd(jwt, q, target):
     print("jobs:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
 
 
+def cmd_addanimeonly(jwt, q, year, flag=""):
+    """Yangi anime va bitta bo'lim qo'shadi; film/qism navbatga QO'YILMAYDI.
+
+    UZ: `addanime` dan farqi — oxirgi `queue` qadami yo'q: bazaga faqat
+    `anime_db` yozuvi va bitta `season_db` bo'limi (`turi=Film`) tushadi.
+    Argumentlar: arg1 (AniBla qidiruv, "A|B" ko'rinishida ham), arg2 (yil),
+    arg3 (\"dry\" — faqat tekshiruv, baza tegmaydi).
+    """
+    year = (year or "").strip()
+    dry = (flag or "").strip().lower() == "dry"
+    items = []
+    for cand in [x.strip() for x in (q or "").split("|") if x.strip()]:
+        d = anibla(f"media/mobile?search={enc(cand)}&limit=10&page=1")
+        got = d.get("data", [])
+        if isinstance(got, dict):
+            got = got.get("rows", got.get("data", []))
+        print(f"qidiruv '{cand}': {len(got)} natija")
+        if got:
+            items, q = got, cand
+            break
+    if not items:
+        raise SystemExit(f"'{q}' topilmadi")
+    for x in items[:8]:
+        uz = x.get("uz") or {}
+        print(f"  nomzod: slug={x.get('slug')} | nom={uz.get('title') or x.get('name')} | yil={x.get('year')}")
+    want_slug = re.sub(r"[^a-z0-9]+", "-", (q or "").lower()).strip("-")
+    it = next((x for x in items if (x.get("slug") or "") == want_slug), None)
+    if it is None and want_slug:
+        it = next((x for x in items if (x.get("slug") or "").endswith(want_slug)), None)
+    if it is None:
+        it = items[0]
+        print(f"OGOHLANTIRISH: slug aniq mos emas ('{want_slug}'), olindi: {it.get('slug')}")
+    slug = it.get("slug") or ""
+    uz = it.get("uz", {}) or {}
+    name = (uz.get("title") or slug).strip()
+    print(f"anime: {name} | slug: {slug}")
+    esc = name.replace("'", "''")
+    d = bridge("sqlq", {"q": f"SELECT id,name FROM anime_db WHERE LOWER(name)=LOWER('{esc}') LIMIT 5"})
+    same = d.get("rows") or []
+    print("bir xil nomli anime:", json.dumps(same, ensure_ascii=False)[:400])
+    if same:
+        raise SystemExit("shu nomli anime allaqachon bor — bo'lim kerak bo'lsa `addbolim` ishlatiladi")
+    word = max(re.findall(r"[A-Za-z]+", name) or [""], key=len)
+    if len(word) >= 4:
+        d = bridge("sqlq", {"q": f"SELECT id,name FROM anime_db WHERE name LIKE '%{word}%' LIMIT 5"})
+        near = d.get("rows") or []
+        print(f"o'xshash nomli anime ('{word}'):", json.dumps(near, ensure_ascii=False)[:400])
+        if near:
+            raise SystemExit("o'xshash nomli anime bor — tekshirib ko'ring (bo'lim kerak bo'lsa `addbolim`)")
+    f = None
+    for path in (f"movies/{enc(slug)}", f"series/{enc(slug)}"):
+        try:
+            det = (anibla(path, jwt).get("data") or {})
+        except SystemExit:
+            det = {}
+        if det:
+            f = _detail_fields(det)
+            print(path, "->", json.dumps({k: (v[:60] if isinstance(v, str) else v) for k, v in f.items()}, ensure_ascii=False)[:800])
+            break
+    if f is None:
+        f = _detail_fields({"uz": uz, "thumbnail": it.get("thumbnail"), "year": it.get("year")})
+    if year:
+        f["yili"] = year
+    if not f["nomi"]:
+        f["nomi"] = name
+    if dry:
+        print("DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)")
+        return
+    try:
+        pname = _vd_poster(f["thumb"], "anime")
+    except (SystemExit, Exception) as x:
+        print(f"poster olinmadi ({x}) — anime postersiz ochiladi")
+        pname = ""
+    tr_id = 0
+    tr = "Anibla.uz"
+    d = bridge("sqlq", {"q": "SELECT id,name FROM translator_db LIMIT 50"})
+    for r in d.get("rows", []):
+        if "anibla" in (r.get("name") or "").lower():
+            tr_id = int(r["id"])
+            tr = r["name"]
+            break
+    print("tarjimon:", tr, tr_id)
+    d = bridge("anime", {"name": name, "photo_url": pname, "translator_id": tr_id})
+    print("anime:", json.dumps(d, ensure_ascii=False)[:300])
+    if not d.get("ok"):
+        raise SystemExit("anime yaratilmadi")
+    aid = int(d["anime_id"])
+    d = bridge("season", {"anime_id": aid, "bolim_id": 1, "nomi": name, "photo_url": pname,
+                          "yili": f["yili"], "turi": "Film", "holati": f["holati"],
+                          "janri": f["janrlar"], "tavsif": f["tavsif"], "yosh": f["yosh"],
+                          "davlat": f["davlat"], "studio": f["studiya"],
+                          "rejissyor": f["rejissyor"], "tarjimon": tr})
+    print("season:", json.dumps(d, ensure_ascii=False)[:400])
+    if not d.get("ok"):
+        raise SystemExit("bo'lim yaratilmadi")
+    sid = int(d["season_id"])
+    d = bridge("sqlq", {"q": f"SELECT id,name,photo_url,translator_id FROM anime_db WHERE id={aid} LIMIT 1"})
+    print("anime_db:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+    d = bridge("sqlq", {"q": f"SELECT anime_id,season_id,bolim_id,nomi,turi,yili,studio,davlat,janri,yosh,holati,LENGTH(tavsif) AS tavsif_len,photo_url,tarjimon FROM season_db WHERE anime_id={aid} AND season_id={sid} LIMIT 1"})
+    print("TASDIQ:", json.dumps(d.get("rows"), ensure_ascii=False)[:1500])
+    d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id={aid} LIMIT 1"})
+    print("qismlar soni:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
+    d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM anibla_jobs WHERE target LIKE '{aid}/%' LIMIT 1"})
+    print("navbatda:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
+
+
 def cmd_addbolim(jwt, q, target, flag=""):
     """Mavjud animega AniBla FILMini FAQAT bo'lim sifatida qo'shadi.
 
@@ -4731,6 +4837,8 @@ if __name__ == "__main__":
         cmd_addseason(jwt, a1, a2)
     elif mode == "addbolim":
         cmd_addbolim(jwt, a1, a2, a3)
+    elif mode == "addanimeonly":
+        cmd_addanimeonly(jwt, a1, a2, a3)
     elif mode == "seasonupd":
         # Bo'lim maydonlarini yangilash: arg1 = JSON (masalan {"anime_id":7,"season_id":2,"yili":"2007"}).
         d = bridge("season_upd", json.loads(a1 or "{}"))

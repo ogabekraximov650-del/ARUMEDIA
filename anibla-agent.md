@@ -28,6 +28,7 @@ Workflow: `.github/workflows/anibla-agent.yml` (push `ci/agent_cmd.json` o'zgarg
 | `movie <slug> <a/s/n>` | Filmni navbatga qo'yish |
 | `addanime <q> <yil> [yosh]` | AniBla filmini to'liq qo'shish: rasmlar vd omborga yuklanadi (anime faqat nom+poster, bo'limda to'liq ma'lumot) → bo'lim → navbat |
 | `addbolim <q> <anime_id[/yil]> [dry]` | Mavjud animega AniBla filmini **faqat bo'lim** qilib qo'shish (poster + maydonlar, `turi=Film`); film/qism navbatga qo'yilmaydi. `dry` — faqat tekshiruv |
+| `addanimeonly <q> <yil> [dry]` | Yangi anime (**faqat nom + poster**) va bitta bo'lim (poster + to'liq ma'lumot, `turi=Film`) qo'shadi; film/qism navbatga qo'yilmaydi. `dry` — faqat tekshiruv |
 | `posterfix <anime_id> <tarjimon_id>` | Posterni yuklab olib **vd omborga** (Telegram kanal) yuklash + photo_url, tarjimon, maydonlarni tuzatish |
 | `meta <q>` | AniBla to'liq ma'lumot (ITEM/SLUG/KEYS/UZ/MOVIE/MFIELDS) |
 | `checkdur <slug> <fasl>` | Har qismning real davomiyligi (filler aniqlash) |
