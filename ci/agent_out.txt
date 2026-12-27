@@ -1,30 +1,12 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 17:34 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 17:53 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-qidiruv 'Soniyasiga 5 santimetr': 1 natija
-  nomzod: slug=soniyasiga-5-santimetr | nom=Soniyasiga 5 santimetr  | yil=None
-anime: Soniyasiga 5 santimetr | slug: soniyasiga-5-santimetr
 == bridge sqlq -> HTTP 200
-bir xil nomli anime: []
+anime_db: [{"id": 7, "name": "Naruto"}]
 == bridge sqlq -> HTTP 200
-o'xshash nomli anime ('Soniyasiga'): []
-movies/soniyasiga-5-santimetr -> {"nomi": "Soniyasiga 5 santimetr", "tavsif": "Ikki kishi bir-birini sevsa nima bo'ladi, lekin taqdir ular ", "davlat": "Yaponiya", "studiya": "Comix Wave films", "rejissyor": "Makoto Shinkai", "janrlar": "Drama, Romantika", "yili": "", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749327345031-131234147.jpg"}
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1798392854849.jpg (93578 bayt): {"key": "012e4ed5ac28424baa76a23803eee67c848ceacdf28b4cd7997c1ab1a790c8f0", "ok": true, "size": 93578}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub! 1
-== bridge anime -> HTTP 200
-anime: {"anime_id": 11, "name": "Soniyasiga 5 santimetr", "ok": true}
-== bridge season -> HTTP 200
-season: {"anime_id": 11, "bolim_id": 1, "janrlar": ["Drama", "Romantika"], "ok": true, "season_id": 1}
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 11, "name": "Soniyasiga 5 santimetr", "photo_url": "anime_1798392854849.jpg", "translator_id": 1}]
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 11, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, Romantika", "nomi": "Soniyasiga 5 santimetr", "photo_url": "anime_1798392854849.jpg", "season_id": 1, "studio": "Comix Wave films", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 919, "turi": "Film", "yili": "2007", "yosh": 13}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}]
+yangi bo'lim: bolim_id=6
+  nomzod: slug=naruto-4-zulmat-podshohligi-tarafdorlari | nom=Naruto 4: Zulmat podshohligi tarafdorlari  | yil=None
+tanlandi: naruto-4-zulmat-podshohligi-tarafdorlari
+F: {"nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "tavsif": "Bir paytlar dunyoni deyarli vayron qilgan iblis ozod qilindi! Endi faq", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hajime Kamegaki", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2007", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749377640094-14979767.jpg"}
+DRY: bo'lim YARATILMADI (tekshiruv rejimi)
