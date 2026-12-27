@@ -1,31 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 11:53 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 11:56 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-  nomzod: slug=naruto-2-buyuk-to-qnashuv-yer-ostidagi-hayoliy-boylik | nom=Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik
-tanlandi: naruto-2-buyuk-to-qnashuv-yer-ostidagi-hayoliy-boylik
-F: {"nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "tavsif": "Naruto, Shikamaru va Sakura yo'qolgan uy hayvonini qo'lga olish va uni", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hirotsugu Kavasaki", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2005", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749375665735-323013713.jpg"}
-== bridge sqlq -> HTTP 200
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1798372397035.jpg (62591 bayt): {"key": "42075ead262148ba9db32b90788713295c6f9a59cf3149c3884ab3d061ee8a0f", "ok": true, "size": 62591}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798372399219.jpg (62591 bayt): {"key": "02d619e68d5f4052958074991da3de20d3dde97827b84a479e4c76a3d8510b9e", "ok": true, "size": 62591}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-yangi bo'lim: bolim_id=4
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 4, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 4}
-variant: 1080p, 6458 kbit/s
-== bridge queue -> HTTP 200
-queue: {"episode": 1, "id": 3843, "kick": "▶️ GitHub Actions ishga tushirildi — 1–2 daqiqada boshlanadi.", "ok": true, "quality": "", "target": "7/4/1"}
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 7, "name": "Naruto", "photo_url": "anime_1797347432915.jpg", "translator_id": 1}]
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"bolim_id": 4, "davlat": "Yaponiya", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "photo": "season_1798372399219.jpg", "season_id": 4, "studio": "Pierrot", "tavsif_len": 536, "turi": "Film", "yili": "2005"}]
-== bridge sqlq -> HTTP 200
-jobs: [{"id": 3843, "state": "queued", "target": "7/4/1"}]
+== bridge unqueue -> HTTP 200
+{"deleted_targets": [], "ok": true, "running_left": ["7/4/1"]}
