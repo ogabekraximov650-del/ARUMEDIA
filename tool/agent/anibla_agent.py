@@ -409,6 +409,34 @@ def cmd_unqueue(ranges):
     print(json.dumps(d, ensure_ascii=False)[:2000])
 
 
+def cmd_jobkill(ids_arg):
+    """Anibla ishini (yuklash navbati) id bo'yicha BAZADAN o'chirish.
+
+    UZ: `unqueue` faqat `queued` yozuvlarni o'chiradi. Run qo'lda to'xtatilgan
+    bo'lsa yozuv `running` holicha qoladi va ijara tugagach QAYTA olinadi
+    (claim `running` + `lease_until<=now` ni ham oladi) — yuklash o'z-o'zidan
+    qaytadan boshlanardi. Shu sabab avval `queued` ga o'tkaziladi (runner va
+    ijara tozalanadi), keyin o'chiriladi. a1 = "3885" yoki "3885,3886".
+    """
+    ids = [int(x) for x in (ids_arg or "").replace(",", " ").split() if x.strip().isdigit()]
+    if not ids:
+        raise SystemExit("a1: ish id(lar)i kerak (masalan 3885)")
+    for i in ids:
+        d = bridge("sqlq", {"q": f"UPDATE anibla_jobs SET state='queued', runner='', lease_until=0, error='bekor qilindi' WHERE id={i}"})
+        print(f"queued {i}:", json.dumps(d, ensure_ascii=False)[:200])
+    d = bridge("unqueue", {"ids": ids})
+    print("unqueue:", json.dumps(d, ensure_ascii=False)[:600])
+    marks = ",".join(str(i) for i in ids)
+    d = bridge("sqlq", {"q": f"SELECT id,state,target FROM anibla_jobs WHERE id IN ({marks}) LIMIT 20"})
+    print("qoldiq (anibla_jobs):", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+    d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,epizod_number FROM epizod_db WHERE anime_id=11 LIMIT 20"})
+    print("qismlar (anime 11):", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+    d = bridge("sqlq", {"q": "SELECT file_name,msg_id FROM tg_files WHERE file_name LIKE '%antimetr%' LIMIT 20"})
+    print("tg_files:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+    d = bridge("sqlq", {"q": "SELECT file_name,fid FROM bot_parts WHERE file_name LIKE '%antimetr%' LIMIT 20"})
+    print("bot_parts:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+
+
 def cmd_clean(ranges):
     # "9/5/146-195,9/6/1-1,9/7/196-220": navbatni bo'shatish -> tg_files yig'ish ->
     # har diapazonni purge_run bilan tozalash (bazadan + kanal fayllari navbatiga).
@@ -4782,6 +4810,8 @@ if __name__ == "__main__":
         cmd_checkdur(jwt, a1, a2)
     elif mode == "unqueue":
         cmd_unqueue(a1)
+    elif mode == "jobkill":
+        cmd_jobkill(a1)
     elif mode == "clean":
         cmd_clean(a1)
     elif mode == "purge":
