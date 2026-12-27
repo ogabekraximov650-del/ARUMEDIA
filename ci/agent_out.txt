@@ -1,5 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 14:46 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 14:47 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"id": 3844, "state": "running", "target": "10/1/1"}]}
+[0] {"ok": true}
