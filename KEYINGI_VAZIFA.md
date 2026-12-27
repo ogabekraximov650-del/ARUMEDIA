@@ -7864,6 +7864,13 @@ Talab (foydalanuvchi): Anibla orqali qo'shilganda fayllar R2'ga emas, **Bot API 
 - Izoh (har qism ostida): Anibla anime/qism/sifat, Ilovada anime/bo'lim/qism (worker `claim` da `app_label`/`app_n` beradi, `done` shu raqamni ishlatadi), bo'lak raqami.
 - TOPILGAN XATO (qism ilovaga qo'shilmasdi): `done` har qism uchun alohida so'rov yozardi (23 qism + 23 file_id ...) — Cloudflare ~50 tashqi so'rov chegarasidan oshib asl video yozuvi va qism yaratilmay qolardi, xato e'tiborsiz edi. Endi hammasi BITTA `turso_batch` da; yiqilsa ish `error` holida navbatga qaytadi va kanal qismlari o'chadi. `bot_parts` jadvali `ensure` DDL ro'yxatida. Qismlarni o'chirish — `deleteMessages` (bitta so'rovda 100 tagacha).
 
+### Yangilanish: qismlarni AKKAUNT yuklaydi, `file_id` bot forward orqali (yuklab olish o'zgarmadi)
+- Foydalanuvchi talabi: Bot API bilan yuklash sekin (yuklab olish tez) — endi «Ilova uchun» qismlarini **akkaunt (MTProto)** yuklaydi, o'lcham o'sha-o'sha **bayt bo'yicha aniq 20 MiB**, yuklab olish esa avvalgidek Bot API `getFile`.
+- `tool/anibla/download.py`: `account_send_part` — qismni `app.send_document` bilan yuboradi (`fast_save_file` bilan `UP_CONN` parallel ulanish = tezlik), keyin `file_id`ni bot orqali oladi; akkaunt/forward ishlamasa — o'sha joyda eski `botparts.send_document` (Bot API) yo'liga qaytadi.
+- `tool/anibla/botparts.py`: `forward_fid` — akkaunt yuklagan xabarni kanal ichida o'ziga forward qilib (server nusxasi, trafik yo'q) `document.file_id` oladi va forwardni o'chiradi. Bot akkaunt faylini ko'rmaydi, `getFile` esa faqat botning o'z `file_id`si bilan ishlaydi — shuning uchun shu qadam.
+- Asosiy cheklov o'zgarmadi: Bot API `getFile` 20 971 520 baytdan katta bermaydi — shu sabab qism 20 MiB bo'lib qoladi.
+- Sinov: `anibla_agent.py` dagi `botuptest` rejimi (haqiqiy kanalda): akkaunt yukladi -> bot `file_id` oldi -> `getFile` 1 228 800 bayt, sha256 mos, xabar o'chirildi — **o'tdi**.
+
 ## GigaCraft: omon qolish kengaytmasi (2026-11)
 
 `ARUmultiplatform/gigacraft/` (Rust + OpenGL ES, tashqi crate'siz). CI: `.github/workflows/gigacraft.yml` — testlar, APK, Release `gigacraft-latest` va Telegram "Saqlangan xabarlar".
