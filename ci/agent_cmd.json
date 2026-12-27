@@ -1,1 +1,1 @@
-{"mode": "unqueue", "arg1": "10/1/1-20", "ts": 1798213000}
+{"mode": "sqlall", "arg1": "[\"SELECT id, target, state FROM anibla_jobs WHERE target LIKE '10/1/%' ORDER BY id\"]", "ts": 1798214000}
