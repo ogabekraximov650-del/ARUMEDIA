@@ -1,43 +1,15 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 19:23 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 19:30 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"error": "", "file_name": "Soniyasiga 5 santimetr 1080p 1080p", "id": 3885, "queued_at": 1798393754076, "state": "running", "target": "11/1"}]}
+queued 3885: {"ok": true}
+== bridge unqueue -> HTTP 200
+unqueue: {"deleted_targets": ["11/1"], "ok": true, "running_left": []}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"file_name": "Soniyasiga 5 santimetr 1080p 1080p", "id": 3885, "state": "running", "target": "11/1"}]}
+qoldiq (anibla_jobs): []
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": []}
+qismlar (anime 11): []
 == bridge sqlq -> HTTP 200
-[3] {"ok": true, "rows": [{"bolim_id": 1, "nomi": "Soniyasiga 5 santimetr", "season_id": 1, "turi": "FILM", "yili": "2007"}]}
-HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
-{"error":"SQLite failure: `no such column: id`","ok":false}
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 4885, in <module>
-    cmd_sqlall(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1777, in cmd_sqlall
-    d = bridge("sqlq", {"q": q})
-        ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
-    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
-    with urllib.request.urlopen(req, timeout=90) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+tg_files: []
+== bridge sqlq -> HTTP 200
+bot_parts: []
