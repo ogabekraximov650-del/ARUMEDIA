@@ -126,6 +126,32 @@ def send_document(token: str, chat: int, path, filename: str, caption: str = "")
     return int(m["message_id"]), str(doc["file_id"])
 
 
+def forward_fid(token: str, chat: int, msg: int) -> str:
+    """Kanalga AKKAUNT yuklagan xabarning `file_id`sini bot uchun oladi.
+
+    UZ: akkaunt yuklagan faylni bot ko'rmaydi, ammo `getFile` faqat botning
+    o'z `file_id`si bilan ishlaydi. Shu sabab xabar kanal ichida o'ziga
+    forward qilinadi (Telegram serverida nusxa — trafik ketmaydi), javobdan
+    `document.file_id` olinadi, forward darhol o'chiriladi.
+    EN: the bot cannot see files uploaded by a user account, but `getFile` needs
+    the bot's own `file_id` — the message is forwarded within the channel
+    (server-side copy), the `file_id` is read from the reply, and the forward is deleted.
+    RU: bot ne vidit fayl, zagruzhennyy akkauntom, poetomu soobshchenie
+    peresylaetsya vnutri kanala i `file_id` beretsya iz otveta.
+    """
+    body, ctype = _multipart({"chat_id": str(chat), "from_chat_id": str(chat), "message_id": str(msg)}, [])
+    r = _call(token, "forwardMessage", body, ctype)
+    res = r if isinstance(r, dict) else {}
+    fid = ((res.get("document") or {}).get("file_id") or (res.get("video") or {}).get("file_id")
+           or (res.get("audio") or {}).get("file_id") or "")
+    fwd_mid = res.get("message_id")
+    if fwd_mid:
+        delete_message(token, chat, int(fwd_mid))
+    if not fid:
+        raise RuntimeError("forward javobida file_id yo'q")
+    return str(fid)
+
+
 def delete_message(token: str, chat: int, msg: int):
     try:
         _call(token, "deleteMessage", json.dumps({"chat_id": chat, "message_id": msg}).encode(), "application/json", tries=3, timeout=30)

@@ -1081,6 +1081,72 @@ def cmd_addbolim(jwt, q, target, flag=""):
     print("navbatda:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
 
 
+def cmd_botuptest(_arg=""):
+    """«Ilova uchun» yuklash zanjirini sinash: akkaunt -> kanal -> bot `file_id` -> `getFile`.
+
+    UZ: kichik sinov fayli akkaunt (MTProto) bilan qismlar kanaliga yuklanadi,
+    bot uni forward qilib `file_id` oladi, Bot API `getFile` bilan qaytarib
+    olinadi va baytlar solishtiriladi; oxirida xabar o'chiriladi. Ishlab
+    chiqarish oqimiga tegmaydi (navbatga hech narsa qo'yilmaydi).
+    """
+    import asyncio
+    import hashlib
+    import sqlite3
+    import sys as _sys
+    _sys.path.insert(0, "tool/anibla")
+    import botparts
+    from pyrogram import Client
+    creds = botparts.creds(os.environ.get("ENCODE_TOKEN", ""))
+    if not creds:
+        raise SystemExit("botup.enc ochilmadi (ENCODE_TOKEN yo'q yoki kalit xato)")
+    token, chat = creds
+    print(f"qismlar kanali: {chat}")
+    api_id = 0
+    try:
+        c = sqlite3.connect("file:tool/agent/tg_session.session?mode=ro", uri=True)
+        api_id = int(c.execute("SELECT api_id FROM sessions").fetchone()[0] or 0)
+        c.close()
+    except Exception:  # noqa: BLE001
+        pass
+    api_id = api_id or int(os.environ["TG_API_ID"])
+    payload = os.urandom(1200 * 1024)
+    src, dst = "/tmp/botuptest.bin", "/tmp/botuptest_back.bin"
+    with open(src, "wb") as f:
+        f.write(payload)
+
+    async def run():
+        app = Client("tg_session", api_id=api_id, api_hash=os.environ["TG_API_HASH"],
+                     workdir="tool/agent", no_updates=True)
+        await app.start()
+        try:
+            n = 0
+            async for _ in app.get_dialogs(limit=200):
+                n += 1
+            print(f"dialoglar: {n} (peer kesh isitildi)")
+        except Exception as x:  # noqa: BLE001
+            print(f"dialoglar xato: {x!r}")
+        m = await app.send_document(chat, src, caption="aru botuptest", file_name="botuptest.bin",
+                                    force_document=True, disable_notification=True)
+        mid = int(m.id)
+        print(f"1) akkaunt yukladi: msg={mid}")
+        fid = await asyncio.to_thread(botparts.forward_fid, token, int(chat), mid)
+        print(f"2) bot file_id oldi: {fid[:48]}...")
+        size = await asyncio.to_thread(botparts.get_file, token, fid, dst)
+        with open(dst, "rb") as f:
+            back = f.read()
+        same = hashlib.sha256(back).hexdigest() == hashlib.sha256(payload).hexdigest()
+        print(f"3) getFile: {size} bayt, bayt-bayt mos: {same}")
+        try:
+            await app.delete_messages(chat, mid)
+            print("4) sinov xabari o'chirildi")
+        except Exception as x:  # noqa: BLE001
+            print(f"4) o'chirish xato: {x!r}")
+        if not same:
+            raise SystemExit("BAYT-BAYT MOS EMAS")
+
+    asyncio.run(run())
+
+
 def cmd_animeupd(aid, fields):
     # Anime yozuvini tahrirlash: fields — JSON (masalan '{"janri":"","tavsif":""}').
     d = bridge("anime_upd", {"anime_id": int(aid), **json.loads(fields)})
@@ -4839,6 +4905,8 @@ if __name__ == "__main__":
         cmd_addbolim(jwt, a1, a2, a3)
     elif mode == "addanimeonly":
         cmd_addanimeonly(jwt, a1, a2, a3)
+    elif mode == "botuptest":
+        cmd_botuptest(a1)
     elif mode == "seasonupd":
         # Bo'lim maydonlarini yangilash: arg1 = JSON (masalan {"anime_id":7,"season_id":2,"yili":"2007"}).
         d = bridge("season_upd", json.loads(a1 or "{}"))

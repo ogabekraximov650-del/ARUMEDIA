@@ -801,9 +801,40 @@ def part_caption(job, i, n):
     return "\n".join(x for x in out if x)[:1024]
 
 
-async def upload_via_bot(job, out, size, w, h, dur, live, bot):
-    """\"Ilova uchun\": video R2'SIZ va worker orqali o'tmasdan, Bot API bilan ALOHIDA kanalga BAYT bo'yicha aniq 20 MiB li FAYL qismlarida yuklanadi.
-    Qismlar Bot API `getFile` (aynan 20 MiB gacha) bilan qaytarib olinadi — kodlovchiga akkaunt/FloodWait kerak emas. `done` da `bot_parts` va `fids` yuboriladi."""
+async def account_send_part(app, chat, part, name, caption, token, live, label):
+    """Qismni AKKAUNT (MTProto) bilan kanalga yuklaydi va bot uchun `file_id` oladi.
+
+    UZ: Bot API yuklashi sekin (bitta HTTP oqim), akkaunt esa `fast_save_file`
+    bilan `UP_CONN` parallel ulanishda yuboradi. `getFile` avvalgidek bot
+    orqali ishlashi uchun `file_id` forward yordamida olinadi (`botparts.forward_fid`).
+    Qaytadi: (xabar raqami, file_id).
+    """
+    orig = app.save_file
+
+    async def patched(p, progress=None, progress_args=(), file_id=None, file_part=0):
+        return await fast_save_file(app, orig, p, progress, progress_args, file_id, file_part)
+
+    app.save_file = patched
+    try:
+        m = await app.send_document(chat, str(part), caption=caption[:1024], file_name=name,
+                                    force_document=True, disable_notification=True,
+                                    progress=live.transfer(label))
+    finally:
+        app.save_file = orig
+    mid = int(m.id)
+    try:
+        fid = await asyncio.to_thread(botparts.forward_fid, token, int(chat), mid)
+    except Exception:  # noqa: BLE001 — yarim qolgan xabar kanalda qolmasin
+        botparts.delete_message(token, int(chat), mid)
+        raise
+    return mid, fid
+
+
+async def upload_via_bot(app, job, out, size, w, h, dur, live, bot):
+    """\"Ilova uchun\": video R2'SIZ va worker orqali o'tmasdan, ALOHIDA kanalga BAYT bo'yicha aniq 20 MiB li FAYL qismlarida yuklanadi.
+    Yuklash AKKAUNT (MTProto) bilan ketadi — Bot API yuklashi sekin; `file_id` bot orqali (forward) olinadi, shuning uchun qismlar
+    avvalgidek Bot API `getFile` (aynan 20 MiB gacha) bilan qaytarib olinadi. Akkaunt ishlamasa — o'sha joyda Bot API'ga qaytadi.
+    `done` da `bot_parts` va `fids` yuboriladi."""
     token, chat = bot
     n_total = max(2, -(-size // botparts.PART))
     live.send(f"✂️ {size / 1048576:.0f} MB — bayt bo'yicha 20 MiB li qismlarga bo'linadi (~{n_total} qism)", force=True)
@@ -818,15 +849,21 @@ async def upload_via_bot(job, out, size, w, h, dur, live, bot):
             if nxt is None:
                 break
             i, n, part = nxt
-            live.send(f"⬆️ Telegram'ga (Bot API) yuklanmoqda: qism {i + 1}/{n} ({part.stat().st_size / 1048576:.1f} MB)")
+            mb = part.stat().st_size / 1048576
             cap = part_caption(job, i + 1, n)
+            fname = f"{base}.part{i + 1:03d}"
             try:
-                mid, fid = await asyncio.to_thread(botparts.send_document, token, chat, part, f"{base}.part{i + 1:03d}", cap)
+                mid, fid = await account_send_part(app, chat, part, fname, cap, token, live,
+                                                   f"⬆️ Akkaunt bilan yuklanmoqda: qism {i + 1}/{n} ({mb:.1f} MB)")
+            except Exception as e:  # noqa: BLE001 — akkaunt/forward ishlamasa: avvalgi Bot API yo'li
+                log(f"  akkaunt bilan yuklash ishlamadi ({e}) — Bot API bilan davom")
+                live.send(f"⬆️ Telegram'ga (Bot API) yuklanmoqda: qism {i + 1}/{n} ({mb:.1f} MB)")
+                mid, fid = await asyncio.to_thread(botparts.send_document, token, chat, part, fname, cap)
             finally:
                 part.unlink(missing_ok=True)
             ids.append(mid)
             fids.append(fid)
-        live.done(f"Telegram'ga {len(ids)} qismda yuklandi (Bot API) · {hms(time.time() - t_up)}")
+        live.done(f"Telegram'ga {len(ids)} qismda yuklandi · {hms(time.time() - t_up)}")
         live.close()
         done_sent = True
         api("done", {**job.ident(), "ok": True, "channel_msg": ids[0], "parts": ids, "fids": fids, "bot_parts": True, "key": "", "app_n": job.app_n,
@@ -837,7 +874,7 @@ async def upload_via_bot(job, out, size, w, h, dur, live, bot):
             for m in ids:
                 botparts.delete_message(token, chat, m)
         raise
-    log(f"  ✅ #{job.id} {len(ids)} qismda Bot API orqali qo'yildi")
+    log(f"  ✅ #{job.id} {len(ids)} qismda Telegram'ga qo'yildi")
 
 
 async def upload_parts(app, job, out, size, live, duration):
@@ -913,7 +950,7 @@ async def process(app, job):
         # "Ilova uchun": R2'siz, Bot API bilan ALOHIDA kanalga vaqt bo'yicha ~18 MiB li qismlarda (hajm cheklovi yo'q).
         bot = botparts.creds(os.environ.get("ENCODE_TOKEN", "")) if job.target else None
         if bot:
-            await upload_via_bot(job, out, size, w, h, dur, live, bot)
+            await upload_via_bot(app, job, out, size, w, h, dur, live, bot)
             return
         if size > MAX_BYTES:
             if not job.target:
