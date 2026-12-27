@@ -909,7 +909,7 @@ def cmd_addbolim(jwt, q, target, flag=""):
     if not rows:
         raise SystemExit(f"anime_id={aid} bazada yo'q")
     print("anime_db:", json.dumps(rows, ensure_ascii=False)[:300])
-    d = bridge("sqlq", {"q": f"SELECT season_id,bolim_id,nomi,turi,yili FROM season_db WHERE anime_id={aid} ORDER BY bolim_id"})
+    d = bridge("sqlq", {"q": f"SELECT season_id,bolim_id,nomi,turi,yili FROM season_db WHERE anime_id={aid} ORDER BY bolim_id LIMIT 50"})
     have = d.get("rows") or []
     print("mavjud bo'limlar:", json.dumps(have, ensure_ascii=False)[:2000])
     nb = max([int(r.get("bolim_id") or 0) for r in have] or [0]) + 1
@@ -969,9 +969,9 @@ def cmd_addbolim(jwt, q, target, flag=""):
     sid = int(d["season_id"])
     d = bridge("sqlq", {"q": f"SELECT anime_id,season_id,bolim_id,nomi,turi,yili,studio,davlat,janri,yosh,holati,LENGTH(tavsif) AS tavsif_len,photo_url,tarjimon FROM season_db WHERE anime_id={aid} AND season_id={sid} LIMIT 1"})
     print("TASDIQ:", json.dumps(d.get("rows"), ensure_ascii=False)[:1500])
-    d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id={aid} AND season_id={sid}"})
+    d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM epizod_db WHERE anime_id={aid} AND season_id={sid} LIMIT 1"})
     print("qismlar soni:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
-    d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM anibla_jobs WHERE target LIKE '{aid}/{sid}/%'"})
+    d = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM anibla_jobs WHERE target LIKE '{aid}/{sid}/%' LIMIT 1"})
     print("navbatda:", json.dumps(d.get("rows"), ensure_ascii=False)[:200])
 
 
