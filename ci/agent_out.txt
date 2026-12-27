@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 17:31 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 17:34 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 qidiruv 'Soniyasiga 5 santimetr': 1 natija
@@ -9,4 +9,22 @@ bir xil nomli anime: []
 == bridge sqlq -> HTTP 200
 o'xshash nomli anime ('Soniyasiga'): []
 movies/soniyasiga-5-santimetr -> {"nomi": "Soniyasiga 5 santimetr", "tavsif": "Ikki kishi bir-birini sevsa nima bo'ladi, lekin taqdir ular ", "davlat": "Yaponiya", "studiya": "Comix Wave films", "rejissyor": "Makoto Shinkai", "janrlar": "Drama, Romantika", "yili": "", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749327345031-131234147.jpg"}
-DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1798392854849.jpg (93578 bayt): {"key": "012e4ed5ac28424baa76a23803eee67c848ceacdf28b4cd7997c1ab1a790c8f0", "ok": true, "size": 93578}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub! 1
+== bridge anime -> HTTP 200
+anime: {"anime_id": 11, "name": "Soniyasiga 5 santimetr", "ok": true}
+== bridge season -> HTTP 200
+season: {"anime_id": 11, "bolim_id": 1, "janrlar": ["Drama", "Romantika"], "ok": true, "season_id": 1}
+== bridge sqlq -> HTTP 200
+anime_db: [{"id": 11, "name": "Soniyasiga 5 santimetr", "photo_url": "anime_1798392854849.jpg", "translator_id": 1}]
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 11, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, Romantika", "nomi": "Soniyasiga 5 santimetr", "photo_url": "anime_1798392854849.jpg", "season_id": 1, "studio": "Comix Wave films", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 919, "turi": "Film", "yili": "2007", "yosh": 13}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
