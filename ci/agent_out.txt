@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 17:53 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 17:56 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
@@ -9,4 +9,18 @@ yangi bo'lim: bolim_id=6
   nomzod: slug=naruto-4-zulmat-podshohligi-tarafdorlari | nom=Naruto 4: Zulmat podshohligi tarafdorlari  | yil=None
 tanlandi: naruto-4-zulmat-podshohligi-tarafdorlari
 F: {"nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "tavsif": "Bir paytlar dunyoni deyarli vayron qilgan iblis ozod qilindi! Endi faq", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hajime Kamegaki", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2007", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749377640094-14979767.jpg"}
-DRY: bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall season_1798394169854.jpg (29495 bayt): {"key": "c286d857c6c44ca488e8ad5f28b1426bb890aac9f7374267a87c0fba4c9d2b41", "ok": true, "size": 29495}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 7, "bolim_id": 6, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 6}
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 7, "bolim_id": 6, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "photo_url": "season_1798394169854.jpg", "season_id": 6, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 477, "turi": "Film", "yili": "2007", "yosh": 13}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
