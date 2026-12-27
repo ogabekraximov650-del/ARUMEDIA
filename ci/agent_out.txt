@@ -1,26 +1,12 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 17:56 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 27 17:57 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
 anime_db: [{"id": 7, "name": "Naruto"}]
 == bridge sqlq -> HTTP 200
-mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}]
-yangi bo'lim: bolim_id=6
-  nomzod: slug=naruto-4-zulmat-podshohligi-tarafdorlari | nom=Naruto 4: Zulmat podshohligi tarafdorlari  | yil=None
-tanlandi: naruto-4-zulmat-podshohligi-tarafdorlari
-F: {"nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "tavsif": "Bir paytlar dunyoni deyarli vayron qilgan iblis ozod qilindi! Endi faq", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hajime Kamegaki", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2007", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749377640094-14979767.jpg"}
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798394169854.jpg (29495 bayt): {"key": "c286d857c6c44ca488e8ad5f28b1426bb890aac9f7374267a87c0fba4c9d2b41", "ok": true, "size": 29495}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 6, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 6}
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 7, "bolim_id": 6, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "photo_url": "season_1798394169854.jpg", "season_id": 6, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 477, "turi": "Film", "yili": "2007", "yosh": 13}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}, {"bolim_id": 6, "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "season_id": 6, "turi": "Film", "yili": "2007"}]
+yangi bo'lim: bolim_id=7
+  nomzod: slug=naruto-5-rishtalar | nom=Naruto 5: Rishtalar | yil=None
+tanlandi: naruto-5-rishtalar
+F: {"nomi": "Naruto 5: Rishtalar", "tavsif": "Sirli ninja jamoasi Konohaga hujum qiladi va qishloqqa katta zarar yet", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hajime Kamegaki", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2008", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749379221110-890418497.jpg"}
+DRY: bo'lim YARATILMADI (tekshiruv rejimi)
