@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT id, target, state FROM anibla_jobs WHERE target LIKE '10/1/%' ORDER BY id\"]", "ts": 1798214000}
+{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET state='failed', error='olib tashlandi' WHERE id=3844 AND target='10/1/1' AND state='running'\"]", "ts": 1798215000}
