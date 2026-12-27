@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET state='failed', error='olib tashlandi' WHERE id=3844 AND target='10/1/1' AND state='running'\"]", "ts": 1798215000}
+{"mode": "addbolim", "arg1": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "arg2": "7/2006", "arg3": "dry", "ts": 1798387425}
