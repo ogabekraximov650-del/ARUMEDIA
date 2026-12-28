@@ -1,15 +1,12 @@
--rw-r--r-- 1 runner runner 5120 Dec 27 19:30 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 28 04:59 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-queued 3885: {"ok": true}
-== bridge unqueue -> HTTP 200
-unqueue: {"deleted_targets": ["11/1"], "ok": true, "running_left": []}
+anime_db: [{"id": 7, "name": "Naruto"}]
 == bridge sqlq -> HTTP 200
-qoldiq (anibla_jobs): []
-== bridge sqlq -> HTTP 200
-qismlar (anime 11): []
-== bridge sqlq -> HTTP 200
-tg_files: []
-== bridge sqlq -> HTTP 200
-bot_parts: []
+mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}, {"bolim_id": 6, "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "season_id": 6, "turi": "Film", "yili": "2007"}, {"bolim_id": 7, "nomi": "Naruto 5: Rishtalar", "season_id": 7, "turi": "Film", "yili": "2008"}]
+yangi bo'lim: bolim_id=8
+  nomzod: slug=naruto-6-olov-irodasi-merosxo-rlari | nom=Naruto 6: Olov irodasi merosxo'rlari | yil=None
+tanlandi: naruto-6-olov-irodasi-merosxo-rlari
+F: {"nomi": "Naruto 6: Olov irodasi merosxo'rlari", "tavsif": "O'zgartirilgan genomga ega ninjalar turli qishloqlardan yo'qola boshla", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Masahiko Murata", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2009", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749380236615-846287606.jpg"}
+DRY: bo'lim YARATILMADI (tekshiruv rejimi)
