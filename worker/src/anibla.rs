@@ -556,6 +556,9 @@ async fn nav_put(env: &Env, nav: &Nav) {
     config_put(env, "anibla_nav", &serde_json::to_string(nav).unwrap_or_default()).await;
 }
 
+/// Navbat ro'yxatida bir sahifada ko'rsatiladigan video soni.
+const PAGE: i64 = 30;
+
 fn kb(rows: Vec<Vec<Value>>) -> Value {
     json!({"inline_keyboard": rows})
 }
@@ -724,7 +727,7 @@ async fn categories(env: &Env) -> Vec<(String, String)> {
 pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) {
     let text = msg["text"].as_str().unwrap_or("").trim().to_string();
     if text == BTN_QUEUE {
-        queue_list(env, chat).await;
+        queue_list(env, chat, 0).await;
         return;
     }
     if text == BTN_CATS {
@@ -1699,6 +1702,11 @@ pub(crate) async fn on_callback(env: &Env, chat: i64, _msg_id: i64, data: &str) 
         }
         return true;
     }
+    if matches!(kind, "zn" | "zv") {
+        let off = p.get(1).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0);
+        queue_list(env, chat, off).await;
+        return true;
+    }
     if matches!(kind, "zc" | "zg" | "zi" | "zs" | "zp" | "ze" | "zq") {
         config_put(env, "encbot_mode", "anibla").await;
         let panel = home_panel(env).await;
@@ -2024,16 +2032,22 @@ pub(crate) async fn status(env: &Env, chat: i64) {
     livewatch::start(env, livewatch::ANIBLA, chat, &html).await;
 }
 
-/// "📋 Yuklash navbati": har video alohida qator, o'chirish tugmasi bilan.
-async fn queue_list(env: &Env, chat: i64) {
+/// "📋 Yuklash navbati": 30 tadan sahifalab ko'rsatiladi (`offset`), har video alohida qator,
+/// o'chirish tugmasi bilan; `zn`/`zv` tugmalari keyingi/oldingi 30 tani ochadi.
+async fn queue_list(env: &Env, chat: i64, offset: i64) {
+    let offset = offset.max(0);
+    let total = turso_exec(env, "SELECT COUNT(*) AS n FROM anibla_jobs", vec![]).await
+        .ok().and_then(|r| first_row(&r)).map(|r| jint(&r, "n")).unwrap_or(0);
+    let offset = if offset >= total && total > 0 { ((total - 1) / PAGE) * PAGE } else { offset };
     let rows = turso_exec(env,
-        "SELECT id, caption, state, lease_until, error FROM anibla_jobs ORDER BY queued_at ASC LIMIT 30", vec![]).await
+        &format!("SELECT id, caption, state, lease_until, error FROM anibla_jobs ORDER BY queued_at ASC LIMIT {PAGE} OFFSET {offset}"), vec![]).await
         .map(|r| rows_of(&r)).unwrap_or_default();
     if rows.is_empty() {
         encbot_send(env, chat, "\u{1F4CB} Yuklash navbati bo'sh.", Some(menu_keyboard())).await;
         return;
     }
-    let mut text = format!("\u{1F4CB} <b>Yuklash navbati</b> \u{2014} {} ta\n", rows.len());
+    let mut text = format!("\u{1F4CB} <b>Yuklash navbati</b> \u{2014} {}-{} / {total} ta\n",
+                           offset + 1, offset + rows.len() as i64);
     let mut kb_rows = Vec::new();
     for r in &rows {
         let id = jint(r, "id");
@@ -2055,6 +2069,16 @@ async fn queue_list(env: &Env, chat: i64) {
     if rows.iter().filter(|r| state_icon(r) != "\u{2699}\u{FE0F}").count() > 1 {
         kb_rows.push(vec![btn("\u{1F9F9} Navbatdagilarning hammasini o'chirish", "zxa".into())]);
     }
+    let mut page = Vec::new();
+    if offset > 0 {
+        page.push(btn("\u{23EE}\u{FE0F} Oldingi 30", format!("zv:{}", (offset - PAGE).max(0))));
+    }
+    if offset + (rows.len() as i64) < total {
+        page.push(btn("Keyingi 30 \u{23ED}\u{FE0F}", format!("zn:{}", offset + PAGE)));
+    }
+    if !page.is_empty() {
+        kb_rows.push(page);
+    }
     encbot_send(env, chat, &text, Some(kb(kb_rows))).await;
 }
 
@@ -2072,7 +2096,7 @@ async fn queue_callback(env: &Env, chat: i64, kind: &str, id: i64) {
                         "text": format!("\u{1F5D1} #{id} navbatdan olib tashlandi."),
                     })).await;
                     encbot_send(env, chat, &format!("\u{1F5D1} #{id} olib tashlandi."), None).await;
-                    queue_list(env, chat).await;
+                    queue_list(env, chat, 0).await;
                 }
                 None => encbot_send(env, chat, &format!("#{id} yo'q yoki hozir yuklanmoqda."), None).await,
             }
@@ -2089,7 +2113,7 @@ async fn queue_callback(env: &Env, chat: i64, kind: &str, id: i64) {
                 })).await;
             }
             encbot_send(env, chat, &format!("\u{1F9F9} Navbatdan {} ta video o'chirildi.", gone.len()), None).await;
-            queue_list(env, chat).await;
+            queue_list(env, chat, 0).await;
         }
         "zr" => {
             let _ = turso_exec(env,
