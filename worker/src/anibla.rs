@@ -556,6 +556,28 @@ async fn nav_put(env: &Env, nav: &Nav) {
     config_put(env, "anibla_nav", &serde_json::to_string(nav).unwrap_or_default()).await;
 }
 
+/// Ro'yxatni JOYIDA yangilaydi: `edit` berilgan bo'lsa o'sha xabar tahrirlanadi
+/// (yangi xabar to'planib ketmaydi); tahrirlash iloji bo'lmasa — yangi xabar.
+async fn list_show(env: &Env, chat: i64, edit: Option<i64>, text: &str, markup: Option<Value>) {
+    if let Some(mid) = edit.filter(|m| *m > 0) {
+        let mut body = json!({
+            "chat_id": chat, "message_id": mid, "text": text, "parse_mode": "HTML",
+            "disable_web_page_preview": true,
+        });
+        if let Some(m) = markup.clone() {
+            body["reply_markup"] = m;
+        }
+        match encbot_api(env, "editMessageText", body).await {
+            Ok(_) => return,
+            // Matn o'zgarmagan bo'lsa Telegram 400 "message is not modified" beradi —
+            // bu xato emas, takroriy xabar yubormaymiz.
+            Err(e) if format!("{e}").contains("not modified") => return,
+            Err(_) => {}
+        }
+    }
+    encbot_send(env, chat, text, markup).await;
+}
+
 /// Navbat ro'yxatida bir sahifada ko'rsatiladigan video soni.
 const PAGE: i64 = 30;
 
@@ -727,7 +749,7 @@ async fn categories(env: &Env) -> Vec<(String, String)> {
 pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) {
     let text = msg["text"].as_str().unwrap_or("").trim().to_string();
     if text == BTN_QUEUE {
-        queue_list(env, chat, 0).await;
+        queue_list(env, chat, 0, None).await;
         return;
     }
     if text == BTN_CATS {
@@ -1689,22 +1711,24 @@ fn hms(s: i64) -> String {
 
 /// Inline tugmalar: navbat (`zx`, `zxa`, `zr`). Eski xabarlardagi ro'yxat
 /// tugmalari (`zg`, `zi`, ...) endi pastki panelda — ular uchun eslatma.
-pub(crate) async fn on_callback(env: &Env, chat: i64, _msg_id: i64, data: &str) -> bool {
+pub(crate) async fn on_callback(env: &Env, chat: i64, msg_id: i64, data: &str) -> bool {
     let p: Vec<&str> = data.split(':').collect();
     let kind = p[0];
+    // Ro'yxat joyida yangilansin: bosilgan xabar raqami (0 bo'lsa — yangi xabar).
+    let msg = if msg_id > 0 { Some(msg_id) } else { None };
     if kind == "zxa" {
-        queue_callback(env, chat, kind, 0).await;
+        queue_callback(env, chat, kind, 0, msg).await;
         return true;
     }
     if matches!(kind, "zx" | "zr") {
         if let Some(id) = p.get(1).and_then(|x| x.parse::<i64>().ok()) {
-            queue_callback(env, chat, kind, id).await;
+            queue_callback(env, chat, kind, id, msg).await;
         }
         return true;
     }
     if matches!(kind, "zn" | "zv") {
         let off = p.get(1).and_then(|x| x.parse::<i64>().ok()).unwrap_or(0);
-        queue_list(env, chat, off).await;
+        queue_list(env, chat, off, msg).await;
         return true;
     }
     if matches!(kind, "zc" | "zg" | "zi" | "zs" | "zp" | "ze" | "zq") {
@@ -2034,7 +2058,7 @@ pub(crate) async fn status(env: &Env, chat: i64) {
 
 /// "📋 Yuklash navbati": 30 tadan sahifalab ko'rsatiladi (`offset`), har video alohida qator,
 /// o'chirish tugmasi bilan; `zn`/`zv` tugmalari keyingi/oldingi 30 tani ochadi.
-async fn queue_list(env: &Env, chat: i64, offset: i64) {
+async fn queue_list(env: &Env, chat: i64, offset: i64, edit: Option<i64>) {
     let offset = offset.max(0);
     let total = turso_exec(env, "SELECT COUNT(*) AS n FROM anibla_jobs", vec![]).await
         .ok().and_then(|r| first_row(&r)).map(|r| jint(&r, "n")).unwrap_or(0);
@@ -2043,7 +2067,7 @@ async fn queue_list(env: &Env, chat: i64, offset: i64) {
         &format!("SELECT id, caption, state, lease_until, error FROM anibla_jobs ORDER BY queued_at ASC LIMIT {PAGE} OFFSET {offset}"), vec![]).await
         .map(|r| rows_of(&r)).unwrap_or_default();
     if rows.is_empty() {
-        encbot_send(env, chat, "\u{1F4CB} Yuklash navbati bo'sh.", Some(menu_keyboard())).await;
+        list_show(env, chat, edit, "\u{1F4CB} Yuklash navbati bo'sh.", Some(menu_keyboard())).await;
         return;
     }
     let mut text = format!("\u{1F4CB} <b>Yuklash navbati</b> \u{2014} {}-{} / {total} ta\n",
@@ -2079,11 +2103,11 @@ async fn queue_list(env: &Env, chat: i64, offset: i64) {
     if !page.is_empty() {
         kb_rows.push(page);
     }
-    encbot_send(env, chat, &text, Some(kb(kb_rows))).await;
+    list_show(env, chat, edit, &text, Some(kb(kb_rows))).await;
 }
 
 /// Navbat tugmalari: `zx:<id>` olib tashlash, `zr:<id>` qayta urinish.
-async fn queue_callback(env: &Env, chat: i64, kind: &str, id: i64) {
+async fn queue_callback(env: &Env, chat: i64, kind: &str, id: i64, msg: Option<i64>) {
     match kind {
         "zx" => {
             let r = turso_exec(env,
@@ -2096,7 +2120,7 @@ async fn queue_callback(env: &Env, chat: i64, kind: &str, id: i64) {
                         "text": format!("\u{1F5D1} #{id} navbatdan olib tashlandi."),
                     })).await;
                     encbot_send(env, chat, &format!("\u{1F5D1} #{id} olib tashlandi."), None).await;
-                    queue_list(env, chat, 0).await;
+                    queue_list(env, chat, 0, msg).await;
                 }
                 None => encbot_send(env, chat, &format!("#{id} yo'q yoki hozir yuklanmoqda."), None).await,
             }
@@ -2113,7 +2137,7 @@ async fn queue_callback(env: &Env, chat: i64, kind: &str, id: i64) {
                 })).await;
             }
             encbot_send(env, chat, &format!("\u{1F9F9} Navbatdan {} ta video o'chirildi.", gone.len()), None).await;
-            queue_list(env, chat, 0).await;
+            queue_list(env, chat, 0, msg).await;
         }
         "zr" => {
             let _ = turso_exec(env,
