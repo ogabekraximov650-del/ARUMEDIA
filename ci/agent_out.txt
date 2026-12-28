@@ -1,26 +1,15 @@
--rw-r--r-- 1 runner runner 5120 Dec 28 05:01 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 28 05:03 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
+qidiruv 'Senga intilib': 3 natija
+  nomzod: slug=senga-intilib-3 | nom=Senga intilib 3 | yil=None
+  nomzod: slug=senga-intilib-2 | nom=Senga intilib 2 | yil=None
+  nomzod: slug=senga-intilib | nom=Senga intilib | yil=None
+anime: Senga intilib | slug: senga-intilib
 == bridge sqlq -> HTTP 200
-anime_db: [{"id": 7, "name": "Naruto"}]
+bir xil nomli anime: []
 == bridge sqlq -> HTTP 200
-mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}, {"bolim_id": 6, "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "season_id": 6, "turi": "Film", "yili": "2007"}, {"bolim_id": 7, "nomi": "Naruto 5: Rishtalar", "season_id": 7, "turi": "Film", "yili": "2008"}]
-yangi bo'lim: bolim_id=8
-  nomzod: slug=naruto-6-olov-irodasi-merosxo-rlari | nom=Naruto 6: Olov irodasi merosxo'rlari | yil=None
-tanlandi: naruto-6-olov-irodasi-merosxo-rlari
-F: {"nomi": "Naruto 6: Olov irodasi merosxo'rlari", "tavsif": "O'zgartirilgan genomga ega ninjalar turli qishloqlardan yo'qola boshla", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Masahiko Murata", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2009", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749380236615-846287606.jpg"}
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798434084771.jpg (57585 bayt): {"key": "cf38099bde2f4488888f604356238c58891da8e7bc254919912231cbb5dd4751", "ok": true, "size": 57585}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 8, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 8}
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 7, "bolim_id": 8, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "Naruto 6: Olov irodasi merosxo'rlari", "photo_url": "season_1798434084771.jpg", "season_id": 8, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 531, "turi": "Film", "yili": "2009", "yosh": 13}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+o'xshash nomli anime ('intilib'): []
+series/senga-intilib -> {"nomi": "Senga intilib", "tavsif": "Boshlang'ich maktabdagi hamma \"Sadako\" bilan hech qanday alo", "davlat": "Yaponiya", "studiya": "Production I.G", "rejissyor": "Hiro Kaburagi", "janrlar": "Syodze, Romantika, Drama, Maktab", "yili": "", "holati": "Tugallangan", "yosh": "13", "thumb": "uploads/1748515003623-233527460.jpg"}
+bo'lim turi: TV
+DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
