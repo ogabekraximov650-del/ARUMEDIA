@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 28 05:24 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 28 05:26 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 qidiruv 'Pari dumi haqida Afsona': 1 natija
@@ -10,4 +10,22 @@ bir xil nomli anime: []
 o'xshash nomli anime ('haqida'): []
 series/pari-dumi-haqida-afsona -> {"nomi": "Pari dumi haqida Afsona", "tavsif": "Lyusi haqiqiy sehrgar bo‘lishni orzu qiladigan 17 yoshli qiz", "davlat": "Yaponiya", "studiya": "Satelight", "rejissyor": "Shinji Ishihira", "janrlar": "Syonen, Ekshen, Sarguzasht, Fantaziya, Etti", "yili": "", "holati": "Tugallangan", "yosh": "17", "thumb": "uploads/1746826105853-729994034.jpg"}
 bo'lim turi: TV
-DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1798435590690.jpg (87267 bayt): {"key": "3d78ca4fad9c441ba5b4a58709a7abc3f0cc42a52183449497a83b19cda6d613", "ok": true, "size": 87267}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub! 1
+== bridge anime -> HTTP 200
+anime: {"anime_id": 13, "name": "Pari dumi haqida Afsona", "ok": true}
+== bridge season -> HTTP 200
+season: {"anime_id": 13, "bolim_id": 1, "janrlar": ["Ekshen", "Etti", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 1}
+== bridge sqlq -> HTTP 200
+anime_db: [{"id": 13, "name": "Pari dumi haqida Afsona", "photo_url": "anime_1798435590690.jpg", "translator_id": 1}]
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 13, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Etti, Fantaziya, Sarguzasht, Syonen", "nomi": "Pari dumi haqida Afsona", "photo_url": "anime_1798435590690.jpg", "season_id": 1, "studio": "Satelight", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 330, "turi": "TV", "yili": "2009", "yosh": 17}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
