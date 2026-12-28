@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 28 04:59 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 28 05:01 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
@@ -9,4 +9,18 @@ yangi bo'lim: bolim_id=8
   nomzod: slug=naruto-6-olov-irodasi-merosxo-rlari | nom=Naruto 6: Olov irodasi merosxo'rlari | yil=None
 tanlandi: naruto-6-olov-irodasi-merosxo-rlari
 F: {"nomi": "Naruto 6: Olov irodasi merosxo'rlari", "tavsif": "O'zgartirilgan genomga ega ninjalar turli qishloqlardan yo'qola boshla", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Masahiko Murata", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya", "yili": "2009", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749380236615-846287606.jpg"}
-DRY: bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall season_1798434084771.jpg (57585 bayt): {"key": "cf38099bde2f4488888f604356238c58891da8e7bc254919912231cbb5dd4751", "ok": true, "size": 57585}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 7, "bolim_id": 8, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 8}
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 7, "bolim_id": 8, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, Sarguzasht, Syonen", "nomi": "Naruto 6: Olov irodasi merosxo'rlari", "photo_url": "season_1798434084771.jpg", "season_id": 8, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 531, "turi": "Film", "yili": "2009", "yosh": 13}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
