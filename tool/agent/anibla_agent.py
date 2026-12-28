@@ -967,6 +967,7 @@ def cmd_addanimeonly(jwt, q, year, flag=""):
         if near:
             raise SystemExit("o'xshash nomli anime bor — tekshirib ko'ring (bo'lim kerak bo'lsa `addbolim`)")
     f = None
+    turi = "Film"
     for path in (f"movies/{enc(slug)}", f"series/{enc(slug)}"):
         try:
             det = (anibla(path, jwt).get("data") or {})
@@ -974,6 +975,7 @@ def cmd_addanimeonly(jwt, q, year, flag=""):
             det = {}
         if det:
             f = _detail_fields(det)
+            turi = "TV" if path.startswith("series/") else "Film"
             print(path, "->", json.dumps({k: (v[:60] if isinstance(v, str) else v) for k, v in f.items()}, ensure_ascii=False)[:800])
             break
     if f is None:
@@ -982,6 +984,7 @@ def cmd_addanimeonly(jwt, q, year, flag=""):
         f["yili"] = year
     if not f["nomi"]:
         f["nomi"] = name
+    print("bo'lim turi:", turi)
     if dry:
         print("DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)")
         return
@@ -1005,7 +1008,7 @@ def cmd_addanimeonly(jwt, q, year, flag=""):
         raise SystemExit("anime yaratilmadi")
     aid = int(d["anime_id"])
     d = bridge("season", {"anime_id": aid, "bolim_id": 1, "nomi": name, "photo_url": pname,
-                          "yili": f["yili"], "turi": "Film", "holati": f["holati"],
+                          "yili": f["yili"], "turi": turi, "holati": f["holati"],
                           "janri": f["janrlar"], "tavsif": f["tavsif"], "yosh": f["yosh"],
                           "davlat": f["davlat"], "studio": f["studiya"],
                           "rejissyor": f["rejissyor"], "tarjimon": tr})
