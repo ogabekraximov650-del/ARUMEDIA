@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 28 05:03 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 28 05:05 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 qidiruv 'Senga intilib': 3 natija
@@ -12,4 +12,22 @@ bir xil nomli anime: []
 o'xshash nomli anime ('intilib'): []
 series/senga-intilib -> {"nomi": "Senga intilib", "tavsif": "Boshlang'ich maktabdagi hamma \"Sadako\" bilan hech qanday alo", "davlat": "Yaponiya", "studiya": "Production I.G", "rejissyor": "Hiro Kaburagi", "janrlar": "Syodze, Romantika, Drama, Maktab", "yili": "", "holati": "Tugallangan", "yosh": "13", "thumb": "uploads/1748515003623-233527460.jpg"}
 bo'lim turi: TV
-DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1798434341096.jpg (101609 bayt): {"key": "834e8163761445c2a037c40a305fee20967ec1fe49434b8aa14f91def5f28ffc", "ok": true, "size": 101609}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub! 1
+== bridge anime -> HTTP 200
+anime: {"anime_id": 12, "name": "Senga intilib", "ok": true}
+== bridge season -> HTTP 200
+season: {"anime_id": 12, "bolim_id": 1, "janrlar": ["Drama", "Maktab", "Romantika", "Syodze"], "ok": true, "season_id": 1}
+== bridge sqlq -> HTTP 200
+anime_db: [{"id": 12, "name": "Senga intilib", "photo_url": "anime_1798434341096.jpg", "translator_id": 1}]
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 12, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, Maktab, Romantika, Syodze", "nomi": "Senga intilib", "photo_url": "anime_1798434341096.jpg", "season_id": 1, "studio": "Production I.G", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 1232, "turi": "TV", "yili": "2009", "yosh": 13}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
