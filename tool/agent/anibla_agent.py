@@ -5293,7 +5293,9 @@ if __name__ == "__main__":
                 dt = datetime.fromisoformat(started.replace("Z", "+00:00"))
                 age = now - dt.timestamp()
             print(f"run {r['id']}: {r['status']}/{r.get('conclusion')} age={int(age)}s")
-            if age > 25 * 60:
+            # Yuklash 20 MiB qismlar bilan KETMA-KET ketadi — 25 daqiqa juda kam edi
+            # (uzun yuklash o'ldirilib, ish boshidan boshlanardi). 150 daqiqa.
+            if age > 150 * 60:
                 try:
                     c, t = http(f"https://api.github.com/repos/{repo}/actions/runs/{r['id']}/cancel", "POST", headers=g)
                     print(f"  cancel -> HTTP {c}")

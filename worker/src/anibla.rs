@@ -1806,7 +1806,9 @@ pub(crate) async fn kick(env: &Env) -> String {
             // 25 daqiqadan eski bunday run bekor qilinadi; bekor qilingan bo'lsa
             // davom etamiz va yangi run ishga tushiramiz. So'nggi run 25 daqiqadan
             // yangi bo'lsa — bu oddiy kutish (Actions hali ishga tushmoqda).
-            let n = encode_cancel_stale(env, &repo, WORKFLOW, 25 * 60 * 1000).await;
+            // Qismlar 20 MiB bo'lib KETMA-KET yuklanadi — katta fayl 25 daqiqadan oshishi tabiiy.
+            // Shuning uchun anibla run'i uchun chegara uzun (150 daq); qotib qolsa baribir bekor bo'ladi.
+            let n = encode_cancel_stale(env, &repo, WORKFLOW, 150 * 60 * 1000).await;
             if n == 0 {
                 return "\u{23F3} GitHub Actions ishga tushmoqda \u{2014} biroz kuting.".into();
             }
