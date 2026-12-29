@@ -1,8 +1,13 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 12:07 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 12:34 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-qismlar kanali: -1005863917464 | botlar: 3
-dialoglar: 200 (peer kesh isitildi)
-1-bot: msg=24412 fid=BQACAgIAAyEFAAMBXYRHmAAC... getFile=1228800 bayt mos=True
-2-bot: msg=24414 fid=BQACAgIAAyEFAAMBXYRHmAAC... getFile=1228800 bayt mos=True
-3-bot: msg=24416 fid=BQACAgIAAyEFAAMBXYRHmAAC... getFile=1228800 bayt mos=True
+qidiruv 'Velzevul': 1 natija
+  nomzod: slug=velzevul | nom=Velzevul | yil=None
+anime: Velzevul | slug: velzevul
+== bridge sqlq -> HTTP 200
+bir xil nomli anime: []
+== bridge sqlq -> HTTP 200
+o'xshash nomli anime ('Velzevul'): []
+series/velzevul -> {"nomi": "Velzevul", "tavsif": "Voyaga etmagan jinoyatchilar maktabi Ishiyama talabasi Tatsu", "davlat": "Yaponiya", "studiya": "Pierrot Plus", "rejissyor": "Norihiro Takamoto", "janrlar": "Syonen, Ekshen, Komediya, G'ayrioddiy, Maktab", "yili": "", "holati": "Tugallangan", "yosh": "15", "thumb": "uploads/1748976706657-688709824.jpg"}
+bo'lim turi: TV
+DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
