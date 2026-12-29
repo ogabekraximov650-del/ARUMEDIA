@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 06:34 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 06:35 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 qidiruv 'Kamalak': 1 natija
@@ -10,4 +10,22 @@ bir xil nomli anime: []
 o'xshash nomli anime ('Kamalak'): []
 series/kamalak -> {"nomi": "Kamalak", "tavsif": "Urushdagi mag'lubiyatdan so'ng, Yaponiya og'ir kunlarni bosh", "davlat": "Yaponiya", "studiya": "Madhouse", "rejissyor": "Hiroshi Koujina", "janrlar": "Syonen, Drama, Triller, Tarixiy", "yili": "", "holati": "Tugallangan", "yosh": "17", "thumb": "uploads/1748896139172-696461158.jpg"}
 bo'lim turi: TV
-DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1798526136810.jpg (66228 bayt): {"key": "c62b453d5d6344c7bdf2e3154f8260957b63b614c2764fd7a507867cdf7c8fbd", "ok": true, "size": 66228}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub! 1
+== bridge anime -> HTTP 200
+anime: {"anime_id": 14, "name": "Kamalak", "ok": true}
+== bridge season -> HTTP 200
+season: {"anime_id": 14, "bolim_id": 1, "janrlar": ["Drama", "Syonen", "Tarixiy", "Triller"], "ok": true, "season_id": 1}
+== bridge sqlq -> HTTP 200
+anime_db: [{"id": 14, "name": "Kamalak", "photo_url": "anime_1798526136810.jpg", "translator_id": 1}]
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 14, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, Syonen, Tarixiy, Triller", "nomi": "Kamalak", "photo_url": "anime_1798526136810.jpg", "season_id": 1, "studio": "Madhouse", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 745, "turi": "TV", "yili": "2010", "yosh": 17}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
