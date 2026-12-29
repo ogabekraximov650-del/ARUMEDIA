@@ -1,15 +1,8 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 18:27 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 18:32 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-'One Piece': 2 natija
-   slug=one-piece | One Piece |  | None
-   slug=one-piece-sirli-sarguzasht | One Piece: Sirli sarguzasht  |  | None
-'one piece': 2 natija
-   slug=one-piece | One Piece |  | None
-   slug=one-piece-sirli-sarguzasht | One Piece: Sirli sarguzasht  |  | None
-'Ван Пис': 0 natija
-'Ван-Пис': 2 natija
-   slug=one-piece | One Piece |  | None
-   slug=one-piece-sirli-sarguzasht | One Piece: Sirli sarguzasht  |  | None
-'Ванпис': 0 natija
-'ванпис': 0 natija
+AniBla'da 334 qism topildi
+variant: 1080p, 6257 kbit/s
+== bridge queue -> HTTP 200
+#1: {"episode": 1, "id": 4388, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/1"}
+TAYYOR: 1/1 qism qayta navbatga qo'yildi
