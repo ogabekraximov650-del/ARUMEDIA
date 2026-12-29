@@ -1,5 +1,8 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 18:05 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 18:08 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== media/mobile?search=van_pis&limit=6&page=1 -> {"success": true, "message": "media_fetch_successfully", "data": [], "pagination": {"total": 0, "page": 1, "limit": 6, "pages": 0}}
-== seasons/van_pis -> {"success": false, "message": "series_not_found", "error": {"response": {"message": "series_not_found", "error": "Bad Request", "statusCode": 400}, "status": 400, "options": {}, "message": "series_not_found", "name": "BadRequestException"}}
+== bridge token -> HTTP 200
+token: {"exp": 1799337997, "ok": true, "site": "anibla"}
+== AniBla qidiruv 'Ван Пис': 0 natija
+== bridge anime_list -> HTTP 200
+== Bizning ilova: {"items": []}
