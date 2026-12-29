@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 12:34 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 12:36 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 qidiruv 'Velzevul': 1 natija
@@ -10,4 +10,22 @@ bir xil nomli anime: []
 o'xshash nomli anime ('Velzevul'): []
 series/velzevul -> {"nomi": "Velzevul", "tavsif": "Voyaga etmagan jinoyatchilar maktabi Ishiyama talabasi Tatsu", "davlat": "Yaponiya", "studiya": "Pierrot Plus", "rejissyor": "Norihiro Takamoto", "janrlar": "Syonen, Ekshen, Komediya, G'ayrioddiy, Maktab", "yili": "", "holati": "Tugallangan", "yosh": "15", "thumb": "uploads/1748976706657-688709824.jpg"}
 bo'lim turi: TV
-DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall anime_1798547796149.jpg (73180 bayt): {"key": "ee3d40797d1044baafd03709829e74bdfecb14fcf37f4298b109c8109015a19a", "ok": true, "size": 73180}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub! 1
+== bridge anime -> HTTP 200
+anime: {"anime_id": 16, "name": "Velzevul", "ok": true}
+== bridge season -> HTTP 200
+season: {"anime_id": 16, "bolim_id": 1, "janrlar": ["Ekshen", "G'ayrioddiy", "Komediya", "Maktab", "Syonen"], "ok": true, "season_id": 1}
+== bridge sqlq -> HTTP 200
+anime_db: [{"id": 16, "name": "Velzevul", "photo_url": "anime_1798547796149.jpg", "translator_id": 1}]
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 16, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, G'ayrioddiy, Komediya, Maktab, Syonen", "nomi": "Velzevul", "photo_url": "anime_1798547796149.jpg", "season_id": 1, "studio": "Pierrot Plus", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 544, "turi": "TV", "yili": "2011", "yosh": 15}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
