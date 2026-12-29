@@ -1,1 +1,1 @@
-{"mode": "addbolim", "arg1": "Naruto 8: Qonli zindon", "arg2": "7/2011", "arg3": "", "ts": 1798412500}
+{"mode": "sqlall", "arg1": "[\"SELECT cfg_key, cfg_value FROM app_config WHERE cfg_key LIKE 'sess%' LIMIT 20\"]", "ts": 1798413000}
