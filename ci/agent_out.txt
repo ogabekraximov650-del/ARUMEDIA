@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 13:42 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 13:44 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
@@ -11,4 +11,18 @@ tanlandi: naruto-9-ninja-yo-li
 manba: movies/naruto-9-ninja-yo-li
 F: {"nomi": "Naruto 9: Ninja yo'li", "tavsif": "Bundan o‘n yil muqaddam Narutoning ota-onasi Konoxu qishlog‘ini to‘qqi", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hayato Date", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya, O'zga dunyo", "yili": "2012", "holati": "Tugallangan", "yosh": "15", "thumb": "/uploads/1749382576493-238769319.jpg"}
 bo'lim turi: Film
-DRY: bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall season_1798551899065.jpg (52666 bayt): {"key": "7fce44cb62c14f3c93f74b1b734ee3bd53d567f65f4e4e5a976f0f333fcaf841", "ok": true, "size": 52666}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 7, "bolim_id": 11, "janrlar": ["Ekshen", "Fantaziya", "O'zga dunyo", "Sarguzasht", "Syonen"], "ok": true, "season_id": 11}
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 7, "bolim_id": 11, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, O'zga dunyo, Sarguzasht, Syonen", "nomi": "Naruto 9: Ninja yo'li", "photo_url": "season_1798551899065.jpg", "season_id": 11, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 1129, "turi": "Film", "yili": "2012", "yosh": 15}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
