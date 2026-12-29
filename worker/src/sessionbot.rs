@@ -49,9 +49,42 @@ fn keyboard() -> Value {
 }
 
 /// `sess_pool`: `[{"uid":123,"name":"Ism"}]`.
+///
+/// Yuklovchi ishlatgan akkauntlarni `sess_uid_upload` / `sess_uid_upload_all` ga o'zi yozib
+/// qo'yadi (`r2.rs`) — `sess_pool` esa faqat botdan qo'shilganda to'ladi. Shuning uchun
+/// ro'yxat ikkalasidan birlashtiriladi: aks holda mavjud sessiyalar ekranda ko'rinmay,
+/// o'chirish tugmasi ham chiqmay qoladi.
 async fn pool_get(env: &Env) -> Vec<Value> {
     let raw = get(env, "sess_pool").await;
-    serde_json::from_str::<Vec<Value>>(&raw).unwrap_or_default()
+    let mut list = serde_json::from_str::<Vec<Value>>(&raw).unwrap_or_default();
+    let mut known: Vec<i64> = list.iter().filter_map(|it| it["uid"].as_i64()).collect();
+    for key in ["sess_uid_upload", "sess_uid_upload_all"] {
+        for part in get(env, key).await.split(',') {
+            let uid = match part.trim().parse::<i64>() {
+                Ok(v) => v,
+                Err(_) => continue,
+            };
+            if uid <= 0 || known.contains(&uid) {
+                continue;
+            }
+            known.push(uid);
+            list.push(json!({"uid": uid, "name": ""}));
+        }
+    }
+    list
+}
+
+/// Sessiyani yuklovchi ro'yxatlaridan ham olib tashlaydi (`sess_uid_upload`, `sess_uid_upload_all`) —
+/// aks holda u `pool_get` orqali ro'yxatga qaytib qo'shilardi.
+async fn pool_unregister(env: &Env, uid: i64) {
+    let keep: Vec<String> = get(env, "sess_uid_upload_all").await.split(',')
+        .map(|x| x.trim().to_string())
+        .filter(|x| !x.is_empty() && *x != uid.to_string())
+        .collect();
+    config_put(env, "sess_uid_upload_all", &keep.join(",")).await;
+    if get(env, "sess_uid_upload").await.trim() == uid.to_string() {
+        config_put(env, "sess_uid_upload", "").await;
+    }
 }
 
 async fn pool_put(env: &Env, list: &[Value]) {
@@ -85,8 +118,13 @@ async fn show_pool(env: &Env, chat: i64) {
         t.push_str("Hozircha qo'shimcha sessiya yo'q.\n");
     }
     for it in &list {
-        t.push_str(&format!("\u{2022} <code>{}</code> {}\n", it["uid"].as_i64().unwrap_or(0),
-            html_escape(it["name"].as_str().unwrap_or(""))));
+        let uid = it["uid"].as_i64().unwrap_or(0);
+        let name = it["name"].as_str().unwrap_or("").trim();
+        if name.is_empty() {
+            t.push_str(&format!("\u{2022} <code>{uid}</code>\n"));
+        } else {
+            t.push_str(&format!("\u{2022} <code>{uid}</code> {}\n", html_escape(name)));
+        }
     }
     t.push_str("\n\u{2795} yangi akkaunt qo'shing yoki \u{1F5D1} bilan o'chiring. Akkaunt yopiq kanalga qo'shilishi shart emas.");
     encbot_send(env, chat, &t, Some(pool_keyboard(&list))).await;
@@ -213,6 +251,7 @@ pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) -> bool {
                         Ok(()) => {
                             list.retain(|it| it["uid"].as_i64() != Some(id));
                             pool_put(env, &list).await;
+                            pool_unregister(env, id).await;
                             encbot_send(env, chat, &format!("\u{2705} <code>{id}</code> sessiyasi o'chirildi (keyingi yuklovchi runidan boshlab ishlatilmaydi)."), None).await;
                         }
                         Err(e) => {
