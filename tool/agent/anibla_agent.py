@@ -5385,7 +5385,9 @@ if __name__ == "__main__":
         print("encode navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
     elif mode == "anraw":
         # AniBla javobini XOM ko'rish (nima uchun qism ro'yxati bo'sh chiqayotganini aniqlash).
-        for path in (f"media/mobile?search={enc(a1)}&limit=6&page=1", f"seasons/{enc(a1)}"):
+        for path in (f"media/mobile?search={enc(a1)}&limit=6&page=1", f"seasons/{enc(a1)}",
+                     f"series/{enc(a1)}", f"movies/{enc(a1)}", f"medias/{enc(a1)}",
+                     f"series/{enc(a1)}/seasons"):
             try:
                 d = anibla(path, jwt)
                 print(f"== {path} ->", json.dumps(d, ensure_ascii=False)[:1500])
