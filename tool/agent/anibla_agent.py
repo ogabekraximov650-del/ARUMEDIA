@@ -1031,7 +1031,7 @@ def cmd_addbolim(jwt, q, target, flag=""):
 
     UZ: `filmadd` dan farqi — film video manzili navbatga QO'YILMAYDI va
     qism yaratilmaydi; bazaga faqat bitta yangi `season_db` yozuvi (poster,
-    nom, yil, janr, tavsif, turi=Film) tushadi. Argumentlar: arg1 (AniBla
+    nom, yil, janr, tavsif; turi manbaga qarab: serial=TV, film=Film) tushadi. Argumentlar: arg1 (AniBla
     qidiruv, masalan \"Naruto 3: Katta to'polon\"), arg2 (\"anime_id\" yoki
     \"anime_id/yil\"), arg3 (\"dry\" — faqat tekshiruv, baza tegmaydi).
     """
@@ -1069,9 +1069,15 @@ def cmd_addbolim(jwt, q, target, flag=""):
         print(f"OGOHLANTIRISH: slug aniq mos emas ('{want_slug}'), olindi: {it.get('slug')}")
     slug = it.get("slug") or ""
     print("tanlandi:", slug)
-    det = (anibla(f"movies/{enc(slug)}", jwt).get("data") or {})
+    det, turi = {}, "Film"
+    for path in (f"movies/{enc(slug)}", f"series/{enc(slug)}"):
+        det = (anibla(path, jwt).get("data") or {})
+        if det:
+            turi = "TV" if path.startswith("series/") else "Film"
+            print("manba:", path)
+            break
     if not det:
-        raise SystemExit("movies detail bo'sh")
+        raise SystemExit("movies/series detail bo'sh")
     f = _detail_fields(det)
     if yil:
         f["yili"] = yil
@@ -1080,6 +1086,7 @@ def cmd_addbolim(jwt, q, target, flag=""):
         raise SystemExit("nomi bo'sh")
     if any((r.get("nomi") or "").strip().lower() == f["nomi"].strip().lower() for r in have):
         raise SystemExit(f"«{f['nomi']}» nomli bo'lim allaqachon bor")
+    print("bo'lim turi:", turi)
     if dry:
         print("DRY: bo'lim YARATILMADI (tekshiruv rejimi)")
         return
@@ -1096,7 +1103,7 @@ def cmd_addbolim(jwt, q, target, flag=""):
             break
     print("tarjimon:", tr)
     d = bridge("season", {"anime_id": aid, "bolim_id": nb, "nomi": f["nomi"], "photo_url": sname,
-                          "yili": f["yili"], "turi": "Film", "holati": f["holati"],
+                          "yili": f["yili"], "turi": turi, "holati": f["holati"],
                           "janri": f["janrlar"], "tavsif": f["tavsif"], "yosh": f["yosh"],
                           "davlat": f["davlat"], "studio": f["studiya"],
                           "rejissyor": f["rejissyor"], "tarjimon": tr})
