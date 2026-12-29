@@ -5395,6 +5395,22 @@ if __name__ == "__main__":
                 print(f"== {path} -> XATO {e}")
             except Exception as e:  # noqa: BLE001
                 print(f"== {path} -> XATO {e!r}")
+    elif mode == "ans":
+        # Bir nechta nom bilan AniBla qidiruvi — haqiqiy slug'ni topish uchun.
+        qs = [q.strip() for q in (a1 or "").split("|") if q.strip()]
+        for q in qs:
+            try:
+                d = anibla(f"media/mobile?search={enc(q)}&limit=10&page=1")
+            except Exception as e:  # noqa: BLE001
+                print(f"'{q}' -> XATO {e!r}")
+                continue
+            rows = d.get("data") or []
+            if isinstance(rows, dict):
+                rows = rows.get("rows", rows.get("data", []))
+            print(f"'{q}': {len(rows)} natija")
+            for it in rows[:10]:
+                nm = it.get("name") or (it.get("uz") or {}).get("title") or it.get("title")
+                print(f"   slug={it.get('slug')} | {nm} | {(it.get('year') or it.get('date') or '')[:4]} | {it.get('kind') or it.get('type')}")
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
