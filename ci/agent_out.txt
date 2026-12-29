@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 08:54 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 08:56 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
@@ -11,4 +11,18 @@ tanlandi: senga-intilib-2
 manba: series/senga-intilib-2
 F: {"nomi": "Senga intilib 2", "tavsif": "Savako Kuronuma va uning do‘stlari o‘rta maktabning birinchi sinfini m", "davlat": "Yaponiya", "studiya": "Production I.G", "rejissyor": "Hiro Kaburagi", "janrlar": "Syodze, Romantika, Drama, Maktab", "yili": "2011", "holati": "Tugallangan", "yosh": "13", "thumb": "uploads/1748517690088-108478310.webp"}
 bo'lim turi: TV
-DRY: bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall season_1798534576981.jpg (99254 bayt): {"key": "81978ca4a5a349f0b88398a5d097e5096a82a19da8104678b9900ae8368503c5", "ok": true, "size": 99254}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 12, "bolim_id": 2, "janrlar": ["Drama", "Maktab", "Romantika", "Syodze"], "ok": true, "season_id": 2}
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 12, "bolim_id": 2, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, Maktab, Romantika, Syodze", "nomi": "Senga intilib 2", "photo_url": "season_1798534576981.jpg", "season_id": 2, "studio": "Production I.G", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 665, "turi": "TV", "yili": "2011", "yosh": 13}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
