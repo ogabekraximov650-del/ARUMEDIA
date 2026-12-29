@@ -153,16 +153,19 @@ def _call(token: str, method: str, data: bytes, ctype: str, tries: int = 8, time
     raise RuntimeError(f"Telegram: {err}")
 
 
-def send_document(token: str, chat: int, path, filename: str, caption: str = "", raise_flood: bool = False):
+def send_document(token: str, chat: int, path, filename: str, caption: str = "", raise_flood: bool = False,
+                  tries: int = 8, timeout: int = 300):
     """Qismni kanalga FAYL qilib yuboradi. Qaytadi: (xabar raqami, file_id).
 
     `raise_flood=True` — bot cheklov bersa `Flood` ko'tariladi (kutmasdan keyingi botga o'tish uchun).
+    `tries`/`timeout` — chaqiruvchi o'zi qayta urinadigan bo'lsa, ularni QISQA qilib beradi
+    (uzun ichki qayta urinish boshqa botga o'tishga yo'l qo'ymaydi).
     """
     f = {"chat_id": chat, "disable_notification": "true", "disable_content_type_detection": "true"}
     if caption:
         f["caption"] = caption[:1024]
     body, ctype = _multipart(f, [("document", path, filename)])
-    m = _call(token, "sendDocument", body, ctype, raise_flood=raise_flood)
+    m = _call(token, "sendDocument", body, ctype, tries=tries, timeout=timeout, raise_flood=raise_flood)
     doc = m.get("document") or {}
     if not doc.get("file_id"):
         raise RuntimeError("Telegram file_id bermadi")

@@ -801,7 +801,20 @@ def part_caption(job, i, n):
     return "\n".join(x for x in out if x)[:1024]
 
 
-async def upload_via_bot(job, out, size, w, h, dur, live, bot):
+def _ambiguous(ex) -> bool:
+    """Xato "yuborildi yoki yuborilmadi" ekanini bildiradimi (timeout/tarmoq uzilishi).
+
+    UZ: bunday xatoda qayta yuborish kanalda TAKROR qism yaratishi mumkin — shuning
+    uchun avval kanal tekshiriladi. Aniq javob (4xx: bot admin emas, chat topilmadi)
+    esa noaniq emas: uni darhol keyingi botga uzatish xavfsiz.
+    """
+    m = f"{type(ex).__name__}: {ex}".lower()
+    return any(k in m for k in ("timeout", "timed out", "urlerror", "connection reset",
+                                "remote disconnected", "connection aborted", "incompleteread",
+                                "badstatusline", "broken pipe", "connection refused"))
+
+
+async def upload_via_bot(app, job, out, size, w, h, dur, live, bot):
     """\"Ilova uchun\": video R2'SIZ va worker orqali o'tmasdan, Bot API bilan ALOHIDA kanalga BAYT bo'yicha aniq 20 MiB li FAYL qismlarida yuklanadi.
     Qismlar Bot API `getFile` (aynan 20 MiB gacha) bilan qaytarib olinadi. `done` da `bot_parts` va `fids` yuboriladi."""
     token, chat = bot
@@ -813,6 +826,23 @@ async def upload_via_bot(job, out, size, w, h, dur, live, bot):
     done_sent = False
     base = re.sub(r"\s+", " ", job.file_name).strip() or f"video_{job.id}"
     cool = {}
+    # Bitta urinishning chegarasi. Ilgari `_call` ichida 8 urinish x 300 s bor edi —
+    # bot qotib qolsa IKKINCHI botga o'tish umuman boshlanmasdi (foydalanuvchi:
+    # "1-qism yuklandi, 2-qism 5 daqiqadan beri kelmayapti"). Endi urinish qisqa,
+    # xatoni `push()` o'zi hal qiladi va keyingi botga o'tadi.
+    up_timeout = int(os.environ.get("UP_TIMEOUT", "120"))
+    bot_cool = int(os.environ.get("BOT_COOL", "60"))
+
+    class Ambiguous(Exception):
+        """Yuborilgan bo'lishi HAM, bo'lmagan bo'lishi HAM mumkin (tarmoq uzildi).
+
+        Bunday holatda darhol qayta yuborilsa kanalda TAKROR qism paydo bo'ladi,
+        shuning uchun avval kanal tekshiriladi (`landed`)."""
+
+        def __init__(self, bot_i: int, fname: str, err: str):
+            self.bot = bot_i
+            self.fname = fname
+            super().__init__(err)
 
     def push(i, pth, fname, cap):
         """Qismni yuklaydi — AVVAL 1-bot.
@@ -822,22 +852,31 @@ async def upload_via_bot(job, out, size, w, h, dur, live, bot):
         cheklov muddatida chetlab o'tiladi va 2-bot yuklaydi; muddat tugagach yana 1-bot.
         """
         fails = []
-        for _ in range(len(bots) + 2):
+        attempts = 0
+        wait_until = time.time() + 900  # hamma bot cheklangan bo'lsa shu qadar kutamiz
+        while attempts < len(bots) + 2:
             now = time.time()
             ready = [b for b in range(len(bots)) if cool.get(b, 0) <= now]
             if not ready:
+                if now > wait_until:
+                    break
                 time.sleep(max(0.5, min(min(cool.values()) - now, 120)))
                 continue
             b = ready[0]
+            attempts += 1
+            log(f"  qism {i + 1}: {b + 1}-bot yuklaydi ({fname})")
             try:
-                m, f = botparts.send_document(bots[b], chat, pth, fname, cap, raise_flood=True)
+                m, f = botparts.send_document(bots[b], chat, pth, fname, cap, raise_flood=True,
+                                              tries=1, timeout=up_timeout)
                 return m, f
             except botparts.Flood as e:
                 cool[b] = time.time() + e.retry_after
                 fails.append(f"{b + 1}-bot: cheklov {e.retry_after}s")
             except Exception as e:  # noqa: BLE001
-                cool[b] = time.time() + 60
+                cool[b] = time.time() + bot_cool
                 fails.append(f"{b + 1}-bot: {e}")
+                if _ambiguous(e):
+                    raise Ambiguous(b, fname, str(e)) from e
         raise RuntimeError("qism hech bir bot bilan yuklanmadi — " + " · ".join(fails))
 
     # Qismlar KETMA-KET yuboriladi: kanaldagi xabarlar tartibi ham 1,2,3... bo'lishi kerak
@@ -845,9 +884,39 @@ async def upload_via_bot(job, out, size, w, h, dur, live, bot):
     # Tezlik uchun `UP_PARTS` ni oshirish mumkin, lekin tartib buziladi.
     conc = max(1, int(os.environ.get("UP_PARTS", "1")))
 
+    async def landed(fname):
+        """Kanalda shu nomli qism paydo bo'lganmi — `message_id` (aks holda `None`).
+
+        UZ: akkaunt jurnalga emas, faqat KANALGA qaraydi: yuborilgan bo'lsa qayta
+        yubormaymiz (kanalda takror 20 MiB qism paydo bo'lmasin)."""
+        for wait in (0, 5):
+            if wait:
+                await asyncio.sleep(wait)
+            try:
+                async for m in app.get_chat_history(chat, limit=6):
+                    d = getattr(m, "document", None)
+                    if d is not None and (d.file_name or "") == fname:
+                        return int(m.id)
+            except Exception as e:  # noqa: BLE001
+                log("kanal tekshiruvi:", e)
+                return None
+        return None
+
+    async def one(i, pth, fname, cap):
+        """Bitta qism: yuklaydi; tarmoq uzilgan bo'lsa — kanalni tekshirib, takrorlamaydi."""
+        try:
+            return await asyncio.to_thread(push, i, pth, fname, cap)
+        except Ambiguous as a:
+            mid = await landed(a.fname)
+            if mid:
+                fid = await asyncio.to_thread(botparts.forward_fid, bots[a.bot], chat, mid)
+                log(f"  ⚠️ qism {i + 1}: {a} — aslida yuborilgan (xabar {mid}), takror yuborilmadi")
+                return mid, fid
+            return await asyncio.to_thread(push, i, pth, fname, cap)
+
     async def flush(batch):
         """Bir yo'la `conc` ta qismni yuboradi; tartib saqlanadi."""
-        res = await asyncio.gather(*[asyncio.to_thread(push, i, pth, fn, cp) for i, _n, pth, fn, cp in batch])
+        res = await asyncio.gather(*[one(i, pth, fn, cp) for i, _n, pth, fn, cp in batch])
         for (i, _n, pth, _fn, _cp), (mid, fid) in zip(batch, res):
             pth.unlink(missing_ok=True)
             ids.append(mid)
@@ -956,7 +1025,7 @@ async def process(app, job):
         # "Ilova uchun": R2'siz, Bot API bilan ALOHIDA kanalga vaqt bo'yicha ~18 MiB li qismlarda (hajm cheklovi yo'q).
         bot = botparts.creds(os.environ.get("ENCODE_TOKEN", "")) if job.target else None
         if bot:
-            await upload_via_bot(job, out, size, w, h, dur, live, bot)
+            await upload_via_bot(app, job, out, size, w, h, dur, live, bot)
             return
         if size > MAX_BYTES:
             if not job.target:
