@@ -1,5 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 16:41 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 16:43 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-{"ok": true, "rows": []}
+[0] {"ok": true, "rows": [{"n": 0}]}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"epizod_number": 1, "q1080": 0}, {"epizod_number": 2, "q1080": 0}, {"epizod_number": 3, "q1080": 0}, {"epizod_number": 4, "q1080": 0}, {"epizod_number": 5, "q1080": 0}, {"epizod_number": 6, "q1080": 0}, {"epizod_number": 7, "q1080": 0}, {"epizod_number": 8, "q1080": 0}, {"epizod_number": 9, "q1080": 0}, {"epizod_number": 10, "q1080": 0}, {"epizod_number": 11, "q1080": 0}]}
