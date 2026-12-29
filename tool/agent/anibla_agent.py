@@ -5370,11 +5370,19 @@ if __name__ == "__main__":
         # turgan asl videoni qayta yuklamasdan kodlash navbatiga qo'yadi va eng boshiga suradi.
         a, s_, e = (int(x) for x in (a1 or "").split("/")[:3])
         origin = (a2 or "").strip()
+        # a3 = "hajm" yoki "hajm x balandlik" (masalan "597225394x1080"). Balandlik 0 bo'lsa
+        # sifat rejasi YARATILMAYDI (`encode_reset_plan` faqat h>0 da ishlaydi).
+        size, height = 0, 0
         try:
-            size = int(a3 or 0)
+            txt = (a3 or "").lower().replace(" ", "")
+            if "x" in txt:
+                a, b = txt.split("x", 1)
+                size, height = int(a or 0), int(b or 0)
+            else:
+                size = int(txt or 0)
         except ValueError:
-            size = 0
-        body = {"anime_id": a, "season_id": s_, "epizod_id": e, "origin": origin, "size": size, "height": 0}
+            size, height = 0, 0
+        body = {"anime_id": a, "season_id": s_, "epizod_id": e, "origin": origin, "size": size, "height": height}
         c, t = http(API_BASE.rstrip("/") + "/api/encode/queue", "POST", body, {"X-Encode-Token": ET})
         print(f"queue -> HTTP {c} {t.decode(errors='replace')[:300]}")
         c, t = http(API_BASE.rstrip("/") + "/api/encode/prioritize", "POST", {"a": a, "s": s_, "e": e},
