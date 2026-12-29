@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT * FROM anime_db WHERE id=5 LIMIT 1\", \"SELECT * FROM season_db WHERE anime_id=5 LIMIT 2\", \"SELECT origin, target, raw FROM origin_src WHERE target LIKE '5/1/%' ORDER BY origin DESC LIMIT 3\"]", "arg2": "", "arg3": "", "ts": 1798450000}
+{"mode": "qeps", "arg1": "5/1/1", "arg2": "one_piece", "arg3": "", "ts": 1798451000}
