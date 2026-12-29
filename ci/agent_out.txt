@@ -1,28 +1,8 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 08:56 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 12:07 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 12, "name": "Senga intilib"}]
-== bridge sqlq -> HTTP 200
-mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Senga intilib", "season_id": 1, "turi": "TV", "yili": "2009"}]
-yangi bo'lim: bolim_id=2
-  nomzod: slug=senga-intilib-2 | nom=Senga intilib 2 | yil=None
-tanlandi: senga-intilib-2
-manba: series/senga-intilib-2
-F: {"nomi": "Senga intilib 2", "tavsif": "Savako Kuronuma va uning do‘stlari o‘rta maktabning birinchi sinfini m", "davlat": "Yaponiya", "studiya": "Production I.G", "rejissyor": "Hiro Kaburagi", "janrlar": "Syodze, Romantika, Drama, Maktab", "yili": "2011", "holati": "Tugallangan", "yosh": "13", "thumb": "uploads/1748517690088-108478310.webp"}
-bo'lim turi: TV
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798534576981.jpg (99254 bayt): {"key": "81978ca4a5a349f0b88398a5d097e5096a82a19da8104678b9900ae8368503c5", "ok": true, "size": 99254}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
-== bridge season -> HTTP 200
-season: {"anime_id": 12, "bolim_id": 2, "janrlar": ["Drama", "Maktab", "Romantika", "Syodze"], "ok": true, "season_id": 2}
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 12, "bolim_id": 2, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, Maktab, Romantika, Syodze", "nomi": "Senga intilib 2", "photo_url": "season_1798534576981.jpg", "season_id": 2, "studio": "Production I.G", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 665, "turi": "TV", "yili": "2011", "yosh": 13}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+qismlar kanali: -1005863917464 | botlar: 3
+dialoglar: 200 (peer kesh isitildi)
+1-bot: msg=24412 fid=BQACAgIAAyEFAAMBXYRHmAAC... getFile=1228800 bayt mos=True
+2-bot: msg=24414 fid=BQACAgIAAyEFAAMBXYRHmAAC... getFile=1228800 bayt mos=True
+3-bot: msg=24416 fid=BQACAgIAAyEFAAMBXYRHmAAC... getFile=1228800 bayt mos=True
