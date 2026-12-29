@@ -5312,6 +5312,40 @@ if __name__ == "__main__":
         c, t = http(f"https://api.github.com/repos/{repo}/actions/workflows/anibla.yml/dispatches", "POST",
                     {"ref": "main"}, g)
         print(f"dispatch -> HTTP {c}")
+    elif mode == "runstop":
+        # a1 = run id (yoki vergul bilan bir nechta) — OSILIB qolgan anibla run(lar)ini
+        # to'xtatadi va navbat bo'lsa yangi run ochadi. Run bekor qilinsa `on_cancel`
+        # ishni navbatga qaytaradi, yangi run esa YANGI kod bilan yuklaydi.
+        tok = os.environ.get("GH2", "")
+        if not tok:
+            raise SystemExit("GH2 bo'sh — gh2.enc ochilmadi")
+        repo = os.environ.get("GH2_REPO", "aniraxuzuser/avtoencode")
+        h = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json",
+             "User-Agent": "aru-agent", "X-GitHub-Api-Version": "2022-11-28"}
+        for rid in [x.strip() for x in (a1 or "").split(",") if x.strip().isdigit()]:
+            done = False
+            for act in ("cancel", "force-cancel"):
+                try:
+                    c, t = http(f"https://api.github.com/repos/{repo}/actions/runs/{rid}/{act}", "POST", headers=h)
+                except Exception as x:  # noqa: BLE001
+                    print(f"run {rid} {act} xato: {x!r}")
+                    continue
+                print(f"run {rid} {act} -> HTTP {c}")
+                if c in (200, 202):
+                    done = True
+                    break
+            if not done:
+                try:
+                    c, t = http(f"https://api.github.com/repos/{repo}/actions/runs/{rid}", "DELETE", headers=h)
+                    print(f"run {rid} delete -> HTTP {c}")
+                except Exception as x:  # noqa: BLE001
+                    print(f"run {rid} delete xato: {x!r}")
+        try:
+            c, t = http(f"https://api.github.com/repos/{repo}/actions/workflows/anibla.yml/dispatches",
+                        "POST", {"ref": "main"}, h)
+            print(f"dispatch -> HTTP {c}")
+        except Exception as x:  # noqa: BLE001
+            print(f"dispatch xato: {x!r}")
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
