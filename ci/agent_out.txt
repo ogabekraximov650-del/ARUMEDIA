@@ -1,28 +1,12 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 13:44 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 15:41 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 7, "name": "Naruto"}]
-== bridge sqlq -> HTTP 200
-mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}, {"bolim_id": 6, "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "season_id": 6, "turi": "Film", "yili": "2007"}, {"bolim_id": 7, "nomi": "Naruto 5: Rishtalar", "season_id": 7, "turi": "Film", "yili": "2008"}, {"bolim_id": 8, "nomi": "Naruto 6: Olov irodasi merosxo'rlari", "season_id": 8, "turi": "Film", "yili": "2009"}, {"bolim_id": 9, "nomi": "Naruto 7: Yo'qotilgan qal'a", "season_id": 9, "turi": "Film", "yili": "2010"}, {"bolim_id": 10, "nomi": "Naruto 8: Qonli zindon", "season_id": 10, "turi": "Film", "yili": "2011"}]
-yangi bo'lim: bolim_id=11
-  nomzod: slug=naruto-9-ninja-yo-li | nom=Naruto 9: Ninja yo'li  | yil=None
-tanlandi: naruto-9-ninja-yo-li
-manba: movies/naruto-9-ninja-yo-li
-F: {"nomi": "Naruto 9: Ninja yo'li", "tavsif": "Bundan o‘n yil muqaddam Narutoning ota-onasi Konoxu qishlog‘ini to‘qqi", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hayato Date", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya, O'zga dunyo", "yili": "2012", "holati": "Tugallangan", "yosh": "15", "thumb": "/uploads/1749382576493-238769319.jpg"}
-bo'lim turi: Film
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798551899065.jpg (52666 bayt): {"key": "7fce44cb62c14f3c93f74b1b734ee3bd53d567f65f4e4e5a976f0f333fcaf841", "ok": true, "size": 52666}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 11, "janrlar": ["Ekshen", "Fantaziya", "O'zga dunyo", "Sarguzasht", "Syonen"], "ok": true, "season_id": 11}
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 7, "bolim_id": 11, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, O'zga dunyo, Sarguzasht, Syonen", "nomi": "Naruto 9: Ninja yo'li", "photo_url": "season_1798551899065.jpg", "season_id": 11, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 1129, "turi": "Film", "yili": "2012", "yosh": 15}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+run 52554981454: in_progress/None age=56s
+run 47900463514: queued/None age=1887403s
+HTTP 409 https://api.github.com/repos/aniraxuzuser/avtoencode/actions/runs/47900463514/cancel
+{"message":"Cannot cancel a workflow run that has not been queued yet.","documentation_url":"https://docs.github.com/rest/actions/workflow-runs#cancel-a-workflow-run","status":"409"}
+  cancel xato: <HTTPError 409: 'Conflict'>
+HTTP 403 https://api.github.com/repos/aniraxuzuser/avtoencode/actions/runs/47900463514
+{"message":"Could not delete the workflow run","documentation_url":"https://docs.github.com/rest/actions/workflow-runs#delete-a-workflow-run","status":"403"}
+  delete xato: <HTTPError 403: 'Forbidden'>
+dispatch -> HTTP 204
