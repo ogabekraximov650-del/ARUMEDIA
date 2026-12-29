@@ -5346,6 +5346,25 @@ if __name__ == "__main__":
             print(f"dispatch -> HTTP {c}")
         except Exception as x:  # noqa: BLE001
             print(f"dispatch xato: {x!r}")
+    elif mode == "epri":
+        # a1 = "anime/season/epizod_id" — kodlash navbatining ENG BOSHIGA qo'yadi va
+        # encode'ni darhol uyg'otadi (`/api/encode/prioritize`). a2="reset" — `done`
+        # tozalanadi: BARCHA sifatlar qaytadan kodlanadi.
+        a, s_, e = (int(x) for x in (a1 or "").split("/")[:3])
+        if (a2 or "").strip().lower() in ("reset", "1", "yes"):
+            d = bridge("sqlq", {"q": "UPDATE encode_jobs SET state='queued', done='', attempts=0, error='', "
+                                       f"runner='', lease_until=0 WHERE anime_id={a} AND season_id={s_} AND epizod_id={e} "
+                                       "AND state<>'running'"})
+            print("reset:", json.dumps(d, ensure_ascii=False)[:200])
+        d = bridge("sqlq", {"q": f"SELECT anime_id,season_id,epizod_id,state,queued_at,done,attempts,origin "
+                                  f"FROM encode_jobs WHERE anime_id={a} AND season_id={s_} AND epizod_id={e} LIMIT 2"})
+        print("encode qatori:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+        c, t = http(API_BASE.rstrip("/") + "/api/encode/prioritize", "POST", {"a": a, "s": s_, "e": e},
+                    {"X-Encode-Token": ET})
+        print(f"prioritize -> HTTP {c} {t.decode(errors='replace')[:300]}")
+        d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,queued_at,state FROM encode_jobs "
+                                  "WHERE state='queued' ORDER BY queued_at ASC LIMIT 3"})
+        print("encode navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:

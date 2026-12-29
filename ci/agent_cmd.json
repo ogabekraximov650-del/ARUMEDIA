@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT epizod_number, epizod_id, LENGTH(COALESCE(origin_key,'')) AS oklen, (COALESCE(url_360p,'')<>'') AS q360, origin_video FROM epizod_db WHERE anime_id=11 AND season_id=1 ORDER BY epizod_number ASC LIMIT 3\", \"SELECT file_name, msg_id FROM tg_files WHERE file_name LIKE '%orig_bot_5_1_1_%' LIMIT 6\", \"SELECT file_name FROM bot_parts WHERE file_name LIKE '%orig_bot_5_1_1_%' LIMIT 6\"]", "arg2": "", "arg3": "", "ts": 1798438000}
+{"mode": "epri", "arg1": "5/1/5", "arg2": "reset", "arg3": "", "ts": 1798439000}
