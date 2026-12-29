@@ -5383,11 +5383,19 @@ if __name__ == "__main__":
         except ValueError:
             size, height = 0, 0
         body = {"anime_id": a, "season_id": s_, "epizod_id": e, "origin": origin, "size": size, "height": height}
+        # UZ: `queue` "bir xil video" deb rejani (encode_q) YANGILAMAY qo'yadi. Shuning uchun
+        # avval eski `origin` bo'shatiladi — shunda worker yangi ish sifatida qabul qilib,
+        # 4 sifat rejasini yaratadi.
+        bridge("sqlq", {"q": f"UPDATE encode_jobs SET origin='' WHERE anime_id={a} AND season_id={s_} "
+                                  f"AND epizod_id={e} AND state<>'running'"})
         c, t = http(API_BASE.rstrip("/") + "/api/encode/queue", "POST", body, {"X-Encode-Token": ET})
         print(f"queue -> HTTP {c} {t.decode(errors='replace')[:300]}")
         c, t = http(API_BASE.rstrip("/") + "/api/encode/prioritize", "POST", {"a": a, "s": s_, "e": e},
                     {"X-Encode-Token": ET})
         print(f"prioritize -> HTTP {c} {t.decode(errors='replace')[:300]}")
+        d = bridge("sqlq", {"q": f"SELECT quality,state FROM encode_q WHERE anime_id={a} AND season_id={s_} "
+                                  f"AND epizod_id={e} LIMIT 6"})
+        print("sifat rejasi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
         d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,state,queued_at,origin FROM encode_jobs "
                                   "WHERE state='queued' ORDER BY queued_at ASC LIMIT 3"})
         print("encode navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
