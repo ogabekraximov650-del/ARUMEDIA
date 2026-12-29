@@ -1,1 +1,1 @@
-{"mode": "qeps", "arg1": "5/1/1", "arg2": "one-piece", "arg3": "", "ts": 1798454000}
+{"mode": "sqlall", "arg1": "[\"UPDATE anibla_jobs SET queued_at=(SELECT MIN(queued_at)-60000 FROM anibla_jobs WHERE state='queued') WHERE id=4388 AND state='queued'\", \"SELECT id,state,target,queued_at FROM anibla_jobs WHERE state='queued' ORDER BY queued_at ASC LIMIT 3\", \"SELECT COUNT(*) AS n FROM anibla_jobs WHERE state='queued' LIMIT 5\"]", "arg2": "", "arg3": "", "ts": 1798455000}
