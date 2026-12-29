@@ -1,8 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 18:32 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 18:36 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-AniBla'da 334 qism topildi
-variant: 1080p, 6257 kbit/s
-== bridge queue -> HTTP 200
-#1: {"episode": 1, "id": 4388, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality": "", "target": "5/1/1"}
-TAYYOR: 1/1 qism qayta navbatga qo'yildi
+== bridge sqlq -> HTTP 200
+[0] {"ok": true}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": [{"id": 4388, "queued_at": 1798562747742, "state": "queued", "target": "5/1/1"}, {"id": 4357, "queued_at": 1798562807742, "state": "queued", "target": "16/1/30"}, {"id": 4358, "queued_at": 1798562812062, "state": "queued", "target": "16/1/31"}]}
+== bridge sqlq -> HTTP 200
+[2] {"ok": true, "rows": [{"n": 32}]}
