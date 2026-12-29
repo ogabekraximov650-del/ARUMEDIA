@@ -1,7 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 19:33 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 19:44 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"attempts": 1, "error": "", "progress": "", "quality": "360p", "state": "running"}, {"attempts": 1, "error": "", "progress": "", "quality": "720p", "state": "running"}]}
+[0] {"ok": true, "rows": [{"k360": 64, "q360_vd_msgs": "227,228,229,230", "size_360p": 70716609, "url_360p": "ep_5_1_5_360p_1797619379627.mp4"}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_number": 1, "q1080": 0, "q360": 0, "q480": 0, "q720": 1}]}
+[1] {"ok": true, "rows": [{"k720": 64, "q720_vd_msgs": "403,404,405,406,407,408", "size_720p": 111149201, "url_720p": "ep_5_1_5_720p_1797619379627.mp4"}]}
+== bridge sqlq -> HTTP 200
+[2] {"ok": true, "rows": [{"origin_height": 1080, "origin_size": 597225394, "origin_video": "orig_bot_5_1_1_1798569735446.mp4", "q1080_vd_msgs": "749,750,751,752,753,754,755,756,757"}]}
+== bridge sqlq -> HTTP 200
+[3] {"ok": true, "rows": [{"attempts": 1, "error": "", "progress": "", "quality": "360p", "state": "done"}, {"attempts": 1, "error": "", "progress": "", "quality": "480p", "state": "running"}, {"attempts": 1, "error": "", "progress": "", "quality": "720p", "state": "done"}]}
