@@ -1,5 +1,13 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 07:11 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 08:39 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
+qidiruv 'O'rmonda tilla qo'ng'izlar yaltiraydi': 1 natija
+  nomzod: slug=o-rmonda-tilla-qo-ng-izlar-yaltiraydi | nom=O'rmonda tilla qo'ng'izlar yaltiraydi | yil=None
+anime: O'rmonda tilla qo'ng'izlar yaltiraydi | slug: o-rmonda-tilla-qo-ng-izlar-yaltiraydi
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"cfg_key": "sess_at", "cfg_value": ""}, {"cfg_key": "sess_code", "cfg_value": ""}, {"cfg_key": "sess_phone", "cfg_value": ""}, {"cfg_key": "sess_pw", "cfg_value": ""}, {"cfg_key": "sess_state", "cfg_value": ""}, {"cfg_key": "sess_target", "cfg_value": ""}, {"cfg_key": "sess_uid_1080p", "cfg_value": "6805215964"}, {"cfg_key": "sess_uid_360p", "cfg_value": "6805215964"}, {"cfg_key": "sess_uid_480p", "cfg_value": "6805215964"}, {"cfg_key": "sess_uid_720p", "cfg_value": "6805215964"}, {"cfg_key": "sess_uid_upload", "cfg_value": "8500470746"}, {"cfg_key": "sess_uid_upload_all", "cfg_value": "8500470746,8797281788,8827179336"}, {"cfg_key": "sess_chat", "cfg_value": "6805215964"}, {"cfg_key": "sess_last", "cfg_value": "1797494413 | done | (ARUmediaTV) | state=wait_pw"}]}
+bir xil nomli anime: []
+== bridge sqlq -> HTTP 200
+o'xshash nomli anime ('yaltiraydi'): []
+movies/o-rmonda-tilla-qo-ng-izlar-yaltiraydi -> {"nomi": "O'rmonda tilla qo'ng'izlar yaltiraydi", "tavsif": "6 yoshli qizaloq Xotaru sehrlangan o'rmonda adashib qoladi. ", "davlat": "Yaponiya", "studiya": "Brain's Base", "rejissyor": "Takahiro Omori", "janrlar": "Drama, Syodze, Romantika, G'ayrioddiy", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1749401499894-934847710.jpg"}
+bo'lim turi: Film
+DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
