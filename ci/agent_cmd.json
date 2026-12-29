@@ -1,1 +1,1 @@
-{"mode": "stat", "arg1": "", "arg2": "", "arg3": "", "ts": 1798426000}
+{"mode": "sql", "arg1": "SELECT id,state,target,queued_at FROM anibla_jobs ORDER BY id LIMIT 70", "arg2": "", "arg3": "", "ts": 1798427000}
