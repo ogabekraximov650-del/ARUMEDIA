@@ -1,7 +1,27 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 17:24 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 17:27 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
+== birinchi o'ringa: 5/1/1
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"origin": "orig_bot_5_1_1_1797343720036.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/XkGq91wCcaenTTAlEr6TPQ/content/stream/anime/van_pis/s01/ep1_5232/hls/-/1080/index.m3u8", "target": "5/1/1"}, {"origin": "orig_bot_5_1_10_1797345893180.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/28NVZCiZTOoMT07kg-n8vw/content/stream/anime/van_pis/s01/ep10_5241/hls/-/1080/index.m3u8", "target": "5/1/10"}, {"origin": "orig_bot_5_1_11_1797420828529.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/F_9DNpFTCGTnCDdv0wHgTg/content/stream/anime/van_pis/s01/ep11_5242/hls/-/1080/index.m3u8", "target": "5/1/11"}]}
+yuklash qatorlari: []
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_number": 333, "origin_video": "orig_bot_5_1_333_1798276459579.mp4"}, {"epizod_number": 332, "origin_video": ""}]}
+navbatda YO'Q — AniBla'dan qo'shiladi
+AniBla'da 0 qism topildi
+#1: AniBla'da yo'q
+TAYYOR: 0/1 qism qayta navbatga qo'yildi
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+yuklash -> birinchi: {"ok": true}
+== bridge sqlq -> HTTP 200
+epizod_id: [5]
+== bridge sqlq -> HTTP 200
+encode navbatining eng kichigi: 1797619379823 -> yangi: 1797619319823
+== bridge sqlq -> HTTP 200
+encode qatori: []
+== bridge sqlq -> HTTP 200
+encode -> birinchi: {"ok": true}
+== bridge sqlq -> HTTP 200
+navbat boshi: [{"queued_at": 1798562773413, "target": "16/1/20"}, {"queued_at": 1798562778333, "target": "16/1/21"}, {"queued_at": 1798562781716, "target": "16/1/22"}]
+== bridge sqlq -> HTTP 200
+navbat boshi: [{"anime_id": 5, "epizod_id": 15, "queued_at": 1797619379823, "season_id": 1}, {"anime_id": 5, "epizod_id": 16, "queued_at": 1797619379823, "season_id": 1}, {"anime_id": 5, "epizod_id": 17, "queued_at": 1797619379823, "season_id": 1}]
+navbat boshiga qo'yildi
