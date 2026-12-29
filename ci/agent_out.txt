@@ -1,34 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 17:21 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 17:24 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-reset: {"ok": true}
+[0] {"ok": true, "rows": [{"origin": "orig_bot_5_1_1_1797343720036.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/XkGq91wCcaenTTAlEr6TPQ/content/stream/anime/van_pis/s01/ep1_5232/hls/-/1080/index.m3u8", "target": "5/1/1"}, {"origin": "orig_bot_5_1_10_1797345893180.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/28NVZCiZTOoMT07kg-n8vw/content/stream/anime/van_pis/s01/ep10_5241/hls/-/1080/index.m3u8", "target": "5/1/10"}, {"origin": "orig_bot_5_1_11_1797420828529.mp4", "raw": "https://media.anibla.uz/s/1798502400/naiVuqk7wNUeLPA_yUuUo9/F_9DNpFTCGTnCDdv0wHgTg/content/stream/anime/van_pis/s01/ep11_5242/hls/-/1080/index.m3u8", "target": "5/1/11"}]}
 == bridge sqlq -> HTTP 200
-encode qatori: []
-HTTP 404 https://arumediatv.uzcom.workers.dev/api/encode/prioritize
-{"error":"qism kutayotgan ish topilmadi"}
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5362, in <module>
-    c, t = http(API_BASE.rstrip("/") + "/api/encode/prioritize", "POST", {"a": a, "s": s_, "e": e},
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
-    with urllib.request.urlopen(req, timeout=90) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 404: Not Found
+[1] {"ok": true, "rows": [{"epizod_number": 333, "origin_video": "orig_bot_5_1_333_1798276459579.mp4"}, {"epizod_number": 332, "origin_video": ""}]}
