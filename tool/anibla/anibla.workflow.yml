@@ -31,12 +31,19 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: ffmpeg
-        # UZ: apt ba'zan qotib qoladi (bitta run 15+ daqiqa "ffmpeg" qadamida osilgan edi): qadamga vaqt chegarasi va 3 marta qayta urinish.
-        # EN: apt sometimes hangs; per-step time limit and 3 retries.
-        timeout-minutes: 12
+        # UZ: runner obrazida ffmpeg ODATDA o'rnatilgan — bor bo'lsa apt'ga umuman
+        # tegmaymiz (apt/dpkg qulfi 12 daqiqa osilib runni yiqitgan edi: run
+        # 52567524872, 16:48:10 -> 17:00:23). Kerak bo'lsa qulfni kutamiz.
+        timeout-minutes: 8
         run: |
+          if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
+            ffmpeg -version | head -1
+            exit 0
+          fi
+          export DEBIAN_FRONTEND=noninteractive
+          sudo -E apt-get -o DPkg::Lock::Timeout=180 update -qq || true
           for i in 1 2 3; do
-            timeout 180 sudo apt-get update -qq && timeout 300 sudo apt-get install -y -qq ffmpeg && break
+            timeout 240 sudo -E apt-get -o DPkg::Lock::Timeout=180 install -y -qq ffmpeg && break
             echo "apt urinish $i muvaffaqiyatsiz, qayta urinadi"; sleep 5
           done
           command -v ffmpeg
@@ -96,6 +103,26 @@ jobs:
           N=$(curl -fsS -X POST -H "X-Encode-Token: $ENCODE_TOKEN" -H "Content-Type: application/json" \
             -d '{"act":"status"}' "$API_BASE/api/bridge" \
             | jq '[.anibla[]? | select(.state=="queued" or .state=="running")] | length')
+          echo "Navbatda: $N"
+          if [ "${N:-0}" != "0" ]; then
+            gh workflow run anibla.yml --repo "$GITHUB_REPOSITORY"
+          fi
+
+      - name: Yuklash yiqilsa navbatni davom ettirish
+        # UZ: 12-qism shu sabab 10 daqiqa kutib qoldi: run "ffmpeg" qadamida yiqildi,
+        # `Davom ettirish` esa `success()` shartli bo'lgani uchun ishlamadi va navbat
+        # faqat cron'ni (10 daqiqa) kutdi. Endi yiqilishda ham navbat bo'lsa yangi run
+        # ochiladi. Cheksiz halqa bo'lmasin: faqat yuklash qadami HAQIQATAN boshlangan
+        # bo'lsa (sozlash xatosi — cron hal qiladi) va navbatda ish bo'lsa.
+        if: failure() && steps.up.outcome != 'skipped' && steps.up.outcome != ''
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENCODE_TOKEN: ${{ secrets.ENCODE_TOKEN }}
+        run: |
+          N=$(curl -fsS -X POST -H "X-Encode-Token: $ENCODE_TOKEN" -H "Content-Type: application/json" \
+            -d '{"act":"status"}' "$API_BASE/api/bridge" \
+            | jq '[.anibla[]? | select(.state=="queued")] | length')
           echo "Navbatda: $N"
           if [ "${N:-0}" != "0" ]; then
             gh workflow run anibla.yml --repo "$GITHUB_REPOSITORY"
