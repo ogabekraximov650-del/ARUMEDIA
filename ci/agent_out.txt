@@ -1,10 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 19:30 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 19:33 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-queue -> HTTP 200 {"in_queue":650,"ok":true,"state":"queued"}
-prioritize -> HTTP 200 {"ok":true,"old":1798572621453,"queued_at":1797619379627}
+[0] {"ok": true, "rows": [{"attempts": 1, "error": "", "progress": "", "quality": "360p", "state": "running"}, {"attempts": 1, "error": "", "progress": "", "quality": "720p", "state": "running"}]}
 == bridge sqlq -> HTTP 200
-sifat rejasi: []
-== bridge sqlq -> HTTP 200
-encode navbat boshi: [{"anime_id": 5, "epizod_id": 5, "origin": "orig_bot_5_1_1_1798569735446.mp4", "queued_at": 1797619379627, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 15, "origin": "", "queued_at": 1797619379823, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 16, "origin": "", "queued_at": 1797619379823, "season_id": 1, "state": "queued"}]
+[1] {"ok": true, "rows": [{"epizod_number": 1, "q1080": 0, "q360": 0, "q480": 0, "q720": 1}]}
