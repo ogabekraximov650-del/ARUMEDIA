@@ -4266,22 +4266,39 @@ pub(crate) async fn bot_fid_check(env: &Env, fid: &str) -> FidCheck {
     if tok.is_empty() {
         return FidCheck::Ok; // tekshirib bo'lmasa — eski xatti-harakat (ish beriladi)
     }
-    match tg_api_tok(&tok, "getFile", json!({"file_id": fid})).await {
-        Ok(v) if v["file_path"].as_str().is_some() => FidCheck::Ok,
-        Ok(_) => FidCheck::Transient("getFile javobida file_path yo'q".into()),
-        Err(e) => {
-            let m = e.to_string();
-            let ml = m.to_ascii_lowercase();
-            // UZ: 429/5xx/tarmoq xatosi — VAQTINCHALIK: "yo'qoldi" deb hisoblanmaydi, aks holda
-            // o'nlab qismlarning asl videolari BEKORGA qayta yuklanar edi (One Piece sikli).
-            // Faqat aniq "wrong file_id / unavailable" xatosi yaroqsizlikning dalili.
-            if !(ml.contains("wrong file_id") || ml.contains("wrong file id") || ml.contains("unavailable")) {
-                console_log!("bot_fid_check: vaqtinchalik xato ({m}) — yaroqli deb olindi");
-                return FidCheck::Transient(m);
-            }
-            FidCheck::Lost(m)
+    // UZ: qismlar bir nechta bot bilan yuklanadi (`tool/anibla/bots.enc`) va `file_id` HAR BIR
+    // botga xos — shuning uchun barcha tokenlar sinaladi; biri tanisa — qism yaroqli.
+    let mut toks = vec![tok];
+    for t in tg_secret(env, "ANIBLA_PARTS_BOTS").split(',') {
+        let t = t.trim().to_string();
+        if !t.is_empty() && !toks.contains(&t) {
+            toks.push(t);
         }
     }
+    let mut last = String::new();
+    let mut lost = true;
+    for t in &toks {
+        match tg_api_tok(t, "getFile", json!({"file_id": fid})).await {
+            Ok(v) if v["file_path"].as_str().is_some() => return FidCheck::Ok,
+            Ok(_) => {
+                last = "getFile javobida file_path yo'q".into();
+                lost = false;
+            }
+            Err(e) => {
+                let m = e.to_string();
+                let ml = m.to_ascii_lowercase();
+                // UZ: 429/5xx/tarmoq xatosi — VAQTINCHALIK: "yo'qoldi" deb hisoblanmaydi, aks holda
+                // o'nlab qismlarning asl videolari BEKORGA qayta yuklanar edi (One Piece sikli).
+                // Faqat aniq "wrong file_id / unavailable" xatosi yaroqsizlikning dalili.
+                if !(ml.contains("wrong file_id") || ml.contains("wrong file id") || ml.contains("unavailable")) {
+                    console_log!("bot_fid_check: vaqtinchalik xato ({m}) — yaroqli deb olindi");
+                    return FidCheck::Transient(m);
+                }
+                last = m;
+            }
+        }
+    }
+    if lost { FidCheck::Lost(last) } else { FidCheck::Transient(last) }
 }
 
 pub(crate) async fn bot_fid_ok(env: &Env, fid: &str) -> bool {

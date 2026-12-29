@@ -351,6 +351,18 @@ jobs:
               put ANIBLA_PARTS_BOT "$AT"
               put ANIBLA_PARTS_CH "$AC"
               echo "✅ ANIBLA_PARTS_BOT/CH shifrlangan fayldan o'rnatildi"
+              # Qo'shimcha botlar (`tool/anibla/bots.enc`, JSON): qismlar bir nechta bot bilan yuklanadi va
+              # `file_id` har bir botga xos — worker tekshiruvda barcha tokenlarni sinaydi.
+              if [ -f ../tool/anibla/bots.enc ]; then
+                BJ=$(K="$K" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:K -in ../tool/anibla/bots.enc 2>/dev/null || true)
+                BT=$(printf '%s' "$BJ" | jq -r '.tokens|join(",")' 2>/dev/null || true)
+                if [ -n "$BT" ] && [ "$BT" != "null" ]; then
+                  put ANIBLA_PARTS_BOTS "$BT"
+                  echo "✅ ANIBLA_PARTS_BOTS o'rnatildi ($(printf '%s' "$BT" | tr ',' '\n' | wc -l) bot)"
+                else
+                  echo "⚠️  bots.enc ochilmadi — qo'shimcha botlar ishlatilmaydi"
+                fi
+              fi
             else
               echo "⚠️  botup.enc ochilmadi — eski qiymatlar saqlanadi"
             fi

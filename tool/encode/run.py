@@ -1310,7 +1310,8 @@ async def process(app: Client, channel: int, job: dict):
             await asyncio.to_thread(hb.set, "download", True)
             sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "anibla"))
             import botparts  # noqa: PLC0415
-            await asyncio.to_thread(botparts.fetch_origin, "".join(TOKEN.split()), job["origin_fids"], src, WORK / "botparts", log)
+            await asyncio.to_thread(botparts.fetch_origin, "".join(TOKEN.split()), job["origin_fids"], src, WORK / "botparts", log,
+                                              [int(x) for x in (job.get("origin_parts") or [])])
             if not src.exists() or src.stat().st_size == 0:
                 raise RuntimeError("asl video (Bot API qismlari) yuklab olinmadi")
         else:

@@ -205,21 +205,55 @@ def _is_mp4(p) -> bool:
         return f.read(12)[4:8] == b"ftyp"
 
 
-def fetch_origin(key: str, fids, dst, workdir, log=print):
-    """Qismlarni (`file_id` lar tartib bilan) Bot API bilan olib bitta fayl (`dst`) ga ulaydi: bayt bo'yicha qismlar — to'g'ridan-to'g'ri ulanadi;
-    har biri mustaqil mp4 bo'lgan eski qismlar (oldingi usul) — ffmpeg `concat -c copy` bilan."""
+def fetch_origin(key: str, fids, dst, workdir, log=print, parts=None):
+    """Qismlarni Bot API bilan olib bitta fayl (`dst`) ga ulaydi.
+
+    UZ: `file_id` — tez yo'l, lekin u HAR BIR BOTGA xos. Shuning uchun:
+      1. avval `file_id` bilan urinamiz (eslab qolingan bot tokeni bilan);
+      2. xato bo'lsa — `parts` (xabar raqami) bo'yicha forward qilib **o'sha botning
+         o'z `file_id`si** olinadi va shu bilan qayta uriniladi (Telegram serverida
+         nusxa — trafik ketmaydi);
+      3. u ham bo'lmasa — keyingi bot tokeni.
+    Qismlar `DL_CONC` tadan parallel olinadi. `parts` berilmasa — faqat 1-qadam.
+    """
     c = creds(key)
     if not c:
         raise RuntimeError("botup.enc ochilmadi (ENCODE_TOKEN noto'g'ri yoki fayl yo'q)")
-    token, _chat = c
+    token, chat = c
+    tokens = [token] + extra_bots(key)
+    parts = list(parts or [])
     wd = Path(workdir)
     wd.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for i, fid in enumerate(fids):
-        p = wd / f"bpart{i:04d}.bin"
-        n = get_file(token, fid, p)
-        log(f"  asl video qismi {i + 1}/{len(fids)} yuklandi ({n / 1048576:.1f} MB)")
-        paths.append(p)
+    best = [0]
+
+    def one(i, fid):
+        errs = []
+        for k in range(len(tokens)):
+            t = (best[0] + k) % len(tokens)
+            tok = tokens[t]
+            try:
+                n = get_file(tok, fid, wd / f"bpart{i:04d}.bin")
+                best[0] = t
+                return n
+            except Exception as e:  # noqa: BLE001 — boshqa bot yuklagan yoki fid eskirgan
+                errs.append(f"bot{t + 1}: {e}")
+            if i < len(parts) and parts[i] > 0:
+                try:
+                    nf = forward_fid(tok, chat, parts[i])
+                    n = get_file(tok, nf, wd / f"bpart{i:04d}.bin")
+                    best[0] = t
+                    log(f"  qism {i + 1}: xabar raqamidan yangi file_id olindi ({t + 1}-bot)")
+                    return n
+                except Exception as e:  # noqa: BLE001
+                    errs.append(f"bot{t + 1} forward: {e}")
+        raise RuntimeError(f"qism {i + 1} olinmadi — " + " · ".join(errs))
+
+    conc = max(1, int(os.environ.get("DL_CONC", "3")))
+    paths = [wd / f"bpart{i:04d}.bin" for i in range(len(fids))]
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=conc) as pool:
+        for i, n in enumerate(pool.map(lambda a: one(a[0], a[1]), list(enumerate(fids)))):
+            log(f"  asl video qismi {i + 1}/{len(fids)} yuklandi ({n / 1048576:.1f} MB)")
     if len(paths) > 1 and all(_is_mp4(p) for p in paths):
         stage.concat_parts(paths, dst)
     else:

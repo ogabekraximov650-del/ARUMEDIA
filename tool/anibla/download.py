@@ -805,27 +805,51 @@ async def upload_via_bot(job, out, size, w, h, dur, live, bot):
     """\"Ilova uchun\": video R2'SIZ va worker orqali o'tmasdan, Bot API bilan ALOHIDA kanalga BAYT bo'yicha aniq 20 MiB li FAYL qismlarida yuklanadi.
     Qismlar Bot API `getFile` (aynan 20 MiB gacha) bilan qaytarib olinadi. `done` da `bot_parts` va `fids` yuboriladi."""
     token, chat = bot
+    bots = [token] + botparts.extra_bots(os.environ.get("ENCODE_TOKEN", ""))
     n_total = max(2, -(-size // botparts.PART))
     live.send(f"✂️ {size / 1048576:.0f} MB — bayt bo'yicha 20 MiB li qismlarga bo'linadi (~{n_total} qism)", force=True)
     ids, fids = [], []
     t_up = time.time()
     done_sent = False
     base = re.sub(r"\s+", " ", job.file_name).strip() or f"video_{job.id}"
+    def push(i, pth, fname, cap):
+        """Bitta qismni yuklaydi: botlar navbat bilan (`i % N`), biri xato bersa — keyingisi."""
+        fails = []
+        for k in range(len(bots)):
+            b = (i + k) % len(bots)
+            try:
+                m, f = botparts.send_document(bots[b], chat, pth, fname, cap)
+                return m, f
+            except Exception as e:  # noqa: BLE001
+                fails.append(f"{b + 1}-bot: {e}")
+        raise RuntimeError("qism hech bir bot bilan yuklanmadi — " + " · ".join(fails))
+
+    conc = max(1, int(os.environ.get("UP_PARTS", "2")))
+
+    async def flush(batch):
+        """Bir yo'la `conc` ta qismni yuboradi; tartib saqlanadi."""
+        res = await asyncio.gather(*[asyncio.to_thread(push, i, pth, fn, cp) for i, _n, pth, fn, cp in batch])
+        for (i, _n, pth, _fn, _cp), (mid, fid) in zip(batch, res):
+            pth.unlink(missing_ok=True)
+            ids.append(mid)
+            fids.append(fid)
+
     try:
         gen = botparts.iter_parts(out, WORK / "bparts")
+        batch = []
         while True:
             nxt = await asyncio.to_thread(next, gen, None)
             if nxt is None:
+                if batch:
+                    await flush(batch)
                 break
             i, n, part = nxt
-            live.send(f"⬆️ Telegram'ga (Bot API) yuklanmoqda: qism {i + 1}/{n} ({part.stat().st_size / 1048576:.1f} MB)")
             cap = part_caption(job, i + 1, n)
-            try:
-                mid, fid = await asyncio.to_thread(botparts.send_document, token, chat, part, f"{base}.part{i + 1:03d}", cap)
-            finally:
-                part.unlink(missing_ok=True)
-            ids.append(mid)
-            fids.append(fid)
+            live.send(f"⬆️ Telegram'ga yuklanmoqda: qism {i + 1}/{n} ({part.stat().st_size / 1048576:.1f} MB)")
+            batch.append((i, n, part, f"{base}.part{i + 1:03d}", cap))
+            if len(batch) >= conc:
+                await flush(batch)
+                batch = []
         live.done(f"Telegram'ga {len(ids)} qismda yuklandi · {hms(time.time() - t_up)}")
         live.close()
         done_sent = True

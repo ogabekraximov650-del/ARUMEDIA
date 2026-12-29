@@ -1138,7 +1138,8 @@ def cmd_botuptest(_arg=""):
     if not creds:
         raise SystemExit("botup.enc ochilmadi (ENCODE_TOKEN yo'q yoki kalit xato)")
     token, chat = creds
-    print(f"qismlar kanali: {chat}")
+    tokens = [token] + botparts.extra_bots(os.environ.get("ENCODE_TOKEN", ""))
+    print(f"qismlar kanali: {chat} | botlar: {len(tokens)}")
     api_id = 0
     try:
         c = sqlite3.connect("file:tool/agent/tg_session.session?mode=ro", uri=True)
@@ -1163,24 +1164,29 @@ def cmd_botuptest(_arg=""):
             print(f"dialoglar: {n} (peer kesh isitildi)")
         except Exception as x:  # noqa: BLE001
             print(f"dialoglar xato: {x!r}")
-        m = await app.send_document(chat, src, caption="aru botuptest", file_name="botuptest.bin",
-                                    force_document=True, disable_notification=True)
-        mid = int(m.id)
-        print(f"1) akkaunt yukladi: msg={mid}")
-        fid = await asyncio.to_thread(botparts.forward_fid, token, int(chat), mid)
-        print(f"2) bot file_id oldi: {fid[:48]}...")
-        size = await asyncio.to_thread(botparts.get_file, token, fid, dst)
-        with open(dst, "rb") as f:
-            back = f.read()
-        same = hashlib.sha256(back).hexdigest() == hashlib.sha256(payload).hexdigest()
-        print(f"3) getFile: {size} bayt, bayt-bayt mos: {same}")
-        try:
-            await app.delete_messages(chat, mid)
-            print("4) sinov xabari o'chirildi")
-        except Exception as x:  # noqa: BLE001
-            print(f"4) o'chirish xato: {x!r}")
-        if not same:
-            raise SystemExit("BAYT-BAYT MOS EMAS")
+        # Har bir bot alohida sinaladi: akkaunt yuklagan xabarni forward qilib o'z `file_id`sini
+        # oladi va `getFile` bilan qaytarib o'qiydi (ishlab chiqarishdagi yo'lning aynan o'zi).
+        bad = []
+        for bi, tok in enumerate(tokens):
+            m = await app.send_document(chat, src, caption=f"aru botuptest {bi + 1}", file_name="botuptest.bin",
+                                        force_document=True, disable_notification=True)
+            mid = int(m.id)
+            try:
+                fid = await asyncio.to_thread(botparts.forward_fid, tok, int(chat), mid)
+                size = await asyncio.to_thread(botparts.get_file, tok, fid, dst)
+                with open(dst, "rb") as f:
+                    back = f.read()
+                same = hashlib.sha256(back).hexdigest() == hashlib.sha256(payload).hexdigest()
+                print(f"{bi + 1}-bot: msg={mid} fid={fid[:24]}... getFile={size} bayt mos={same}")
+                if not same:
+                    bad.append(bi + 1)
+            finally:
+                try:
+                    await app.delete_messages(chat, mid)
+                except Exception as x:  # noqa: BLE001
+                    print(f"   {bi + 1}-bot: o'chirish xato: {x!r}")
+        if bad:
+            raise SystemExit(f"BAYT-BAYT MOS EMAS: {bad}")
 
     asyncio.run(run())
 
