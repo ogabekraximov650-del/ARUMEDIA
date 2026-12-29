@@ -1,31 +1,14 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 12:36 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 13:42 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-qidiruv 'Velzevul': 1 natija
-  nomzod: slug=velzevul | nom=Velzevul | yil=None
-anime: Velzevul | slug: velzevul
 == bridge sqlq -> HTTP 200
-bir xil nomli anime: []
+anime_db: [{"id": 7, "name": "Naruto"}]
 == bridge sqlq -> HTTP 200
-o'xshash nomli anime ('Velzevul'): []
-series/velzevul -> {"nomi": "Velzevul", "tavsif": "Voyaga etmagan jinoyatchilar maktabi Ishiyama talabasi Tatsu", "davlat": "Yaponiya", "studiya": "Pierrot Plus", "rejissyor": "Norihiro Takamoto", "janrlar": "Syonen, Ekshen, Komediya, G'ayrioddiy, Maktab", "yili": "", "holati": "Tugallangan", "yosh": "15", "thumb": "uploads/1748976706657-688709824.jpg"}
-bo'lim turi: TV
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1798547796149.jpg (73180 bayt): {"key": "ee3d40797d1044baafd03709829e74bdfecb14fcf37f4298b109c8109015a19a", "ok": true, "size": 73180}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub! 1
-== bridge anime -> HTTP 200
-anime: {"anime_id": 16, "name": "Velzevul", "ok": true}
-== bridge season -> HTTP 200
-season: {"anime_id": 16, "bolim_id": 1, "janrlar": ["Ekshen", "G'ayrioddiy", "Komediya", "Maktab", "Syonen"], "ok": true, "season_id": 1}
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 16, "name": "Velzevul", "photo_url": "anime_1798547796149.jpg", "translator_id": 1}]
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 16, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, G'ayrioddiy, Komediya, Maktab, Syonen", "nomi": "Velzevul", "photo_url": "anime_1798547796149.jpg", "season_id": 1, "studio": "Pierrot Plus", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 544, "turi": "TV", "yili": "2011", "yosh": 15}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}, {"bolim_id": 6, "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "season_id": 6, "turi": "Film", "yili": "2007"}, {"bolim_id": 7, "nomi": "Naruto 5: Rishtalar", "season_id": 7, "turi": "Film", "yili": "2008"}, {"bolim_id": 8, "nomi": "Naruto 6: Olov irodasi merosxo'rlari", "season_id": 8, "turi": "Film", "yili": "2009"}, {"bolim_id": 9, "nomi": "Naruto 7: Yo'qotilgan qal'a", "season_id": 9, "turi": "Film", "yili": "2010"}, {"bolim_id": 10, "nomi": "Naruto 8: Qonli zindon", "season_id": 10, "turi": "Film", "yili": "2011"}]
+yangi bo'lim: bolim_id=11
+  nomzod: slug=naruto-9-ninja-yo-li | nom=Naruto 9: Ninja yo'li  | yil=None
+tanlandi: naruto-9-ninja-yo-li
+manba: movies/naruto-9-ninja-yo-li
+F: {"nomi": "Naruto 9: Ninja yo'li", "tavsif": "Bundan o‘n yil muqaddam Narutoning ota-onasi Konoxu qishlog‘ini to‘qqi", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Hayato Date", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya, O'zga dunyo", "yili": "2012", "holati": "Tugallangan", "yosh": "15", "thumb": "/uploads/1749382576493-238769319.jpg"}
+bo'lim turi: Film
+DRY: bo'lim YARATILMADI (tekshiruv rejimi)
