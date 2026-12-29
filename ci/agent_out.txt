@@ -1,15 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 16:27 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 16:32 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-queued 4280: {"ok": true}
-== bridge unqueue -> HTTP 200
-unqueue: {"deleted_targets": ["16/1"], "ok": true, "running_left": []}
-== bridge sqlq -> HTTP 200
-qoldiq (anibla_jobs): []
-== bridge sqlq -> HTTP 200
-qismlar (anime 11): [{"anime_id": 11, "epizod_id": 1347, "epizod_number": 1, "season_id": 1}]
-== bridge sqlq -> HTTP 200
-tg_files: []
-== bridge sqlq -> HTTP 200
-bot_parts: []
+== bridge token -> HTTP 200
+token: {"exp": 1799337997, "ok": true, "site": "anibla"}
+== AniBla qidiruv 'velzevul': 1 natija
+{"name": null, "orig": null, "year": "", "kind": null, "slug": "velzevul"}
+== bridge anime_list -> HTTP 200
+== Bizning ilova: {"items": [{"id": 16, "name": "Velzevul", "photo_url": "anime_1798547796149.jpg"}]}
