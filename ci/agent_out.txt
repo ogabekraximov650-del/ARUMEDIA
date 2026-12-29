@@ -1,18 +1,15 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 16:12 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 16:27 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge status -> HTTP 200
-#4280 running  urinish=1 | Velzevul / 1-fasl · 11-qism / 1080p / 📱 Ilovaga: Velzevul, 1-bo'lim: Velzevul — yangi qism bo'lib qo'shiladi | 
--- encode:
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
+== bridge sqlq -> HTTP 200
+queued 4280: {"ok": true}
+== bridge unqueue -> HTTP 200
+unqueue: {"deleted_targets": ["16/1"], "ok": true, "running_left": []}
+== bridge sqlq -> HTTP 200
+qoldiq (anibla_jobs): []
+== bridge sqlq -> HTTP 200
+qismlar (anime 11): [{"anime_id": 11, "epizod_id": 1347, "epizod_number": 1, "season_id": 1}]
+== bridge sqlq -> HTTP 200
+tg_files: []
+== bridge sqlq -> HTTP 200
+bot_parts: []
