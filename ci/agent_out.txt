@@ -1,13 +1,15 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 18:24 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 18:27 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== media/mobile?search=one_piece&limit=6&page=1 -> {"success": true, "message": "media_fetch_successfully", "data": [], "pagination": {"total": 0, "page": 1, "limit": 6, "pages": 0}}
-== seasons/one_piece -> {"success": false, "message": "series_not_found", "error": {"response": {"message": "series_not_found", "error": "Bad Request", "statusCode": 400}, "status": 400, "options": {}, "message": "series_not_found", "name": "BadRequestException"}}
-== series/one_piece -> {"success": false, "message": "series_not_found", "error": {"response": {"message": "series_not_found", "error": "Bad Request", "statusCode": 400}, "status": 400, "options": {}, "message": "series_not_found", "name": "BadRequestException"}}
-== movies/one_piece -> {"success": false, "message": "movie_not_found", "error": {"response": {"message": "movie_not_found", "error": "Bad Request", "statusCode": 400}, "status": 400, "options": {}, "message": "movie_not_found", "name": "BadRequestException"}}
-HTTP 403 https://anibla.uz/api/backend/api/v1/medias/one_piece
-{"message":"backend_path_not_allowed"}
-== medias/one_piece -> XATO <HTTPError 403: 'Forbidden'>
-HTTP 403 https://anibla.uz/api/backend/api/v1/series/one_piece/seasons
-{"message":"backend_path_not_allowed"}
-== series/one_piece/seasons -> XATO <HTTPError 403: 'Forbidden'>
+'One Piece': 2 natija
+   slug=one-piece | One Piece |  | None
+   slug=one-piece-sirli-sarguzasht | One Piece: Sirli sarguzasht  |  | None
+'one piece': 2 natija
+   slug=one-piece | One Piece |  | None
+   slug=one-piece-sirli-sarguzasht | One Piece: Sirli sarguzasht  |  | None
+'Ван Пис': 0 natija
+'Ван-Пис': 2 natija
+   slug=one-piece | One Piece |  | None
+   slug=one-piece-sirli-sarguzasht | One Piece: Sirli sarguzasht  |  | None
+'Ванпис': 0 natija
+'ванпис': 0 natija
