@@ -824,7 +824,10 @@ async def upload_via_bot(job, out, size, w, h, dur, live, bot):
                 fails.append(f"{b + 1}-bot: {e}")
         raise RuntimeError("qism hech bir bot bilan yuklanmadi — " + " · ".join(fails))
 
-    conc = max(1, int(os.environ.get("UP_PARTS", "2")))
+    # Qismlar KETMA-KET yuboriladi: kanaldagi xabarlar tartibi ham 1,2,3... bo'lishi kerak
+    # (parallel yuborilsa qaysi biri tez tugasa, o'sha oldin paydo bo'lardi: 2,1,4,3...).
+    # Tezlik uchun `UP_PARTS` ni oshirish mumkin, lekin tartib buziladi.
+    conc = max(1, int(os.environ.get("UP_PARTS", "1")))
 
     async def flush(batch):
         """Bir yo'la `conc` ta qismni yuboradi; tartib saqlanadi."""
