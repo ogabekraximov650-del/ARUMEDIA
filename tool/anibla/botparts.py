@@ -44,6 +44,28 @@ def creds(key: str, path=None):
     return (tok, int(ch)) if tok and ch.lstrip("-").isdigit() else None
 
 
+def extra_bots(key: str, path=None):
+    """`bots.enc` dan QO'SHIMCHA bot tokenlari (JSON `{"tokens": [...]}`).
+
+    UZ: yuklovchi ularni navbat bilan ishlatadi — bittasi sekinlashsa yoki cheklov
+    (429/5xx) bersa, keyingisiga o'tadi. Fayl yo'q yoki ochilmasa — bo'sh ro'yxat
+    (yuklash avvalgidek bitta bot bilan ketadi).
+    """
+    p = Path(path) if path else HERE / "bots.enc"
+    if not p.exists():
+        return []
+    k = "".join(str(key).split())
+    r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                        "-pass", "env:K", "-in", str(p)],
+                       env={**os.environ, "K": k}, capture_output=True)
+    if r.returncode != 0:
+        return []
+    try:
+        return [str(t) for t in (json.loads(r.stdout.decode() or "{}") or {}).get("tokens") or [] if t]
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def iter_parts(src, outdir, part: int = PART):
     """Faylni bayt bo'yicha `part` li qismlarga bo'ladi (bittadan yaratadi: `(raqam, jami, yo'l)`; yuborilgach chaqiruvchi o'chiradi — disk ikki baravar band bo'lmaydi).
     Fayl bitta qismga sig'sa ham worker >=2 qism kutadi — yarmidan bo'linadi."""

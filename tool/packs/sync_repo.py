@@ -67,6 +67,10 @@ FILES["tool/anibla/stage.py"] = HERE.parent / "anibla" / "stage.py"
 # Bot API qismlari (R2'siz): yuklovchi (`download.py`) va kodlovchi (`run.py`) ishlatadi; `botup.enc` (bot tokeni/kanal) ENCODE_TOKEN bilan shifrlangan.
 FILES["tool/anibla/botparts.py"] = HERE.parent / "anibla" / "botparts.py"
 FILES["tool/anibla/botup.enc"] = HERE.parent / "anibla" / "botup.enc"
+
+# Qo'shimcha bot tokenlari (JSON, ENCODE_TOKEN bilan shifrlangan) — yuklovchi navbat bilan ishlatadi.
+if (HERE.parent / "anibla" / "bots.enc").exists():
+    FILES["tool/anibla/bots.enc"] = HERE.parent / "anibla" / "bots.enc"
 # aniraxuzbot: BITTA workflow (`anibla_bot.yml`) — bitta run = bitta to'liq qism (sifatlar 360p dan ketma-ket), R2 orqali.
 FILES[".github/workflows/anibla_bot.yml"] = HERE.parent / "anibla" / "anibla_bot.workflow.yml"
 # Eski per-sifat workflow'lar: run'lari to'xtatilib o'chiriladi, fayllari olib tashlanadi (bir martalik, keyin hech narsa topilmaydi).

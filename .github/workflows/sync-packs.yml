@@ -19,6 +19,7 @@ on:
       - 'tool/anibla/stage.py'
       - 'tool/anibla/botparts.py'
       - 'tool/anibla/botup.enc'
+      - 'tool/anibla/bots.enc'
       - 'tool/anibla/anibla.workflow.yml'
       - 'tool/anibla/anibla_bot.workflow.yml'
       - 'tool/anibla/bot_download.py'
