@@ -5365,6 +5365,24 @@ if __name__ == "__main__":
         d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,queued_at,state FROM encode_jobs "
                                   "WHERE state='queued' ORDER BY queued_at ASC LIMIT 3"})
         print("encode navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+    elif mode == "enqueue":
+        # a1 = "anime/season/epizod_id", a2 = asl video nomi, a3 = hajm — kanalda ALLAQACHON
+        # turgan asl videoni qayta yuklamasdan kodlash navbatiga qo'yadi va eng boshiga suradi.
+        a, s_, e = (int(x) for x in (a1 or "").split("/")[:3])
+        origin = (a2 or "").strip()
+        try:
+            size = int(a3 or 0)
+        except ValueError:
+            size = 0
+        body = {"anime_id": a, "season_id": s_, "epizod_id": e, "origin": origin, "size": size, "height": 0}
+        c, t = http(API_BASE.rstrip("/") + "/api/encode/queue", "POST", body, {"X-Encode-Token": ET})
+        print(f"queue -> HTTP {c} {t.decode(errors='replace')[:300]}")
+        c, t = http(API_BASE.rstrip("/") + "/api/encode/prioritize", "POST", {"a": a, "s": s_, "e": e},
+                    {"X-Encode-Token": ET})
+        print(f"prioritize -> HTTP {c} {t.decode(errors='replace')[:300]}")
+        d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,state,queued_at,origin FROM encode_jobs "
+                                  "WHERE state='queued' ORDER BY queued_at ASC LIMIT 3"})
+        print("encode navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:

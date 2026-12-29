@@ -13627,12 +13627,17 @@ async fn translate_batch(env: &Env, b: &Value) -> Result<Response> {
 async fn encode_route(mut req: Request, env: &Env, path: &str, method: Method) -> Result<Response> {
     // ── ILOVA (admin) ────────────────────────────────────────
     if path == "/api/encode/queue" && method == Method::Post {
-        let Some(u) = session_user(env, &bearer(&req)).await? else {
-            return json_resp(&json!({"error": "unauthorized"}), 401);
-        };
-        // Hozircha faqat admin; keyin qism egasi ham (`orig_<id>_`).
-        if !is_admin(&u) {
-            return json_resp(&json!({"error": "forbidden"}), 403);
+        // UZ: `X-Encode-Token` (ishonchli master kalit — agent/worker) YOKI admin sessiyasi.
+        // Kerak bo'ldi: kanalda ALLAQACHON turgan asl videoni qayta yuklamasdan kodlash
+        // navbatiga qo'yish (One Piece 1-qism: 27 bo'lak kanalda bor, encode ishi yo'q edi).
+        if !encode_token_ok(&req, env) {
+            let Some(u) = session_user(env, &bearer(&req)).await? else {
+                return json_resp(&json!({"error": "unauthorized"}), 401);
+            };
+            // Hozircha faqat admin; keyin qism egasi ham (`orig_<id>_`).
+            if !is_admin(&u) {
+                return json_resp(&json!({"error": "forbidden"}), 403);
+            }
         }
         let b: Value = req.json().await.unwrap_or(json!({}));
         let (a, s, e) = encode_pk(&b);
