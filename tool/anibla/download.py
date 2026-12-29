@@ -812,15 +812,31 @@ async def upload_via_bot(job, out, size, w, h, dur, live, bot):
     t_up = time.time()
     done_sent = False
     base = re.sub(r"\s+", " ", job.file_name).strip() or f"video_{job.id}"
+    cool = {}
+
     def push(i, pth, fname, cap):
-        """Bitta qismni yuklaydi: botlar navbat bilan (`i % N`), biri xato bersa — keyingisi."""
+        """Qismni yuklaydi — AVVAL 1-bot.
+
+        UZ: botlarga ham akkauntdagidek cheklov (429) qo'yiladi. Shuning uchun bu yerda
+        parallel emas, TARTIB bilan yuklanadi: 1-bot yuklaydi; u cheklov bersa — o'sha
+        cheklov muddatida chetlab o'tiladi va 2-bot yuklaydi; muddat tugagach yana 1-bot.
+        """
         fails = []
-        for k in range(len(bots)):
-            b = (i + k) % len(bots)
+        for _ in range(len(bots) + 2):
+            now = time.time()
+            ready = [b for b in range(len(bots)) if cool.get(b, 0) <= now]
+            if not ready:
+                time.sleep(max(0.5, min(min(cool.values()) - now, 120)))
+                continue
+            b = ready[0]
             try:
-                m, f = botparts.send_document(bots[b], chat, pth, fname, cap)
+                m, f = botparts.send_document(bots[b], chat, pth, fname, cap, raise_flood=True)
                 return m, f
+            except botparts.Flood as e:
+                cool[b] = time.time() + e.retry_after
+                fails.append(f"{b + 1}-bot: cheklov {e.retry_after}s")
             except Exception as e:  # noqa: BLE001
+                cool[b] = time.time() + 60
                 fails.append(f"{b + 1}-bot: {e}")
         raise RuntimeError("qism hech bir bot bilan yuklanmadi — " + " · ".join(fails))
 

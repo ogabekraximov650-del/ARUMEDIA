@@ -92,6 +92,18 @@ def iter_parts(src, outdir, part: int = PART):
             yield i, n, p
 
 
+class Flood(Exception):
+    """Bot 429 (cheklov) berdi. `retry_after` — necha soniyadan keyin yana mumkin.
+
+    UZ: yuklovchi bu cheklovni KUTMAYDI — darhol keyingi botga o'tadi (`download.py`),
+    cheklangan bot esa shu vaqt davomida chetlab o'tiladi.
+    """
+
+    def __init__(self, retry_after: int, msg: str = ""):
+        self.retry_after = max(1, int(retry_after or 5))
+        super().__init__(msg or f"Telegram cheklovi: {self.retry_after} s")
+
+
 def _multipart(fields: dict, files):
     """`files` — [(maydon, yo'l, fayl nomi)]."""
     b = "----aru" + uuid.uuid4().hex
@@ -107,8 +119,11 @@ def _multipart(fields: dict, files):
     return bytes(out), f"multipart/form-data; boundary={b}"
 
 
-def _call(token: str, method: str, data: bytes, ctype: str, tries: int = 8, timeout: int = 300):
-    """Bot API chaqiruvi: 429 (`retry_after`) va vaqtincha xatolarda qayta uriniladi. Qaytadi: `result`."""
+def _call(token: str, method: str, data: bytes, ctype: str, tries: int = 8, timeout: int = 300, raise_flood: bool = False):
+    """Bot API chaqiruvi: 429 (`retry_after`) va vaqtincha xatolarda qayta uriniladi. Qaytadi: `result`.
+
+    `raise_flood=True` — 429 da KUTMAYDI, `Flood` ko'taradi (chaqiruvchi keyingi botga o'tadi).
+    """
     err = ""
     for t in range(tries):
         req = urllib.request.Request(f"{API}/bot{token}/{method}", data=data, headers={"Content-Type": ctype})
@@ -125,7 +140,10 @@ def _call(token: str, method: str, data: bytes, ctype: str, tries: int = 8, time
                 d = {}
             err = f"HTTP {e.code} {d.get('description', '')}"
             if e.code == 429:
-                time.sleep(min(int((d.get("parameters") or {}).get("retry_after", 5)) + 1, 120))
+                ra = int((d.get("parameters") or {}).get("retry_after", 5))
+                if raise_flood:
+                    raise Flood(ra, f"Telegram cheklovi: {ra} s")
+                time.sleep(min(ra + 1, 120))
                 continue
             if 400 <= e.code < 500:
                 raise RuntimeError(f"Telegram: {err}")
@@ -135,13 +153,16 @@ def _call(token: str, method: str, data: bytes, ctype: str, tries: int = 8, time
     raise RuntimeError(f"Telegram: {err}")
 
 
-def send_document(token: str, chat: int, path, filename: str, caption: str = ""):
-    """Qismni kanalga FAYL qilib yuboradi. Qaytadi: (xabar raqami, file_id)."""
+def send_document(token: str, chat: int, path, filename: str, caption: str = "", raise_flood: bool = False):
+    """Qismni kanalga FAYL qilib yuboradi. Qaytadi: (xabar raqami, file_id).
+
+    `raise_flood=True` — bot cheklov bersa `Flood` ko'tariladi (kutmasdan keyingi botga o'tish uchun).
+    """
     f = {"chat_id": chat, "disable_notification": "true", "disable_content_type_detection": "true"}
     if caption:
         f["caption"] = caption[:1024]
     body, ctype = _multipart(f, [("document", path, filename)])
-    m = _call(token, "sendDocument", body, ctype)
+    m = _call(token, "sendDocument", body, ctype, raise_flood=raise_flood)
     doc = m.get("document") or {}
     if not doc.get("file_id"):
         raise RuntimeError("Telegram file_id bermadi")
