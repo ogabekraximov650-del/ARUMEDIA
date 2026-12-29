@@ -4492,7 +4492,21 @@ fn with_encrypted_origin(mut obj: Value) -> Value {
 /// Qismda ko'rsatsa bo'ladigan video bormi (kodlangan sifat yoki
 /// `with_encrypted_origin` qo'ygan shifrlangan asl video).
 fn episode_ready(obj: &Value) -> bool {
-    QUALITIES.iter().any(|q| !obj[format!("url_{q}").as_str()].as_str().unwrap_or("").is_empty())
+    if QUALITIES.iter().any(|q| !obj[format!("url_{q}").as_str()].as_str().unwrap_or("").is_empty()) {
+        return true;
+    }
+    // UZ: BOT BO'LAKLARI bilan yuklangan asl video ham "tayyor" — aks holda bitta
+    // sifatlanmagan qism bo'lim ro'yxatini BIRINCHI qadamda to'xtatib, butun bo'lim
+    // BO'SH ko'rinardi (One Piece: 1-qism shunday butun 333 qismni yashirgan edi).
+    // EN: an origin uploaded as bot parts counts as playable too — otherwise one
+    // not-yet-encoded episode makes the whole season look empty.
+    let ov = obj["origin_video"].as_str().unwrap_or("");
+    if ov.is_empty() {
+        return false;
+    }
+    let oklen = obj["origin_key"].as_str().unwrap_or("").len();
+    let osz = obj["origin_size"].as_i64().unwrap_or(0);
+    oklen == 32 || oklen == 64 || osz > 0
 }
 
 /// `epizod_db` dagi intro ustunlari soni — 5 ta juftlik.

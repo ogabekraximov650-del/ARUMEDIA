@@ -2477,12 +2477,40 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
                     return ok(json!({"ok": true, "dup": true}));
                 }
                 let (a, s) = (target[0], target[1]);
-                let n = match target.get(2) {
+                let mut n = match target.get(2) {
                     Some(n) => *n,
                     // Yuklovchi claim vaqtidagi raqamni yuboradi (`app_n`) — qism izohida yozilgan raqam bilan bir xil bo'lsin.
                     None if jint(&b, "app_n") > 0 => jint(&b, "app_n"),
                     None => encbot_numbers(env, a, s).await.iter().max().copied().unwrap_or(0) + 1,
                 };
+                // UZ: TASODIFIY USTIGA YOZISHNI TO'XTATISH. Panel AniBla'dagi qism raqamini
+                // yuboradi; u bizning bo'limdagi raqamga to'g'ri kelmasa, TAYYOR qism ustiga
+                // yozilib, uning 4 sifat nusxasi o'chib ketardi (One Piece 1-qism shu yo'l
+                // bilan "yo'qolgan": foydalanuvchi 334-qismni qo'shgan, u 1-qism ustiga tushgan).
+                // Endi: shu raqamli qism TAYYOR bo'lsa va MANBA boshqa bo'lsa — yangi raqam
+                // olinadi (eng kattasi + 1). Xuddi shu manbani qayta yuklash (almashtirish)
+                // avvalgidek ustiga yozadi.
+                let new_raw = job["url"].as_str().unwrap_or("");
+                if !new_raw.is_empty() {
+                    let cur = turso_exec(env,
+                        "SELECT origin_video, (COALESCE(url_360p,'')<>'' OR COALESCE(url_480p,'')<>''
+                          OR COALESCE(url_720p,'')<>'' OR COALESCE(url_1080p,'')<>'') AS ready
+                           FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_number=? LIMIT 1",
+                        vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(n)]).await
+                        .ok().and_then(|r| first_row(&r));
+                    if let Some(row) = cur {
+                        if jint(&row, "ready") == 1 {
+                            let old_origin = row["origin_video"].as_str().unwrap_or("").to_string();
+                            let old_raw = turso_exec(env, "SELECT raw FROM origin_src WHERE origin=? LIMIT 1",
+                                vec![TursoArg::text(&old_origin)]).await
+                                .ok().and_then(|r| first_row(&r))
+                                .map(|r| r["raw"].as_str().unwrap_or("").to_string()).unwrap_or_default();
+                            if !old_raw.is_empty() && old_raw != new_raw {
+                                n = encbot_numbers(env, a, s).await.iter().max().copied().unwrap_or(0) + 1;
+                            }
+                        }
+                    }
+                }
                 let origin = format!("orig_bot_{a}_{s}_{n}_{}.mp4", now_ms());
                 // 2 GB dan katta video: qismlar (`<asl>.p0..pN`) va umumiy kalit (butun fayl bo'yicha AES-CTR) yozib qo'yiladi; `encbot_register` asl nomni bog'laydi.
                 let parts: Vec<i64> = b["parts"].as_array().map(|a| a.iter().filter_map(|x| x.as_i64()).filter(|m| *m > 0).map(|m| m + off).collect()).unwrap_or_default();
