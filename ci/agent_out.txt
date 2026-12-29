@@ -1,7 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 17:09 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 17:11 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"id": 1, "name": "Laputa samoviy saroy"}, {"id": 2, "name": "Mening qo'shnim Totoro"}, {"id": 3, "name": "Yonar qo'ng'izlar qabri"}, {"id": 4, "name": "Kikining eltuv xizmati"}, {"id": 5, "name": "One Piece"}, {"id": 6, "name": "Ruhlar olami"}, {"id": 7, "name": "Naruto"}, {"id": 8, "name": "Yurar qal'a"}, {"id": 9, "name": "Bleach"}, {"id": 10, "name": "Avatar: Aang afsonasi"}, {"id": 11, "name": "Soniyasiga 5 santimetr"}, {"id": 12, "name": "Senga intilib"}, {"id": 13, "name": "Pari dumi haqida Afsona"}, {"id": 14, "name": "Kamalak"}, {"id": 15, "name": "O'rmonda tilla qo'ng'izlar yaltiraydi"}, {"id": 16, "name": "Velzevul"}]}
+[0] {"ok": true, "rows": [{"nomi": "One Piece", "season_id": 1, "turi": "TV", "yili": "1999"}, {"nomi": "One Piece: Sirli sarguzasht", "season_id": 2, "turi": "FILM", "yili": "2003"}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"anime_id": 7, "n": 626}, {"anime_id": 9, "n": 366}, {"anime_id": 5, "n": 334}, {"anime_id": 13, "n": 127}, {"anime_id": 12, "n": 37}, {"anime_id": 14, "n": 26}, {"anime_id": 10, "n": 20}, {"anime_id": 16, "n": 11}, {"anime_id": 1, "n": 1}, {"anime_id": 2, "n": 1}, {"anime_id": 3, "n": 1}, {"anime_id": 4, "n": 1}]}
+[1] {"ok": true, "rows": [{"n": 333, "season_id": 1}, {"n": 1, "season_id": 2}]}
+== bridge sqlq -> HTTP 200
+[2] {"ok": true, "rows": [{"epizod_number": 333, "ov": 1, "q360": 1, "q720": 1, "size_360p": 67790583}, {"epizod_number": 332, "ov": 0, "q360": 1, "q720": 1, "size_360p": 61992782}, {"epizod_number": 331, "ov": 0, "q360": 1, "q720": 1, "size_360p": 69118663}, {"epizod_number": 330, "ov": 0, "q360": 1, "q720": 1, "size_360p": 71109280}]}
