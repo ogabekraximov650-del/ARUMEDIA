@@ -1,1 +1,1 @@
-{"mode": "sql", "arg1": "SELECT id,state,target,queued_at FROM anibla_jobs ORDER BY id LIMIT 70", "arg2": "", "arg3": "", "ts": 1798427000}
+{"mode": "sqlall", "arg1": "[\"SELECT COUNT(*) AS n FROM anibla_jobs LIMIT 5\", \"SELECT epizod_number, (COALESCE(url_1080p,'')<>'') AS q1080 FROM epizod_db WHERE anime_id=16 AND season_id=1 ORDER BY epizod_number LIMIT 70\"]", "arg2": "", "arg3": "", "ts": 1798428000}
