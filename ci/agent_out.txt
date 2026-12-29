@@ -1,17 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 16:39 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 16:41 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge status -> HTTP 200
--- encode:
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
-  queued | 
+== bridge sqlq -> HTTP 200
+{"ok": true, "rows": []}
