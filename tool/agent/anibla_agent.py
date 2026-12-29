@@ -5376,8 +5376,8 @@ if __name__ == "__main__":
         try:
             txt = (a3 or "").lower().replace(" ", "")
             if "x" in txt:
-                a, b = txt.split("x", 1)
-                size, height = int(a or 0), int(b or 0)
+                sz, hh = txt.split("x", 1)
+                size, height = int(sz or 0), int(hh or 0)
             else:
                 size = int(txt or 0)
         except ValueError:
