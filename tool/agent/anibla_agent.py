@@ -5383,6 +5383,16 @@ if __name__ == "__main__":
         d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,state,queued_at,origin FROM encode_jobs "
                                   "WHERE state='queued' ORDER BY queued_at ASC LIMIT 3"})
         print("encode navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+    elif mode == "anraw":
+        # AniBla javobini XOM ko'rish (nima uchun qism ro'yxati bo'sh chiqayotganini aniqlash).
+        for path in (f"media/mobile?search={enc(a1)}&limit=6&page=1", f"seasons/{enc(a1)}"):
+            try:
+                d = anibla(path, jwt)
+                print(f"== {path} ->", json.dumps(d, ensure_ascii=False)[:1500])
+            except SystemExit as e:
+                print(f"== {path} -> XATO {e}")
+            except Exception as e:  # noqa: BLE001
+                print(f"== {path} -> XATO {e!r}")
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
