@@ -1,31 +1,12 @@
--rw-r--r-- 1 runner runner 5120 Dec 28 05:26 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 04:36 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-qidiruv 'Pari dumi haqida Afsona': 1 natija
-  nomzod: slug=pari-dumi-haqida-afsona | nom=Pari dumi haqida Afsona | yil=None
-anime: Pari dumi haqida Afsona | slug: pari-dumi-haqida-afsona
 == bridge sqlq -> HTTP 200
-bir xil nomli anime: []
+anime_db: [{"id": 7, "name": "Naruto"}]
 == bridge sqlq -> HTTP 200
-o'xshash nomli anime ('haqida'): []
-series/pari-dumi-haqida-afsona -> {"nomi": "Pari dumi haqida Afsona", "tavsif": "Lyusi haqiqiy sehrgar bo‘lishni orzu qiladigan 17 yoshli qiz", "davlat": "Yaponiya", "studiya": "Satelight", "rejissyor": "Shinji Ishihira", "janrlar": "Syonen, Ekshen, Sarguzasht, Fantaziya, Etti", "yili": "", "holati": "Tugallangan", "yosh": "17", "thumb": "uploads/1746826105853-729994034.jpg"}
-bo'lim turi: TV
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1798435590690.jpg (87267 bayt): {"key": "3d78ca4fad9c441ba5b4a58709a7abc3f0cc42a52183449497a83b19cda6d613", "ok": true, "size": 87267}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub! 1
-== bridge anime -> HTTP 200
-anime: {"anime_id": 13, "name": "Pari dumi haqida Afsona", "ok": true}
-== bridge season -> HTTP 200
-season: {"anime_id": 13, "bolim_id": 1, "janrlar": ["Ekshen", "Etti", "Fantaziya", "Sarguzasht", "Syonen"], "ok": true, "season_id": 1}
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 13, "name": "Pari dumi haqida Afsona", "photo_url": "anime_1798435590690.jpg", "translator_id": 1}]
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 13, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Etti, Fantaziya, Sarguzasht, Syonen", "nomi": "Pari dumi haqida Afsona", "photo_url": "anime_1798435590690.jpg", "season_id": 1, "studio": "Satelight", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 330, "turi": "TV", "yili": "2009", "yosh": 17}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}, {"bolim_id": 6, "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "season_id": 6, "turi": "Film", "yili": "2007"}, {"bolim_id": 7, "nomi": "Naruto 5: Rishtalar", "season_id": 7, "turi": "Film", "yili": "2008"}, {"bolim_id": 8, "nomi": "Naruto 6: Olov irodasi merosxo'rlari", "season_id": 8, "turi": "Film", "yili": "2009"}]
+yangi bo'lim: bolim_id=9
+  nomzod: slug=naruto-7-yo-qotilgan-qal-a | nom=Naruto 7: Yo'qotilgan qal'a | yil=None
+tanlandi: naruto-7-yo-qotilgan-qal-a
+F: {"nomi": "Naruto 7: Yo'qotilgan qal'a", "tavsif": "7-jamoa Yamato boshchiligida yangi topshiriq olishdi Mukadeni ushlab o", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Masahiko Murata", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya, O'zga dunyo", "yili": "2010", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749380984258-468918053.jpg"}
+DRY: bo'lim YARATILMADI (tekshiruv rejimi)
