@@ -1,31 +1,14 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 08:40 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 08:54 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-qidiruv 'O'rmonda tilla qo'ng'izlar yaltiraydi': 1 natija
-  nomzod: slug=o-rmonda-tilla-qo-ng-izlar-yaltiraydi | nom=O'rmonda tilla qo'ng'izlar yaltiraydi | yil=None
-anime: O'rmonda tilla qo'ng'izlar yaltiraydi | slug: o-rmonda-tilla-qo-ng-izlar-yaltiraydi
 == bridge sqlq -> HTTP 200
-bir xil nomli anime: []
+anime_db: [{"id": 12, "name": "Senga intilib"}]
 == bridge sqlq -> HTTP 200
-o'xshash nomli anime ('yaltiraydi'): []
-movies/o-rmonda-tilla-qo-ng-izlar-yaltiraydi -> {"nomi": "O'rmonda tilla qo'ng'izlar yaltiraydi", "tavsif": "6 yoshli qizaloq Xotaru sehrlangan o'rmonda adashib qoladi. ", "davlat": "Yaponiya", "studiya": "Brain's Base", "rejissyor": "Takahiro Omori", "janrlar": "Drama, Syodze, Romantika, G'ayrioddiy", "yili": "", "holati": "Tugallangan", "yosh": "6", "thumb": "/uploads/1749401499894-934847710.jpg"}
-bo'lim turi: Film
-== bridge vdsmall -> HTTP 200
-vdsmall anime_1798533638766.jpg (112608 bayt): {"key": "8697c64e417342ea80a4cf15a4f7ac13a11a37de1f114013b1ccae0fcac5f4e2", "ok": true, "size": 112608}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub! 1
-== bridge anime -> HTTP 200
-anime: {"anime_id": 15, "name": "O'rmonda tilla qo'ng'izlar yaltiraydi", "ok": true}
-== bridge season -> HTTP 200
-season: {"anime_id": 15, "bolim_id": 1, "janrlar": ["Drama", "G'ayrioddiy", "Romantika", "Syodze"], "ok": true, "season_id": 1}
-== bridge sqlq -> HTTP 200
-anime_db: [{"id": 15, "name": "O'rmonda tilla qo'ng'izlar yaltiraydi", "photo_url": "anime_1798533638766.jpg", "translator_id": 1}]
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 15, "bolim_id": 1, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Drama, G'ayrioddiy, Romantika, Syodze", "nomi": "O'rmonda tilla qo'ng'izlar yaltiraydi", "photo_url": "anime_1798533638766.jpg", "season_id": 1, "studio": "Brain's Base", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 312, "turi": "Film", "yili": "2011", "yosh": 6}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Senga intilib", "season_id": 1, "turi": "TV", "yili": "2009"}]
+yangi bo'lim: bolim_id=2
+  nomzod: slug=senga-intilib-2 | nom=Senga intilib 2 | yil=None
+tanlandi: senga-intilib-2
+manba: series/senga-intilib-2
+F: {"nomi": "Senga intilib 2", "tavsif": "Savako Kuronuma va uning do‘stlari o‘rta maktabning birinchi sinfini m", "davlat": "Yaponiya", "studiya": "Production I.G", "rejissyor": "Hiro Kaburagi", "janrlar": "Syodze, Romantika, Drama, Maktab", "yili": "2011", "holati": "Tugallangan", "yosh": "13", "thumb": "uploads/1748517690088-108478310.webp"}
+bo'lim turi: TV
+DRY: bo'lim YARATILMADI (tekshiruv rejimi)
