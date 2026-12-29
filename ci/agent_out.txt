@@ -1,9 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 17:00 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 17:04 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"attempts": 0, "error": "", "id": 4339, "lease_until": 0, "queued_at": 1798562740258, "state": "queued", "target": "16/1/12"}, {"attempts": 0, "error": "", "id": 4340, "lease_until": 0, "queued_at": 1798562744771, "state": "queued", "target": "16/1/13"}, {"attempts": 0, "error": "", "id": 4341, "lease_until": 0, "queued_at": 1798562748739, "state": "queued", "target": "16/1/14"}, {"attempts": 0, "error": "", "id": 4342, "lease_until": 0, "queued_at": 1798562753198, "state": "queued", "target": "16/1/15"}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"n": 49}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": []}
+== kick HTTP 200
+{"latest_jobs":[{"conclusion":null,"job":"download","status":"in_progress","steps":["Set up job: completed/success","Run actions/checkout@v4: completed/success","ffmpeg: in_progress/","Run actions/setup-python@v5: pending/","Python paketlari: pending/","Telegram sessiyasi: pending/","Navbatdagi videolarni yuklash: pending/","Davom ettirish: pending/","Yuklash yiqilsa navbatni davom ettirish: pending/","Sessiyani o'chirish: pending/","Post Run actions/checkout@v4: pending/"]}],"log_tail":"﻿<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:93ee9b84-101e-00fe-7cb6-97c155000000\nTime:2026-12-29T17:04:34.6265909Z</Message></Error>","msg":"⏳ GitHub Actions ishga tushmoqda — biroz kuting.","runs":[{"conclusion":null,"created":"2026-12-29T17:03:09Z","event":"workflow_dispatch","id":52570316138,"status":"in_progress"},{"conclusion":"success","created":"2026-12-29T17:00:28Z","event":"workflow_dispatch","id":52569802006,"status":"completed"},{"conclusion":"failure","created":"2026-12-29T16:47:57Z","event":"workflow_dispatch","id":52567524872,"status":"completed"},{"conclusion":"success","created":"2026-12-29T16:45:37Z","event":"workflow_dispatch","id":52567094434,"status":"completed"},{"conclusion":"success","created":"2026-12-29T16:38:01Z","event":"workflow_dispatch","id":52565699390,"status":"completed"}]}
