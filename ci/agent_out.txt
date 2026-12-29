@@ -1,12 +1,5 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 15:41 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 16:07 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-run 52554981454: in_progress/None age=56s
-run 47900463514: queued/None age=1887403s
-HTTP 409 https://api.github.com/repos/aniraxuzuser/avtoencode/actions/runs/47900463514/cancel
-{"message":"Cannot cancel a workflow run that has not been queued yet.","documentation_url":"https://docs.github.com/rest/actions/workflow-runs#cancel-a-workflow-run","status":"409"}
-  cancel xato: <HTTPError 409: 'Conflict'>
-HTTP 403 https://api.github.com/repos/aniraxuzuser/avtoencode/actions/runs/47900463514
-{"message":"Could not delete the workflow run","documentation_url":"https://docs.github.com/rest/actions/workflow-runs#delete-a-workflow-run","status":"403"}
-  delete xato: <HTTPError 403: 'Forbidden'>
+run 52557676605 cancel -> HTTP 202
 dispatch -> HTTP 204
