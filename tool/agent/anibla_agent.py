@@ -5294,8 +5294,9 @@ if __name__ == "__main__":
                 age = now - dt.timestamp()
             print(f"run {r['id']}: {r['status']}/{r.get('conclusion')} age={int(age)}s")
             # Yuklash 20 MiB qismlar bilan KETMA-KET ketadi — 25 daqiqa juda kam edi
-            # (uzun yuklash o'ldirilib, ish boshidan boshlanardi). 150 daqiqa.
-            if age > 150 * 60:
+            # (uzun yuklash o'ldirilib, ish boshidan boshlanardi). Run o'zi 200 daqiqada
+            # qat'iy tugaydi (`HARD_MIN`), shuning uchun chegara — 210 daqiqa.
+            if age > 210 * 60:
                 try:
                     c, t = http(f"https://api.github.com/repos/{repo}/actions/runs/{r['id']}/cancel", "POST", headers=g)
                     print(f"  cancel -> HTTP {c}")

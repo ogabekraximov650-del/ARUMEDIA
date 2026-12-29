@@ -87,8 +87,10 @@ def deliver(api_base: str, token: str, path, name: str, dest: dict, log=print, u
                 if not waited:
                     log("  R2'da joy yo'q — bo'shashi kutilmoqda...")
                 waited += 30
-                if waited > 8 * 3600:
-                    raise RuntimeError("R2 8 soat bo'shamadi")
+                # UZ: R2 to'lgan bo'lsa qadam soatlab kutmasin — 20 daqiqadan keyin
+                # to'g'ridan-to'g'ri Telegram'ga yuklashga o'tiladi (`False`).
+                if waited > 20 * 60:
+                    return False
                 time.sleep(30)
             if r.get("url"):
                 _put_direct(r["url"], path, ua)

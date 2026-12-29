@@ -1048,6 +1048,21 @@ def on_cancel(signum, frame):
     os._exit(0)
 
 
+def watchdog():
+    """QATTIQ chegara: qadam (va demak run) belgilangan daqiqadan oshmaydi.
+
+    UZ: Yuklash 5 daqiqada tugab, run 1,5 soat "ishlab" turgan holat shu bilan
+    yopiladi — bitta tarmoq chaqiruvi qotib qolsa ham run o'zi tugaydi, video
+    navbatga qaytadi va keyingi run uni qaytadan oladi.
+    """
+    hard = int(os.environ.get("HARD_MIN", "200")) * 60
+    if hard <= 0:
+        return
+    time.sleep(hard)
+    print(f"Qattiq chegara ({hard // 60} daq) — run to'xtatiladi", flush=True)
+    on_cancel(0, None)
+
+
 # ONE=1 — bitta run FAQAT BITTA video yuklaydi (encode workflowlari kabi);
 # navbatda yana ish bo'lsa workflow "Davom ettirish" qadami o'zi yangi run ochadi.
 ONE = os.environ.get("ONE", "") == "1"
@@ -1087,5 +1102,12 @@ if __name__ == "__main__":
     import signal
     signal.signal(signal.SIGINT, on_cancel)
     signal.signal(signal.SIGTERM, on_cancel)
+    threading.Thread(target=watchdog, daemon=True).start()
     asyncio.run(main())
-    sys.exit(0)
+    # QAT'IY: jarayon DARHOL tugaydi. `sys.exit()` yashirin (daemon bo'lmagan) oqimlarni
+    # kutadi — tarmoqda qotib qolgan bitta chaqiruv qadamni soatlab "ishlayotgan" qilib
+    # ko'rsatardi (foydalanuvchi: "yuklash 5 daqiqada tugadi, run 1,5 soat o'chmadi").
+    print("Run tugadi — jarayon yopilmoqda", flush=True)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)

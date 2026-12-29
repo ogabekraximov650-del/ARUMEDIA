@@ -19,12 +19,12 @@ concurrency:
 
 permissions:
   contents: read
-  actions: write   # o'z runlarini o'chirish va navbat bo'lsa o'zini qayta ishga tushirish
+  actions: write   # navbat bo'lsa o'zini qayta ishga tushirish (`gh workflow run`)
 
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 220
     env:
       API_BASE: ${{ secrets.API_BASE || 'https://arumediatv.uzcom.workers.dev' }}
     steps:
@@ -46,9 +46,12 @@ jobs:
           python-version: '3.11'
 
       - name: Python paketlari
+        # UZ: pip tarmoqda qotib qolsa butun run osilib qolmasin.
+        timeout-minutes: 10
         run: pip install --no-cache-dir -r tool/encode/requirements.txt
 
       - name: Telegram sessiyasi
+        timeout-minutes: 5
         env:
           ENCODE_TOKEN: ${{ secrets.ENCODE_TOKEN }}
         run: |
@@ -61,11 +64,15 @@ jobs:
 
       - name: Navbatdagi videolarni yuklash
         id: up
+        timeout-minutes: 210
         env:
           ENCODE_TOKEN: ${{ secrets.ENCODE_TOKEN }}
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
-          START_BUDGET_MIN: '280'
+          START_BUDGET_MIN: '190'
+          # QATTIQ chegara: shu daqiqadan oshsa jarayon o'zi tugaydi (video navbatga
+          # qaytadi). Yuklash 1,5 soat "ishlab" turib, navbatni bloklab qo'ymasin.
+          HARD_MIN: '200'
           # Encode workflowlari kabi: bitta run — bitta video; qolganini
           # "Davom ettirish" qadami yangi run ochadi (avvalgi sessiyada
           # 3 soat qotib qolgan run butun navbatni bloklab qo'ygan edi).
@@ -73,22 +80,12 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: python3 tool/anibla/download.py
 
-      - name: Eski runlarni o'chirish
-        # Encode workflowlari kabi: har qism yuklangach run ro'yxati toza bo'lsin.
-        # Joriy run o'chirilmaydi; ishlayotgan/navbatdagi yangi runga tegilmaydi.
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/anibla.yml/runs?per_page=50" \
-            --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id" \
-          | while read -r id; do
-              gh api -X DELETE "/repos/$GITHUB_REPOSITORY/actions/runs/$id" >/dev/null 2>&1 \
-                || true
-            done
-          echo "Eski runlar tozalandi"
+      # UZ: "Eski runlarni o'chirish" qadami OLIB TASHLANDI. U boshqa runlarni
+      # o'chirardi — runlar ro'yxatdan yo'qolib, osilib qolgan running sababini
+      # (log'ini) tekshirish imkoni qolmasdi.
 
       - name: Davom ettirish
+        timeout-minutes: 8
         # Navbatda yana ish bo'lsa — o'zini qayta ishga tushiradi
         # (concurrency guruh navbatni o'zi ushlab turadi, claim atomik).
         if: success() && steps.up.outputs.worked == '1'
@@ -105,5 +102,6 @@ jobs:
           fi
 
       - name: Sessiyani o'chirish
+        timeout-minutes: 3
         if: always()
         run: rm -f tool/anibla/pyro_session.session
