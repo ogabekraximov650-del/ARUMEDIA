@@ -1,9 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 16:54 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 17:00 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"epizod_number": 1, "origin_size": 576973754, "origin_video": "orig_bot_16_1_1_1798550909456.mp4"}, {"epizod_number": 2, "origin_size": 581893625, "origin_video": "orig_bot_16_1_2_1798551101466.mp4"}, {"epizod_number": 3, "origin_size": 587430663, "origin_video": "orig_bot_16_1_3_1798551271138.mp4"}, {"epizod_number": 4, "origin_size": 578947499, "origin_video": "orig_bot_16_1_4_1798551434133.mp4"}, {"epizod_number": 5, "origin_size": 583703282, "origin_video": "orig_bot_16_1_5_1798551603932.mp4"}, {"epizod_number": 6, "origin_size": 581108158, "origin_video": "orig_bot_16_1_6_1798551748600.mp4"}, {"epizod_number": 7, "origin_size": 583306863, "origin_video": "orig_bot_16_1_7_1798551885900.mp4"}, {"epizod_number": 8, "origin_size": 584297126, "origin_video": "orig_bot_16_1_8_1798552066537.mp4"}, {"epizod_number": 9, "origin_size": 578834223, "origin_video": "orig_bot_16_1_9_1798552221946.mp4"}, {"epizod_number": 10, "origin_size": 580183974, "origin_video": "orig_bot_16_1_10_1798552396457.mp4"}, {"epizod_number": 11, "origin_size": 578756400, "origin_video": "orig_bot_16_1_11_1798562871430.mp4"}]}
+[0] {"ok": true, "rows": [{"attempts": 0, "error": "", "id": 4339, "lease_until": 0, "queued_at": 1798562740258, "state": "queued", "target": "16/1/12"}, {"attempts": 0, "error": "", "id": 4340, "lease_until": 0, "queued_at": 1798562744771, "state": "queued", "target": "16/1/13"}, {"attempts": 0, "error": "", "id": 4341, "lease_until": 0, "queued_at": 1798562748739, "state": "queued", "target": "16/1/14"}, {"attempts": 0, "error": "", "id": 4342, "lease_until": 0, "queued_at": 1798562753198, "state": "queued", "target": "16/1/15"}]}
 == bridge sqlq -> HTTP 200
 [1] {"ok": true, "rows": [{"n": 49}]}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"id": 4339, "state": "queued", "target": "16/1/12"}, {"id": 4340, "state": "queued", "target": "16/1/13"}, {"id": 4341, "state": "queued", "target": "16/1/14"}, {"id": 4342, "state": "queued", "target": "16/1/15"}, {"id": 4343, "state": "queued", "target": "16/1/16"}, {"id": 4344, "state": "queued", "target": "16/1/17"}]}
+[2] {"ok": true, "rows": []}
