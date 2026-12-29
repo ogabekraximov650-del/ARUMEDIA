@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT COUNT(*) AS n FROM anibla_jobs LIMIT 5\", \"SELECT id,state,target,attempts FROM anibla_jobs ORDER BY queued_at ASC LIMIT 8\"]", "arg2": "", "arg3": "", "ts": 1798430000}
+{"mode": "sqlall", "arg1": "[\"SELECT epizod_number, origin_video, origin_size FROM epizod_db WHERE anime_id=16 AND season_id=1 ORDER BY epizod_number LIMIT 70\", \"SELECT COUNT(*) AS n FROM anibla_jobs LIMIT 5\", \"SELECT id,state,target FROM anibla_jobs ORDER BY queued_at ASC LIMIT 6\"]", "arg2": "", "arg3": "", "ts": 1798431000}
