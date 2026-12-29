@@ -1,26 +1,13 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 04:38 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 06:34 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
+qidiruv 'Kamalak': 1 natija
+  nomzod: slug=kamalak | nom=Kamalak | yil=None
+anime: Kamalak | slug: kamalak
 == bridge sqlq -> HTTP 200
-anime_db: [{"id": 7, "name": "Naruto"}]
+bir xil nomli anime: []
 == bridge sqlq -> HTTP 200
-mavjud bo'limlar: [{"bolim_id": 1, "nomi": "Naruto", "season_id": 1, "turi": "TV", "yili": "2002"}, {"bolim_id": 2, "nomi": "Naruto: Bo'ron yilnomalari", "season_id": 2, "turi": "TV", "yili": "2007"}, {"bolim_id": 3, "nomi": "Naruto 1: Katta vazifa - Qor mamlakati malikasini himoya qilish", "season_id": 3, "turi": "FILM", "yili": "2004"}, {"bolim_id": 4, "nomi": "Naruto 2: Buyuk to'qnashuv - Yer ostidagi hayoliy boylik", "season_id": 4, "turi": "FILM", "yili": "2005"}, {"bolim_id": 5, "nomi": "Naruto 3: Katta to'polon - Mikazuki orolidagi hayvonlar qozg'oloni", "season_id": 5, "turi": "FILM", "yili": "2006"}, {"bolim_id": 6, "nomi": "Naruto 4: Zulmat podshohligi tarafdorlari", "season_id": 6, "turi": "Film", "yili": "2007"}, {"bolim_id": 7, "nomi": "Naruto 5: Rishtalar", "season_id": 7, "turi": "Film", "yili": "2008"}, {"bolim_id": 8, "nomi": "Naruto 6: Olov irodasi merosxo'rlari", "season_id": 8, "turi": "Film", "yili": "2009"}]
-yangi bo'lim: bolim_id=9
-  nomzod: slug=naruto-7-yo-qotilgan-qal-a | nom=Naruto 7: Yo'qotilgan qal'a | yil=None
-tanlandi: naruto-7-yo-qotilgan-qal-a
-F: {"nomi": "Naruto 7: Yo'qotilgan qal'a", "tavsif": "7-jamoa Yamato boshchiligida yangi topshiriq olishdi Mukadeni ushlab o", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Masahiko Murata", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya, O'zga dunyo", "yili": "2010", "holati": "Tugallangan", "yosh": "13", "thumb": "/uploads/1749380984258-468918053.jpg"}
-== bridge vdsmall -> HTTP 200
-vdsmall season_1798519106748.jpg (56567 bayt): {"key": "e8dcf33d43574e7f9e44041a7f9e89ee9d9110d34c40443a9535b86df7d148f4", "ok": true, "size": 56567}
-== bridge sqlq -> HTTP 200
-vd_queue: ready
-ombor: bayt-bayt to'g'ri
-== bridge sqlq -> HTTP 200
-tarjimon: Anibla.uz Birinchi uz Fandub!
-== bridge season -> HTTP 200
-season: {"anime_id": 7, "bolim_id": 9, "janrlar": ["Ekshen", "Fantaziya", "O'zga dunyo", "Sarguzasht", "Syonen"], "ok": true, "season_id": 9}
-== bridge sqlq -> HTTP 200
-TASDIQ: [{"anime_id": 7, "bolim_id": 9, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, O'zga dunyo, Sarguzasht, Syonen", "nomi": "Naruto 7: Yo'qotilgan qal'a", "photo_url": "season_1798519106748.jpg", "season_id": 9, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 316, "turi": "Film", "yili": "2010", "yosh": 13}]
-== bridge sqlq -> HTTP 200
-qismlar soni: [{"n": 0}]
-== bridge sqlq -> HTTP 200
-navbatda: [{"n": 0}]
+o'xshash nomli anime ('Kamalak'): []
+series/kamalak -> {"nomi": "Kamalak", "tavsif": "Urushdagi mag'lubiyatdan so'ng, Yaponiya og'ir kunlarni bosh", "davlat": "Yaponiya", "studiya": "Madhouse", "rejissyor": "Hiroshi Koujina", "janrlar": "Syonen, Drama, Triller, Tarixiy", "yili": "", "holati": "Tugallangan", "yosh": "17", "thumb": "uploads/1748896139172-696461158.jpg"}
+bo'lim turi: TV
+DRY: anime va bo'lim YARATILMADI (tekshiruv rejimi)
