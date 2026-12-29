@@ -1,8 +1,13 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 18:08 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 18:13 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge token -> HTTP 200
-token: {"exp": 1799337997, "ok": true, "site": "anibla"}
-== AniBla qidiruv 'Ван Пис': 0 natija
-== bridge anime_list -> HTTP 200
-== Bizning ilova: {"items": []}
+== media/mobile?search=van_pis&limit=6&page=1 -> {"success": true, "message": "media_fetch_successfully", "data": [], "pagination": {"total": 0, "page": 1, "limit": 6, "pages": 0}}
+== seasons/van_pis -> {"success": false, "message": "series_not_found", "error": {"response": {"message": "series_not_found", "error": "Bad Request", "statusCode": 400}, "status": 400, "options": {}, "message": "series_not_found", "name": "BadRequestException"}}
+== series/van_pis -> {"success": false, "message": "series_not_found", "error": {"response": {"message": "series_not_found", "error": "Bad Request", "statusCode": 400}, "status": 400, "options": {}, "message": "series_not_found", "name": "BadRequestException"}}
+== movies/van_pis -> {"success": false, "message": "movie_not_found", "error": {"response": {"message": "movie_not_found", "error": "Bad Request", "statusCode": 400}, "status": 400, "options": {}, "message": "movie_not_found", "name": "BadRequestException"}}
+HTTP 403 https://anibla.uz/api/backend/api/v1/medias/van_pis
+{"message":"backend_path_not_allowed"}
+== medias/van_pis -> XATO <HTTPError 403: 'Forbidden'>
+HTTP 403 https://anibla.uz/api/backend/api/v1/series/van_pis/seasons
+{"message":"backend_path_not_allowed"}
+== series/van_pis/seasons -> XATO <HTTPError 403: 'Forbidden'>
