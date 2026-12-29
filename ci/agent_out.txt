@@ -1,9 +1,34 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 17:15 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 17:21 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"epizod_id": 1347, "epizod_number": 1, "oklen": 0, "origin_video": "orig_bot_11_1_1_1798432769341.mp4", "q360": 1}]}
+reset: {"ok": true}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"file_name": "orig_bot_5_1_127_1797780381056.mp4.p0", "msg_id": 10000019564}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p1", "msg_id": 10000019565}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p2", "msg_id": 10000019566}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p3", "msg_id": 10000019567}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p4", "msg_id": 10000019568}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p5", "msg_id": 10000019569}]}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"file_name": "orig_bot_5_1_127_1797780381056.mp4.p0"}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p1"}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p10"}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p11"}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p2"}, {"file_name": "orig_bot_5_1_127_1797780381056.mp4.p3"}]}
+encode qatori: []
+HTTP 404 https://arumediatv.uzcom.workers.dev/api/encode/prioritize
+{"error":"qism kutayotgan ish topilmadi"}
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5362, in <module>
+    c, t = http(API_BASE.rstrip("/") + "/api/encode/prioritize", "POST", {"a": a, "s": s_, "e": e},
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
