@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT COUNT(*) AS n FROM bot_parts WHERE file_name LIKE 'orig_bot_5_1_1_1798533208563.mp4.%' LIMIT 5\", \"SELECT COUNT(*) AS n FROM tg_files WHERE file_name LIKE 'orig_bot_5_1_1_1798533208563.mp4.%' LIMIT 5\", \"SELECT origin, raw, target FROM origin_src WHERE target='5/1/1' ORDER BY origin DESC LIMIT 2\"]", "arg2": "", "arg3": "", "ts": 1798442000}
+{"mode": "enqueue", "arg1": "5/1/5", "arg2": "orig_bot_5_1_1_1798533208563.mp4", "arg3": "578756400", "ts": 1798443000}
