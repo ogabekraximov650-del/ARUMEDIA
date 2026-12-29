@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Dec 29 06:49 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 29 06:50 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
@@ -9,4 +9,18 @@ yangi bo'lim: bolim_id=10
   nomzod: slug=naruto-8-qonli-zindon | nom=Naruto 8: Qonli zindon | yil=None
 tanlandi: naruto-8-qonli-zindon
 F: {"nomi": "Naruto 8: Qonli zindon", "tavsif": "Yashirin Bulut qishlog‘i rahbariga suiqasd qilishda ayblanib qamoqqa o", "davlat": "Yaponiya", "studiya": "Pierrot", "rejissyor": "Masahiko Murata", "janrlar": "Ekshen, Syonen, Sarguzasht, Fantaziya, Shafqatsizlik", "yili": "2011", "holati": "Tugallangan", "yosh": "15", "thumb": "/uploads/1749381825447-687764626.jpg"}
-DRY: bo'lim YARATILMADI (tekshiruv rejimi)
+== bridge vdsmall -> HTTP 200
+vdsmall season_1798527046976.jpg (87256 bayt): {"key": "9c6b7841fae24b7b8855f0010264d55edaa72f181d3e42c3aca70d0841dff3e5", "ok": true, "size": 87256}
+== bridge sqlq -> HTTP 200
+vd_queue: ready
+ombor: bayt-bayt to'g'ri
+== bridge sqlq -> HTTP 200
+tarjimon: Anibla.uz Birinchi uz Fandub!
+== bridge season -> HTTP 200
+season: {"anime_id": 7, "bolim_id": 10, "janrlar": ["Ekshen", "Fantaziya", "Sarguzasht", "Shafqatsizlik", "Syonen"], "ok": true, "season_id": 10}
+== bridge sqlq -> HTTP 200
+TASDIQ: [{"anime_id": 7, "bolim_id": 10, "davlat": "Yaponiya", "holati": "Tugallangan", "janri": "Ekshen, Fantaziya, Sarguzasht, Shafqatsizlik, Syonen", "nomi": "Naruto 8: Qonli zindon", "photo_url": "season_1798527046976.jpg", "season_id": 10, "studio": "Pierrot", "tarjimon": "Anibla.uz Birinchi uz Fandub!", "tavsif_len": 468, "turi": "Film", "yili": "2011", "yosh": 15}]
+== bridge sqlq -> HTTP 200
+qismlar soni: [{"n": 0}]
+== bridge sqlq -> HTTP 200
+navbatda: [{"n": 0}]
