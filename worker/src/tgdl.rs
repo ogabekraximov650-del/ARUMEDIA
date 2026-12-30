@@ -511,7 +511,35 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
     // PANEL BOTINING username'i (`encbot_token` orqali): yuklagan akkaunt fayllarni o'sha botning
     // chatiga yuboradi, bot esa nusxalarini adminga ko'chiradi.
     if path == "/api/tgdl/claim" {
+        // UZ: RUN O'LIB QOLSA ISH YO'QOLMASIN — oldingi claim 45 daqiqadan eski bo'lsa
+        // (run yiqildi/to'xtatildi), o'sha ish navbat BOSHIGA qaytariladi (kodlovchi
+        // workflow'lardagi lease kabi).
+        if let Some(f) = config_get(env, "tgdl_inflight").await
+            .and_then(|v| serde_json::from_str::<Value>(&v).ok())
+        {
+            let at = jint(&f, "at");
+            if at > 0 && now_ms() - at > 45 * 60 * 1000 {
+                let mut q: Vec<Value> = config_get(env, "tgdl_q").await
+                    .and_then(|v| serde_json::from_str(&v).ok())
+                    .unwrap_or_default();
+                let mut back = f.clone();
+                if let Some(o) = back.as_object_mut() {
+                    o.remove("at");
+                }
+                q.insert(0, back);
+                config_put(env, "tgdl_q", &serde_json::to_string(&q).unwrap_or_default()).await;
+            }
+            config_put(env, "tgdl_inflight", "").await;
+        }
         let item = q_pop(env).await.unwrap_or_else(|| json!({"kind": "none", "link": ""}));
+        // Ishlanayotgan ish belgisi (run o'lib qolsa qaytarish uchun).
+        if item["kind"].as_str() != Some("none") {
+            let mut inf = item.clone();
+            if let Some(o) = inf.as_object_mut() {
+                o.insert("at".into(), json!(now_ms()));
+            }
+            config_put(env, "tgdl_inflight", &inf.to_string()).await;
+        }
         let bot = match encbot_api(env, "getMe", json!({})).await {
             Ok(me) => me["username"].as_str().unwrap_or("").trim_start_matches('@').to_string(),
             Err(_) => String::new(),
@@ -693,6 +721,8 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             config_put(env, "tgdl_last", &text).await;
             encbot_send(env, chat, &text, None).await;
         }
+        // Ish yakunlandi — "ishlanmoqda" belgisi tozalanadi.
+        config_put(env, "tgdl_inflight", "").await;
         // Jonli "Holat" xabari yakuniy holat (navbat + oxirgi natija) bilan yangilanadi.
         let _ = livewatch::edit(env, SEC, &status_text(env).await).await;
         // UZ: BITTA run — BITTA navbat ishi. Ish tugagach navbatda yana ish bo'lsa keyingi run

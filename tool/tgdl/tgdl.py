@@ -619,4 +619,13 @@ async def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(asyncio.run(main()))
+    # KUTILMAGAN XATO bo'lsa ham worker'ga xabar boradi (navbat zanjiri uzilmaydi) —
+    # aks holda keyingi run 10 daqiqalik cron'ni kutardi.
+    try:
+        sys.exit(asyncio.run(main()))
+    except SystemExit:
+        raise
+    except Exception as ex:  # noqa: BLE001
+        log(f"run xato bilan tugadi: {why(ex)}")
+        report(f"\u274c TG Download run'i xato bilan tugadi: {why(ex)}")
+        sys.exit(1)
