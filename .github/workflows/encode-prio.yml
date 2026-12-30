@@ -1,0 +1,70 @@
+name: Encode navbat boshiga
+
+# Bitta qism(lar)ni kodlash navbatining ENG BOSHIGA suradi (`/api/encode/prioritize`).
+# Ishga tushirish: `ci/prio.json` ni o'zgartirib push qilish yoki qo'lda (a1 input).
+# Namuna: {"a":5,"s":1,"nums":[333,334]}
+
+on:
+  workflow_dispatch:
+    inputs:
+      a1:
+        description: '{"a":5,"s":1,"nums":[333,334]}'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['ci/prio.json']
+
+permissions:
+  contents: read
+
+jobs:
+  prio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      API_BASE: ${{ secrets.API_BASE || 'https://arumediatv.uzcom.workers.dev' }}
+      ENCODE_TOKEN: ${{ secrets.ENCODE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Navbat boshiga surish
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, sys
+
+          API = os.environ["API_BASE"].rstrip("/")
+          TOKEN = "".join(os.environ["ENCODE_TOKEN"].split())
+
+          def post(path, body):
+              req = urllib.request.Request(API + path, data=json.dumps(body).encode(), method="POST",
+                                           headers={"X-Encode-Token": TOKEN, "Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.loads(r.read() or b"{}")
+
+          def sql(q):
+              return post("/api/bridge", {"act": "sqlq", "q": q})
+
+          spec = os.environ.get("SPEC") or ""
+          if not spec:
+              with open("ci/prio.json", encoding="utf-8") as f:
+                  spec = f.read()
+          d = json.loads(spec)
+          a, s = int(d["a"]), int(d["s"])
+          for n in [int(x) for x in d["nums"]]:
+              got = sql(f"SELECT epizod_id FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number={n} LIMIT 2")
+              rows = got.get("rows") or []
+              if not rows:
+                  print(f"#{n}: bazada yo'q")
+                  continue
+              for r in rows:
+                  e = int(r["epizod_id"])
+                  res = post("/api/encode/prioritize", {"a": a, "s": s, "e": e})
+                  print(f"#{n} (id {e}) -> {json.dumps(res, ensure_ascii=False)[:160]}")
+          head = sql("SELECT anime_id,season_id,epizod_id,queued_at,state FROM encode_jobs WHERE state='queued' ORDER BY queued_at ASC LIMIT 5")
+          print("encode navbat boshi:", json.dumps(head.get("rows"), ensure_ascii=False)[:500])
+          PY
+        env:
+          SPEC: ${{ github.event.inputs.a1 }}
