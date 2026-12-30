@@ -26,8 +26,6 @@ const WORKFLOW: &str = "tgdl.yml";
 const ACC_BTN: &str = "Account ";
 /// "Yuklash navbati" (anibla bo'limidagi kabi) — 30 tadan sahifalab ko'rsatiladi.
 const BTN_QUEUE: &str = "\u{1F4CB} Yuklash navbati";
-const BTN_Q_PREV: &str = "\u{23EE}\u{FE0F} Oldingi 30";
-const BTN_Q_NEXT: &str = "\u{23ED}\u{FE0F} Keyingi 30";
 const PAGE: i64 = 30;
 
 /// Bir qator, ko'pi bilan 40 belgi (holat ro'yxati uchun).
@@ -182,8 +180,36 @@ pub(crate) async fn remember_media(env: &Env, msg: &Value, chat: i64) {
     config_put(env, "tgdl_media", &Value::Object(map).to_string()).await;
 }
 
-/// "📋 Yuklash navbati": `tgdl_q` ni 30 tadan sahifalab ko'rsatadi.
-async fn queue_list(env: &Env, chat: i64, offset: i64) {
+/// Inline klaviatura yordamchilari (anibla bo'limi bilan bir xil ko'rinish uchun).
+fn kb(rows: Vec<Vec<Value>>) -> Value {
+    json!({"inline_keyboard": rows})
+}
+
+fn btn(text: &str, data: String) -> Value {
+    json!({"text": text, "callback_data": data})
+}
+
+/// Xabarni joyida tahrirlaydi (inline sahifalash uchun), bo'lmasa yangisini yuboradi.
+async fn list_show(env: &Env, chat: i64, edit: Option<i64>, text: &str, markup: Option<Value>) {
+    if let Some(mid) = edit.filter(|m| *m > 0) {
+        let mut body = json!({
+            "chat_id": chat, "message_id": mid, "text": text, "parse_mode": "HTML",
+            "disable_web_page_preview": true,
+        });
+        if let Some(m) = markup.clone() {
+            body["reply_markup"] = m;
+        }
+        let r = encbot_api(env, "editMessageText", body).await;
+        if r.is_err() {
+            encbot_send(env, chat, text, markup).await;
+        }
+        return;
+    }
+    encbot_send(env, chat, text, markup).await;
+}
+
+/// "📋 Yuklash navbati" — anibla bo'limidagidek: 30 tadan, inline `⏮/⏭`, har ish uchun o'chirish.
+async fn queue_list(env: &Env, chat: i64, offset: i64, edit: Option<i64>) {
     let q: Vec<Value> = config_get(env, "tgdl_q").await
         .and_then(|v| serde_json::from_str(&v).ok())
         .unwrap_or_default();
@@ -191,39 +217,72 @@ async fn queue_list(env: &Env, chat: i64, offset: i64) {
     let offset = if total == 0 { 0 } else { offset.clamp(0, ((total - 1) / PAGE) * PAGE) };
     config_put(env, "tgdl_qpage", &offset.to_string()).await;
     if total == 0 {
-        encbot_send(env, chat, "\u{1F4CB} Yuklash navbati bo'sh.",
-            Some(encbot_keyboard(vec![vec![ENCBOT_BTN_STATUS.to_string()],
-                                        vec![postbot::BTN_HOME.to_string()]]))).await;
+        list_show(env, chat, edit, "\u{1F4CB} Yuklash navbati bo'sh.", None).await;
         return;
     }
     let mut text = format!("\u{1F4CB} <b>Yuklash navbati</b> \u{2014} {}-{} / {total} ta\n",
                            offset + 1, (offset + PAGE).min(total));
+    let mut kb_rows: Vec<Vec<Value>> = Vec::new();
     for (i, item) in q.iter().skip(offset as usize).take(PAGE as usize).enumerate() {
-        let n = offset + i as i64 + 1;
+        let idx = offset + i as i64;
+        let n = idx + 1;
         let kind = item["kind"].as_str().unwrap_or("link");
-        let line = match kind {
-            "botdump" => format!("{}. \u{1F916} @{} \u{2192} akkaunt {}", n,
-                html_escape(item["bot"].as_str().unwrap_or("")), jint(item, "uid")),
-            "accounts" => format!("{n}. \u{1F465} akkauntlar ro'yxati"),
-            _ => format!("{}. {}", n, html_escape(&short(item["link"].as_str().unwrap_or("")))),
-        };
-        text.push_str(&line);
-        text.push('\n');
+        match kind {
+            "botdump" => {
+                text.push_str(&format!("\n{n}. \u{1F916} @{} \u{2192} akkaunt {}\n",
+                    html_escape(item["bot"].as_str().unwrap_or("")), jint(item, "uid")));
+            }
+            "accounts" => text.push_str(&format!("\n{n}. \u{1F465} akkauntlar ro'yxati\n")),
+            _ => {
+                text.push_str(&format!("\n{n}. \u{23F3} navbatda\n   {}\n",
+                    html_escape(item["link"].as_str().unwrap_or(""))));
+            }
+        }
+        kb_rows.push(vec![btn(&format!("\u{1F5D1} #{n} ni olib tashlash"), format!("tgdx:{idx}"))]);
     }
-    let mut rows: Vec<Vec<String>> = Vec::new();
-    let mut page: Vec<String> = Vec::new();
+    if total > 1 {
+        kb_rows.push(vec![btn("\u{1F9F9} Navbatdagilarning hammasini o'chirish", "tgdclr".into())]);
+    }
+    let mut page: Vec<Value> = Vec::new();
     if offset > 0 {
-        page.push(BTN_Q_PREV.to_string());
+        page.push(btn("\u{23EE}\u{FE0F} Oldingi 30", format!("tgdq:{}", (offset - PAGE).max(0))));
     }
     if offset + PAGE < total {
-        page.push(BTN_Q_NEXT.to_string());
+        page.push(btn("Keyingi 30 \u{23ED}\u{FE0F}", format!("tgdq:{}", offset + PAGE)));
     }
     if !page.is_empty() {
-        rows.push(page);
+        kb_rows.push(page);
     }
-    rows.push(vec![ENCBOT_BTN_STATUS.to_string()]);
-    rows.push(vec![postbot::BTN_HOME.to_string()]);
-    encbot_send(env, chat, &text, Some(encbot_keyboard(rows))).await;
+    list_show(env, chat, edit, &text, Some(kb(kb_rows))).await;
+}
+
+/// Inline tugmalar: `tgdq:<offset>` sahifa, `tgdx:<indeks>` bittasini o'chirish, `tgdclr` hammasini.
+pub(crate) async fn on_callback(env: &Env, chat: i64, msg_id: i64, data: &str) -> bool {
+    if let Some(rest) = data.strip_prefix("tgdq:") {
+        let off: i64 = rest.trim().parse().unwrap_or(0);
+        queue_list(env, chat, off, Some(msg_id)).await;
+        return true;
+    }
+    if let Some(rest) = data.strip_prefix("tgdx:") {
+        let idx: i64 = rest.trim().parse().unwrap_or(-1);
+        let mut q: Vec<Value> = config_get(env, "tgdl_q").await
+            .and_then(|v| serde_json::from_str(&v).ok())
+            .unwrap_or_default();
+        if idx >= 0 && (idx as usize) < q.len() {
+            q.remove(idx as usize);
+            config_put(env, "tgdl_q", &serde_json::to_string(&q).unwrap_or_default()).await;
+            encbot_send(env, chat, &format!("\u{1F5D1} #{} navbatdan olib tashlandi.", idx + 1), None).await;
+        }
+        queue_list(env, chat, 0, Some(msg_id)).await;
+        return true;
+    }
+    if data == "tgdclr" {
+        config_put(env, "tgdl_q", "[]").await;
+        encbot_send(env, chat, "\u{1F9F9} Navbat tozalandi.", None).await;
+        queue_list(env, chat, 0, Some(msg_id)).await;
+        return true;
+    }
+    false
 }
 
 pub(crate) async fn menu(env: &Env, chat: i64) {
@@ -278,14 +337,7 @@ pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) -> bool {
 
     // 0) NAVBAT TUGMALARI.
     if text == BTN_QUEUE {
-        queue_list(env, chat, 0).await;
-        return true;
-    }
-    if text == BTN_Q_NEXT || text == BTN_Q_PREV {
-        let cur = config_get(env, "tgdl_qpage").await
-            .and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(0);
-        let next = if text == BTN_Q_NEXT { cur + PAGE } else { (cur - PAGE).max(0) };
-        queue_list(env, chat, next).await;
+        queue_list(env, chat, 0, None).await;
         return true;
     }
 

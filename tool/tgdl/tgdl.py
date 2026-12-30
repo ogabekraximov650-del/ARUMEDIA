@@ -127,6 +127,11 @@ def prog(stage: str, done: int, total: int, tag: str = "") -> None:
     if now - _prog_at["t"] < 3 and pct < 100:
         return
     _prog_at["t"] = now
+    mb = 1048576.0
+    arrow = "\u2b07\ufe0f" if stage == "download" else "\u2b06\ufe0f"
+    what = "yuklab olinmoqda" if stage == "download" else "yuklanmoqda"
+    # GITHUB LOG: foiz Actions run logida ham ko'rinsin (foydalanuvchi talabi).
+    log(f"{arrow} {what}: {pct}% ({done / mb:.0f}/{total / mb:.0f} MB)")
     try:
         _call_raw("/api/tgdl/progress", {"stage": stage, "pct": pct, "done": int(done),
                                          "total": int(total), "tag": tag})
