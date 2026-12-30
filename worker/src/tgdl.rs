@@ -122,8 +122,8 @@ async fn kick(env: &Env) -> String {
         Err(e) => {
             match gh_api(env, Method::Post, &format!("/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches"), Some(json!({"ref": "main"}))).await {
                 Ok((204, _)) => format!("\u{25B6}\u{FE0F} GitHub Actions ishga tushirildi (holatni o'qish xatosi: {e})."),
-                Ok((code, v)) => format!("\u{274C} Workflow ishga tushmadi (GitHub {code}): {} \u00B7 holat xatosi: {e}", v["message"].as_str().unwrap_or("")),
-                Err(e2) => format!("\u{274C} Workflow ishga tushmadi: {e2} \u00B7 holat xatosi: {e}"),
+                Ok((code, v)) => format!("\u{274C} Workflow ishga tushmadi (GitHub {code}): {} \u{00B7} holat xatosi: {e}", v["message"].as_str().unwrap_or("")),
+                Err(e2) => format!("\u{274C} Workflow ishga tushmadi: {e2} \u{00B7} holat xatosi: {e}"),
             }
         }
     }
@@ -347,6 +347,15 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             .and_then(|v| v.trim().parse::<i64>().ok())
             .filter(|c| *c > 0)
             .unwrap_or(ADMIN_TELEGRAM_ID);
+        // UZ: TOPILGAN XATO — yuklagan akkaunt = havola yuborilgan akkaunt bo'lsa
+        // (`chat_id == from_chat_id`), Telegram nusxa ko'chirishni rad etadi:
+        // "Bad Request: message to copy not found" va foydalanuvchi videoni KO'RMASDI.
+        // Aslida fayl ALLAQACHON shu bot chatida turadi — nusxa kerak emas, o'chirish ham
+        // kerak emas. Shunchaki muvaffaqiyat qaytaramiz.
+        // EN: loader == link chat: Telegram refuses a self-copy; the file is already in place.
+        if chat == from {
+            return ok(json!({"ok": true, "delivered": ids.len(), "same_chat": true}));
+        }
         for m in &ids {
             if let Err(e) = encbot_api(env, "copyMessage", json!({
                 "chat_id": chat, "from_chat_id": from, "message_id": m,
