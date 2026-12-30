@@ -16416,15 +16416,16 @@ async fn scheduled(ev: ScheduledEvent, env: Env, _ctx: ScheduleContext) {
     {
         // Fondagi ishlar (o'chirishdan keyingi tozalash): tugamagan bo'lsa Ample ish yurituvchisi qayta uyg'otiladi.
         jobs_cron(&env).await;
-        // "TG Download" navbati: HAR DAQIQADA tekshiriladi (yengil: bitta config o'qish).
-        // Har run bitta ish qiladi — navbatda ish bo'lsa va run ishlamayotgan bo'lsa, darhol ochiladi.
+        if ((ev.schedule() / 60_000.0) as i64) % 10 != 0 { return; }
+        // "TG Download" navbati — CRON: har 10 daqiqada (foydalanuvchi talabi). Har run bitta
+        // ish qiladi; navbatda ish bo'lsa va run ishlamayotgan bo'lsa yangi run ochiladi.
+        // Ish tugagach esa keyingi run DARHOL ochiladi (`/api/tgdl/report` -> `kick_force`).
         let tq: Vec<Value> = config_get(&env, "tgdl_q").await
             .and_then(|v| serde_json::from_str(&v).ok())
             .unwrap_or_default();
         if !tq.is_empty() {
             let _ = tgdl::kick(&env).await;
         }
-        if ((ev.schedule() / 60_000.0) as i64) % 10 != 0 { return; }
     }
     // Kodlash navbati BIRINCHI: Cloudflare bitta chaqiruvda ~50 ta ichki so'rovga ruxsat beradi (subrequest). Quyidagi bot/navbatlar ularni
     // ishlatib bo'lgach 720p/1080p workflow'lari ishga tushmay qolardi (har 10 daqiqada bitta-ikkita sifat, "oxirgi sifat kech boshlanadi").
