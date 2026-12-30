@@ -347,27 +347,51 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             .and_then(|v| v.trim().parse::<i64>().ok())
             .filter(|c| *c > 0)
             .unwrap_or(ADMIN_TELEGRAM_ID);
-        // UZ: TOPILGAN XATO — yuklagan akkaunt = havola yuborilgan akkaunt bo'lsa
-        // (`chat_id == from_chat_id`), Telegram nusxa ko'chirishni rad etadi:
-        // "Bad Request: message to copy not found" va foydalanuvchi videoni KO'RMASDI.
-        // Aslida fayl ALLAQACHON shu bot chatida turadi — nusxa kerak emas, o'chirish ham
-        // kerak emas. Shunchaki muvaffaqiyat qaytaramiz.
-        // EN: loader == link chat: Telegram refuses a self-copy; the file is already in place.
-        if chat == from {
-            return ok(json!({"ok": true, "delivered": ids.len(), "same_chat": true}));
+        // UZ: YANGI OQIM (foydalanuvchi talabi):
+        //   1) akkaunt videoni bot chatiga yuklaydi (skript shu ishni qiladi);
+        //   2) bot uni KANALGA nusxalaydi (arxiv — `tgdl_channel`, bo'lmasa asosiy kanal);
+        //   3) bot o'sha nusxani HAVOLA YUBORILGAN CHATGA qaytaradi — shunda chatda bot
+        //      xabari bo'lib turadi (akkaunt "o'zi yuborgandek" ko'rinmaydi);
+        //   4) akkauntning bot chatidagi asl xabari O'CHIRILADI.
+        // Kanal orqali aylanib o'tish muhim: `chat == from` bo'lsa ham nusxa ishlaydi
+        // (avval "message to copy not found" xatosi shu sababdan chiqardi).
+        // EN: archive to the channel, then deliver channel → link chat, then drop the original.
+        let chan = config_get(env, "tgdl_channel").await
+            .and_then(|v| v.trim().parse::<i64>().ok())
+            .filter(|c| *c != 0)
+            .unwrap_or_else(|| tg_channel_id(env));
+        if chan == 0 || chan == from {
+            return json_resp(&json!({"error": "kanal sozlanmagan (TG_CHANNEL_ID / tgdl_channel)"}), 400);
         }
+        let mut archived: Vec<i64> = Vec::new();
         for m in &ids {
-            if let Err(e) = encbot_api(env, "copyMessage", json!({
-                "chat_id": chat, "from_chat_id": from, "message_id": m,
+            match encbot_api(env, "copyMessage", json!({
+                "chat_id": chan, "from_chat_id": from, "message_id": m,
             })).await {
-                return json_resp(&json!({"error": e.to_string(), "failed_msg": m}), 500);
+                Ok(r) => {
+                    let nid = r["message_id"].as_i64().unwrap_or(0);
+                    if nid > 0 {
+                        archived.push(nid);
+                    }
+                }
+                Err(e) => return json_resp(&json!({
+                    "error": format!("kanalga nusxalanmadi: {e}"), "failed_msg": m,
+                }), 500),
             }
         }
-        // Nusxalar adminga bordi — bot chatidagi asl xabarlar ko'rinmasin.
+        // Kanal → havola yuborilgan chat (bot xabari).
+        for nid in &archived {
+            if let Err(e) = encbot_api(env, "copyMessage", json!({
+                "chat_id": chat, "from_chat_id": chan, "message_id": nid,
+            })).await {
+                return json_resp(&json!({"error": e.to_string(), "failed_msg": nid}), 500);
+            }
+        }
+        // Kanalda nusxa bor — akkaunt chatidagi asl xabarlar o'chadi.
         for m in &ids {
             let _ = encbot_api(env, "deleteMessage", json!({"chat_id": from, "message_id": m})).await;
         }
-        return ok(json!({"ok": true, "delivered": ids.len()}));
+        return ok(json!({"ok": true, "delivered": archived.len(), "channel": chan}));
     }
 
     // Skript natijasi: adminga xabar va "Holat" uchun oxirgi natija saqlanadi.
