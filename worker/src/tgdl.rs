@@ -287,6 +287,27 @@ pub(crate) async fn on_callback(env: &Env, chat: i64, msg_id: i64, data: &str) -
     false
 }
 
+/// Navbatda ish bor bo'lsa workflow'ni MAJBURAN ishga tushiradi.
+///
+/// NEGA KERAK: ish tugagach `report` kelganda hozirgina tugagan run hali `in_progress`
+/// ko'rinadi — `kick` "band" deb dispatch qilmasdi va keyingi ish 10 daqiqalik cron'ni
+/// kutardi. `concurrency` guruhi (`cancel-in-progress: false`) tufayli ortiqcha dispatch
+/// xavfsiz: GitHub uni joriy run tugagach darhol boshlaydi.
+pub(crate) async fn kick_force(env: &Env) -> String {
+    let repo = tg_secret(env, "GH_REPO");
+    if !repo.contains('/') {
+        return "GH_REPO yo'q".into();
+    }
+    match gh_api(env, Method::Post,
+        &format!("/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches"),
+        Some(json!({"ref": "main"}))).await
+    {
+        Ok((204, _)) => "ishga tushirildi".into(),
+        Ok((code, v)) => format!("GitHub {code}: {}", v["message"].as_str().unwrap_or("")),
+        Err(e) => format!("xato: {e}"),
+    }
+}
+
 pub(crate) async fn menu(env: &Env, chat: i64) {
     config_put(env, "encbot_mode", "tgdl").await;
     config_put(env, "post_edit", "").await;
@@ -680,7 +701,7 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             .and_then(|v| serde_json::from_str(&v).ok())
             .unwrap_or_default();
         if !q.is_empty() {
-            let _ = kick(env).await;
+            let _ = kick_force(env).await;
         }
         return ok(json!({"ok": true}));
     }

@@ -16416,6 +16416,14 @@ async fn scheduled(ev: ScheduledEvent, env: Env, _ctx: ScheduleContext) {
     {
         // Fondagi ishlar (o'chirishdan keyingi tozalash): tugamagan bo'lsa Ample ish yurituvchisi qayta uyg'otiladi.
         jobs_cron(&env).await;
+        // "TG Download" navbati: HAR DAQIQADA tekshiriladi (yengil: bitta config o'qish).
+        // Har run bitta ish qiladi — navbatda ish bo'lsa va run ishlamayotgan bo'lsa, darhol ochiladi.
+        let tq: Vec<Value> = config_get(&env, "tgdl_q").await
+            .and_then(|v| serde_json::from_str(&v).ok())
+            .unwrap_or_default();
+        if !tq.is_empty() {
+            let _ = tgdl::kick(&env).await;
+        }
         if ((ev.schedule() / 60_000.0) as i64) % 10 != 0 { return; }
     }
     // Kodlash navbati BIRINCHI: Cloudflare bitta chaqiruvda ~50 ta ichki so'rovga ruxsat beradi (subrequest). Quyidagi bot/navbatlar ularni
@@ -16427,15 +16435,6 @@ async fn scheduled(ev: ScheduledEvent, env: Env, _ctx: ScheduleContext) {
     // "Anibla yuklash" navbati — ALOHIDA workflow (`anibla::kick`). Kodlashdan
     // keyin DARHOL: subrequest budjeti tugab qolsa ham yuklovchi to'xtab qolmasin.
     let _ = anibla::kick(&env).await;
-    // "TG Download" navbati: HAR RUN BITTA ish qiladi — navbatda ish qolgan bo'lsa keyingi run.
-    {
-        let q: Vec<Value> = config_get(&env, "tgdl_q").await
-            .and_then(|v| serde_json::from_str(&v).ok())
-            .unwrap_or_default();
-        if !q.is_empty() {
-            let _ = tgdl::kick(&env).await;
-        }
-    }
     // Asosiy bot webhook'i: bot almashsa (token yangilansa) unga hech kim so'rov
     // yubormaguncha webhook qo'yilmasdi va bot /start'ga jim turardi. Cron uni
     // 10 daqiqa ichida o'zi qo'yadi (manzil — oldingi webhook'dan saqlangan).
