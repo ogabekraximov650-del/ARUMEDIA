@@ -27,6 +27,8 @@ const ACC_BTN: &str = "Account ";
 /// "Yuklash navbati" (anibla bo'limidagi kabi) — 30 tadan sahifalab ko'rsatiladi.
 const BTN_QUEUE: &str = "\u{1F4CB} Yuklash navbati";
 const PAGE: i64 = 30;
+/// Jonli holat xabari bo'limi (`livewatch`).
+const SEC: &str = "tgdl";
 
 /// Bir qator, ko'pi bilan 40 belgi (holat ro'yxati uchun).
 fn short(s: &str) -> String {
@@ -400,7 +402,8 @@ pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) -> bool {
 }
 
 /// "📋 Holat": navbatdagi ishlar, workflow holati va oxirgi natija.
-pub(crate) async fn status(env: &Env, chat: i64) {
+/// Jonli holat matni (navbat + jarayon + workflow + oxirgi natija).
+async fn status_text(env: &Env) -> String {
     let q: Vec<Value> = config_get(env, "tgdl_q").await
         .and_then(|v| serde_json::from_str(&v).ok())
         .unwrap_or_default();
@@ -458,10 +461,14 @@ pub(crate) async fn status(env: &Env, chat: i64) {
         }
     }
     text.push_str(&last_txt);
-    encbot_send(env, chat, &text, Some(encbot_keyboard(vec![
-        vec![ENCBOT_BTN_STATUS.to_string()],
-        vec![postbot::BTN_HOME.to_string()],
-    ]))).await;
+    text
+}
+
+/// "📋 Holat": xabar yuboriladi va `livewatch`ga qo'yiladi — jarayon kelganda SHU xabar
+/// joyida tahrirlanib turadi (anibla bo'limidagi kabi).
+pub(crate) async fn status(env: &Env, chat: i64) {
+    let html = status_text(env).await;
+    livewatch::start(env, SEC, chat, &html).await;
 }
 
 /// `/api/tgdl/*` — workflow bilan aloqa (`X-Encode-Token` bilan, partdel kabi).
@@ -642,11 +649,14 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         let v = json!({"stage": stage, "pct": pct, "done": done, "total": total,
                        "tag": tag, "at": now_ms()});
         config_put(env, "tgdl_prog", &serde_json::to_string(&v).unwrap_or_default()).await;
+        // Kuzatilayotgan "Holat" xabari bo'lsa — SHU YERDA joyida tahrirlanadi (foiz jonli).
+        let _ = livewatch::edit(env, SEC, &status_text(env).await).await;
         return ok(json!({"ok": true}));
     }
 
     // Skript natijasi: adminga xabar va "Holat" uchun oxirgi natija saqlanadi.
     if path == "/api/tgdl/report" {
+        // Yuborilgandan keyin jonli xabar yakuniy holat bilan yangilanadi (pastda).
         let text = b["text"].as_str().unwrap_or("").trim().to_string();
         let chat = config_get(env, "tgdl_chat").await
             .and_then(|v| v.trim().parse::<i64>().ok())
@@ -656,6 +666,8 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             config_put(env, "tgdl_last", &text).await;
             encbot_send(env, chat, &text, None).await;
         }
+        // Jonli "Holat" xabari yakuniy holat (navbat + oxirgi natija) bilan yangilanadi.
+        let _ = livewatch::edit(env, SEC, &status_text(env).await).await;
         return ok(json!({"ok": true}));
     }
 
