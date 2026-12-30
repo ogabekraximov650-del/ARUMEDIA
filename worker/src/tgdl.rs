@@ -107,7 +107,7 @@ async fn q_pop(env: &Env) -> Option<Value> {
 }
 
 /// Workflow'ni ishga tushirish (band bo'lmasa). Qaytaradi: adminga yoziladigan holat matni.
-async fn kick(env: &Env) -> String {
+pub(crate) async fn kick(env: &Env) -> String {
     let repo = tg_secret(env, "GH_REPO");
     if !repo.contains('/') {
         return "\u{274C} GH_REPO o'rnatilmagan \u{2014} Actions ishga tushirilmadi.".into();
@@ -674,6 +674,14 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         }
         // Jonli "Holat" xabari yakuniy holat (navbat + oxirgi natija) bilan yangilanadi.
         let _ = livewatch::edit(env, SEC, &status_text(env).await).await;
+        // UZ: BITTA run — BITTA navbat ishi. Ish tugagach navbatda yana ish bo'lsa keyingi run
+        // darhol ochiladi (cron ham buni 10 daqiqada takrorlaydi).
+        let q: Vec<Value> = config_get(env, "tgdl_q").await
+            .and_then(|v| serde_json::from_str(&v).ok())
+            .unwrap_or_default();
+        if !q.is_empty() {
+            let _ = kick(env).await;
+        }
         return ok(json!({"ok": true}));
     }
 

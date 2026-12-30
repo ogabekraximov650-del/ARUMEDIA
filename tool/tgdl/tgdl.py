@@ -529,7 +529,9 @@ async def main() -> int:
     # Run 3 soatdan ortiq ishlamaydi: shu muddatdan keyin xushmuomala chiqamiz (navbat saqlanadi,
     # keyingi run davom ettiradi). GitHub tomonda ham `timeout-minutes: 180`.
     deadline = time.time() + int(os.environ.get("MAX_MINUTES", "170")) * 60
-    while True:
+    # HAR RUN — BITTA navbat ishi (foydalanuvchi talabi): bitta ish bajarilib, run tugaydi;
+    # keyingi ishni worker darhol yangi run bilan boshlaydi (cron ham zaxira).
+    for _ in range(1):
         if time.time() > deadline:
             log("vaqt chegarasi (MAX_MINUTES) tugadi — navbat keyingi run'da davom etadi")
             report("\u23F1 TG Download run'i vaqt chegarasiga yetdi — qolgan ishlar keyingi run'da davom etadi.")
