@@ -21,9 +21,12 @@ permissions:
 jobs:
   tgdl:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Run 3 soatdan ortiq ishlamaydi (foydalanuvchi talabi): skript 170-daqiqada o'zi
+    # xushmuomala chiqadi, GitHub esa 180-daqiqada majburan to'xtatadi.
+    timeout-minutes: 180
     env:
       API_BASE: ${{ secrets.API_BASE || 'https://arumediatv.uzcom.workers.dev' }}
+      MAX_MINUTES: '170'
     steps:
       - uses: actions/checkout@v4
 

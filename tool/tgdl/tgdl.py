@@ -526,7 +526,14 @@ async def main() -> int:
     # Akkauntlar ro'yxati — panelda tanlash tugmalari uchun (har run boshida yangilanadi).
     await collect_accounts(api_id, api_hash)
 
+    # Run 3 soatdan ortiq ishlamaydi: shu muddatdan keyin xushmuomala chiqamiz (navbat saqlanadi,
+    # keyingi run davom ettiradi). GitHub tomonda ham `timeout-minutes: 180`.
+    deadline = time.time() + int(os.environ.get("MAX_MINUTES", "170")) * 60
     while True:
+        if time.time() > deadline:
+            log("vaqt chegarasi (MAX_MINUTES) tugadi — navbat keyingi run'da davom etadi")
+            report("\u23F1 TG Download run'i vaqt chegarasiga yetdi — qolgan ishlar keyingi run'da davom etadi.")
+            return 0
         st = call("/api/tgdl/claim")
         kind = (st or {}).get("kind") or ""
         link = (st or {}).get("link") or ""

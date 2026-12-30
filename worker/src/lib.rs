@@ -16048,7 +16048,13 @@ async fn gh_workflow_busy(env: &Env, repo: &str, workflow: &str) -> std::result:
             // uni bekor qilish ham (409), o'chirish ham (403, tugallanmagan) ishlamaydi.
             // Bunday run yangi dispatch'ga abadiy yo'l bermasin: 8 soatdan eski
             // 'tugamagan' runlar hisobga olinmaydi (legit run maksimal ~5,7 soat: 340 min).
-            let max_age_ms: i64 = 8 * 60 * 60 * 1000;
+            // TG Download run'i 3 soatlik chegaraga ega — undan eski "tugamagan" run zombie:
+            // yangi dispatch'ni bloklamasin.
+            let max_age_ms: i64 = if workflow == "tgdl.yml" {
+                3 * 60 * 60 * 1000
+            } else {
+                8 * 60 * 60 * 1000
+            };
             let now = js_sys::Date::now() as i64;
             Ok(v["workflow_runs"].as_array().map(|a| a.iter().any(|r| {
                 let st = r["status"].as_str().unwrap_or("completed");
