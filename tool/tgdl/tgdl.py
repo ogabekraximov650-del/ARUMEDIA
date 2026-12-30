@@ -111,6 +111,33 @@ def report(text: str) -> None:
         log(f"report yuborilmadi: {why(ex)}")
 
 
+_prog_at = {"t": 0.0}
+
+
+def prog(stage: str, done: int, total: int, tag: str = "") -> None:
+    """Jarayonni (yuklab olish / yuklash foizini) worker'ga yozadi — 3 soniyada bir marta.
+    Panel botidagi "Holat" tugmasi shu qiymatdan progress-bar chiqaradi."""
+    if total <= 0:
+        return
+    now = time.time()
+    pct = int(done * 100 / total)
+    if now - _prog_at["t"] < 3 and pct < 100:
+        return
+    _prog_at["t"] = now
+    try:
+        _call_raw("/api/tgdl/progress", {"stage": stage, "pct": pct, "done": int(done),
+                                         "total": int(total), "tag": tag})
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def prog_cb(stage: str, tag: str):
+    """Pyrogram `progress` callback'i: (current, total)."""
+    def cb(current: int, total: int) -> None:
+        prog(stage, current, total, tag)
+    return cb
+
+
 THUMB_MAX = 200 * 1024  # Telegram `thumb` chegarasi: 200 KB
 
 
@@ -176,20 +203,20 @@ async def thumb_of(cl, msgs, tag: str = "") -> str | None:
     return None
 
 
-async def send_as_original(cl, to: str, path: str, msgs, thumb):
+async def send_as_original(cl, to: str, path: str, msgs, thumb, progress=None):
     """Yuklab olingan faylni ASL XABAR kabi yuboradi: o'sha turi, o'lchamlari, THUMBNAIL va ASL IZoHI bilan.
-    Qaytaradi: yuborilgan xabar (yoki None)."""
+    `progress` — yuklash foizini yozish uchun callback. Qaytaradi: yuborilgan xabar (yoki None)."""
     cap = msgs.caption or ""
     if msgs.video:
         return await cl.send_video(to, video=path, caption=cap,
                                    width=msgs.video.width or 0, height=msgs.video.height or 0,
                                    duration=msgs.video.duration or 0, supports_streaming=True,
                                    file_name=msgs.video.file_name or Path(path).name,
-                                   thumb=thumb)
+                                   thumb=thumb, progress=progress)
     if msgs.animation:
         return await cl.send_animation(to, animation=path, caption=cap, thumb=thumb,
                                        width=msgs.animation.width or 0, height=msgs.animation.height or 0,
-                                       duration=msgs.animation.duration or 0)
+                                       duration=msgs.animation.duration or 0, progress=progress)
     if msgs.photo:
         return await cl.send_photo(to, photo=path, caption=cap)
     if msgs.audio:
@@ -204,8 +231,9 @@ async def send_as_original(cl, to: str, path: str, msgs, thumb):
                                    duration=msgs.voice.duration or 0)
     if msgs.document:
         return await cl.send_document(to, document=path, caption=cap, thumb=thumb,
-                                      file_name=msgs.document.file_name or Path(path).name)
-    return await cl.send_document(to, document=path, caption=cap)
+                                      file_name=msgs.document.file_name or Path(path).name,
+                                      progress=progress)
+    return await cl.send_document(to, document=path, caption=cap, progress=progress)
 
 
 async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
@@ -241,7 +269,8 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                 for i, m in enumerate(group):
                     if not m or m.empty or not m.media or m.media is MessageMediaType.WEB_PAGE:
                         continue
-                    got = await m.download(file_name=str(WORK / f"dl_{msg_id}_{i}"))
+                    got = await m.download(file_name=str(WORK / f"dl_{msg_id}_{i}"),
+                                           progress=prog_cb("download", link))
                     if not got:
                         raise RuntimeError(f"yuklab olinmadi ({i + 1}-fayl)")
                     size_mb = Path(got).stat().st_size / 1024 / 1024
@@ -253,13 +282,15 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                         continue
                     thumb = await thumb_of(cl, m, tag=f"{msg_id}_{i}")
                     try:
-                        sent = await send_as_original(cl, bot, str(got), m, thumb)
+                        sent = await send_as_original(cl, bot, str(got), m, thumb,
+                                                      progress=prog_cb("upload", link))
                     except FloodWait as fw:
                         # Telegram "juda ko'p so'rov" — kutib, BIR marta qayta yuboramiz.
                         wait = int(getattr(fw, "value", 30) or 30) + 5
                         log(f"  {name}: FloodWait {wait}s — kutamiz")
                         await asyncio.sleep(wait)
-                        sent = await send_as_original(cl, bot, str(got), m, thumb)
+                        sent = await send_as_original(cl, bot, str(got), m, thumb,
+                                                      progress=prog_cb("upload", link))
                     if not sent:
                         raise RuntimeError(f"botga yuborilmadi ({i + 1}-fayl)")
                     sent_ids.append(sent.id)
@@ -273,6 +304,7 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                       f"\u2705 Yuklab yuborildi ({len(sent_ids)} ta fayl, jami {total_mb:.0f} MB, asl ko'rinishida): {link}\n"
                       f"  Yuklagan akkaunt: {me.id}"})
                 log("  adminga yetkazildi")
+                prog("done", 1, 1, link)
                 return "ok", ""
             except Exception as ex:  # noqa: BLE001
                 w = why(ex)
@@ -341,7 +373,8 @@ async def botdump(base, api_id, api_hash, target_bot, panel_bot, uid):
         total_mb = 0.0
         for i, m in enumerate(msgs):
             try:
-                got = await m.download(file_name=str(WORK / f"bd_{i}"))
+                got = await m.download(file_name=str(WORK / f"bd_{i}"),
+                                       progress=prog_cb("download", f"@{target_bot}"))
                 if not got:
                     continue
                 size_mb = Path(got).stat().st_size / 1024 / 1024
@@ -353,12 +386,14 @@ async def botdump(base, api_id, api_hash, target_bot, panel_bot, uid):
                     continue
                 thumb = await thumb_of(cl, m, tag=f"bd_{i}")
                 try:
-                    sent = await send_as_original(cl, panel_bot, str(got), m, thumb)
+                    sent = await send_as_original(cl, panel_bot, str(got), m, thumb,
+                                               progress=prog_cb("upload", f"@{target_bot}"))
                 except FloodWait as fw:
                     wait = int(getattr(fw, "value", 30) or 30) + 5
                     log(f"  FloodWait {wait}s — kutamiz")
                     await asyncio.sleep(wait)
-                    sent = await send_as_original(cl, panel_bot, str(got), m, thumb)
+                    sent = await send_as_original(cl, panel_bot, str(got), m, thumb,
+                                               progress=prog_cb("upload", f"@{target_bot}"))
                 if sent:
                     sent_ids.append(sent.id)
             except Exception as ex:  # noqa: BLE001

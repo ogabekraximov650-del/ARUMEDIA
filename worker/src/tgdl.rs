@@ -245,6 +245,28 @@ pub(crate) async fn status(env: &Env, chat: i64) {
     let last = config_get(env, "tgdl_last").await.unwrap_or_default();
     let last_txt = if last.is_empty() { String::new() } else { format!("\n\n\u{1F550} <b>Oxirgi natija:</b>\n{}", html_escape(&last)) };
     let mut text = format!("\u{2B07}\u{FE0F} <b>TG Download</b>\n\n");
+    // Jonli jarayon (`/api/tgdl/progress`): 3 daqiqadan eski bo'lsa ko'rsatilmaydi.
+    if let Some(p) = config_get(env, "tgdl_prog").await
+        .and_then(|v| serde_json::from_str::<Value>(&v).ok())
+    {
+        let age = now_ms() - jint(&p, "at");
+        let stage = p["stage"].as_str().unwrap_or("");
+        if age >= 0 && age < 180_000 && !stage.is_empty() && stage != "done" {
+            let pct = jint(&p, "pct").clamp(0, 100);
+            let filled = (pct / 10).clamp(0, 10) as usize;
+            let bar = format!("{}{}", "\u{25B0}".repeat(filled), "\u{25B1}".repeat(10 - filled));
+            let label = match stage {
+                "download" => "\u{2B07}\u{FE0F} Yuklab olinmoqda",
+                "upload" => "\u{2B06}\u{FE0F} Yuklanmoqda",
+                _ => "\u{2699}\u{FE0F} Ishlamoqda",
+            };
+            let mb = |x: i64| (x as f64) / 1024.0 / 1024.0;
+            let tag = p["tag"].as_str().unwrap_or("");
+            text.push_str(&format!(
+                "{}: <code>{}</code> <b>{}%</b> \u{00B7} {:.0}/{:.0} MB\n{}\n\n",
+                label, bar, pct, mb(jint(&p, "done")), mb(jint(&p, "total")), html_escape(tag)));
+        }
+    }
     if q.is_empty() {
         text.push_str("\u{1F4A4} Navbat bo'sh \u{2014} hozir yuklanayotgan ish yo'q.");
     } else {
@@ -392,6 +414,19 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             let _ = encbot_api(env, "deleteMessage", json!({"chat_id": from, "message_id": m})).await;
         }
         return ok(json!({"ok": true, "delivered": archived.len(), "channel": chan}));
+    }
+
+    // JONLI JARAYON: skript har ~3 soniyada yuboradi — "Holat" tugmasi shu foizni ko'rsatadi.
+    if path == "/api/tgdl/progress" {
+        let stage = b["stage"].as_str().unwrap_or("").trim().to_string();
+        let pct = jint(&b, "pct").clamp(0, 100);
+        let done = jint(&b, "done").max(0);
+        let total = jint(&b, "total").max(0);
+        let tag = b["tag"].as_str().unwrap_or("").trim().to_string();
+        let v = json!({"stage": stage, "pct": pct, "done": done, "total": total,
+                       "tag": tag, "at": now_ms()});
+        config_put(env, "tgdl_prog", &serde_json::to_string(&v).unwrap_or_default()).await;
+        return ok(json!({"ok": true}));
     }
 
     // Skript natijasi: adminga xabar va "Holat" uchun oxirgi natija saqlanadi.
