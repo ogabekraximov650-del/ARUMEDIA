@@ -134,6 +134,54 @@ async fn kick(env: &Env) -> String {
     }
 }
 
+/// Botga kelgan video/hujjatning `file_id` sini eslab qoladi (`tgdl_media`).
+///
+/// TOPILGAN XATO: yetkazishda `copyMessage(from_chat_id=<akkaunt>)` ishlatilardi va Telegram
+/// "Bad Request: message to copy not found" qaytarardi — foydalanuvchi chatidan nusxa ko'chirish
+/// ishonchsiz. Endi `file_id` saqlanadi va bot faylni **o'zi** `sendVideo(file_id=...)` bilan
+/// kanalga yuboradi (thumbnail ham `file_id` bilan uzatiladi).
+pub(crate) async fn remember_media(env: &Env, msg: &Value, chat: i64) {
+    let (kind, m) = if msg["video"].is_object() {
+        ("video", &msg["video"])
+    } else if msg["document"].is_object() {
+        ("document", &msg["document"])
+    } else if msg["animation"].is_object() {
+        ("animation", &msg["animation"])
+    } else {
+        return;
+    };
+    let fid = m["file_id"].as_str().unwrap_or("");
+    let id = jint(msg, "message_id");
+    if fid.is_empty() || id <= 0 {
+        return;
+    }
+    let entry = json!({
+        "kind": kind,
+        "file_id": fid,
+        "thumb": m["thumbnail"]["file_id"].as_str().unwrap_or(""),
+        "caption": msg["caption"].as_str().unwrap_or(""),
+        "w": jint(m, "width"),
+        "h": jint(m, "height"),
+        "dur": jint(m, "duration"),
+        "name": m["file_name"].as_str().unwrap_or(""),
+        "at": now_ms(),
+    });
+    let mut map: serde_json::Map<String, Value> = config_get(env, "tgdl_media").await
+        .and_then(|v| serde_json::from_str(&v).ok())
+        .unwrap_or_default();
+    map.insert(format!("{chat}:{id}"), entry);
+    while map.len() > 60 {
+        let oldest = map.iter().min_by_key(|(_, v)| jint(v, "at")).map(|(k, _)| k.clone());
+        match oldest {
+            Some(k) => {
+                map.remove(&k);
+            }
+            None => break,
+        }
+    }
+    config_put(env, "tgdl_media", &Value::Object(map).to_string()).await;
+}
+
 /// "📋 Yuklash navbati": `tgdl_q` ni 30 tadan sahifalab ko'rsatadi.
 async fn queue_list(env: &Env, chat: i64, offset: i64) {
     let q: Vec<Value> = config_get(env, "tgdl_q").await
@@ -448,7 +496,56 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             return json_resp(&json!({"error": "kanal sozlanmagan (TG_CHANNEL_ID / tgdl_channel)"}), 400);
         }
         let mut archived: Vec<i64> = Vec::new();
+        let media: Value = config_get(env, "tgdl_media").await
+            .and_then(|v| serde_json::from_str(&v).ok())
+            .unwrap_or(json!({}));
         for m in &ids {
+            // 1) `file_id` bo'lsa — bot o'zi yuboradi (ishonchli yo'l).
+            if let Some(e) = media.get(format!("{from}:{m}")) {
+                let fid = e["file_id"].as_str().unwrap_or("");
+                if !fid.is_empty() {
+                    let thumb = e["thumb"].as_str().unwrap_or("");
+                    let mut body = json!({
+                        "chat_id": chan,
+                        "caption": e["caption"].as_str().unwrap_or(""),
+                        "supports_streaming": true,
+                    });
+                    let method = match e["kind"].as_str().unwrap_or("video") {
+                        "document" => {
+                            body["document"] = json!(fid);
+                            if !thumb.is_empty() { body["thumbnail"] = json!(thumb); }
+                            if !e["name"].as_str().unwrap_or("").is_empty() {
+                                body["file_name"] = e["name"].clone();
+                            }
+                            "sendDocument"
+                        }
+                        "animation" => {
+                            body["animation"] = json!(fid);
+                            if !thumb.is_empty() { body["thumbnail"] = json!(thumb); }
+                            "sendAnimation"
+                        }
+                        _ => {
+                            body["video"] = json!(fid);
+                            if !thumb.is_empty() { body["thumbnail"] = json!(thumb); }
+                            if jint(e, "w") > 0 { body["width"] = json!(jint(e, "w")); }
+                            if jint(e, "h") > 0 { body["height"] = json!(jint(e, "h")); }
+                            if jint(e, "dur") > 0 { body["duration"] = json!(jint(e, "dur")); }
+                            "sendVideo"
+                        }
+                    };
+                    match encbot_api(env, method, body).await {
+                        Ok(r) => {
+                            let nid = r["message_id"].as_i64().unwrap_or(0);
+                            if nid > 0 {
+                                archived.push(nid);
+                                continue;
+                            }
+                        }
+                        Err(_) => {} // pastdagi nusxa yo'li sinaladi
+                    }
+                }
+            }
+            // 2) Zaxira: nusxa ko'chirish.
             match encbot_api(env, "copyMessage", json!({
                 "chat_id": chan, "from_chat_id": from, "message_id": m,
             })).await {

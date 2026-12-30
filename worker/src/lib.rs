@@ -15288,6 +15288,8 @@ async fn encbot_webhook(env: &Env, mut req: Request) -> Result<Response> {
         return ok(json!({"ok": true}));
     }
     if !is_status && config_get(env, "encbot_mode").await.as_deref() == Some("tgdl") {
+        // Yuklangan medianing `file_id` si eslab qolinadi — yetkazishda nusxa o'rniga qayta yuboriladi.
+        tgdl::remember_media(env, msg, chat).await;
         tgdl::on_message(env, msg, chat).await;
         return ok(json!({"ok": true}));
     }
