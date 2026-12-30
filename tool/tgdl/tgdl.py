@@ -115,6 +115,7 @@ def report(text: str) -> None:
 
 
 _prog_at = {"t": 0.0}
+_prog_last = {"t": 0.0, "done": 0}
 
 
 def prog(stage: str, done: int, total: int, tag: str = "") -> None:
@@ -128,13 +129,21 @@ def prog(stage: str, done: int, total: int, tag: str = "") -> None:
         return
     _prog_at["t"] = now
     mb = 1048576.0
+    # Tezlik: oldingi o'lchovdan beri o'tgan hajm / vaqt (MB/s).
+    speed = 0.0
+    dt = now - _prog_last["t"]
+    if total > 1048576 and dt > 0.5 and done >= _prog_last["done"]:
+        speed = (done - _prog_last["done"]) / dt / mb
+    _prog_last["t"] = now
+    _prog_last["done"] = int(done)
     arrow = "\u2b07\ufe0f" if stage == "download" else "\u2b06\ufe0f"
     what = "yuklab olinmoqda" if stage == "download" else "yuklanmoqda"
-    # GITHUB LOG: foiz Actions run logida ham ko'rinsin (foydalanuvchi talabi).
-    log(f"{arrow} {what}: {pct}% ({done / mb:.0f}/{total / mb:.0f} MB)")
+    # GITHUB LOG: foiz va tezlik Actions run logida ham ko'rinsin (foydalanuvchi talabi).
+    log(f"{arrow} {what}: {pct}% ({done / mb:.0f}/{total / mb:.0f} MB) \u00b7 {speed:.1f} MB/s")
     try:
         _call_raw("/api/tgdl/progress", {"stage": stage, "pct": pct, "done": int(done),
-                                         "total": int(total), "tag": tag})
+                                         "total": int(total), "tag": tag,
+                                         "speed": round(speed, 2)})
     except Exception:  # noqa: BLE001
         pass
 

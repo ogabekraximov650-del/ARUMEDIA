@@ -427,9 +427,14 @@ async fn status_text(env: &Env) -> String {
             };
             let mb = |x: i64| (x as f64) / 1024.0 / 1024.0;
             let tag = p["tag"].as_str().unwrap_or("");
+            let speed = p["speed"].as_f64().unwrap_or(0.0);
             text.push_str(&format!(
-                "{}: <code>{}</code> <b>{}%</b> \u{00B7} {:.0}/{:.0} MB\n{}\n\n",
-                label, bar, pct, mb(jint(&p, "done")), mb(jint(&p, "total")), html_escape(tag)));
+                "{}: <code>{}</code> <b>{}%</b> \u{00B7} {:.0}/{:.0} MB\n",
+                label, bar, pct, mb(jint(&p, "done")), mb(jint(&p, "total"))));
+            if speed > 0.0 {
+                text.push_str(&format!("\u{26A1}\u{FE0F} <b>{speed:.1} MB/s</b>\n"));
+            }
+            text.push_str(&format!("{}\n\n", html_escape(tag)));
         }
     }
     if q.is_empty() {
@@ -646,8 +651,9 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
         let done = jint(&b, "done").max(0);
         let total = jint(&b, "total").max(0);
         let tag = b["tag"].as_str().unwrap_or("").trim().to_string();
+        let speed = b["speed"].as_f64().unwrap_or(0.0).max(0.0);
         let v = json!({"stage": stage, "pct": pct, "done": done, "total": total,
-                       "tag": tag, "at": now_ms()});
+                       "tag": tag, "speed": speed, "at": now_ms()});
         config_put(env, "tgdl_prog", &serde_json::to_string(&v).unwrap_or_default()).await;
         // Kuzatilayotgan "Holat" xabari bo'lsa — SHU YERDA joyida tahrirlanadi (foiz jonli).
         let _ = livewatch::edit(env, SEC, &status_text(env).await).await;
