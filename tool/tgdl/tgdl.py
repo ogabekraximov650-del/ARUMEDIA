@@ -13,6 +13,8 @@ qo'yadi va shu workflow'ni ishga tushiradi (`tgdl.yml`, ikkinchi akkaunt repoda 
      bot chatidagi asl xabarni o'chiradi (fayl faqat adminning bot chatida ko'rinadi);
   5. natija `/api/tgdl/report` bilan adminga boradi; skript navbat bo'shaguncha davom etadi."""
 import asyncio
+import base64
+import http.client
 import json
 import os
 import re
@@ -22,6 +24,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pyrogram
 from pyrogram import Client
@@ -138,6 +141,75 @@ def prog_cb(stage: str, tag: str):
     return cb
 
 
+def r2_put(url: str, path: str, tag: str) -> int:
+    """Faylni R2'ga imzolangan PUT havolasi bilan yozadi; 8 MB bo'laklab, jarayonni yozib boradi."""
+    u = urlsplit(url)
+    total = Path(path).stat().st_size
+    conn = http.client.HTTPSConnection(u.netloc, timeout=3600)
+    target = u.path + (("?" + u.query) if u.query else "")
+    conn.putrequest("PUT", target)
+    conn.putheader("Content-Length", str(total))
+    conn.putheader("Content-Type", "application/octet-stream")
+    conn.endheaders()
+    sent = 0
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(8 * 1024 * 1024)
+            if not chunk:
+                break
+            conn.send(chunk)
+            sent += len(chunk)
+            prog("upload", sent, total, tag)
+    resp = conn.getresponse()
+    resp.read()
+    code = resp.status
+    conn.close()
+    return code
+
+
+async def r2_deliver(path: str, m, chat: int, chan: int, link: str, thumb: str | None) -> bool:
+    """Faylni R2'ga qo'yadi; "R2 -> Telegram yuklovchi" uni kanalga yetkazadi, bot esa kanaldan
+    havola yuborilgan chatga nusxalaydi (thumbnail `thumb_b64` bilan saqlanadi)."""
+    if chan == 0:
+        return False
+    size = Path(path).stat().st_size
+    raw = Path(path).name
+    name = re.sub(r"[^A-Za-z0-9._-]", "_", f"tgd_{int(time.time() * 1000)}_{raw}")[:120]
+    dest = {"to": chan, "caption": (m.caption or "")[:1024], "supports_streaming": True,
+            "tgd_chat": chat, "mode": "video"}
+    if m.video:
+        dest["file_name"] = m.video.file_name or raw
+        for k, v in (("width", m.video.width), ("height", m.video.height), ("duration", m.video.duration)):
+            if v:
+                dest[k] = int(v)
+    else:
+        dest["mode"] = "document"
+        dest["file_name"] = (getattr(m.document, "file_name", None) or raw) if m.document else raw
+    if thumb:
+        try:
+            dest["thumb_b64"] = base64.b64encode(Path(thumb).read_bytes()).decode()
+        except OSError:
+            pass
+    d = call("/api/r2/put", {"file": name, "size": size, "dest": dest})
+    if not d.get("ok"):
+        log(f"  R2: qator ochilmadi ({json.dumps(d, ensure_ascii=False)[:120]})")
+        return False
+    url = d.get("url") or ""
+    if not url:
+        log("  R2: multipart rejimi qo'llanmaydi — to'g'ridan-to'g'ri yuboriladi")
+        return False
+    code = r2_put(url, path, link)
+    if code not in (200, 201):
+        log(f"  R2: yuklash xatosi (HTTP {code})")
+        return False
+    r = call("/api/r2/ready", {"file": name, "size": size, "parts": []})
+    if not r.get("ok"):
+        log(f"  R2: tayyor deb belgilanmadi ({json.dumps(r, ensure_ascii=False)[:120]})")
+        return False
+    log("  R2'ga yuborildi — yuklovchi kanalga yetkazadi")
+    return True
+
+
 THUMB_MAX = 200 * 1024  # Telegram `thumb` chegarasi: 200 KB
 
 
@@ -236,7 +308,7 @@ async def send_as_original(cl, to: str, path: str, msgs, thumb, progress=None):
     return await cl.send_document(to, document=path, caption=cap, progress=progress)
 
 
-async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
+async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot, chan: int = 0):
     """Bitta akkaunt: havolani ochish -> YUKLASH -> asl ko'rinishida BOTGA yuborish -> adminga yetkazish.
     Qaytaradi: (holat, sabab). holat: ok | no | big | err."""
     cl = Client(base, api_id=api_id_of(base) or api_id, api_hash=api_hash, no_updates=True)
@@ -265,6 +337,7 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                     except Exception:  # noqa: BLE001  (albom olinmasa — kamida o'sha bitta fayl)
                         group = [msgs]
                 sent_ids = []
+                via_r2 = 0
                 total_mb = 0.0
                 for i, m in enumerate(group):
                     if not m or m.empty or not m.media or m.media is MessageMediaType.WEB_PAGE:
@@ -281,6 +354,11 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                               f"\u26A0\uFE0F {i + 1}-fayl {size_mb:.0f} MB — yuborib bo'lmaydi (2 GB chegara), o'tkazib yuborildi: {link}"})
                         continue
                     thumb = await thumb_of(cl, m, tag=f"{msg_id}_{i}")
+                    # A) R2 yo'li: fayl R2'ga ketadi, "R2 → Telegram" yuklovchi kanalga yetkazadi,
+                    # bot esa kanaldan havola yuborilgan chatga nusxalaydi (thumbnail bilan).
+                    if chan and await r2_deliver(str(got), m, chat_id, chan, link, thumb):
+                        via_r2 += 1
+                        continue
                     try:
                         sent = await send_as_original(cl, bot, str(got), m, thumb,
                                                       progress=prog_cb("upload", link))
@@ -294,6 +372,12 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                     if not sent:
                         raise RuntimeError(f"botga yuborilmadi ({i + 1}-fayl)")
                     sent_ids.append(sent.id)
+                if not sent_ids and via_r2:
+                    prog("done", 1, 1, link)
+                    report(f"\u2705 R2'ga yuborildi ({via_r2} ta fayl, {total_mb:.0f} MB) \u2014 "
+                           f"'R2 \u2192 Telegram' yuklovchi kanalga yetkazadi, bot havola yuborilgan chatga nusxalaydi: {link}")
+                    log("  R2'ga topshirildi")
+                    return "ok", ""
                 if not sent_ids:
                     raise RuntimeError("yuboriladigan fayl yo'q")
                 # Bot chatidagi xabarlarni adminga (havola yuborilgan chatga) ko'chirish.
@@ -441,6 +525,7 @@ async def main() -> int:
         if not kind or kind == "none":
             log("navbat bo'sh — tamom")
             return 0
+        chan = int((st or {}).get("channel") or 0)
         if not bot:
             call("/api/tgdl/report", {"text": "\u274c Panel bot username'i olinmadi — yuborib bo'lmadi."})
             continue
@@ -490,7 +575,7 @@ async def main() -> int:
             if not Path(f"{base}.session").exists():
                 attempts.append(f"{name}: sessiya yo'q")
                 continue
-            state, reason = await try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot)
+            state, reason = await try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot, chan)
             if state in ("ok", "big", "err"):
                 attempts = None
                 break  # havola ochilgan edi — boshqa akkauntni sinashning ma'nosi yo'q

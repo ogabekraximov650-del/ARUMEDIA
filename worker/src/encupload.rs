@@ -163,6 +163,13 @@ async fn on_deliver(env: &Env, msg: &Value) -> bool {
         return true;
     }
     config_put(env, &format!("dlv_msg_{name}"), &ch_msg.to_string()).await;
+    // TG Download (`dest.tgd_chat`): kanaldagi nusxani havola yuborilgan chatga ham qaytaramiz —
+    // shunda foydalanuvchi videoni BOT xabari sifatida ko'radi (akkaunt "o'zi yuborgandek" emas).
+    if let Some(to) = dest["tgd_chat"].as_i64().filter(|t| *t != 0 && *t != channel) {
+        let _ = tg_api(env, "copyMessage", json!({
+            "chat_id": to, "from_chat_id": channel, "message_id": ch_msg,
+        })).await;
+    }
     let _ = tg_api(env, "deleteMessage", json!({"chat_id": chat, "message_id": msg_id})).await;
     true
 }

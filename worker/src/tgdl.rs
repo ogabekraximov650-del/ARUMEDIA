@@ -437,6 +437,7 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             "bot_target": item["bot"].as_str().unwrap_or(""),
             "uid": jint(&item, "uid"),
             "bot": bot,
+            "channel": tg_channel_id(env),
         }));
     }
 
