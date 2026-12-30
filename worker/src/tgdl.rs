@@ -490,6 +490,10 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str, method: Metho
             "uid": jint(&item, "uid"),
             "bot": bot,
             "channel": tg_channel_id(env),
+            // Havola yuborilgan panel chat — yetkazish shu yerga qaytariladi (`dest.tgd_chat`).
+            "chat": config_get(env, "tgdl_chat").await
+                .and_then(|v| v.trim().parse::<i64>().ok())
+                .unwrap_or(ADMIN_TELEGRAM_ID),
         }));
     }
 

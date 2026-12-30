@@ -313,7 +313,7 @@ async def send_as_original(cl, to: str, path: str, msgs, thumb, progress=None):
     return await cl.send_document(to, document=path, caption=cap, progress=progress)
 
 
-async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot, chan: int = 0):
+async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot, chan: int = 0, panel: int = 0):
     """Bitta akkaunt: havolani ochish -> YUKLASH -> asl ko'rinishida BOTGA yuborish -> adminga yetkazish.
     Qaytaradi: (holat, sabab). holat: ok | no | big | err."""
     cl = Client(base, api_id=api_id_of(base) or api_id, api_hash=api_hash, no_updates=True)
@@ -361,7 +361,7 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot, 
                     thumb = await thumb_of(cl, m, tag=f"{msg_id}_{i}")
                     # A) R2 yo'li: fayl R2'ga ketadi, "R2 → Telegram" yuklovchi kanalga yetkazadi,
                     # bot esa kanaldan havola yuborilgan chatga nusxalaydi (thumbnail bilan).
-                    if chan and await r2_deliver(str(got), m, chat_id, chan, link, thumb):
+                    if chan and await r2_deliver(str(got), m, panel, chan, link, thumb):
                         via_r2 += 1
                         continue
                     try:
@@ -531,6 +531,7 @@ async def main() -> int:
             log("navbat bo'sh — tamom")
             return 0
         chan = int((st or {}).get("channel") or 0)
+        panel = int((st or {}).get("chat") or 0)
         if not bot:
             call("/api/tgdl/report", {"text": "\u274c Panel bot username'i olinmadi — yuborib bo'lmadi."})
             continue
@@ -580,7 +581,7 @@ async def main() -> int:
             if not Path(f"{base}.session").exists():
                 attempts.append(f"{name}: sessiya yo'q")
                 continue
-            state, reason = await try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot, chan)
+            state, reason = await try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot, chan, panel)
             if state in ("ok", "big", "err"):
                 attempts = None
                 break  # havola ochilgan edi — boshqa akkauntni sinashning ma'nosi yo'q
