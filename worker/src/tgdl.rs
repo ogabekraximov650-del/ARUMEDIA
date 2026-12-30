@@ -109,14 +109,23 @@ async fn kick(env: &Env) -> String {
     }
     match gh_workflow_busy(env, &repo, WORKFLOW).await {
         Ok(true) => "\u{23F3} TG Download allaqachon ishlayapti \u{2014} navbatdagi ishlar o'sha run tomonidan bajariladi.".to_string(),
-        Ok(false) => {
+        Ok(_) => {
             match gh_api(env, Method::Post, &format!("/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches"), Some(json!({"ref": "main"}))).await {
                 Ok((204, _)) => "\u{25B6}\u{FE0F} GitHub Actions ishga tushirildi \u{2014} 1\u{2013}2 daqiqada boshlanadi.".to_string(),
                 Ok((code, v)) => format!("\u{274C} Workflow ishga tushmadi (GitHub {code}): {}", v["message"].as_str().unwrap_or("")),
                 Err(e) => format!("\u{274C} Workflow ishga tushmadi: {e}"),
             }
         }
-        Err(e) => format!("\u{274C} Actions holatini o'qib bo'lmadi: {e}"),
+        // UZ: TOPILGAN XATO — holatni o'qib bo'lmasa (token/ruxsat) workflow UMUMAN dispatch
+        // qilinmasdi: navbatda havola turib qolardi, hech qanday run ochilmasdi. Endi baribir
+        // urinamiz: band bo'lsa GitHub o'zi rad etadi (`concurrency` guruhi navbatga qo'yadi).
+        Err(e) => {
+            match gh_api(env, Method::Post, &format!("/repos/{repo}/actions/workflows/{WORKFLOW}/dispatches"), Some(json!({"ref": "main"}))).await {
+                Ok((204, _)) => format!("\u{25B6}\u{FE0F} GitHub Actions ishga tushirildi (holatni o'qish xatosi: {e})."),
+                Ok((code, v)) => format!("\u{274C} Workflow ishga tushmadi (GitHub {code}): {} \u00B7 holat xatosi: {e}", v["message"].as_str().unwrap_or("")),
+                Err(e2) => format!("\u{274C} Workflow ishga tushmadi: {e2} \u00B7 holat xatosi: {e}"),
+            }
+        }
     }
 }
 

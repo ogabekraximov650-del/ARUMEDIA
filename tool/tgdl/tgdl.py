@@ -26,6 +26,7 @@ from pathlib import Path
 import pyrogram
 from pyrogram import Client
 from pyrogram.enums import MessageMediaType
+from pyrogram.errors import FloodWait
 
 API = os.environ["API_BASE"].rstrip("/")
 TOKEN = "".join(os.environ["ENCODE_TOKEN"].split())
@@ -40,7 +41,7 @@ def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
-def call(path, body=None):
+def _call_raw(path, body=None):
     req = urllib.request.Request(f"{API}{path}", data=json.dumps(body or {}).encode(), method="POST",
                                  headers={"X-Encode-Token": TOKEN, "Content-Type": "application/json",
                                           "User-Agent": "arumediatv-tgdl"})
@@ -102,16 +103,77 @@ def why(ex) -> str:
     return str(ex).replace("\n", " ")[:180]
 
 
-async def thumb_of(cl, msgs) -> str | None:
-    """Xabarning thumbnailini yuklab olish (video/fayl uchun). Bo'lmasa/olmasa — None."""
+def report(text: str) -> None:
+    """Adminga natija yozish. Xato bo'lsa ham ishni TO'XTATMAYDI (avval run shu yerda yiqilardi)."""
     try:
-        t = getattr(msgs.video or msgs.document or msgs.animation, "thumbnail", None)
-        if not t or not getattr(t, "file_id", ""):
-            return None
-        p = await cl.download(file_id=t.file_id, file_name=str(WORK / f"th_{int(time.time())}"))
-        return str(p) if p else None
-    except Exception:  # noqa: BLE001
+        call("/api/tgdl/report", {"text": text})
+    except Exception as ex:  # noqa: BLE001
+        log(f"report yuborilmadi: {why(ex)}")
+
+
+THUMB_MAX = 200 * 1024  # Telegram `thumb` chegarasi: 200 KB
+
+
+def call(path, body=None):
+    """`_call_raw` ustidagi qobiq: `report` yuborilmasa RUN YIQILMAYDI (avval shu joyda
+    to'xtab qolardi — foydalanuvchi esa sababni ko'rmasdi), boshqa xatolar yuqoriga uzatiladi."""
+    try:
+        return _call_raw(path, body)
+    except Exception as ex:  # noqa: BLE001
+        if "/api/tgdl/report" in path:
+            log(f"report yuborilmadi: {str(ex).replace(chr(10), ' ')[:150]}")
+            return {}
+        raise
+
+
+async def thumb_of(cl, msgs, tag: str = "") -> str | None:
+    """Xabarning thumbnailini yuklab oladi (video/animatsiya/fayl/audio).
+
+    TOPILGAN XATO: bu yerda `.thumbnail` o'qilardi — Pyrogram 2.x da bunday maydon YO'Q
+    (thumbnail'lar `.thumbs` RO'YXATIDA), shu sabab thumb har doim `None` bo'lib, video
+    thumbnail'siz yuborilardi. Endi ro'yxatdan eng kattasi olinadi va fayl haqiqatan
+    yuklanganiga ishonch hosil qilinadi.
+    """
+    media = msgs.video or msgs.animation or msgs.document or msgs.audio
+    if not media:
         return None
+    thumbs = list(getattr(media, "thumbs", None) or [])
+    if not thumbs:
+        one = getattr(media, "thumbnail", None)  # eski Pyrogram uchun zaxira
+        if one:
+            thumbs = [one]
+    if not thumbs:
+        return None
+
+    def area(t) -> int:
+        return (getattr(t, "width", 0) or 0) * (getattr(t, "height", 0) or 0)
+
+    thumbs.sort(key=area, reverse=True)
+    for i, t in enumerate(thumbs[:3]):
+        fid = getattr(t, "file_id", "") or ""
+        if not fid:
+            continue
+        name = WORK / f"th_{tag or 'x'}_{int(time.time() * 1000)}_{i}.jpg"
+        try:
+            got = await cl.download_media(fid, file_name=str(name))
+            if not got:
+                continue
+            path = Path(str(got))
+            size = path.stat().st_size if path.exists() else 0
+            if size <= 0:
+                continue
+            if size > THUMB_MAX:
+                log(f"  thumbnail {size // 1024} KB — 200 KB dan katta, tashlab yuboriladi")
+                try:
+                    path.unlink()
+                except OSError:
+                    pass
+                continue
+            return str(path)
+        except Exception as ex:  # noqa: BLE001
+            log(f"  thumbnail yuklanmadi: {why(ex)}")
+            continue
+    return None
 
 
 async def send_as_original(cl, to: str, path: str, msgs, thumb):
@@ -189,8 +251,15 @@ async def try_account(name, base, api_id, api_hash, chat_id, msg_id, link, bot):
                         call("/api/tgdl/report", {"text":
                               f"\u26A0\uFE0F {i + 1}-fayl {size_mb:.0f} MB — yuborib bo'lmaydi (2 GB chegara), o'tkazib yuborildi: {link}"})
                         continue
-                    thumb = await thumb_of(cl, m)
-                    sent = await send_as_original(cl, bot, str(got), m, thumb)
+                    thumb = await thumb_of(cl, m, tag=f"{msg_id}_{i}")
+                    try:
+                        sent = await send_as_original(cl, bot, str(got), m, thumb)
+                    except FloodWait as fw:
+                        # Telegram "juda ko'p so'rov" — kutib, BIR marta qayta yuboramiz.
+                        wait = int(getattr(fw, "value", 30) or 30) + 5
+                        log(f"  {name}: FloodWait {wait}s — kutamiz")
+                        await asyncio.sleep(wait)
+                        sent = await send_as_original(cl, bot, str(got), m, thumb)
                     if not sent:
                         raise RuntimeError(f"botga yuborilmadi ({i + 1}-fayl)")
                     sent_ids.append(sent.id)
@@ -282,8 +351,14 @@ async def botdump(base, api_id, api_hash, target_bot, panel_bot, uid):
                     call("/api/tgdl/report", {"text":
                           f"\u26a0\ufe0f {i + 1}-fayl {size_mb:.0f} MB — 2 GB chegaradan oshdi, o'tkazib yuborildi"})
                     continue
-                thumb = await thumb_of(cl, m)
-                sent = await send_as_original(cl, panel_bot, str(got), m, thumb)
+                thumb = await thumb_of(cl, m, tag=f"bd_{i}")
+                try:
+                    sent = await send_as_original(cl, panel_bot, str(got), m, thumb)
+                except FloodWait as fw:
+                    wait = int(getattr(fw, "value", 30) or 30) + 5
+                    log(f"  FloodWait {wait}s — kutamiz")
+                    await asyncio.sleep(wait)
+                    sent = await send_as_original(cl, panel_bot, str(got), m, thumb)
                 if sent:
                     sent_ids.append(sent.id)
             except Exception as ex:  # noqa: BLE001
