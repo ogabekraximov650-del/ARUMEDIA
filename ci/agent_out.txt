@@ -1,9 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Dec 30 04:52 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 30 20:11 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"cfg_key": "tgdl_next", "n": 2}, {"cfg_key": "tgdl_q", "n": 2}, {"cfg_key": "tgdl_chat", "n": 10}, {"cfg_key": "tgdl_last", "n": 192}, {"cfg_key": "tgdl_accounts", "n": 227}, {"cfg_key": "tgdl_bot", "n": 0}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"cfg_key": "tgdl_q", "v": "[]"}]}
+#333 (id 1007) prioritize -> HTTP 200 {"ok":true,"old":1798276459794,"queued_at":1797619379001}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"cfg_key": "tgdl_last", "v": "❌ Fayl yuborilmadi (worker 500: {\"error\":\"Telegram xatosi (copyMessage): Bad Request: message to copy not found\",\"failed_msg\":8961}): https://t.me/c/3455154554/493\n  Ochgan akkaunt: 8827179336"}]}
+== bridge sqlq -> HTTP 200
+#334 (id 1545) prioritize -> HTTP 200 {"ok":true,"old":1798644990961,"queued_at":1797619378946}
+== bridge sqlq -> HTTP 200
+encode navbat boshi: [{"anime_id": 5, "epizod_id": 1545, "queued_at": 1797619378946, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1007, "queued_at": 1797619379001, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 15, "queued_at": 1797619379823, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 16, "queued_at": 1797619379823, "season_id": 1, "state": "queued"}]
