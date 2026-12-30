@@ -24,6 +24,11 @@ pub(crate) const BTN: &str = "\u{2B07}\u{FE0F} TG Download";
 const WORKFLOW: &str = "tgdl.yml";
 /// Reply-tugma matni: "Account 1", "Account 2"... (ro'yxatdagi tartib raqami).
 const ACC_BTN: &str = "Account ";
+/// "Yuklash navbati" (anibla bo'limidagi kabi) — 30 tadan sahifalab ko'rsatiladi.
+const BTN_QUEUE: &str = "\u{1F4CB} Yuklash navbati";
+const BTN_Q_PREV: &str = "\u{23EE}\u{FE0F} Oldingi 30";
+const BTN_Q_NEXT: &str = "\u{23ED}\u{FE0F} Keyingi 30";
+const PAGE: i64 = 30;
 
 /// Bir qator, ko'pi bilan 40 belgi (holat ro'yxati uchun).
 fn short(s: &str) -> String {
@@ -129,6 +134,50 @@ async fn kick(env: &Env) -> String {
     }
 }
 
+/// "📋 Yuklash navbati": `tgdl_q` ni 30 tadan sahifalab ko'rsatadi.
+async fn queue_list(env: &Env, chat: i64, offset: i64) {
+    let q: Vec<Value> = config_get(env, "tgdl_q").await
+        .and_then(|v| serde_json::from_str(&v).ok())
+        .unwrap_or_default();
+    let total = q.len() as i64;
+    let offset = if total == 0 { 0 } else { offset.clamp(0, ((total - 1) / PAGE) * PAGE) };
+    config_put(env, "tgdl_qpage", &offset.to_string()).await;
+    if total == 0 {
+        encbot_send(env, chat, "\u{1F4CB} Yuklash navbati bo'sh.",
+            Some(encbot_keyboard(vec![vec![ENCBOT_BTN_STATUS.to_string()],
+                                        vec![postbot::BTN_HOME.to_string()]]))).await;
+        return;
+    }
+    let mut text = format!("\u{1F4CB} <b>Yuklash navbati</b> \u{2014} {}-{} / {total} ta\n",
+                           offset + 1, (offset + PAGE).min(total));
+    for (i, item) in q.iter().skip(offset as usize).take(PAGE as usize).enumerate() {
+        let n = offset + i as i64 + 1;
+        let kind = item["kind"].as_str().unwrap_or("link");
+        let line = match kind {
+            "botdump" => format!("{}. \u{1F916} @{} \u{2192} akkaunt {}", n,
+                html_escape(item["bot"].as_str().unwrap_or("")), jint(item, "uid")),
+            "accounts" => format!("{n}. \u{1F465} akkauntlar ro'yxati"),
+            _ => format!("{}. {}", n, html_escape(&short(item["link"].as_str().unwrap_or("")))),
+        };
+        text.push_str(&line);
+        text.push('\n');
+    }
+    let mut rows: Vec<Vec<String>> = Vec::new();
+    let mut page: Vec<String> = Vec::new();
+    if offset > 0 {
+        page.push(BTN_Q_PREV.to_string());
+    }
+    if offset + PAGE < total {
+        page.push(BTN_Q_NEXT.to_string());
+    }
+    if !page.is_empty() {
+        rows.push(page);
+    }
+    rows.push(vec![ENCBOT_BTN_STATUS.to_string()]);
+    rows.push(vec![postbot::BTN_HOME.to_string()]);
+    encbot_send(env, chat, &text, Some(encbot_keyboard(rows))).await;
+}
+
 pub(crate) async fn menu(env: &Env, chat: i64) {
     config_put(env, "encbot_mode", "tgdl").await;
     config_put(env, "post_edit", "").await;
@@ -140,7 +189,7 @@ pub(crate) async fn menu(env: &Env, chat: i64) {
          \u{1F916} <b>Bot username</b> yuborsangiz \u{2014} akkauntlar ro'yxati chiqadi: qaysi akkaunt orqali \
          o'sha bot chatidagi <b>barcha fayllarni</b> yuklashni tanlaysiz.",
         Some(encbot_keyboard(vec![
-            vec![ENCBOT_BTN_STATUS.to_string()],
+            vec![BTN_QUEUE.to_string(), ENCBOT_BTN_STATUS.to_string()],
             vec![postbot::BTN_HOME.to_string()],
         ]))).await;
 }
@@ -178,6 +227,19 @@ async fn show_accounts(env: &Env, chat: i64, target: &str) {
 /// tgdl rejimidagi xabar. `true` — ishlandi.
 pub(crate) async fn on_message(env: &Env, msg: &Value, chat: i64) -> bool {
     let text = msg["text"].as_str().unwrap_or("").trim().to_string();
+
+    // 0) NAVBAT TUGMALARI.
+    if text == BTN_QUEUE {
+        queue_list(env, chat, 0).await;
+        return true;
+    }
+    if text == BTN_Q_NEXT || text == BTN_Q_PREV {
+        let cur = config_get(env, "tgdl_qpage").await
+            .and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(0);
+        let next = if text == BTN_Q_NEXT { cur + PAGE } else { (cur - PAGE).max(0) };
+        queue_list(env, chat, next).await;
+        return true;
+    }
 
     // 1) HAVOLA(LAR).
     let links = links_of(&text);
