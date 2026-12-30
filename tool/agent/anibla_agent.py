@@ -5427,6 +5427,32 @@ if __name__ == "__main__":
             for it in rows[:10]:
                 nm = it.get("name") or (it.get("uz") or {}).get("title") or it.get("title")
                 print(f"   slug={it.get('slug')} | {nm} | {(it.get('year') or it.get('date') or '')[:4]} | {it.get('kind') or it.get('type')}")
+    elif mode == "eprn":
+        # a1 = "anime/season/qism1,qism2" — qism RAQAMI bo'yicha: `done` tozalanadi va
+        # kodlash navbatining ENG BOSHIGA qo'yiladi (yetishmagan sifatlar qayta kodlanadi).
+        p_ = (a1 or "").split("/")
+        a, s_ = int(p_[0]), int(p_[1])
+        for x in p_[2].replace(" ", ",").split(","):
+            if not x.strip():
+                continue
+            n = int(x)
+            d = bridge("sqlq", {"q": f"SELECT epizod_id FROM epizod_db WHERE anime_id={a} "
+                                      f"AND season_id={s_} AND epizod_number={n} LIMIT 2"})
+            rows = d.get("rows") or []
+            if not rows:
+                print(f"#{n}: bazada yo'q")
+                continue
+            for r in rows:
+                e = int(r["epizod_id"])
+                bridge("sqlq", {"q": "UPDATE encode_jobs SET state='queued', done='', attempts=0, error='', "
+                                     f"runner='', lease_until=0 WHERE anime_id={a} AND season_id={s_} "
+                                     f"AND epizod_id={e} AND state<>'running'"})
+                c, t = http(API_BASE.rstrip("/") + "/api/encode/prioritize", "POST",
+                            {"a": a, "s": s_, "e": e}, {"X-Encode-Token": ET})
+                print(f"#{n} (id {e}) prioritize -> HTTP {c} {t.decode(errors='replace')[:160]}")
+        d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,queued_at,state FROM encode_jobs "
+                                  "WHERE state='queued' ORDER BY queued_at ASC LIMIT 4"})
+        print("encode navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
