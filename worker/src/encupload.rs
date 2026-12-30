@@ -167,12 +167,22 @@ async fn on_deliver(env: &Env, msg: &Value) -> bool {
     // shunda foydalanuvchi videoni BOT xabari sifatida ko'radi (akkaunt "o'zi yuborgandek" emas).
     if let Some(to) = dest["tgd_chat"].as_i64().filter(|t| *t != 0 && *t != channel) {
         // Xato YASHIRILMAYDI: nusxa o'tmasa adminga aniq sabab yoziladi.
-        if let Err(e) = tg_api(env, "copyMessage", json!({
+        match tg_api(env, "copyMessage", json!({
             "chat_id": to, "from_chat_id": channel, "message_id": ch_msg,
         })).await {
-            tg_send(env, ADMIN_TELEGRAM_ID, &format!(
-                "\u{26A0}\u{FE0F} TG Download: kanaldagi nusxa chatga o'tmadi ({}).\n<code>{}</code>",
-                html_escape(&e.to_string()), html_escape(&name))).await;
+            Ok(_) => {
+                // TALAB: TG Download fayli chatga yetdi — kanaldagi ORALIQ nusxa o'chiriladi
+                // (kanal faqat yetkazish yo'li; AniBla fayllarida `tgd_chat` bo'lmagani uchun
+                // ular kanalda qolaveradi).
+                let _ = tg_api(env, "deleteMessage", json!({
+                    "chat_id": channel, "message_id": ch_msg,
+                })).await;
+            }
+            Err(e) => {
+                tg_send(env, ADMIN_TELEGRAM_ID, &format!(
+                    "\u{26A0}\u{FE0F} TG Download: kanaldagi nusxa chatga o'tmadi ({}).\n<code>{}</code>",
+                    html_escape(&e.to_string()), html_escape(&name))).await;
+            }
         }
     }
     let _ = tg_api(env, "deleteMessage", json!({"chat_id": chat, "message_id": msg_id})).await;
