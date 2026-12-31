@@ -156,7 +156,7 @@ async fn on_deliver(env: &Env, msg: &Value) -> bool {
         let at = config_get(env, &format!("dlv_at_{name}")).await
             .and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(0);
         if at > 0 && now_ms() - at < 15 * 60 * 1000 {
-            log(&format!("{name}: dublikat nusxa ({prev}) — o'chiriladi"));
+            let _ = &prev;
             let _ = tg_api(env, "deleteMessage", json!({"chat_id": chat, "message_id": msg_id})).await;
             return true;
         }
