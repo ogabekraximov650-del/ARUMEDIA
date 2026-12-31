@@ -59,6 +59,14 @@ def pick_app(default=None, main_only=False):
 
 def flood(app, secs):
     COOL[id(app)] = max(COOL.get(id(app), 0), time.time() + int(secs) + 1)
+    # UZ: COOL faqat shu processda yashaydi — run tugagach yo'qoladi va KEYINGI run yana
+    # FloodWait'dagi account bilan boshlanardi. Endi holat worker'da (`upload_cool`) saqlanadi.
+    uid = int(getattr(app, "my_uid", 0) or 0)
+    if uid and int(secs) >= 30:
+        try:
+            api("cool", {"uid": uid, "secs": int(secs)})
+        except Exception:  # noqa: BLE001
+            pass
 
 
 def flood_sleep(app, secs):
@@ -621,7 +629,20 @@ async def main():
             log("XATO: birorta ham sessiya ochilmadi")
             return
         log(f"Sessiyalar: {len(POOL)} ta (asosiy akkaunt ishlatilmaydi)")
-        await _main(POOL[0])
+        # Oldingi run(lar)da FloodWait olgan sessiyalarni chetlab o'tamiz (worker'dagi holat).
+        try:
+            cool = api("cool", {}) or {}
+            now = time.time()
+            for c in POOL:
+                until = float(cool.get(str(int(getattr(c, "my_uid", 0) or 0)), 0) or 0) / 1000.0
+                if until > now:
+                    COOL[id(c)] = until
+                    log(f"  {getattr(c, 'my_uid', '?')}: FloodWait {int(until - now)}s qoldi — chetlab o'tiladi")
+        except Exception as ex:  # noqa: BLE001
+            log(f"cool holati olinmadi: {ex}")
+        start = pick_app(POOL[0])
+        log(f"Boshlovchi sessiya: {getattr(start, 'my_uid', '?')}")
+        await _main(start)
     finally:
         for c in started:
             try:
@@ -665,6 +686,9 @@ async def _main(app):
                         await c.send_message(str(job["bot"]).lstrip("@"), "/start")
                     except Exception as ex:  # noqa: BLE001
                         log(f"botga /start yuborilmadi ({getattr(c, 'my_uid', '?')}): {ex}")
+            # Har fayl oldidan bo'sh (FloodWait'da bo'lmagan) sessiya tanlanadi — bittasi
+            # dam olsa, keyingi fayl boshqasi bilan ketadi.
+            app = pick_app(app)
             try:
                 await one(app, job)
                 worked += 1

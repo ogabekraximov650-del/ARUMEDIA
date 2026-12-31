@@ -453,6 +453,23 @@ pub(crate) async fn route(mut req: Request, env: &Env, path: &str) -> Result<Res
     let file = b["file"].as_str().unwrap_or("").to_string();
     let now = now_ms();
     match path {
+        // YUKLOVCHI SESSIYALARNING FloodWait HOLATI: `upload_cool` = {uid: tugash_ms}.
+        //
+        // TOPILGAN XATO: FloodWait faqat skript processida (`COOL`) saqlanardi — run tugagach
+        // yo'qolib, KEYINGI run yana `POOL[0]` (dam olayotgan account) bilan boshlanib kutardi.
+        // Endi holat shu yerda saqlanadi: skript startda o'qiydi, dam olayotganini chetlab o'tadi.
+        "/api/r2/cool" => {
+            let (uid, secs) = (jint(&b, "uid"), jint(&b, "secs"));
+            let mut map: serde_json::Map<String, Value> = config_get(env, "upload_cool").await
+                .and_then(|v| serde_json::from_str(&v).ok())
+                .unwrap_or_default();
+            map.retain(|_, v| v.as_i64().unwrap_or(0) > now);
+            if uid > 0 && secs > 0 {
+                map.insert(uid.to_string(), json!(now + secs.min(24 * 3600) * 1000));
+                config_put(env, "upload_cool", &Value::Object(map.clone()).to_string()).await;
+            }
+            return ok(json!(map));
+        }
         "/api/r2/claim" => {
             if !ready(env) {
                 return ok(json!({"none": true}));
