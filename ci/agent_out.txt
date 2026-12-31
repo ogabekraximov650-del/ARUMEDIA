@@ -1,10 +1,10 @@
--rw-r--r-- 1 runner runner 5120 Dec 31 18:39 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 31 18:42 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 HTTP 400 https://arumediatv.uzcom.workers.dev/api/bridge
 {"error":"faqat SELECT yoki UPDATE"}
 Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5543, in <module>
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5542, in <module>
     print("delete:", json.dumps(bridge("sqlq", {"q": q}), ensure_ascii=False)[:400])
                                 ^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
