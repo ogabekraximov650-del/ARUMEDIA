@@ -5453,6 +5453,19 @@ if __name__ == "__main__":
         d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,queued_at,state FROM encode_jobs "
                                   "WHERE state='queued' ORDER BY queued_at ASC LIMIT 4"})
         print("encode navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+    elif mode == "prio":
+        # a1 = "post:93" — bitta navbat ishini ENG BOSHIGA suradi (post kodlash navbati).
+        tbl, _, ident = (a1 or "").partition(":")
+        ident = ident.strip()
+        if tbl == "post":
+            q1 = ("UPDATE post_jobs SET queued_at=(SELECT COALESCE(MIN(queued_at),0) FROM post_jobs "
+                  f"WHERE state='queued') - 1000 WHERE id={int(ident)} AND state='queued'")
+            print("update:", bridge("sqlq", {"q": q1}))
+            d = bridge("sqlq", {"q": "SELECT id,name,state,queued_at FROM post_jobs WHERE state='queued' "
+                                     "ORDER BY queued_at ASC LIMIT 3"})
+            print("post navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
+        else:
+            print("noma'lum jadval:", tbl)
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
