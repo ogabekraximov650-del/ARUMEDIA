@@ -1,11 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Dec 30 20:11 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 31 14:26 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
+update: {'ok': True}
 == bridge sqlq -> HTTP 200
-#333 (id 1007) prioritize -> HTTP 200 {"ok":true,"old":1798276459794,"queued_at":1797619379001}
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-#334 (id 1545) prioritize -> HTTP 200 {"ok":true,"old":1798644990961,"queued_at":1797619378946}
-== bridge sqlq -> HTTP 200
-encode navbat boshi: [{"anime_id": 5, "epizod_id": 1545, "queued_at": 1797619378946, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1007, "queued_at": 1797619379001, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 15, "queued_at": 1797619379823, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 16, "queued_at": 1797619379823, "season_id": 1, "state": "queued"}]
+post navbat boshi: [{"id": 93, "name": "Psayren · 1-fasl · 10-qism", "queued_at": 1798719286921, "state": "queued"}, {"id": 79, "name": "One Piece · 1-fasl · 348-qism", "queued_at": 1798719287921, "state": "queued"}, {"id": 81, "name": "One Piece · 1-fasl · 349-qism", "queued_at": 1798719393109, "state": "queued"}]
