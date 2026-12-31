@@ -5466,6 +5466,53 @@ if __name__ == "__main__":
             print("post navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:400])
         else:
             print("noma'lum jadval:", tbl)
+    elif mode == "qadd":
+        # a1 = "anime_id/season_id/slug/season_slug/361-370" — AniBla'dan manbalarni olib,
+        # qismlarni O'SISH TARTIBIDA navbatga qo'yadi (har biri alohida ish, `queued_at` bo'yicha).
+        parts = (a1 or "").split("/")
+        if len(parts) < 5:
+            print("format: anime_id/season_id/slug/season_slug/361-370")
+        else:
+            a_, s_, slug, seas, rng = int(parts[0]), int(parts[1]), parts[2], parts[3], parts[4]
+            nums = []
+            for chunk in rng.replace(" ", ",").split(","):
+                if "-" in chunk:
+                    lo, _, hi = chunk.partition("-")
+                    nums.extend(range(int(lo), int(hi) + 1))
+                elif chunk.strip():
+                    nums.append(int(chunk))
+            eps = anibla(f"episodes/{enc(slug)}/{enc(seas)}?view=compact")
+            epr = eps.get("data", [])
+            if isinstance(epr, dict):
+                epr = epr.get("rows", [])
+            by_num = {}
+            for e in epr:
+                n = e.get("number") or e.get("episode_number")
+                if n is not None:
+                    by_num[int(n)] = e.get("slug")
+            print(f"AniBla '{slug}/{seas}': {len(epr)} qism, so'ralgan: {nums[0]}..{nums[-1]}")
+            for n in sorted(nums):
+                slug_ep = by_num.get(n)
+                if not slug_ep:
+                    print(f"  #{n}: AniBla'da YO'Q — o'tkazib yuborildi")
+                    continue
+                det = anibla(f"episodes/{enc(slug)}/{enc(seas)}/{enc(slug_ep)}", jwt)
+                vurl = (det.get("data") or {}).get("video", "")
+                if not vurl:
+                    print(f"  #{n}: video manbasi yo'q — o'tkazib yuborildi")
+                    continue
+                sep = "&" if "?" in vurl else "?"
+                c, t = http(vurl + sep + "format=api")
+                master = json.loads(t).get("file", "")
+                full = urllib.parse.urljoin(vurl, master) if master else ""
+                if not full:
+                    print(f"  #{n}: m3u8 olinmadi — o'tkazib yuborildi")
+                    continue
+                r = bridge("queue", {"target": f"{a_}/{s_}/{n}", "url": full})
+                print(f"  #{n}: {json.dumps(r, ensure_ascii=False)[:120]}")
+            d = bridge("sqlq", {"q": "SELECT id,target,state,queued_at FROM anibla_jobs "
+                                     "WHERE state='queued' ORDER BY queued_at ASC LIMIT 12"})
+            print("anibla navbat:", json.dumps(d.get("rows"), ensure_ascii=False)[:600])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
