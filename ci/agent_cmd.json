@@ -1,1 +1,1 @@
-{"mode": "jobkill", "arg1": "4570", "arg2": "", "arg3": "", "ts": 1798487000}
+{"mode": "sqlall", "arg1": "[\"SELECT id,target,state FROM anibla_jobs WHERE id BETWEEN 4565 AND 4580 LIMIT 20\", \"SELECT COUNT(*) AS n FROM anibla_jobs WHERE state IN ('queued','running')\"]", "arg2": "", "arg3": "", "ts": 1798488000}
