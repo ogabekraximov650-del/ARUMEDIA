@@ -1,16 +1,28 @@
--rw-r--r-- 1 runner runner 5120 Dec 31 15:27 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 31 15:30 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-AniBla 'one-piece/s01': 0 qism, so'ralgan: 361..370
-  #361: AniBla'da YO'Q — o'tkazib yuborildi
-  #362: AniBla'da YO'Q — o'tkazib yuborildi
-  #363: AniBla'da YO'Q — o'tkazib yuborildi
-  #364: AniBla'da YO'Q — o'tkazib yuborildi
-  #365: AniBla'da YO'Q — o'tkazib yuborildi
-  #366: AniBla'da YO'Q — o'tkazib yuborildi
-  #367: AniBla'da YO'Q — o'tkazib yuborildi
-  #368: AniBla'da YO'Q — o'tkazib yuborildi
-  #369: AniBla'da YO'Q — o'tkazib yuborildi
-  #370: AniBla'da YO'Q — o'tkazib yuborildi
+  fasl 1: 450 qism
+  tanlandi: fasl '1' (450 qism)
+AniBla 'one-piece/1': 450 qism, so'ralgan: 361..370
+== bridge queue -> HTTP 200
+  #361: {"episode": 361, "id": 4569, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #362: {"episode": 362, "id": 4570, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #363: {"episode": 363, "id": 4571, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #364: {"episode": 364, "id": 4572, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #365: {"episode": 365, "id": 4573, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #366: {"episode": 366, "id": 4574, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #367: {"episode": 367, "id": 4575, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #368: {"episode": 368, "id": 4576, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #369: {"episode": 369, "id": 4577, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
+== bridge queue -> HTTP 200
+  #370: {"episode": 370, "id": 4578, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
 == bridge sqlq -> HTTP 200
-anibla navbat: [{"id": 4496, "queued_at": 1798728196929, "state": "queued", "target": ""}, {"id": 4497, "queued_at": 1798728203792, "state": "queued", "target": ""}, {"id": 4498, "queued_at": 1798728222489, "state": "queued", "target": ""}, {"id": 4499, "queued_at": 1798728229245, "state": "queued", "target": ""}, {"id": 4500, "queued_at": 1798728235930, "state": "queued", "target": ""}, {"id": 4501, "queued_at": 1798728257400, "state": "queued", "target": ""}, {"id": 4502, "queued_at": 1798728264107, "state": "queued", "target": ""}, {"id": 4503, "queued_at": 1798728271094, "state": "queued", "target": ""},
+anibla navbat: [{"id": 4498, "queued_at": 1798728222489, "state": "queued", "target": ""}, {"id": 4499, "queued_at": 1798728229245, "state": "queued", "target": ""}, {"id": 4500, "queued_at": 1798728235930, "state": "queued", "target": ""}, {"id": 4501, "queued_at": 1798728257400, "state": "queued", "target": ""}, {"id": 4502, "queued_at": 1798728264107, "state": "queued", "target": ""}, {"id": 4503, "queued_at": 1798728271094, "state": "queued", "target": ""}, {"id": 4504, "queued_at": 1798728290635, "state": "queued", "target": ""}, {"id": 4505, "queued_at": 1798728297665, "state": "queued", "target": ""},
