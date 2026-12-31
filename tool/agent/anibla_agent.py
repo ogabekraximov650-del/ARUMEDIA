@@ -5481,10 +5481,29 @@ if __name__ == "__main__":
                     nums.extend(range(int(lo), int(hi) + 1))
                 elif chunk.strip():
                     nums.append(int(chunk))
-            eps = anibla(f"episodes/{enc(slug)}/{enc(seas)}?view=compact")
-            epr = eps.get("data", [])
-            if isinstance(epr, dict):
-                epr = epr.get("rows", [])
+            def load_eps(sl):
+                r = anibla(f"episodes/{enc(slug)}/{enc(sl)}?view=compact").get("data", [])
+                return r.get("rows", []) if isinstance(r, dict) else r
+
+            epr = load_eps(seas)
+            if not epr:
+                # Fasl slugi noto'g'ri bo'lishi mumkin — AniBla'dan fasllar ro'yxatini olib,
+                # eng ko'p qismli faslni avtomatik tanlaymiz.
+                ss = anibla(f"seasons/{enc(slug)}").get("data", [])
+                if isinstance(ss, dict):
+                    ss = ss.get("rows", [])
+                best, best_n = "", 0
+                for se in ss:
+                    sl = se.get("slug") or ""
+                    if not sl:
+                        continue
+                    rows = load_eps(sl)
+                    print(f"  fasl {sl}: {len(rows)} qism")
+                    if len(rows) > best_n:
+                        best, best_n = sl, len(rows)
+                if best:
+                    seas, epr = best, load_eps(best)
+                    print(f"  tanlandi: fasl '{seas}' ({len(epr)} qism)")
             by_num = {}
             for e in epr:
                 n = e.get("number") or e.get("episode_number")
