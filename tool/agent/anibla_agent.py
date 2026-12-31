@@ -5537,10 +5537,16 @@ if __name__ == "__main__":
         tbl, _, rng = (a1 or "").partition(":")
         lo, _, hi = rng.partition("-")
         lo, hi = int(lo), int(hi or lo)
-        t = "anibla_jobs" if tbl == "anibla" else "post_jobs"
-        q = f"DELETE FROM {t} WHERE id BETWEEN {lo} AND {hi} AND state='queued'"
-        print("delete:", json.dumps(bridge("sqlq", {"q": q}), ensure_ascii=False)[:400])
-        d = bridge("sqlq", {"q": f"SELECT id,state FROM {t} WHERE id BETWEEN {lo} AND {hi}"})
+        ids = list(range(lo, hi + 1))
+        if tbl == "anibla":
+            # `sqlq` faqat SELECT/UPDATE — o'chirish worker'ning `unqueue` amali bilan.
+            print("unqueue:", json.dumps(bridge("unqueue", {"ids": ids}), ensure_ascii=False)[:400])
+            d = bridge("sqlq", {"q": f"SELECT id,state FROM anibla_jobs WHERE id BETWEEN {lo} AND {hi} LIMIT 20"})
+        else:
+            print("update:", json.dumps(bridge("sqlq", {"q":
+                  f"UPDATE post_jobs SET state='deleted' WHERE id BETWEEN {lo} AND {hi} AND state='queued'"}),
+                  ensure_ascii=False)[:300])
+            d = bridge("sqlq", {"q": f"SELECT id,state FROM post_jobs WHERE id BETWEEN {lo} AND {hi} LIMIT 20"})
         print("qoldiq:", json.dumps(d.get("rows"), ensure_ascii=False)[:300])
     elif mode == "queue":
         cmd_queue(jwt, a1)
