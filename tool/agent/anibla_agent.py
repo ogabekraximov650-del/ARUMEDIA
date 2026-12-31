@@ -5538,8 +5538,7 @@ if __name__ == "__main__":
         lo, _, hi = rng.partition("-")
         lo, hi = int(lo), int(hi or lo)
         t = "anibla_jobs" if tbl == "anibla" else "post_jobs"
-        q = (f"DELETE FROM {t} WHERE id BETWEEN {lo} AND {hi} "
-             "AND state='queued' RETURNING id")
+        q = f"DELETE FROM {t} WHERE id BETWEEN {lo} AND {hi} AND state='queued'"
         print("delete:", json.dumps(bridge("sqlq", {"q": q}), ensure_ascii=False)[:400])
         d = bridge("sqlq", {"q": f"SELECT id,state FROM {t} WHERE id BETWEEN {lo} AND {hi}"})
         print("qoldiq:", json.dumps(d.get("rows"), ensure_ascii=False)[:300])
