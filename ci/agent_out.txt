@@ -1,7 +1,15 @@
--rw-r--r-- 1 runner runner 5120 Dec 31 18:46 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 31 18:48 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge unqueue -> HTTP 200
-unqueue: {"deleted_targets": ["5/1/363", "5/1/364", "5/1/365", "5/1/366", "5/1/367", "5/1/368", "5/1/369", "5/1/370"], "ok": true, "running_left": []}
 == bridge sqlq -> HTTP 200
-qoldiq: [{"id": 4570, "state": "running"}]
+queued 4570: {"ok": true}
+== bridge unqueue -> HTTP 200
+unqueue: {"deleted_targets": ["5/1/362"], "ok": true, "running_left": []}
+== bridge sqlq -> HTTP 200
+qoldiq (anibla_jobs): []
+== bridge sqlq -> HTTP 200
+qismlar (anime 11): [{"anime_id": 11, "epizod_id": 1347, "epizod_number": 1, "season_id": 1}]
+== bridge sqlq -> HTTP 200
+tg_files: []
+== bridge sqlq -> HTTP 200
+bot_parts: []
