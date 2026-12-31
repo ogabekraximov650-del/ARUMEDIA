@@ -57,6 +57,21 @@ def pick_app(default=None, main_only=False):
     return min(POOL, key=lambda a: COOL.get(id(a), 0))
 
 
+BUSY: set = set()   # hozir shu jarayonda fayl yuklayotgan sessiyalar (parallel oqimlar)
+BUSY_LOCK = None    # asyncio.Lock — pastda `main()` da yaratiladi
+
+
+def pick_free():
+    """Parallel oqim uchun BO'SH sessiya: FloodWait'da emas va hozir band bo'lmagan.
+    Bo'sh bo'lmasa `None` (oqim biroz kutadi) — claim qilinmaydi, ish boshqa run'ga qoladi."""
+    now = time.time()
+    for a in POOL:
+        if COOL.get(id(a), 0) <= now and id(a) not in BUSY:
+            BUSY.add(id(a))
+            return a
+    return None
+
+
 def flood(app, secs):
     COOL[id(app)] = max(COOL.get(id(app), 0), time.time() + int(secs) + 1)
     # UZ: COOL faqat shu processda yashaydi — run tugagach yo'qoladi va KEYINGI run yana
@@ -640,9 +655,13 @@ async def main():
                     log(f"  {getattr(c, 'my_uid', '?')}: FloodWait {int(until - now)}s qoldi — chetlab o'tiladi")
         except Exception as ex:  # noqa: BLE001
             log(f"cool holati olinmadi: {ex}")
-        start = pick_app(POOL[0])
-        log(f"Boshlovchi sessiya: {getattr(start, 'my_uid', '?')}")
-        await _main(start)
+        # PARALLEL: nechta bo'sh sessiya bo'lsa, shuncha oqim — FloodWait bitta accountni
+        # to'xtatsa, qolganlari yuklashda davom etadi (avval hammasi bitta fayl ortida kutardi).
+        par = int(os.environ.get("UP_JOBS", "0") or 0) or min(3, len(POOL))
+        par = max(1, min(par, len(POOL)))
+        ready = [c for c in POOL if COOL.get(id(c), 0) <= time.time()] or POOL
+        log(f"Parallel oqim: {par} ta (sessiyalar: {len(POOL)}, tayyor: {len(ready)})")
+        await asyncio.gather(*[_main(ready[i % len(ready)], par) for i in range(par)])
     finally:
         for c in started:
             try:
@@ -651,7 +670,9 @@ async def main():
                 pass
 
 
-async def _main(app):
+async def _main(app, par: int = 1):
+    """`par` > 1 bo'lsa — bir nechta oqim PARALLEL: har biri o'z sessiyasi va o'z ishini oladi
+    (FloodWait bitta accountni to'xtatsa, boshqalari davom etadi)."""
     if True:
         me = await app.get_me()
         started_bot = False
@@ -660,9 +681,18 @@ async def _main(app):
         seen_kinds = set()
         sib_wait = 0
         while time.time() - T0 < START_BUDGET:
-            job = api("claim", {"runner": RUNNER, "uid": me.id, "uids": [c.my_uid for c in POOL],
-                                **({"group": group} if group else {})})
-            if group and (job.get("none") or not job.get("file")):
+            if par > 1:
+                nxt = pick_free()
+                if nxt is None:
+                    # Hamma sessiya band yoki FloodWait'da — biroz kutamiz (claim qilmaymiz).
+                    await asyncio.sleep(5)
+                    continue
+                app = nxt
+            grp = group if par <= 1 else ""
+            job = api("claim", {"runner": f"{RUNNER}-{getattr(app, 'my_uid', '?')}", "uid": me.id,
+                                "uids": [c.my_uid for c in POOL],
+                                **({"group": grp} if grp else {})})
+            if grp and (job.get("none") or not job.get("file")):
                 # Shu sifatning ikkinchi fayli (MP4 <-> fMP4) hali R2'ga yetib kelmagan bo'lishi mumkin — qisqa kutiladi.
                 if len(seen_kinds) < 2 and sib_wait < SIBLING_WAIT:
                     await asyncio.sleep(20)
@@ -688,7 +718,8 @@ async def _main(app):
                         log(f"botga /start yuborilmadi ({getattr(c, 'my_uid', '?')}): {ex}")
             # Har fayl oldidan bo'sh (FloodWait'da bo'lmagan) sessiya tanlanadi — bittasi
             # dam olsa, keyingi fayl boshqasi bilan ketadi.
-            app = pick_app(app)
+            if par <= 1:
+                app = pick_app(app)
             try:
                 await one(app, job)
                 worked += 1
@@ -699,6 +730,8 @@ async def _main(app):
                 except Exception as e2:  # noqa: BLE001
                     log(f"fail yozilmadi: {e2}")
                 await asyncio.sleep(15)
+            finally:
+                BUSY.discard(id(app))
         log(f"Run tugadi. Yuklandi: {worked}")
         ST.set("", "idle")
         ST.push(True)

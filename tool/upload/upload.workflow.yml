@@ -23,6 +23,13 @@ jobs:
     timeout-minutes: 90
     env:
       API_BASE: ${{ secrets.API_BASE || 'https://arumediatv.uzcom.workers.dev' }}
+      # UZ: bir vaqtda nechta fayl PARALLEL yuklanadi (nechta sessiya bo'lsa, shuncha oqim;
+      # FloodWait bitta accountni to'xtatsa, boshqalari davom etadi).
+      UP_JOBS: '4'
+      # Bitta fayl ichidagi ulanishlar soni (Telegram'ga parallel so'rovlar).
+      UP_CONN: '2'
+      UP_WORKERS: '4'
+
     steps:
       - uses: actions/checkout@v4
 
