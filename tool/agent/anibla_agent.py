@@ -5532,6 +5532,17 @@ if __name__ == "__main__":
             d = bridge("sqlq", {"q": "SELECT id,target,state,queued_at FROM anibla_jobs "
                                      "WHERE state='queued' ORDER BY queued_at ASC LIMIT 12"})
             print("anibla navbat:", json.dumps(d.get("rows"), ensure_ascii=False)[:600])
+    elif mode == "delq":
+        # a1 = "anibla:4569-4578" — navbatdagi ishlarni O'CHIRADI (yuklanmayotgan bo'lsa).
+        tbl, _, rng = (a1 or "").partition(":")
+        lo, _, hi = rng.partition("-")
+        lo, hi = int(lo), int(hi or lo)
+        t = "anibla_jobs" if tbl == "anibla" else "post_jobs"
+        q = (f"DELETE FROM {t} WHERE id BETWEEN {lo} AND {hi} "
+             "AND state='queued' RETURNING id")
+        print("delete:", json.dumps(bridge("sqlq", {"q": q}), ensure_ascii=False)[:400])
+        d = bridge("sqlq", {"q": f"SELECT id,state FROM {t} WHERE id BETWEEN {lo} AND {hi}"})
+        print("qoldiq:", json.dumps(d.get("rows"), ensure_ascii=False)[:300])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
