@@ -149,6 +149,18 @@ async fn on_deliver(env: &Env, msg: &Value) -> bool {
         let _ = tg_api(env, "deleteMessage", json!({"chat_id": chat, "message_id": msg_id})).await;
         return true;
     }
+    // MUSOBAQA (bir nechta sessiya bir faylni parallel yuboradi): birinchi yetib kelgani
+    // kanalga o'tadi, qolganlari DARHOL o'chiriladi — kanalda dublikat bo'lmasin.
+    // 15 daqiqalik oyna: undan keyingi qayta yuborish (retry) normal ishlaydi.
+    if let Some(prev) = config_get(env, &format!("dlv_msg_{name}")).await.filter(|v| !v.trim().is_empty()) {
+        let at = config_get(env, &format!("dlv_at_{name}")).await
+            .and_then(|v| v.trim().parse::<i64>().ok()).unwrap_or(0);
+        if at > 0 && now_ms() - at < 15 * 60 * 1000 {
+            log(&format!("{name}: dublikat nusxa ({prev}) — o'chiriladi"));
+            let _ = tg_api(env, "deleteMessage", json!({"chat_id": chat, "message_id": msg_id})).await;
+            return true;
+        }
+    }
     let caption: String = dest["caption"].as_str().unwrap_or("").chars().take(1024).collect();
     let copied = tg_api(env, "copyMessage", json!({
         "chat_id": channel, "from_chat_id": chat, "message_id": msg_id,
@@ -163,6 +175,7 @@ async fn on_deliver(env: &Env, msg: &Value) -> bool {
         return true;
     }
     config_put(env, &format!("dlv_msg_{name}"), &ch_msg.to_string()).await;
+    config_put(env, &format!("dlv_at_{name}"), &now_ms().to_string()).await;
     // TG Download (`dest.tgd_chat`): kanaldagi nusxani havola yuborilgan chatga ham qaytaramiz —
     // shunda foydalanuvchi videoni BOT xabari sifatida ko'radi (akkaunt "o'zi yuborgandek" emas).
     if let Some(to) = dest["tgd_chat"].as_i64().filter(|t| *t != 0 && *t != channel) {

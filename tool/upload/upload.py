@@ -27,6 +27,11 @@ SESSION = str(Path(__file__).with_name("pyro_session"))
 WORK = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "arumediatv_upload"
 RUNNER = f"up-{os.environ.get('GITHUB_RUN_ID', 'local')}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
 START_BUDGET = int(float(os.environ.get("START_BUDGET_MIN", "300")) * 60)
+# Bitta faylni nechta sessiya PARALEL yuklaydi (musobaqa): birinchi tugatgani qoladi,
+# qolganlari bekor qilinadi (foydalanuvchi talabi). 1 = o'chiq.
+RACE_N = max(1, int(os.environ.get("RACE_N", "4")))
+# Bir run bitta faylni yuklab, o'chadi (keyingisini cron/`Davom ettirish` uyg'otadi).
+ONE_FILE = os.environ.get("ONE_FILE", "1") == "1"
 STALL_S = int(os.environ.get("UPLOAD_STALL_SEC", "120"))
 # Yuklash 100% ga yetgach Telegram tasdiqni uzoq kechiktirishi mumkin (akkaunt yuklashi cheklangan): bu vaqtda bekor qilinmaydi,
 # faqat shuncha kutiladi (bot faylni allaqachon olgan bo'lsa — baza yozuvidan bilinadi va kutish tugaydi).
@@ -486,6 +491,33 @@ def callback(cb: dict, msg_id: int):
     raise RuntimeError(f"{cb['path']} ishlamadi")
 
 
+async def race_sessions(app, factory, n: int = None):
+    """Bitta vazifani BIR NECHTA sessiya bilan parallel bajaradi; birinchi tugatgani
+    natijasi olinadi, qolganlari bekor qilinadi (Telegram'da FloodWait bo'lsa ham
+    boshqa account tezroq yetib boradi)."""
+    n = max(1, n or RACE_N)
+    seen, cands = set(), []
+    for a in [app] + list(POOL):
+        if id(a) not in seen:
+            seen.add(id(a))
+            cands.append(a)
+    cands = cands[:n]
+    if len(cands) <= 1:
+        return await factory(cands[0] if cands else app)
+    tasks = [asyncio.create_task(factory(a)) for a in cands]
+    done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+    for t in tasks:
+        if not t.done():
+            t.cancel()
+    ok = [t for t in done if not t.cancelled() and t.exception() is None]
+    log(f"  musobaqa: {len(cands)} sessiya, tugatgan: {len(ok)}")
+    if not ok:
+        for t in done:
+            t.result()
+        raise RuntimeError("musobaqada hech bir sessiya yubora olmadi")
+    return ok[0].result()
+
+
 async def one(app, job: dict):
     if job.get("kind") == "deliver":
         return await one_deliver(app, job)
@@ -553,7 +585,9 @@ async def one_deliver(app, job: dict):
             # (`encupload::on_deliver`) va xabar raqamini beradi (qo'shimcha akkauntlar kanalda a'zo emas).
             from types import SimpleNamespace
             d2 = {**dest, "caption": f"ARUDLV|{name}"}
-            await send_dest(app, d2, path, name, to_override=str(job["bot"]).lstrip("@"))
+            # MUSOBAQA: bir nechta sessiya bir vaqtda yuboradi — birinchisi yutadi.
+            await race_sessions(app, lambda ss: send_dest(ss, d2, path, name,
+                                                          to_override=str(job["bot"]).lstrip("@")))
             mid, end = 0, time.time() + COMMIT_WAIT
             while time.time() < end:
                 mid = int((await asyncio.to_thread(api, "dmsg", {"file": name})).get("msg") or 0)
@@ -577,7 +611,7 @@ async def one_deliver(app, job: dict):
                 log(f"  panel bot yubora olmadi ({type(ex).__name__}: {ex}) — qo'shimcha sessiya bilan urinadi")
                 msg = await send_dest(app, dest, path, name)
         else:
-            msg = await send_dest(app, dest, path, name)
+            msg = await race_sessions(app, lambda ss: send_dest(ss, dest, path, name))
         cb = dest.get("callback")
         if cb:
             if not await asyncio.to_thread(callback, cb, int(msg.id)):
@@ -723,6 +757,9 @@ async def _main(app, par: int = 1):
             try:
                 await one(app, job)
                 worked += 1
+                if ONE_FILE:
+                    log("Bitta fayl yuklandi — run o'chadi (keyingisini cron/`Davom ettirish` uyg'otadi).")
+                    break
             except Exception as ex:  # noqa: BLE001
                 log(f"XATO: {job.get('file')}: {ex}")
                 try:
