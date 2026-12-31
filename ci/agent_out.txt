@@ -1,28 +1,33 @@
--rw-r--r-- 1 runner runner 5120 Dec 31 15:30 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Dec 31 18:39 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-  fasl 1: 450 qism
-  tanlandi: fasl '1' (450 qism)
-AniBla 'one-piece/1': 450 qism, so'ralgan: 361..370
-== bridge queue -> HTTP 200
-  #361: {"episode": 361, "id": 4569, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #362: {"episode": 362, "id": 4570, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #363: {"episode": 363, "id": 4571, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #364: {"episode": 364, "id": 4572, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #365: {"episode": 365, "id": 4573, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #366: {"episode": 366, "id": 4574, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #367: {"episode": 367, "id": 4575, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #368: {"episode": 368, "id": 4576, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #369: {"episode": 369, "id": 4577, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge queue -> HTTP 200
-  #370: {"episode": 370, "id": 4578, "kick": "⚙️ Yuklash ishlayapti — navbatdagilar ketma-ket yuklanadi.", "ok": true, "quality"
-== bridge sqlq -> HTTP 200
-anibla navbat: [{"id": 4498, "queued_at": 1798728222489, "state": "queued", "target": ""}, {"id": 4499, "queued_at": 1798728229245, "state": "queued", "target": ""}, {"id": 4500, "queued_at": 1798728235930, "state": "queued", "target": ""}, {"id": 4501, "queued_at": 1798728257400, "state": "queued", "target": ""}, {"id": 4502, "queued_at": 1798728264107, "state": "queued", "target": ""}, {"id": 4503, "queued_at": 1798728271094, "state": "queued", "target": ""}, {"id": 4504, "queued_at": 1798728290635, "state": "queued", "target": ""}, {"id": 4505, "queued_at": 1798728297665, "state": "queued", "target": ""},
+HTTP 400 https://arumediatv.uzcom.workers.dev/api/bridge
+{"error":"faqat SELECT yoki UPDATE"}
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5543, in <module>
+    print("delete:", json.dumps(bridge("sqlq", {"q": q}), ensure_ascii=False)[:400])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
