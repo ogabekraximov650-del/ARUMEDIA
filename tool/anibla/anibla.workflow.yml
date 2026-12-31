@@ -34,19 +34,42 @@ jobs:
         # UZ: runner obrazida ffmpeg ODATDA o'rnatilgan — bor bo'lsa apt'ga umuman
         # tegmaymiz (apt/dpkg qulfi 12 daqiqa osilib runni yiqitgan edi: run
         # 52567524872, 16:48:10 -> 17:00:23). Kerak bo'lsa qulfni kutamiz.
-        timeout-minutes: 8
+        #
+        # TOPILGAN XATO: 31-dekabr 06:25 run'i SHU qadamda yiqildi (apt tarmoq/mirror
+        # muammosi) — undan keyingi HAMMA qadam `skipped` bo'ldi va navbat 2 soat
+        # to'xtab qoldi. Endi apt ishlamasa STATIK build yuklanadi (apt'siz), ya'ni
+        # tashqi omborga bog'liqlik qolmaydi.
+        timeout-minutes: 12
         run: |
-          if command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; then
-            ffmpeg -version | head -1
-            exit 0
-          fi
+          have() { command -v ffmpeg >/dev/null 2>&1 && command -v ffprobe >/dev/null 2>&1; }
+          if have; then ffmpeg -version | head -1; exit 0; fi
+
           export DEBIAN_FRONTEND=noninteractive
           sudo -E apt-get -o DPkg::Lock::Timeout=180 update -qq || true
-          for i in 1 2 3; do
-            timeout 240 sudo -E apt-get -o DPkg::Lock::Timeout=180 install -y -qq ffmpeg && break
+          for i in 1 2; do
+            timeout 240 sudo -E apt-get -o DPkg::Lock::Timeout=180 install -y -qq ffmpeg || true
+            have && break
             echo "apt urinish $i muvaffaqiyatsiz, qayta urinadi"; sleep 5
           done
-          command -v ffmpeg
+
+          if ! have; then
+            echo "apt ishlamadi — statik ffmpeg yuklanadi"
+            for i in 1 2 3; do
+              curl -fsSL --retry 3 --retry-delay 5 -o /tmp/ff.tar.xz \
+                https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && break
+              echo "statik yuklash urinish $i muvaffaqiyatsiz"; sleep 5
+            done
+            mkdir -p "$HOME/bin"
+            tar -xJf /tmp/ff.tar.xz -C /tmp || tar -xf /tmp/ff.tar.xz -C /tmp
+            cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe "$HOME/bin/" 2>/dev/null || \
+              cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe "$HOME/bin/"
+            chmod +x "$HOME/bin/ffmpeg" "$HOME/bin/ffprobe"
+            echo "$HOME/bin" >> "$GITHUB_PATH"
+            export PATH="$HOME/bin:$PATH"
+          fi
+
+          have || { echo "::error::ffmpeg o'rnatilmadi (apt ham, statik ham)"; exit 1; }
+          ffmpeg -version | head -1
 
       - uses: actions/setup-python@v5
         with:
@@ -108,18 +131,24 @@ jobs:
             gh workflow run anibla.yml --repo "$GITHUB_REPOSITORY"
           fi
 
-      - name: Yuklash yiqilsa navbatni davom ettirish
-        # UZ: 12-qism shu sabab 10 daqiqa kutib qoldi: run "ffmpeg" qadamida yiqildi,
-        # `Davom ettirish` esa `success()` shartli bo'lgani uchun ishlamadi va navbat
-        # faqat cron'ni (10 daqiqa) kutdi. Endi yiqilishda ham navbat bo'lsa yangi run
-        # ochiladi. Cheksiz halqa bo'lmasin: faqat yuklash qadami HAQIQATAN boshlangan
-        # bo'lsa (sozlash xatosi — cron hal qiladi) va navbatda ish bo'lsa.
-        if: failure() && steps.up.outcome != 'skipped' && steps.up.outcome != ''
+      - name: Yiqilsa ham navbatni davom ettirish
+        # UZ: 31-dekabr 06:25 dagi run "ffmpeg" (sozlash) qadamida yiqildi — keyingi
+        # qadamlar `skipped` bo'ldi, navbat 2 soat to'xtadi. Endi HAR QANDAY yiqilishda
+        # navbat bo'sh bo'lmasa yangi run ochiladi. Cheksiz halqa bo'lmasin: ketma-ket
+        # 3 ta yiqilishdan keyin to'xtaydi (sozlash butunlay buzilgan bo'lsa cron hal qiladi).
+        if: failure()
         timeout-minutes: 8
         env:
           GH_TOKEN: ${{ github.token }}
           ENCODE_TOKEN: ${{ secrets.ENCODE_TOKEN }}
         run: |
+          fails=$(gh run list --workflow anibla.yml --repo "$GITHUB_REPOSITORY" --limit 3 \
+            --json conclusion --jq '[.[] | select(.conclusion=="failure")] | length' 2>/dev/null || echo 0)
+          echo "Ketma-ket yiqilishlar: ${fails:-0}"
+          if [ "${fails:-0}" -ge 3 ]; then
+            echo "3 ta ketma-ket yiqilish — avto-qayta ishga tushirish to'xtatildi (cron davom ettiradi)"
+            exit 0
+          fi
           N=$(curl -fsS -X POST -H "X-Encode-Token: $ENCODE_TOKEN" -H "Content-Type: application/json" \
             -d '{"act":"status"}' "$API_BASE/api/bridge" \
             | jq '[.anibla[]? | select(.state=="queued")] | length')
