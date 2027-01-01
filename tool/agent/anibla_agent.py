@@ -5548,6 +5548,32 @@ if __name__ == "__main__":
                   ensure_ascii=False)[:300])
             d = bridge("sqlq", {"q": f"SELECT id,state FROM post_jobs WHERE id BETWEEN {lo} AND {hi} LIMIT 20"})
         print("qoldiq:", json.dumps(d.get("rows"), ensure_ascii=False)[:300])
+    elif mode == "ghcheck":
+        # GitHub Actions ichidan tekshiruv: `gh_token.enc` ni ENCODE_TOKEN bilan ochib,
+        # qaysi akkaunt nomidan ishlashini va `uzcoders0001` ga kirish bor-yo'qligini ko'rsatadi.
+        import subprocess
+        k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
+        enc = Path("tool/encode/gh_token.enc")
+        tok = ""
+        if enc.exists():
+            r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                                "-pass", "env:K", "-in", str(enc)],
+                               env={**os.environ, "K": k}, capture_output=True)
+            tok = r.stdout.decode().strip()
+        print("token bor:", bool(tok), "uzunlik:", len(tok))
+        H = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
+        for path_ in ("/user", "/users/uzcoders0001", "/repos/uzcoders0001/avtoencode"):
+            c, t = http("https://api.github.com" + path_, headers=H)
+            body = t.decode(errors="replace")
+            if path_ == "/user" and c == 200:
+                d = json.loads(body)
+                print(f"  {path_} -> {c} login={d.get('login')} id={d.get('id')}")
+            else:
+                print(f"  {path_} -> {c} {body[:160]}")
+        c, t = http("https://api.github.com/user/repos?per_page=100", headers=H)
+        if c == 200:
+            names = [x["full_name"] for x in json.loads(t)]
+            print(f"  ko'rinadigan repolar: {len(names)}; birinchilari: {names[:5]}")
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
