@@ -1,12 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 11:34 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 11:36 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"n": 0}]}
 == bridge sqlq -> HTTP 200
-encode_jobs: 129 epizod_db: 450
-mos qismlar: 116 namuna: [(1586, 335), (1587, 336), (1588, 337)] oxiri: [(1699, 448), (1700, 449), (1701, 450)]
+[1] {"ok": true, "rows": [{"epizod_id": 15, "queued_at": 1797619379823}, {"epizod_id": 16, "queued_at": 1797619379823}, {"epizod_id": 17, "queued_at": 1797619379823}]}
 == bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-update: {"ok": true}
-== bridge sqlq -> HTTP 200
-boshiga o'tdi (queued_at<0): [{"n": 0}]
+[2] {"ok": true, "rows": [{"epizod_id": 1701, "queued_at": 1798245665815}, {"epizod_id": 1700, "queued_at": 1798245665814}]}
