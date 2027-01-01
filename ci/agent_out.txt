@@ -1,7 +1,8 @@
--rw-r--r-- 1 runner runner 5120 Dec 31 18:49 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 06:13 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": []}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"n": 0}]}
+token bor: True uzunlik: 40
+  /user -> 200 login=uzcoders0001 id=376221746
+  /users/uzcoders0001 -> 200 {"login":"uzcoders0001","id":376221746,"node_id":"U_kgDOFmywMg","avatar_url":"https://avatars.githubusercontent.com/u/376221746?v=4","gravatar_id":"","url":"htt
+  /repos/uzcoders0001/avtoencode -> 200 {"id":1520228501,"node_id":"R_kgDOWpzYlQ","name":"avtoencode","full_name":"uzcoders0001/avtoencode","private":true,"owner":{"login":"uzcoders0001","id":37622174
+  ko'rinadigan repolar: 1; birinchilari: ['uzcoders0001/avtoencode']
