@@ -1,11 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 14:06 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 14:08 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-OLDIN: [{"n": 1, "state": "cup"}, {"n": 1, "state": "failed"}, {"n": 126, "state": "ready"}, {"n": 2, "state": "staging"}, {"n": 1, "state": "storing"}, {"n": 37, "state": "uploaded"}]
-== bridge sqlq -> HTTP 200
-bo'shatildi: {"ok": true}
-== bridge sqlq -> HTTP 200
-KEYIN: [{"n": 1, "state": "cup"}, {"n": 1, "state": "failed"}, {"n": 126, "state": "ready"}, {"n": 2, "state": "staging"}, {"n": 38, "state": "uploaded"}]
-vdstore dispatch -> HTTP 204
-run 53133006434 cancel -> HTTP 202 {}
+run=53149368076 VD — R2 -> Telegram (18 MiB bo'laklar) pending - created=2027-01-01T14:06:48Z event=workflow_dispatch
