@@ -1,65 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 13:54 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 14:01 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-run=53133006434 Avto-kodlash 1080p (H.265) in_progress - created=2027-01-01T11:37:16Z event=workflow_dispatch
-  job encode in_progress
-    1. Set up job -> success
-    2. Navbat -> success
-    3. Run actions/checkout@v4 -> success
-    4. ffmpeg -> success
-    5. Run actions/setup-python@v5 -> success
-    6. Python paketlari -> success
-    7. Telegram sessiyasi -> success
-    8. Yuklovchi sessiyalar (asl video uchun) -> success
-    9. Kodlash (1080p) -> None
-    10. Sessiyani o'chirish -> None
-    11. Davom ettirish -> None
-    21. Post Run actions/setup-python@v5 -> None
-    22. Post Run actions/checkout@v4 -> None
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 60, in _job_log
-    with op.open(req, timeout=90) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 302: Found
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5793, in <module>
-    c3, t3 = _job_log(H, f"https://api.github.com/repos/{repo}/actions/jobs/{j['id']}/logs")
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 66, in _job_log
-    with urllib.request.urlopen(loc, timeout=120) as r2:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 404: The specified blob does not exist.
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": []}
+== bridge sqlq -> HTTP 200
+[1] {"ok": true, "rows": []}
+== bridge sqlq -> HTTP 200
+[2] {"ok": true, "rows": [{"n": 755}]}
+== bridge sqlq -> HTTP 200
+[3] {"ok": true, "rows": [{"epizod_id": 1545, "key_1080p": "ca4b9838969ed4ba68f4dcca00863503557dd260b7145dad5b9e440c4277566c", "q1080_vd_chunks": 10, "size_1080p": 175364618}, {"epizod_id": 1007, "key_1080p": "4049f068527588ec0f51eb2968fcfb2f897d36e29b73139da9c23211c8ece1ae", "q1080_vd_chunks": 9, "size_1080p": 156720459}, {"epizod_id": 959, "key_1080p": "48cf46a9078abece1aa62436175019791b4608cadca1a0a5a3b19d3151288cbc", "q1080_vd_chunks": null, "size_1080p": 88941373}, {"epizod_id": 958, "key_1080p": "b879e0d31ea1b25b52141b3afd5fe02962bd1f4f32f206c8b81161e5559ea1e3", "q1080_vd_chunks": null, "size_1080p": 96344538}]}
