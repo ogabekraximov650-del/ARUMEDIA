@@ -346,7 +346,11 @@ fun SeasonScreen(
             if (!playRequests.isCurrent(request)) return@launch
             val src = result.source
             if (src == null) {
-                player.error = result.message ?: "Videoni ochib bo'lmadi"
+                player.error = if (result.autoRetry && pendingRetries >= 3) {
+                    "Video hozircha ochilmadi. Qayta urinish tugmasini bosing."
+                } else {
+                    result.message ?: "Videoni ochib bo'lmadi"
+                }
                 if (result.autoRetry && pendingRetries < 3) {
                     pendingRetries++
                     scope.launch {

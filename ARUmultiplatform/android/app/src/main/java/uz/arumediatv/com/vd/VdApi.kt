@@ -34,6 +34,7 @@ object VdApi {
         val fresh: Boolean get() = !gated || System.currentTimeMillis() - at < GATED_TTL_MS
         /** Birinchi bo'lak Telegram'ga saqlangan bo'lsa pleyer ochiladi (qolganlari saqlanguncha kutadi). */
         val playable: Boolean get() = size > 0 && (key.length == 32 || key.length == 64) && (ready || stored > 0)
+        val preparing: Boolean get() = size > 0 && (key.length == 32 || key.length == 64) && stored <= 0 && (state == "storing" || state == "uploaded")
     }
 
     enum class LookupState { PLAYABLE, PENDING, MISSING, ERROR }
@@ -75,7 +76,10 @@ object VdApi {
         if (r.ok) {
             val f = r.json?.optJSONObject("files")?.optJSONObject(name) ?: return LookupResult(LookupState.MISSING)
             val info = parseInfo(name, f)
-            if (!info.playable) return LookupResult(LookupState.PENDING, info)
+            if (!info.playable) {
+                val state = if (info.preparing) LookupState.PENDING else LookupState.MISSING
+                return LookupResult(state, info)
+            }
             rememberInfo(ctx, info)
             return LookupResult(LookupState.PLAYABLE, info)
         }
