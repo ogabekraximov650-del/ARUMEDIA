@@ -1,37 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 14:03 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 14:06 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"n": 1, "state": "cup"}, {"n": 1, "state": "failed"}, {"n": 126, "state": "ready"}, {"n": 2, "state": "staging"}, {"n": 1, "state": "storing"}, {"n": 37, "state": "uploaded"}]}
-HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
-{"error":"column \"rowid\" does not exist","ok":false}
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 4951, in <module>
-    cmd_sqlall(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1841, in cmd_sqlall
-    d = bridge("sqlq", {"q": q})
-        ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 70, in bridge
-    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
-    with urllib.request.urlopen(req, timeout=90) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+OLDIN: [{"n": 1, "state": "cup"}, {"n": 1, "state": "failed"}, {"n": 126, "state": "ready"}, {"n": 2, "state": "staging"}, {"n": 1, "state": "storing"}, {"n": 37, "state": "uploaded"}]
+== bridge sqlq -> HTTP 200
+bo'shatildi: {"ok": true}
+== bridge sqlq -> HTTP 200
+KEYIN: [{"n": 1, "state": "cup"}, {"n": 1, "state": "failed"}, {"n": 126, "state": "ready"}, {"n": 2, "state": "staging"}, {"n": 38, "state": "uploaded"}]
+vdstore dispatch -> HTTP 204
+run 53133006434 cancel -> HTTP 202 {}
