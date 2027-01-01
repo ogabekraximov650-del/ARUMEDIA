@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT COUNT(*) AS n FROM encode_jobs WHERE anime_id=5 AND season_id=1 AND state='queued' AND queued_at < 1000000 LIMIT 1\", \"SELECT epizod_id, queued_at FROM encode_jobs WHERE anime_id=5 AND season_id=1 AND state='queued' ORDER BY queued_at ASC LIMIT 3\"]", "arg2": "", "arg3": "", "ts": 1798520000}
+{"mode": "secset", "arg1": "", "arg2": "", "arg3": "", "ts": 1798522000}
