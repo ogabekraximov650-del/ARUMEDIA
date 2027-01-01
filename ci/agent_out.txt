@@ -1,34 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 11:18 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 11:21 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 oraliq: 335..450
-HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
-{"error":"SQLite failure: `no such column: epizod_number`","ok":false}
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5820, in <module>
-    head = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n, MIN(epizod_number) AS lo, MAX(epizod_number) AS hi "
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 70, in bridge
-    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
-    with urllib.request.urlopen(req, timeout=90) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+== bridge sqlq -> HTTP 200
+bazada topildi: 116 birinchi/oxirgi: 335 450
+== bridge sqlq -> HTTP 200
+== bridge sqlq -> HTTP 200
+update: {"ok": true}
+== bridge sqlq -> HTTP 200
+kodlash navbat boshi: [{"epizod_id": 15, "epizod_number": 1, "queued_at": 1797619379823, "state": "queued"}, {"epizod_id": 16, "epizod_number": 1, "queued_at": 1797619379823, "state": "queued"}, {"epizod_id": 17, "epizod_number": 2, "queued_at": 1797619379823, "state": "queued"}, {"epizod_id": 18, "epizod_number": 3, "queued_at": 1797619379823, "state": "queued"}, {"epizod_id": 19, "epizod_number": 4, "queued_at": 1797619379823, "state": "queued"}, {"epizod_id": 20, "epizod_number": 5, "queued_at": 1797619379823, "state": "queued"}, {"epizod_id": 21, "epizod_number": 6, "queued_at": 1797619379823, "state": "queued"
