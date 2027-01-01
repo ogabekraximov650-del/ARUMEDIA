@@ -5574,6 +5574,15 @@ if __name__ == "__main__":
         if c == 200:
             names = [x["full_name"] for x in json.loads(t)]
             print(f"  ko'rinadigan repolar: {len(names)}; birinchilari: {names[:5]}")
+    elif mode == "gsync":
+        # To'plamlarni (`tool/**`, `.github/workflows/*`) `gh_repo.txt` dagi repoga ko'chiradi.
+        # Token — `tool/encode/gh_token.enc` (ENCODE_TOKEN bilan ochiladi).
+        import subprocess
+        r = subprocess.run(["python3", "tool/packs/sync_repo.py"], capture_output=True, text=True)
+        print("rc:", r.returncode)
+        print((r.stdout or "")[-3000:])
+        if r.returncode != 0:
+            print("STDERR:", (r.stderr or "")[-1500:])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
