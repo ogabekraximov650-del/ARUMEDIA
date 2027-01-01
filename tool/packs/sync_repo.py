@@ -33,14 +33,11 @@ FILES = {
     # bu yerdagi o'zgarishlar (masalan qadalgan holat xabari) u yerga
     # yetib bormasdi.
     "tool/encode/run.py": ENC / "run.py",
+    # Asosiy account sessiyasi (AES, kalit ENCODE_TOKEN) — anibla/kodlash uchun kerak.
+    # R2 yuklovchi buni ISHLATMAYDI (uning o'z `pool/` accountlari bor).
+    "tool/encode/session.enc": ENC / "session.enc",
 }
 # "Post kodlash" (kodlash botining ikkinchi bo'limi) — ALOHIDA workflow `post.yml`.
-# Yuklovchi (R2 -> Telegram) sessiyalari: `tool/encode/pool/*.enc` (AES, kalit ENCODE_TOKEN).
-# Asosiy akkaunt ham shu yerga qo'shildi (`main.enc`) — uploader asosiy sessiyani to'g'ridan
-# ishlatmaydi, faqat pool orqali oladi.
-for _p in sorted((HERE.parent / "encode" / "pool").glob("*.enc")):
-    FILES[f"tool/encode/pool/{_p.name}"] = _p
-
 FILES[".github/workflows/post.yml"] = HERE.parent / "post" / "post.workflow.yml"
 for _src in sorted((HERE.parent / "post").iterdir()):
     if _src.is_file() and _src.suffix in (".py", ".sh", ".png"):
