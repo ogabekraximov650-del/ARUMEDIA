@@ -46,6 +46,26 @@ def http(url, method="GET", body=None, headers=None):
         raise
 
 
+
+def _job_log(H, url):
+    """GitHub job log: 302 -> Azure. `Authorization` sarlavhasini Azure'ga YUBORMASLIK kerak
+    (401 beradi). Shuning uchun redirect qo'lda olinadi, keyin sarlavhasiz yuklanadi."""
+    import urllib.request
+    class NR(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+    op = urllib.request.build_opener(NR)
+    req = urllib.request.Request(url, headers=H)
+    try:
+        with op.open(req, timeout=90) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        loc = e.headers.get("Location")
+        if not loc:
+            return e.code, b""
+        with urllib.request.urlopen(loc, timeout=120) as r2:
+            return r2.status, r2.read()
+
 def bridge(act, payload):
     c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
     print(f"== bridge {act} -> HTTP {c}")
@@ -5765,7 +5785,7 @@ if __name__ == "__main__":
             print(f"  job {j.get('name')} {j.get('conclusion') or j.get('status')}")
             for st in j.get("steps", []):
                 print(f"    {st.get('number')}. {st.get('name')} -> {st.get('conclusion')}")
-            c3, t3 = http(f"https://api.github.com/repos/{repo}/actions/jobs/{j['id']}/logs", headers=H)
+            c3, t3 = _job_log(H, f"https://api.github.com/repos/{repo}/actions/jobs/{j['id']}/logs")
             if c3 != 200:
                 print(f"    log HTTP {c3}")
                 continue
