@@ -1,15 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 19:48 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 19:54 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"anime_id": 5, "created_at": 1798730455901, "epizod_id": 1590, "epizod_number": 339, "origin_size": 0, "origin_video": "", "q1080_vd_chunks": null, "q1080_vd_msgs": null, "q360_vd_chunks": 4, "q360_vd_msgs": "26454,26455,26456,26457", "q480_vd_chunks": 4, "q480_vd_msgs": "25813,25823,25824,25825", "q720_vd_chunks": 6, "q720_vd_msgs": "26800,26801,26802,26803,26804,26805", "ready_at": 1798733416115, "season_id": 1, "size_1080p": 137462801, "size_360p": 58487992, "size_480p": 69269495, "size_720p": 97532705, "url_1080p": "ep_5_1_1590_1080p_339.mp4", "url_360p": "ep_5_1_1590_360p_1798730455901.mp4", "url_480p": "ep_5_1_1590_480p_1798730455901.mp4", "url_720p": "ep_5_1_1590_720p_339.mp4"}]}
+[0] {"ok": true, "rows": [{"chunks": 8, "created": 1798824965953, "lease": 1798833945878, "name": "ep_5_1_1590_1080p_339.mp4", "size": 137462801, "state": "storing", "stored_chunks": 0, "tries": 1}]}
 == bridge sqlq -> HTTP 200
 [1] {"ok": true, "rows": []}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": []}
+[2] {"ok": true, "rows": [{"q1080_vd_chunks": null, "q1080_vd_msgs": null, "ready_at": 1798733416115, "size_1080p": 137462801, "url_1080p": "ep_5_1_1590_1080p_339.mp4"}]}
 == bridge sqlq -> HTTP 200
 [3] {"ok": true, "rows": []}
-== bridge sqlq -> HTTP 200
-[4] {"ok": true, "rows": [{"chunks": 8, "created": 1798824965953, "lease": 1798833945878, "name": "ep_5_1_1590_1080p_339.mp4", "size": 137462801, "state": "storing", "tries": 1}]}
-== bridge sqlq -> HTTP 200
-[5] {"ok": true, "rows": []}
