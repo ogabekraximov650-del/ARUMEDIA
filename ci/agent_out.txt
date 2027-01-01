@@ -1,57 +1,34 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 11:15 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 11:18 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-run=53128209005 R2 -> Telegram yuklovchi completed success created=2027-01-01T10:52:37Z event=schedule
-  job upload success
-    1. Set up job -> success
-    2. Run actions/checkout@v4 -> success
-    3. Run actions/setup-python@v5 -> success
-    4. Python paketlari -> success
-    5. Telegram sessiyalari -> success
-    6. R2 -> Telegram -> success
-    7. Sessiyani o'chirish -> success
-    8. Davom ettirish -> skipped
-    15. Post Run actions/setup-python@v5 -> success
-    16. Post Run actions/checkout@v4 -> success
-    17. Complete job -> success
-    ---- log dumi (40) ----
-    2027-01-01T10:52:47.6456463Z 10:52:47 XATO: qo'shimcha sessiya yo'q. Yuklovchi asosiy akkauntni ishlatmaydi — panel botda «🗂 Yuklovchi sessiyalar» orqali kamida bitta akkaunt qo'shing.
-    2027-01-01T10:52:48.1611098Z ##[group]Run rm -f tool/upload/pool_*.session
-    2027-01-01T10:52:48.1611504Z [36;1mrm -f tool/upload/pool_*.session[0m
-    2027-01-01T10:52:48.1653479Z shell: /usr/bin/bash -e {0}
-    2027-01-01T10:52:48.1653738Z env:
-    2027-01-01T10:52:48.1654100Z   API_BASE: ***
-    2027-01-01T10:52:48.1654313Z   UP_JOBS: 1
-    2027-01-01T10:52:48.1654527Z   UPLOAD_TRIES: 4
-    2027-01-01T10:52:48.1654738Z   MIN_MBPS: 1
-    2027-01-01T10:52:48.1654945Z   SPEED_WARMUP: 25
-    2027-01-01T10:52:48.1655163Z   COOL_SLOW: 180
-    2027-01-01T10:52:48.1655365Z   UP_CONN: 2
-    2027-01-01T10:52:48.1655559Z   UP_WORKERS: 4
-    2027-01-01T10:52:48.1655780Z   ONE_FILE: 1
-    2027-01-01T10:52:48.1656052Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T10:52:48.1656495Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-    2027-01-01T10:52:48.1656933Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T10:52:48.1657325Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T10:52:48.1658024Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T10:52:48.1658430Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-    2027-01-01T10:52:48.1658762Z ##[endgroup]
-    2027-01-01T10:52:48.1842129Z Post job cleanup.
-    2027-01-01T10:52:48.3066618Z (node:2488) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-    2027-01-01T10:52:48.3067767Z (Use `node --trace-deprecation ...` to show where the warning was created)
-    2027-01-01T10:52:48.3273714Z Post job cleanup.
-    2027-01-01T10:52:48.4258305Z [command]/usr/bin/git version
-    2027-01-01T10:52:48.4288101Z git version 2.56.1
-    2027-01-01T10:52:48.4326796Z Temporarily overriding HOME='/home/runner/work/_temp/c9e504d4-46b0-4325-b47b-50b6a69e2a99' before making global git config changes
-    2027-01-01T10:52:48.4328736Z Adding repository directory to the temporary git global config as a safe directory
-    2027-01-01T10:52:48.4333187Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/avtoencode/avtoencode
-    2027-01-01T10:52:48.4376137Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-    01T10:52:48.4415132Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-    2027-01-01T10:52:48.4769233Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-    2027-01-01T10:52:48.4798915Z http.https://github.com/.extraheader
-    2027-01-01T10:52:48.4814018Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-    dule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-    2027-01-01T10:52:48.5156705Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-    2027-01-01T10:52:48.5199255Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-    2027-01-01T10:52:48.5643316Z Cleaning up orphan processes
-    re being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+oraliq: 335..450
+HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
+{"error":"SQLite failure: `no such column: epizod_number`","ok":false}
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5820, in <module>
+    head = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n, MIN(epizod_number) AS lo, MAX(epizod_number) AS hi "
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 70, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
