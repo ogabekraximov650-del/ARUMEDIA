@@ -1,4 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 13:53 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 13:54 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 run=53133006434 Avto-kodlash 1080p (H.265) in_progress - created=2027-01-01T11:37:16Z event=workflow_dispatch
