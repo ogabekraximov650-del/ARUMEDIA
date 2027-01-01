@@ -1,1 +1,1 @@
-{"mode": "ghlog", "arg1": "1080", "arg2": "", "arg3": "", "ts": 1798526000}
+{"mode": "sqlall", "arg1": "[\"SELECT state, COUNT(*) AS n FROM r2_files GROUP BY state LIMIT 10\", \"SELECT file_name, quality, state, size, attempts FROM r2_files ORDER BY created_at DESC LIMIT 6\", \"SELECT COUNT(*) AS n FROM epizod_db WHERE size_1080p > 0 AND key_1080p != '' LIMIT 1\", \"SELECT epizod_id, size_1080p, key_1080p, q1080_vd_chunks FROM epizod_db WHERE key_1080p != '' ORDER BY epizod_id DESC LIMIT 4\"]", "arg2": "", "arg3": "", "ts": 1798527000}
