@@ -1704,22 +1704,19 @@ def cmd_first(jwt, spec, slug):
     print("epizod_id:", eids)
     dem = bridge("sqlq", {"q": "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' LIMIT 1"})
     em = int((dem.get("rows") or [{}])[0].get("m") or 0)
-    efirst = (em if em > 0 else now) - 60000
-    print("encode navbatining eng kichigi:", em, "-> yangi:", efirst)
+    print("encode navbatining eng kichigi:", em)
     for eid in eids:
         dq = bridge("sqlq", {"q": f"SELECT queued_at,state,done FROM encode_jobs WHERE anime_id={a} "
                                    f"AND season_id={s} AND epizod_id={eid} LIMIT 2"})
         print("encode qatori:", json.dumps(dq.get("rows"), ensure_ascii=False)[:200])
-        d2 = bridge("sqlq", {"q": f"UPDATE encode_jobs SET queued_at={efirst}, state='queued', runner='', lease_until=0 "
-                                   f"WHERE anime_id={a} AND season_id={s} AND epizod_id={eid}"})
-        print("encode -> birinchi:", json.dumps(d2, ensure_ascii=False)[:200])
+        print("encode queued_at o'zgartirilmadi; avval baza auditini qiling.")
     for q in ("SELECT target,queued_at FROM anibla_jobs WHERE state='queued' "
               "ORDER BY (target IS NULL OR target='') DESC, queued_at ASC LIMIT 3",
               "SELECT anime_id,season_id,epizod_id,queued_at FROM encode_jobs "
               "WHERE state='queued' ORDER BY queued_at ASC LIMIT 3"):
         dd = bridge("sqlq", {"q": q})
         print("navbat boshi:", json.dumps(dd.get("rows"), ensure_ascii=False)[:300])
-    print("navbat boshiga qo'yildi")
+    print("AniBla navbati boshiga qo'yildi; encode queued_at o'zgartirilmadi")
 
 
 def cmd_wipeseason(aid, sid):
@@ -5807,93 +5804,32 @@ if __name__ == "__main__":
             print("    ---- log dumi (40) ----")
             for ln in lines[-40:]:
                 print("    " + ln[-200:])
-    elif mode == "epall":
-        # a1 = "5/1/335-450" — shu oraliqdagi qismlarni QISM RAQAMI TARTIBIDA kodlash navbati boshiga.
-        parts_ = (a1 or "").split("/")
-        a_, s_ = int(parts_[0]), int(parts_[1])
-        lo_, hi_ = (0, 10 ** 6)
-        if len(parts_) > 2 and "-" in parts_[2]:
-            l, _, h = parts_[2].partition("-")
-            lo_, hi_ = int(l), int(h)
-        print(f"oraliq: {lo_}..{hi_}")
-        eps = bridge("sqlq", {"q": "SELECT epizod_id, epizod_number FROM epizod_db "
-                                    f"WHERE anime_id={a_} AND season_id={s_} "
-                                    f"AND epizod_number BETWEEN {lo_} AND {hi_} ORDER BY epizod_number ASC LIMIT 300"})
-        rows = eps.get("rows") or []
-        first_n = rows[0].get("epizod_number") if rows else None
-        last_n = rows[-1].get("epizod_number") if rows else None
-        print("bazada topildi:", len(rows), "birinchi/oxirgi:", first_n, last_n)
-        mn = bridge("sqlq", {"q": "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' "
-                                  f"AND NOT (anime_id={a_} AND season_id={s_}) LIMIT 1"})
-        base = ((mn.get("rows") or [{}])[0] or {}).get("m") or 0
-        target = int(base) - 200000 if base else 1
-        up = bridge("sqlq", {"q": "UPDATE encode_jobs SET queued_at = "
-                                   f"{target} + (SELECT epizod_number FROM epizod_db d WHERE d.epizod_id = encode_jobs.epizod_id LIMIT 1) "
-                                   f"WHERE anime_id={a_} AND season_id={s_} AND state='queued' AND epizod_id IN "
-                                   f"(SELECT epizod_id FROM epizod_db WHERE anime_id={a_} AND season_id={s_} "
-                                   f"AND epizod_number BETWEEN {lo_} AND {hi_})"})
-        print("update:", json.dumps(up, ensure_ascii=False)[:200])
-        d = bridge("sqlq", {"q": "SELECT e.epizod_id, d.epizod_number, e.queued_at, e.state FROM encode_jobs e "
-                                 "LEFT JOIN epizod_db d ON d.epizod_id = e.epizod_id "
-                                 f"WHERE e.anime_id={a_} AND e.season_id={s_} AND e.state='queued' "
-                                 "ORDER BY e.queued_at ASC LIMIT 10"})
-        print("kodlash navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:600])
-    elif mode == "epfix":
-        # a1 = "5/1/335-450" — kodlash navbatidagi qismlarni RAQAM bo'yicha boshiga suradi.
-        # `encode_jobs` da raqam yo'q: epizod_db bilan mos kalitni AVTOMATIK topamiz.
-        parts_ = (a1 or "").split("/")
-        a_, s_ = int(parts_[0]), int(parts_[1])
-        lo_, hi_ = 0, 10 ** 6
-        if len(parts_) > 2 and "-" in parts_[2]:
-            l, _, h = parts_[2].partition("-")
-            lo_, hi_ = int(l), int(h)
-        jobs = (bridge("sqlq", {"q": "SELECT epizod_id FROM encode_jobs "
-                                     f"WHERE anime_id={a_} AND season_id={s_} AND state='queued' LIMIT 500"}).get("rows") or [])
-        eps = (bridge("sqlq", {"q": "SELECT * FROM epizod_db "
-                                     f"WHERE anime_id={a_} AND season_id={s_} LIMIT 600"}).get("rows") or [])
-        print("encode_jobs:", len(jobs), "epizod_db:", len(eps))
-        num = {}
-        for e in eps:
-            n = e.get("epizod_number")
-            if n is None:
-                continue
-            for k in ("epizod_id", "id", "epizod"):
-                v = e.get(k)
-                if v is not None:
-                    num[str(v)] = int(n)
-        pairs = []
-        for j in jobs:
-            n = num.get(str(j.get("epizod_id")))
-            if n is not None and lo_ <= n <= hi_:
-                pairs.append((int(j["epizod_id"]), n))
-        print("mos qismlar:", len(pairs), "namuna:", pairs[:3], "oxiri:", (pairs[-3:] if pairs else None))
-        if not pairs:
-            print("epizod_db kalitlari:", (list(eps[0].keys())[:12] if eps else None))
-            print("encode_jobs ids:", [j.get("epizod_id") for j in jobs[:10]])
-        else:
-            # Navbat tartibi `queued_at ASC`: eng kichik qiymat = navbat boshi.
-            # Timestamp'lar ~1.7e12, shuning uchun qism raqamini (1..N) mutlaq qiymat qilamiz.
-            tgt = 0
-            case = " ".join(f"WHEN {eid} THEN {n}" for eid, n in pairs)
-            ids = ",".join(str(eid) for eid, _ in pairs)
-            up = bridge("sqlq", {"q": f"UPDATE encode_jobs SET queued_at = {tgt} + CASE epizod_id {case} END "
-                                       f"WHERE anime_id={a_} AND season_id={s_} AND state='queued' AND epizod_id IN ({ids})"})
-            print("update:", json.dumps(up, ensure_ascii=False)[:200])
-            chk = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM encode_jobs WHERE anime_id={a_} AND season_id={s_} "
-                                        "AND state='queued' AND queued_at < 0 LIMIT 1"})
-            print("boshiga o'tdi (queued_at<0):", json.dumps(chk.get("rows"), ensure_ascii=False)[:120])
+    elif mode in ("epall", "epfix"):
+        bad = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,queued_at,state FROM encode_jobs "
+                                       "WHERE queued_at < 946684800000 LIMIT 50"})
+        mismatch = bridge("sqlq", {"q": "SELECT j.anime_id,j.season_id,j.epizod_id,j.queued_at AS job_queued_at,"
+                                            "q.quality,q.queued_at AS q_queued_at FROM encode_jobs j "
+                                            "JOIN encode_q q ON q.anime_id=j.anime_id AND q.season_id=j.season_id "
+                                            "AND q.epizod_id=j.epizod_id WHERE q.queued_at<>j.queued_at LIMIT 50"})
+        r2_mismatch = bridge("sqlq", {"q": "SELECT j.anime_id,j.season_id,j.epizod_id,j.queued_at AS job_queued_at,"
+                                              "r.quality,r.queued_at AS r2_queued_at FROM encode_jobs j "
+                                              "JOIN r2_files r ON r.anime_id=j.anime_id AND r.season_id=j.season_id "
+                                              "AND r.epizod_id=j.epizod_id WHERE r.queued_at<>j.queued_at LIMIT 50"})
+        active = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,queued_at,state,runner,lease_until "
+                                         "FROM encode_jobs WHERE state='running' LIMIT 50"})
+        print("epall/epfix endi faqat diagnostika; UPDATE bajarilmaydi.")
+        print("noto'g'ri queued_at:", json.dumps(bad.get("rows"), ensure_ascii=False)[:2000])
+        print("encode_q farqi:", json.dumps(mismatch.get("rows"), ensure_ascii=False)[:2000])
+        print("r2_files farqi:", json.dumps(r2_mismatch.get("rows"), ensure_ascii=False)[:2000])
+        print("aktiv ishlar:", json.dumps(active.get("rows"), ensure_ascii=False)[:2000])
     elif mode == "vdfix":
-        # VD zanjirini bo'shatish: 1) holat, 2) tiqilib qolgan `storing` ijaralarni bo'shatish,
-        # 3) `vdstore.yml` ni uyg'otish, 4) (a2 berilса) osilgan run'ni bekor qilish.
+        # VD zanjirini bo'shatish: avval (a2 berilса) eski run'ni bekor qilish, keyin faqat muddati
+        # o'tgan `storing` ijarani qaytarish va `vdstore.yml` ni uyg'otish.
         import subprocess
         def st():
             d = bridge("sqlq", {"q": "SELECT state, COUNT(*) AS n FROM vd_queue GROUP BY state LIMIT 10"})
             return d.get("rows")
         print("OLDIN:", json.dumps(st(), ensure_ascii=False)[:300])
-        up = bridge("sqlq", {"q": "UPDATE vd_queue SET state='uploaded', lease=0 "
-                                   "WHERE state='storing' AND lease > 0"})
-        print("bo'shatildi:", json.dumps(up, ensure_ascii=False)[:120])
-        print("KEYIN:", json.dumps(st(), ensure_ascii=False)[:300])
         k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
         r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
                             "-pass", "env:K", "-in", "tool/encode/gh_token.enc"],
@@ -5901,13 +5837,20 @@ if __name__ == "__main__":
         T = r.stdout.decode().strip()
         H = {"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json"}
         repo = "uzcoders0001/avtoencode"
-        c, t = http(f"https://api.github.com/repos/{repo}/actions/workflows/vdstore.yml/dispatches",
-                    method="POST", body={"ref": "main"}, headers=H)
-        print(f"vdstore dispatch -> HTTP {c}")
         if a2:
             c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/runs/{int(a2)}/cancel",
                           method="POST", body={}, headers=H)
             print(f"run {a2} cancel -> HTTP {c2} {t2[:80].decode(errors='replace')}")
+            if c2 not in (200, 202, 204):
+                raise SystemExit("eski run bekor qilinmadi; baza va yangi dispatch bajarilmadi")
+        now = int(time.time() * 1000)
+        up = bridge("sqlq", {"q": "UPDATE vd_queue SET state='uploaded', lease=0 "
+                                   f"WHERE state='storing' AND lease > 0 AND lease < {now}"})
+        print("muddati o'tgan ijara qaytarildi:", json.dumps(up, ensure_ascii=False)[:120])
+        print("KEYIN:", json.dumps(st(), ensure_ascii=False)[:300])
+        c, t = http(f"https://api.github.com/repos/{repo}/actions/workflows/vdstore.yml/dispatches",
+                    method="POST", body={"ref": "main"}, headers=H)
+        print(f"vdstore dispatch -> HTTP {c}")
     elif mode == "ghlogs":
         # a1 = "filtr1|filtr2" — har biri uchun oxirgi run logining dumi.
         import subprocess, io, zipfile

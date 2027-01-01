@@ -12756,6 +12756,24 @@ const ENCODE_RUN_LEASE_MS: i64 = 320 * 60 * 1000;
 const ENCODE_MAX_ATTEMPTS: i64 = 5;
 /// Bot asl videoni kanalga ko'chirib ulgurmagan bo'lsa shuncha kutiladi.
 const ENCODE_ORIGIN_WAIT_MS: i64 = 2 * 60 * 60 * 1000;
+const MIN_VALID_UNIX_MS: i64 = 946684800000;
+const ENCODE_MAX_PARALLEL: usize = 2;
+
+fn encode_slot_available(started: usize, running: usize) -> bool {
+    started + running < ENCODE_MAX_PARALLEL
+}
+
+fn origin_wait_expired(now: i64, queued_at: i64, episode_created_at: i64) -> bool {
+    let valid = |t: i64| t >= MIN_VALID_UNIX_MS && t <= now;
+    let started = if valid(queued_at) {
+        queued_at
+    } else if valid(episode_created_at) {
+        episode_created_at
+    } else {
+        return false;
+    };
+    now - started > ENCODE_ORIGIN_WAIT_MS
+}
 
 /// Actions yuborgan jarayon matnini odam o'qiydigan ko'rinishga aylantiradi:
 /// `enc|1080p|37|1|4` -> "1080p (1/4): 37%".
@@ -13142,7 +13160,7 @@ async fn encode_claim_q(env: &Env, b: &Value, wq: &'static str, now: i64) -> Res
                 args
             };
             let ep = turso_exec(env,
-                "SELECT epizod_number, origin_height FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_id=?",
+                "SELECT epizod_number, origin_height, created_at FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_id=?",
                 vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await?;
             let Some(ep) = first_row(&ep) else {
                 let _ = turso_exec(env,
@@ -13185,7 +13203,7 @@ async fn encode_claim_q(env: &Env, b: &Value, wq: &'static str, now: i64) -> Res
                 }
             };
             let Some(src) = src else {
-                if now - queued_at > ENCODE_ORIGIN_WAIT_MS {
+                if origin_wait_expired(now, queued_at, jint(&ep, "created_at")) {
                     let _ = turso_exec(env,
                         "UPDATE encode_jobs SET state='error', runner='', lease_until=0, error=?
                           WHERE anime_id=? AND season_id=? AND epizod_id=? AND queued_at=?",
@@ -14184,7 +14202,7 @@ async fn encode_route(mut req: Request, env: &Env, path: &str, method: Method) -
                 continue;
             }
             let ep = turso_exec(env,
-                "SELECT epizod_number FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_id=?",
+                "SELECT epizod_number, created_at FROM epizod_db WHERE anime_id=? AND season_id=? AND epizod_id=?",
                 vec![TursoArg::int(a), TursoArg::int(s), TursoArg::int(e)]).await?;
             let Some(ep) = first_row(&ep) else {
                 let (_, args) = fail("Qism o'chirilgan".to_string());
@@ -14206,7 +14224,7 @@ async fn encode_route(mut req: Request, env: &Env, path: &str, method: Method) -
                 }
             };
             let Some(src) = src else {
-                if now - queued_at > ENCODE_ORIGIN_WAIT_MS {
+                if origin_wait_expired(now, queued_at, jint(&ep, "created_at")) {
                     let (why, args) = fail("Asl video Telegram'da topilmadi".to_string());
                     let _ = turso_exec(env, fail_sql, args).await;
                     encode_notify(env, &format!("\u{274C} Kodlash: {a}/{s}/{e} — {why}")).await;
@@ -16318,6 +16336,9 @@ async fn encode_kick_full(env: &Env, full: bool) -> String {
         if counts[i] <= 0 {
             continue;
         }
+        if !encode_slot_available(started.len(), running.len()) {
+            break;
+        }
         if false && !sess_ok.iter().any(|k| *k == format!("sess_ok_{q}")) {
             nosess.push(*q);
             continue;
@@ -18030,6 +18051,41 @@ mod origin_parts_tests {
         assert_eq!(origin_part_index(o, "orig_bot_1_2_3_1700000000.mp4.px"), None);
         assert_eq!(origin_part_index(o, "orig_bot_1_2_3_1700000000.mp4.p"), None);
         assert_eq!(origin_part_index(o, "boshqa.mp4.p1"), None);
+    }
+}
+
+#[cfg(test)]
+mod encode_origin_wait_tests {
+    use super::*;
+
+    const NOW: i64 = 1798000000000;
+
+    #[test]
+    fn valid_queue_timestamp_uses_origin_wait_deadline() {
+        assert!(!origin_wait_expired(NOW, NOW - ENCODE_ORIGIN_WAIT_MS, NOW));
+        assert!(origin_wait_expired(NOW, NOW - ENCODE_ORIGIN_WAIT_MS - 1, NOW));
+    }
+
+    #[test]
+    fn episode_number_queue_timestamp_falls_back_to_episode_creation() {
+        assert!(!origin_wait_expired(NOW, 335, NOW - 1000));
+        assert!(origin_wait_expired(NOW, 335, NOW - ENCODE_ORIGIN_WAIT_MS - 1));
+    }
+
+    #[test]
+    fn missing_valid_timestamps_do_not_fail_immediately() {
+        assert!(!origin_wait_expired(NOW, 335, 0));
+        assert!(!origin_wait_expired(NOW, -10, 0));
+        assert!(!origin_wait_expired(NOW, NOW + 1000, 0));
+    }
+
+    #[test]
+    fn parallel_capacity_reserves_actions_slots() {
+        assert!(encode_slot_available(0, 0));
+        assert!(encode_slot_available(1, 0));
+        assert!(encode_slot_available(0, 1));
+        assert!(!encode_slot_available(1, 1));
+        assert!(!encode_slot_available(2, 0));
     }
 }
 
