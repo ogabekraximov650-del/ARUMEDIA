@@ -5626,6 +5626,11 @@ if __name__ == "__main__":
             return r.stdout
 
         vals = {"ENCODE_TOKEN": k, "API_BASE": API_BASE.rstrip("/")}
+        # TG_API_ID/HASH — agent workflow'ning env'ida bor (ARUMEDIA sirlari).
+        if os.environ.get("TG_API_ID"):
+            vals["TG_API_ID"] = os.environ["TG_API_ID"].strip()
+        if os.environ.get("TG_API_HASH"):
+            vals["TG_API_HASH"] = os.environ["TG_API_HASH"].strip()
         try:
             db = dec("tool/encode/session.enc")
             open("/tmp/s_enc.sqlite", "wb").write(db)
