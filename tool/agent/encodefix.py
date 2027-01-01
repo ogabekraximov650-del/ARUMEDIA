@@ -11,7 +11,7 @@ R2_SQL = f"""SELECT r.anime_id,r.season_id,r.epizod_id,r.quality,r.queued_at,r.f
 FROM r2_files r JOIN encode_jobs j ON j.anime_id=r.anime_id AND j.season_id=r.season_id AND j.epizod_id=r.epizod_id
 WHERE j.queued_at < {MIN_VALID_UNIX_MS} LIMIT 5000"""
 TG_SQL = f"""SELECT j.anime_id,j.season_id,j.epizod_id,f.file_name FROM encode_jobs j
-JOIN tg_files f ON f.file_name GLOB 'ep_'||j.anime_id||'_'||j.season_id||'_'||j.epizod_id||'_*'
+JOIN tg_files f ON INSTR(f.file_name, 'ep_'||j.anime_id||'_'||j.season_id||'_'||j.epizod_id||'_') = 1
 WHERE j.queued_at < {MIN_VALID_UNIX_MS} LIMIT 5000"""
 
 

@@ -151,6 +151,22 @@ class SqlTests(unittest.TestCase):
         stale = {**row, "old_queued_at": 999}
         self.assertEqual(db.execute(encodefix.update_sql([stale])).rowcount, 0)
 
+    def test_fetch_queries_work_in_sqlite(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("CREATE TABLE encode_jobs (anime_id INTEGER, season_id INTEGER, epizod_id INTEGER, queued_at INTEGER, state TEXT, done TEXT, runner TEXT, lease_until INTEGER, attempts INTEGER)")
+        db.execute("CREATE TABLE encode_q (anime_id INTEGER, season_id INTEGER, epizod_id INTEGER, quality TEXT, queued_at INTEGER, state TEXT, runner TEXT, lease_until INTEGER)")
+        db.execute("CREATE TABLE r2_files (anime_id INTEGER, season_id INTEGER, epizod_id INTEGER, quality TEXT, queued_at INTEGER, file_name TEXT, state TEXT)")
+        db.execute("CREATE TABLE tg_files (file_name TEXT)")
+        db.execute("INSERT INTO encode_jobs VALUES (5,1,1586,335,'queued','','',0,0)")
+        db.execute(f"INSERT INTO encode_q VALUES (5,1,1586,'360p',{ORIGINAL},'queued','',0)")
+        name = f"ep_5_1_1586_360p_{ORIGINAL}.mp4"
+        db.execute(f"INSERT INTO r2_files VALUES (5,1,1586,'360p',{ORIGINAL},'{name}','uploaded')")
+        db.execute(f"INSERT INTO tg_files VALUES ('{name}')")
+        self.assertEqual(len(db.execute(encodefix.JOBS_SQL).fetchall()), 1)
+        self.assertEqual(len(db.execute(encodefix.Q_SQL).fetchall()), 1)
+        self.assertEqual(len(db.execute(encodefix.R2_SQL).fetchall()), 1)
+        self.assertEqual(len(db.execute(encodefix.TG_SQL).fetchall()), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
