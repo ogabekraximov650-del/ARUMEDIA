@@ -27,9 +27,13 @@ SESSION = str(Path(__file__).with_name("pyro_session"))
 WORK = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "arumediatv_upload"
 RUNNER = f"up-{os.environ.get('GITHUB_RUN_ID', 'local')}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
 START_BUDGET = int(float(os.environ.get("START_BUDGET_MIN", "300")) * 60)
-# Bitta faylni nechta sessiya PARALEL yuklaydi (musobaqa): birinchi tugatgani qoladi,
-# qolganlari bekor qilinadi (foydalanuvchi talabi). 1 = o'chiq.
-RACE_N = max(1, int(os.environ.get("RACE_N", "4")))
+# KETMA-KET urinish (foydalanuvchi talabi): avval 1-account; tezlik past bo'lsa yoki
+# FloodWait kelsa — keyingi accountga o'tiladi (urinishlar soni — `UPLOAD_TRIES`).
+# Eng kam qabul qilinadigan tezlik (MB/s) va o'lchov uchun "isish" vaqti (soniya).
+MIN_MBPS = float(os.environ.get("MIN_MBPS", "6"))
+SPEED_WARMUP = float(os.environ.get("SPEED_WARMUP", "25"))
+# Sekin chiqqan account shuncha soniya "dam oladi" (boshqa fayllarda ham qayta urinilmasin).
+COOL_SLOW = int(os.environ.get("COOL_SLOW", "180"))
 # Bir run bitta faylni yuklab, o'chadi (keyingisini cron/`Davom ettirish` uyg'otadi).
 ONE_FILE = os.environ.get("ONE_FILE", "1") == "1"
 STALL_S = int(os.environ.get("UPLOAD_STALL_SEC", "120"))
@@ -447,6 +451,17 @@ async def send_dest(app, dest: dict, path: Path, name: str, to_override=None):
             done, _ = await asyncio.wait({task}, timeout=10)
             if done:
                 break
+            # TEZLIK: isish vaqtidan keyin ham sekin bo'lsa — bu accountni tashlab, keyingisiga o'tamiz.
+            elapsed = time.time() - prog["t0"]
+            if elapsed > SPEED_WARMUP and prog["p"] > 8 * 1048576:
+                mbps = prog["p"] / elapsed / 1048576
+                if mbps < MIN_MBPS:
+                    log(f"  {getattr(app, 'my_uid', '?')}: {mbps:.1f} MB/s < {MIN_MBPS} MB/s — "
+                        f"keyingi accountga o'tiladi")
+                    COOL[id(app)] = time.time() + COOL_SLOW
+                    task.cancel()
+                    stalled = True
+                    break
             if time.time() - prog["t"] > (STALL_100_S if prog["p"] >= size else STALL_S):
                 stalled = True
                 task.cancel()
@@ -585,9 +600,7 @@ async def one_deliver(app, job: dict):
             # (`encupload::on_deliver`) va xabar raqamini beradi (qo'shimcha akkauntlar kanalda a'zo emas).
             from types import SimpleNamespace
             d2 = {**dest, "caption": f"ARUDLV|{name}"}
-            # MUSOBAQA: bir nechta sessiya bir vaqtda yuboradi — birinchisi yutadi.
-            await race_sessions(app, lambda ss: send_dest(ss, d2, path, name,
-                                                          to_override=str(job["bot"]).lstrip("@")))
+            await send_dest(app, d2, path, name, to_override=str(job["bot"]).lstrip("@"))
             mid, end = 0, time.time() + COMMIT_WAIT
             while time.time() < end:
                 mid = int((await asyncio.to_thread(api, "dmsg", {"file": name})).get("msg") or 0)
@@ -611,7 +624,7 @@ async def one_deliver(app, job: dict):
                 log(f"  panel bot yubora olmadi ({type(ex).__name__}: {ex}) — qo'shimcha sessiya bilan urinadi")
                 msg = await send_dest(app, dest, path, name)
         else:
-            msg = await race_sessions(app, lambda ss: send_dest(ss, dest, path, name))
+            msg = await send_dest(app, dest, path, name)
         cb = dest.get("callback")
         if cb:
             if not await asyncio.to_thread(callback, cb, int(msg.id)):

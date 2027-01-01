@@ -26,7 +26,12 @@ jobs:
       # UZ: BITTA fayl — bir vaqtda. Uni `RACE_N` ta sessiya PARALEL yuboradi (musobaqa):
       # birinchi tugatgani qoladi, qolganlari bekor qilinadi (worker dublikatlarni ham o'chiradi).
       UP_JOBS: '1'
-      RACE_N: '4'
+      # KETMA-KET: 1-account bilan boshlanadi; tezlik `MIN_MBPS` dan past bo'lsa yoki
+      # FloodWait kelsa — keyingi accountga o'tiladi. Nechta account sinaladi:
+      UPLOAD_TRIES: '4'
+      MIN_MBPS: '6'
+      SPEED_WARMUP: '25'
+      COOL_SLOW: '180'
       # Bitta fayl ichidagi ulanishlar soni (Telegram'ga parallel so'rovlar).
       UP_CONN: '2'
       UP_WORKERS: '4'
