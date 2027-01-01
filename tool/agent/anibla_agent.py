@@ -5804,9 +5804,6 @@ if __name__ == "__main__":
             print("    ---- log dumi (40) ----")
             for ln in lines[-40:]:
                 print("    " + ln[-200:])
-    elif mode == "encodefix":
-        from encodefix import run as encodefix_run
-        encodefix_run(bridge, apply=(a1 == "apply"))
     elif mode in ("epall", "epfix"):
         bad = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,queued_at,state FROM encode_jobs "
                                        "WHERE queued_at < 946684800000 LIMIT 50"})
