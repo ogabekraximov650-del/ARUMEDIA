@@ -5871,10 +5871,9 @@ if __name__ == "__main__":
             print("epizod_db kalitlari:", (list(eps[0].keys())[:12] if eps else None))
             print("encode_jobs ids:", [j.get("epizod_id") for j in jobs[:10]])
         else:
-            mn = bridge("sqlq", {"q": "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' "
-                                      f"AND NOT (anime_id={a_} AND season_id={s_}) LIMIT 1"})
-            base = ((mn.get("rows") or [{}])[0] or {}).get("m") or 0
-            tgt = (int(base) - 500000) if base else 1
+            # Navbat tartibi `queued_at ASC`: eng kichik qiymat = navbat boshi.
+            # Timestamp'lar ~1.7e12, shuning uchun qism raqamini (1..N) mutlaq qiymat qilamiz.
+            tgt = 0
             case = " ".join(f"WHEN {eid} THEN {n}" for eid, n in pairs)
             ids = ",".join(str(eid) for eid, _ in pairs)
             up = bridge("sqlq", {"q": f"UPDATE encode_jobs SET queued_at = {tgt} + CASE epizod_id {case} END "
