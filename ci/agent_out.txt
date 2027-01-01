@@ -1,37 +1,6 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 09:09 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 09:12 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"n": 6, "state": "ready"}]}
-HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
-{"error":"SQLite failure: `no such column: id`","ok":false}
-Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 4931, in <module>
-    cmd_sqlall(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1821, in cmd_sqlall
-    d = bridge("sqlq", {"q": q})
-        ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
-    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
-    with urllib.request.urlopen(req, timeout=90) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+default_branch=main private=False
+workflow'lar: ['albot.yml', 'anibla.yml', 'anibla_bot.yml', 'bdrive.yml', 'compress.yml', 'drive.yml', 'drive_link.yml', 'dub.yml', 'emojifont.yml', 'encode.yml', 'encode_1080.yml', 'encode_360.yml', 'encode_480.yml', 'encode_720.yml', 'frames.yml', 'packs.yml', 'partdel.yml', 'post.yml', 'session.yml', 'tgbot.yml']
+dispatch upload.yml -> HTTP 204 
