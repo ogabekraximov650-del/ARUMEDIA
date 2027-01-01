@@ -5740,6 +5740,48 @@ if __name__ == "__main__":
         c3, t3 = http(f"https://api.github.com/repos/{repo}/actions/workflows/{want}/dispatches",
                       method="POST", body={"ref": branch}, headers=H)
         print(f"dispatch {want} -> HTTP {c3} {t3[:150].decode(errors='replace')}")
+    elif mode == "ghlog":
+        # OXIRGI run (xulosa muhim emas) logining dumi. a1 = workflow nomidagi matn.
+        import subprocess, io, zipfile
+        k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
+        r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                            "-pass", "env:K", "-in", "tool/encode/gh_token.enc"],
+                           env={**os.environ, "K": k}, capture_output=True)
+        T = r.stdout.decode().strip()
+        H = {"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json"}
+        repo = "uzcoders0001/avtoencode"
+        q = (a1 or "").strip().lower()
+        c, t = http(f"https://api.github.com/repos/{repo}/actions/runs?per_page=25", headers=H)
+        runs = json.loads(t).get("workflow_runs", [])
+        sel = [x for x in runs if (not q or q in (x.get("name") or "").lower())]
+        if not sel:
+            raise SystemExit("mos run topilmadi")
+        r0 = sel[0]
+        print(f"run={r0['id']} {(r0.get('name') or '')[:40]} {r0.get('status')} {r0.get('conclusion') or '-'} "
+              f"created={r0.get('created_at')} event={r0.get('event')}")
+        c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/runs/{r0['id']}/jobs", headers=H)
+        jobs = json.loads(t2).get("jobs", []) if c2 == 200 else []
+        for j in jobs:
+            print(f"  job {j.get('name')} {j.get('conclusion') or j.get('status')}")
+            for st in j.get("steps", []):
+                print(f"    {st.get('number')}. {st.get('name')} -> {st.get('conclusion')}")
+            c3, t3 = http(f"https://api.github.com/repos/{repo}/actions/jobs/{j['id']}/logs", headers=H)
+            if c3 != 200:
+                print(f"    log HTTP {c3}")
+                continue
+            raw = t3
+            if raw[:2] == b"PK":
+                try:
+                    z = zipfile.ZipFile(io.BytesIO(raw))
+                    txt = "\n".join(z.read(n).decode(errors="replace") for n in z.namelist())
+                except Exception as ex:  # noqa: BLE001
+                    txt = f"zip xato: {ex}"
+            else:
+                txt = raw.decode(errors="replace")
+            lines = [ln for ln in txt.splitlines() if ln.strip()]
+            print("    ---- log dumi (40) ----")
+            for ln in lines[-40:]:
+                print("    " + ln[-200:])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
