@@ -1,7 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 11:38 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 11:41 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"anime_id": 5, "collage_file_id": null, "collage_key": null, "collage_msg": null, "created_at": 1798790133679, "epizod_id": 1701, "epizod_name": "", "epizod_number": 450, "intro_1": "", "intro_10": "", "intro_2": "", "intro_3": "", "intro_4": "", "intro_5": "", "intro_6": "", "intro_7": "", "intro_8": "", "intro_9": "", "key_1080p": "", "key_360p": "", "key_480p": "", "key_720p": "", "origin_height": 1080, "origin_key": "", "origin_size": 559397013, "origin_video": "orig_bot_5_1_450_1798790133607.mp4", "q1080_vd_chunks": null, "q1080_vd_ids": null, "q1080_vd_msgs": null, "q360_vd_chunks": null, "q360_vd_ids": null, "q360_vd_msgs": null, "q480_vd_chunks": null, "q480_vd_ids": null, "q480_vd_msgs": null, "q720_vd_chunks": null, "q720_vd_ids": null, "q720_vd_msgs": null, "ready_at": null, "season_id": 1, "size_1080p": 0, "size_360p": 0, "size_480p": 0, "size_720p": 0, "url_1080p": "", "url_360p": "", "url_480p": "", "url_720p": "", "views_total": null, "watch_ms_total": null}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"anime_id": 5, "attempts": 0, "done": "", "epizod_id": 1701, "error": "", "lease_until": 0, "origin": "orig_bot_5_1_450_1798790133607.mp4", "origin_key": "", "progress": null, "queued_at": 1798245665815, "runner": "", "season_id": 1, "src_h": 1080, "state": "queued"}]}
+encode_jobs: 129 epizod_db: 450
+mos qismlar: 116 namuna: [(1586, 335), (1587, 336), (1588, 337)] oxiri: [(1699, 448), (1700, 449), (1701, 450)]
+== bridge sqlq -> HTTP 200
+update: {"ok": true}
+== bridge sqlq -> HTTP 200
+boshiga o'tdi (queued_at<0): [{"n": 0}]
