@@ -16332,12 +16332,22 @@ async fn encode_kick_full(env: &Env, full: bool) -> String {
         "SELECT cfg_key FROM app_config WHERE cfg_key LIKE 'sess_ok_%' AND cfg_value='1'", vec![]).await.ok()
         .map(|r| rows_of(&r).iter().filter_map(|x| x["cfg_key"].as_str().map(String::from)).collect()).unwrap_or_default();
     let mut nosess: Vec<&str> = Vec::new();
+    let mut occupied = (0..QUALITIES.len()).map(|i| jint(&r, &format!("r{i}"))).sum::<i64>().max(0) as usize;
+    let mut busy_map = std::collections::HashMap::new();
+    for (i, (q, wf)) in ENCODE_WORKFLOWS.iter().enumerate() {
+        if jint(&r, &format!("r{i}")) > 0 {
+            continue;
+        }
+        if let Ok(busy) = gh_workflow_busy(env, &repo, wf).await {
+            busy_map.insert(*q, busy);
+            if busy {
+                occupied += 1;
+            }
+        }
+    }
     for (i, (q, wf)) in ENCODE_WORKFLOWS.iter().enumerate() {
         if counts[i] <= 0 {
             continue;
-        }
-        if !encode_slot_available(started.len(), running.len()) {
-            break;
         }
         if false && !sess_ok.iter().any(|k| *k == format!("sess_ok_{q}")) {
             nosess.push(*q);
@@ -16348,24 +16358,34 @@ async fn encode_kick_full(env: &Env, full: bool) -> String {
             running.push(*q);
             continue;
         }
-        match gh_workflow_busy(env, &repo, wf).await {
-            Ok(true) => {
-                // QO'RIQCHI: bu sifat uchun ish kutyapti, faol ijara yo'q, lekin run "tugamagan" — osilib qolgan (navbatda yoki
-                // ishga tushmagan) run yangi run'ga yo'l bermaydi. 25 daqiqadan eski bunday run bekor qilinadi (keyingi cron qayta ishga tushiradi).
-                if full {
-                    let n = encode_cancel_stale(env, &repo, wf, 25 * 60 * 1000).await;
-                    if n > 0 {
-                        notes.push(format!("\u{1F9F9} {q}: osilib qolgan {n} ta run bekor qilindi (qayta ishga tushiriladi)"));
-                    }
+        let mapped_busy = busy_map.get(q).copied();
+        let busy = match mapped_busy {
+            Some(value) => value,
+            None => match gh_workflow_busy(env, &repo, wf).await {
+                Ok(value) => value,
+                Err(e) => {
+                    if e.contains("404") { missing += 1; notes.push(format!("{q}: {wf} topilmadi (404)")); } else { notes.push(e); }
+                    continue;
                 }
-                running.push(*q);
-                continue;
+            },
+        };
+        if busy {
+            if mapped_busy.is_none() {
+                occupied += 1;
             }
-            Ok(false) => {}
-            Err(e) => {
-                if e.contains("404") { missing += 1; notes.push(format!("{q}: {wf} topilmadi (404)")); } else { notes.push(e); }
-                continue;
+            // QO'RIQCHI: bu sifat uchun ish kutyapti, faol ijara yo'q, lekin run "tugamagan" — osilib qolgan (navbatda yoki
+            // ishga tushmagan) run yangi run'ga yo'l bermaydi. 25 daqiqadan eski bunday run bekor qilinadi (keyingi cron qayta ishga tushiradi).
+            if full {
+                let n = encode_cancel_stale(env, &repo, wf, 25 * 60 * 1000).await;
+                if n > 0 {
+                    notes.push(format!("\u{1F9F9} {q}: osilib qolgan {n} ta run bekor qilindi (qayta ishga tushiriladi)"));
+                }
             }
+            running.push(*q);
+            continue;
+        }
+        if !encode_slot_available(started.len(), occupied) {
+            continue;
         }
         // PANDANI YO'Q QILISH: bir vaqtda ikki joydan (cron, bot, o'lchov) kelgan so'rovlar bitta workflow'ni
         // ikki marta ishga tushirmasin — huquq bazada ATOMIK olinadi (90 soniya).
@@ -16376,6 +16396,7 @@ async fn encode_kick_full(env: &Env, full: bool) -> String {
                       RETURNING cfg_key"),
             vec![TursoArg::text(&now.to_string()), TursoArg::int(now - 90 * 1000)]).await;
         if !claim.ok().and_then(|r| first_row(&r)).is_some() {
+            occupied += 1;
             running.push(*q);
             continue;
         }
@@ -16394,7 +16415,8 @@ async fn encode_kick_full(env: &Env, full: bool) -> String {
         }
     }
     // Yangi workflow fayllari repoda hali yo'q (`setup-autoencode` ishlamagan) — eski usulga qaytiladi.
-    if asked > 0 && missing == asked && started.is_empty() && running.is_empty() {
+    if asked > 0 && missing == asked && started.is_empty() && running.is_empty()
+        && encode_slot_available(started.len(), occupied) {
         return encode_kick_legacy(env).await;
     }
     if !started.is_empty() {
