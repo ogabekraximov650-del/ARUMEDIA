@@ -1,9 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 11:23 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 11:25 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
 [0] {"ok": true, "rows": [{"n": 0}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"hi": 1798228005166, "lo": 1797619379823}]}
+[1] {"ok": true, "rows": [{"hi": 1798228005166, "lo": 1797619379823, "n": 129}]}
 == bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": [{"epizod_id": 15, "queued_at": 1797619379823}, {"epizod_id": 16, "queued_at": 1797619379823}, {"epizod_id": 17, "queued_at": 1797619379823}, {"epizod_id": 18, "queued_at": 1797619379823}, {"epizod_id": 19, "queued_at": 1797619379823}]}
+[2] {"ok": true, "rows": [{"epizod_id": 15, "epizod_number": null, "queued_at": 1797619379823}, {"epizod_id": 16, "epizod_number": null, "queued_at": 1797619379823}, {"epizod_id": 17, "epizod_number": null, "queued_at": 1797619379823}, {"epizod_id": 18, "epizod_number": null, "queued_at": 1797619379823}, {"epizod_id": 19, "epizod_number": null, "queued_at": 1797619379823}, {"epizod_id": 20, "epizod_number": null, "queued_at": 1797619379823}, {"epizod_id": 21, "epizod_number": null, "queued_at": 1797619379823}, {"epizod_id": 22, "epizod_number": null, "queued_at": 1797619379823}]}
