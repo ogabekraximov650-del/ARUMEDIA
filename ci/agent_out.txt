@@ -1,12 +1,44 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 15:50 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 15:56 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-epall/epfix endi faqat diagnostika; UPDATE bajarilmaydi.
-noto'g'ri queued_at: [{"anime_id": 5, "epizod_id": 1586, "queued_at": 335, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1587, "queued_at": 336, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1588, "queued_at": 337, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1589, "queued_at": 338, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1590, "queued_at": 339, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1591, "queued_at": 340, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1592, "queued_at": 341, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1593, "queued_at": 342, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1594, "queued_at": 343, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1595, "queued_at": 344, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1596, "queued_at": 345, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1597, "queued_at": 346, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1598, "queued_at": 347, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1599, "queued_at": 348, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1600, "queued_at": 349, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1601, "queued_at": 350, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1602, "queued_at": 351, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1603, "queued_at": 352, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1604, "queued_at": 353, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1605, "queued_at": 354, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1606, "queued_at": 355, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1607, "queued_at": 356, "season_id": 1, "state": "queued"}, {"anime_id": 5, "epizod_id": 1608, "queue
-encode_q farqi: [{"anime_id": 5, "epizod_id": 1586, "job_queued_at": 335, "q_queued_at": 1798730413374, "quality": "360p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1586, "job_queued_at": 335, "q_queued_at": 1798730413374, "quality": "480p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1587, "job_queued_at": 336, "q_queued_at": 1798730422928, "quality": "360p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1587, "job_queued_at": 336, "q_queued_at": 1798730422928, "quality": "480p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1588, "job_queued_at": 337, "q_queued_at": 1798730437166, "quality": "360p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1588, "job_queued_at": 337, "q_queued_at": 1798730437166, "quality": "480p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1589, "job_queued_at": 338, "q_queued_at": 1798730447204, "quality": "360p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1589, "job_queued_at": 338, "q_queued_at": 1798730447204, "quality": "480p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1590, "job_queued_at": 339, "q_queued_at": 1798730455901, "quality": "360p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1590, "job_queued_at": 339, "q_queued_at": 1798730455901, "quality": "480p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1591, "job_queued_at": 340, "q_queued_at": 1798730465362, "quality": "360p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1591, "job_queued_at": 340, "q_queued_at": 1798730465362, "quality": "480p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1592, "job_queued_at": 341, "q_queued_at": 1798730474670, "quality": "360p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1592, "job_queued_at": 341, "q_queued_at": 1798730474670, "quality": "480p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1593, "job_queued_at": 342, "q_queued_at": 1798730483757, "quality": "360p", "season_id": 1}, {"anime_id": 5, "epizod_id": 1593, "job_queued_at": 342, "q_queued_at": 1798730483757, "quality": "480p", "season_id": 1}, {"anime_id": 5, "epizod_id": 15
-r2_files farqi: []
-aktiv ishlar: []
+HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
+{"error":"syntax error at or near \"GLOB\"","ok":false}
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5809, in <module>
+    encodefix_run(bridge, apply=(a1 == "apply"))
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/encodefix.py", line 119, in run
+    jobs, qrows, r2rows, tgrows = _fetch(bridge)
+                                  ^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/encodefix.py", line 115, in _fetch
+    _rows(bridge, R2_SQL), _rows(bridge, TG_SQL))
+                           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/encodefix.py", line 19, in _rows
+    result = bridge("sqlq", {"q": sql})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 70, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
