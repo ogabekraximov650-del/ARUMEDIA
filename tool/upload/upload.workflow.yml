@@ -8,6 +8,10 @@ name: R2 -> Telegram yuklovchi
 
 on:
   workflow_dispatch: {}
+  # Worker cron'iga ZAXIRA: cron dispatch ishlamay qolsa ham navbat to'xtab qolmasin
+  # (07:00 dan keyin shunday bo'ldi: 6 ta fayl `ready` turib, run ochilmadi).
+  schedule:
+    - cron: '*/10 * * * *'
 
 concurrency:
   group: arumediatv-upload

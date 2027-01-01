@@ -12,6 +12,9 @@ name: Anibla yuklash
 
 on:
   workflow_dispatch: {}
+  # Worker cron'iga ZAXIRA (o'sha sabab: dispatch ishlamasa navbat to'xtamasin).
+  schedule:
+    - cron: '*/10 * * * *'
 
 concurrency:
   group: arumediatv-anibla
