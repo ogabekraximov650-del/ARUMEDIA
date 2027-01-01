@@ -1,77 +1,10 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 06:16 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 06:23 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-rc: 0
-Repo: uzcoders0001/avtoencode
-O'zgarmagan: .github/workflows/packs.yml
-O'zgarmagan: tool/packs/run.py
-O'zgarmagan: tool/packs/arupack.py
-O'zgarmagan: tool/packs/arunorm.py
-O'zgarmagan: tool/packs/requirements.txt
-O'zgarmagan: tool/encode/run.py
-O'zgarmagan: .github/workflows/post.yml
-O'zgarmagan: tool/post/6076003760_logo.png
-O'zgarmagan: tool/post/encode.sh
-O'zgarmagan: tool/post/post.py
-O'zgarmagan: tool/post/test_encode_probe.py
-O'zgarmagan: tool/post/test_ffprobe.py
-Yangilandi: .github/workflows/frames.yml
-Yangilandi: tool/frames/frames.py
-Yangilandi: tool/vd/vdlib.py
-Yangilandi: .github/workflows/partdel.yml
-Yangilandi: tool/partdel/partdel.py
-Yangilandi: .github/workflows/tgdl.yml
-Yangilandi: tool/tgdl/tgdl.py
-Yangilandi: .github/workflows/wipe.yml
-Yangilandi: tool/partdel/wipe.py
-O'zgarmagan: .github/workflows/translate.yml
-O'zgarmagan: tool/translate/requirements.txt
-O'zgarmagan: tool/translate/test_classic.py
-O'zgarmagan: tool/translate/test_each.py
-O'zgarmagan: tool/translate/test_lama.py
-O'zgarmagan: tool/translate/test_manual.py
-O'zgarmagan: tool/translate/test_render.py
-O'zgarmagan: tool/translate/test_whitebg.py
-O'zgarmagan: tool/translate/translate.py
-O'zgarmagan: .github/workflows/anibla.yml
-O'zgarmagan: tool/anibla/download.py
-O'zgarmagan: tool/anibla/stage.py
-O'zgarmagan: tool/anibla/botparts.py
-O'zgarmagan: tool/anibla/botup.enc
-Yangilandi: tool/anibla/bots.enc
-Yangilandi: .github/workflows/anibla_bot.yml
-Yangilandi: tool/anibla/bot_download.py
-O'zgarmagan: .github/workflows/session.yml
-O'zgarmagan: tool/session/session.py
-Yangilandi: .github/workflows/compress.yml
-Yangilandi: .github/workflows/drive.yml
-Yangilandi: tool/drive/drive.py
-Yangilandi: .github/workflows/drive_link.yml
-Yangilandi: tool/drive/link.py
-Yangilandi: tool/drive/creds.enc
-Yangilandi: .github/workflows/dub.yml
-Yangilandi: tool/dub/dub.py
-Yangilandi: tool/dub/ticker.sh
-Yangilandi: tool/compress/compress.py
-Yangilandi: .github/workflows/albot.yml
-Yangilandi: tool/albot/run.py
-O'zgarmagan: .github/workflows/upload.yml
-O'zgarmagan: tool/upload/upload.py
-O'zgarmagan: tool/upload/r2client.py
-Yangilandi: .github/workflows/bdrive.yml
-Yangilandi: tool/bdrive/chunk.py
-Yangilandi: .github/workflows/vdmig.yml
-Yangilandi: .github/workflows/vdstore.yml
-Yangilandi: tool/vd/mig.py
-Yangilandi: tool/vd/store.py
-Yangilandi: tool/vd/import.py
-Yangilandi: .github/workflows/vdimport.yml
-Yangilandi: .github/workflows/tgbot.yml
-Yangilandi: tool/tgbot/bot.py
-Yangilandi: tool/tgbot/requirements.txt
-Yangilandi: tool/tgbot/bot.enc
-Yangilandi: .github/workflows/emojifont.yml
-Yangilandi: tool/emojifont/run.py
-Yangilandi: fonts/TgEmoji.ttf
-Tayyor: 39 ta fayl yangilandi
-
+  ENCODE_TOKEN: HTTP 204
+  API_BASE: HTTP 201
+  TG_API_ID: HTTP 204
+  TURSO_URL: HTTP 201
+  TURSO_TOKEN: HTTP 201
+  DRIVE_CLIENT_ID: HTTP 201
+  DRIVE_CLIENT_SECRET: HTTP 201
