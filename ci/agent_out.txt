@@ -1,59 +1,28 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 15:58 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 16:02 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
 == bridge sqlq -> HTTP 200
-encodefix: noto'g'ri qator=116, reja=43, xato=73
-XATO: 5/1/1586: encode_q qiymatlari farq qiladi: [335, 1798730413374]
-XATO: 5/1/1587: encode_q qiymatlari farq qiladi: [336, 1798730422928]
-XATO: 5/1/1588: encode_q qiymatlari farq qiladi: [337, 1798730437166]
-XATO: 5/1/1589: encode_q qiymatlari farq qiladi: [338, 1798730447204]
-XATO: 5/1/1598: encode_q qiymatlari farq qiladi: [347, 1798730542547]
-XATO: 5/1/1599: encode_q qiymatlari farq qiladi: [348, 1798730550489]
-XATO: 5/1/1600: encode_q qiymatlari farq qiladi: [349, 1798730562239]
-XATO: 5/1/1601: encode_q qiymatlari farq qiladi: [350, 1798730584202]
-XATO: 5/1/1602: encode_q qiymatlari farq qiladi: [351, 1798730591785]
-XATO: 5/1/1638: encode_q qiymati yaroqsiz: 387
-XATO: 5/1/1639: encode_q qiymati yaroqsiz: 388
-XATO: 5/1/1640: encode_q qiymati yaroqsiz: 389
-XATO: 5/1/1641: encode_q qiymati yaroqsiz: 390
-XATO: 5/1/1642: encode_q qiymati yaroqsiz: 391
-XATO: 5/1/1643: encode_q qiymati yaroqsiz: 392
-XATO: 5/1/1644: encode_q qiymati yaroqsiz: 393
-XATO: 5/1/1645: encode_q qiymati yaroqsiz: 394
-XATO: 5/1/1646: encode_q da asl qiymat yo'q
-XATO: 5/1/1647: encode_q da asl qiymat yo'q
-XATO: 5/1/1648: encode_q da asl qiymat yo'q
-XATO: 5/1/1649: encode_q da asl qiymat yo'q
-XATO: 5/1/1650: encode_q da asl qiymat yo'q
-XATO: 5/1/1651: encode_q da asl qiymat yo'q
-XATO: 5/1/1652: encode_q da asl qiymat yo'q
-XATO: 5/1/1653: encode_q da asl qiymat yo'q
-XATO: 5/1/1654: encode_q da asl qiymat yo'q
-XATO: 5/1/1655: encode_q da asl qiymat yo'q
-XATO: 5/1/1656: encode_q da asl qiymat yo'q
-XATO: 5/1/1657: encode_q da asl qiymat yo'q
-XATO: 5/1/1658: encode_q da asl qiymat yo'q
-XATO: 5/1/1659: encode_q da asl qiymat yo'q
-XATO: 5/1/1660: encode_q da asl qiymat yo'q
-XATO: 5/1/1661: encode_q da asl qiymat yo'q
-XATO: 5/1/1662: encode_q da asl qiymat yo'q
-XATO: 5/1/1663: encode_q da asl qiymat yo'q
-XATO: 5/1/1664: encode_q da asl qiymat yo'q
-XATO: 5/1/1665: encode_q da asl qiymat yo'q
-XATO: 5/1/1666: encode_q da asl qiymat yo'q
-XATO: 5/1/1667: encode_q da asl qiymat yo'q
-XATO: 5/1/1668: encode_q da asl qiymat yo'q
-XATO: 5/1/1669: encode_q da asl qiymat yo'q
-XATO: 5/1/1670: encode_q da asl qiymat yo'q
-XATO: 5/1/1671: encode_q da asl qiymat yo'q
-XATO: 5/1/1672: encode_q da asl qiymat yo'q
-XATO: 5/1/1673: encode_q da asl qiymat yo'q
-XATO: 5/1/1674: encode_q da asl qiymat yo'q
-XATO: 5/1/1675: encode_q da asl qiymat yo'q
-XATO: 5/1/1676: encode_q da asl qiymat yo'q
-XATO: 5/1/1677: encode_q da asl qiymat yo'q
-XATO: 5/1/1678: encode_q da asl qiymat yo'q
+== bridge sqlq -> HTTP 200
+encodefix: noto'g'ri qator=116, reja=98, xato=18
+XATO: 5/1/1586: encode_q da aktiv ish bor
+XATO: 5/1/1587: encode_q 720p holati/qiymati xavfsiz emas
+XATO: 5/1/1588: encode_q 720p holati/qiymati xavfsiz emas
+XATO: 5/1/1589: encode_q da aktiv ish bor
+XATO: 5/1/1598: encode_q 360p holati/qiymati xavfsiz emas
+XATO: 5/1/1599: encode_q 360p holati/qiymati xavfsiz emas
+XATO: 5/1/1600: encode_q 360p holati/qiymati xavfsiz emas
+XATO: 5/1/1601: encode_q 360p holati/qiymati xavfsiz emas
+XATO: 5/1/1602: encode_q 360p holati/qiymati xavfsiz emas
+XATO: 5/1/1603: encode_q da aktiv ish bor
+XATO: 5/1/1638: encode_q 480p holati/qiymati xavfsiz emas
+XATO: 5/1/1639: encode_q 480p holati/qiymati xavfsiz emas
+XATO: 5/1/1640: encode_q 480p holati/qiymati xavfsiz emas
+XATO: 5/1/1641: encode_q 480p holati/qiymati xavfsiz emas
+XATO: 5/1/1642: encode_q 480p holati/qiymati xavfsiz emas
+XATO: 5/1/1643: encode_q 480p holati/qiymati xavfsiz emas
+XATO: 5/1/1644: encode_q 480p holati/qiymati xavfsiz emas
+XATO: 5/1/1645: encode_q da aktiv ish bor
 UPDATE bajarilmadi: reja toza emas
