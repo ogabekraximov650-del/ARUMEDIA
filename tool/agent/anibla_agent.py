@@ -5666,6 +5666,57 @@ if __name__ == "__main__":
             if cc in ("failure", "cancelled", "timed_out"):
                 bad += 1
         print("xato bilan tugagan:", bad)
+    elif mode == "ghwhy":
+        # Yangi repoda OXIRGI yiqilgan run'ning qadamini va log dumini ko'rsatadi.
+        # a1 = workflow nomida qidiriladigan matn (masalan "yuklovchi"), bo'sh bo'lsa hammasi.
+        import subprocess, io, zipfile
+        k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
+
+        def gtok():
+            r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                                "-pass", "env:K", "-in", "tool/encode/gh_token.enc"],
+                               env={**os.environ, "K": k}, capture_output=True)
+            return r.stdout.decode().strip()
+
+        T = gtok()
+        H = {"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json"}
+        repo = "uzcoders0001/avtoencode"
+        q = (a1 or "").strip().lower()
+        c, t = http(f"https://api.github.com/repos/{repo}/actions/runs?per_page=20", headers=H)
+        runs = json.loads(t).get("workflow_runs", [])
+        sel = [x for x in runs if (not q or q in (x.get("name") or "").lower())]
+        print(f"mos run'lar: {len(sel)}")
+        for x in sel[:5]:
+            print(f"  {x.get('created_at','')[:16]} {x.get('status')} {x.get('conclusion') or '-'} {(x.get('name') or '')[:34]}")
+        bad = [x for x in sel if (x.get("conclusion") or "") in ("failure", "timed_out", "cancelled")]
+        if not bad:
+            print("yiqilgan run yo'q")
+        else:
+            r0 = bad[0]
+            print(f"OXIRGI YIQILGAN: id={r0['id']} {r0.get('created_at','')[:16]} {(r0.get('name') or '')[:40]}")
+            c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/runs/{r0['id']}/jobs", headers=H)
+            jobs = json.loads(t2).get("jobs", []) if c2 == 200 else []
+            for j in jobs:
+                for st in j.get("steps", []):
+                    if st.get("conclusion") in ("failure", "cancelled", "timed_out"):
+                        print(f"  QADAM: {st.get('number')}. {st.get('name')} -> {st.get('conclusion')}")
+                c3, t3 = http(f"https://api.github.com/repos/{repo}/actions/jobs/{j['id']}/logs", headers=H)
+                if c3 != 200:
+                    print(f"  log olib bo'lmadi: HTTP {c3}")
+                    continue
+                raw = t3
+                if raw[:2] == b"PK":
+                    try:
+                        z = zipfile.ZipFile(io.BytesIO(raw))
+                        txt = "\n".join(z.read(n).decode(errors="replace") for n in z.namelist())
+                    except Exception as ex:  # noqa: BLE001
+                        txt = f"zip xato: {ex}"
+                else:
+                    txt = raw.decode(errors="replace")
+                lines = [ln for ln in txt.splitlines() if ln.strip()]
+                print("  ---- log dumi ----")
+                for ln in lines[-25:]:
+                    print("  " + ln[-220:])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
