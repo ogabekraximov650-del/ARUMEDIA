@@ -5643,6 +5643,29 @@ if __name__ == "__main__":
             c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/secrets/{name}",
                           method="PUT", body=body, headers=H)
             print(f"  {name}: HTTP {c2}" + ("" if c2 in (201, 204) else f" {t2[:120]}"))
+    elif mode == "ghruns":
+        # Yangi repo (`uzcoders0001/avtoencode`) run'lari: holat, xulosa va nom.
+        import subprocess
+        k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
+        r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                            "-pass", "env:K", "-in", "tool/encode/gh_token.enc"],
+                           env={**os.environ, "K": k}, capture_output=True)
+        tok = r.stdout.decode().strip()
+        H = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}
+        repo = "uzcoders0001/avtoencode"
+        c, t = http(f"https://api.github.com/repos/{repo}/actions/runs?per_page=15", headers=H)
+        if c != 200:
+            raise SystemExit(f"runs: {c} {t[:200]}")
+        runs = json.loads(t).get("workflow_runs", [])
+        print(f"run'lar: {len(runs)}")
+        bad = 0
+        for x in runs:
+            st, cc = x.get("status"), x.get("conclusion") or "-"
+            name = (x.get("name") or "")[:32]
+            print(f"  {x.get('created_at','')[:16]} {st:11} {cc:9} {name}")
+            if cc in ("failure", "cancelled", "timed_out"):
+                bad += 1
+        print("xato bilan tugagan:", bad)
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
