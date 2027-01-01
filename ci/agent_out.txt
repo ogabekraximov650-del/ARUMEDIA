@@ -1,57 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 09:36 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 10:51 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-run=53117657048 R2 -> Telegram yuklovchi completed success created=2027-01-01T09:12:10Z event=workflow_dispatch
-  job upload success
-    1. Set up job -> success
-    2. Run actions/checkout@v4 -> success
-    3. Run actions/setup-python@v5 -> success
-    4. Python paketlari -> success
-    5. Telegram sessiyalari -> success
-    6. R2 -> Telegram -> success
-    7. Sessiyani o'chirish -> success
-    8. Davom ettirish -> skipped
-    15. Post Run actions/setup-python@v5 -> success
-    16. Post Run actions/checkout@v4 -> success
-    17. Complete job -> success
-    ---- log dumi (40) ----
-    2027-01-01T09:12:21.2838289Z 09:12:21 XATO: qo'shimcha sessiya yo'q. Yuklovchi asosiy akkauntni ishlatmaydi — panel botda «🗂 Yuklovchi sessiyalar» orqali kamida bitta akkaunt qo'shing.
-    2027-01-01T09:12:21.9395733Z ##[group]Run rm -f tool/upload/pool_*.session
-    2027-01-01T09:12:21.9396139Z [36;1mrm -f tool/upload/pool_*.session[0m
-    2027-01-01T09:12:21.9420344Z shell: /usr/bin/bash -e {0}
-    2027-01-01T09:12:21.9420685Z env:
-    2027-01-01T09:12:21.9421178Z   API_BASE: ***
-    2027-01-01T09:12:21.9421501Z   UP_JOBS: 1
-    2027-01-01T09:12:21.9421768Z   UPLOAD_TRIES: 4
-    2027-01-01T09:12:21.9422089Z   MIN_MBPS: 1
-    2027-01-01T09:12:21.9422357Z   SPEED_WARMUP: 25
-    2027-01-01T09:12:21.9422655Z   COOL_SLOW: 180
-    2027-01-01T09:12:21.9422943Z   UP_CONN: 2
-    2027-01-01T09:12:21.9423195Z   UP_WORKERS: 4
-    2027-01-01T09:12:21.9423500Z   ONE_FILE: 1
-    2027-01-01T09:12:21.9423817Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T09:12:21.9424285Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-    2027-01-01T09:12:21.9424752Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T09:12:21.9425135Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T09:12:21.9425647Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T09:12:21.9426109Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-    2027-01-01T09:12:21.9426480Z ##[endgroup]
-    2027-01-01T09:12:21.9577718Z Post job cleanup.
-    2027-01-01T09:12:22.0597906Z (node:2184) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-    2027-01-01T09:12:22.0598705Z (Use `node --trace-deprecation ...` to show where the warning was created)
-    2027-01-01T09:12:22.0795624Z Post job cleanup.
-    2027-01-01T09:12:22.1556207Z [command]/usr/bin/git version
-    2027-01-01T09:12:22.1588965Z git version 2.56.1
-    2027-01-01T09:12:22.1618195Z Temporarily overriding HOME='/home/runner/work/_temp/9e6c5f19-950c-4b64-b206-ef1c50e31ea0' before making global git config changes
-    2027-01-01T09:12:22.1619564Z Adding repository directory to the temporary git global config as a safe directory
-    2027-01-01T09:12:22.1623343Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/avtoencode/avtoencode
-    2027-01-01T09:12:22.1654026Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-    01T09:12:22.1684291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-    2027-01-01T09:12:22.1927886Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-    2027-01-01T09:12:22.1945711Z http.https://github.com/.extraheader
-    2027-01-01T09:12:22.1954988Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-    dule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-    2027-01-01T09:12:22.2212202Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-    2027-01-01T09:12:22.2254984Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-    2027-01-01T09:12:22.2611790Z Cleaning up orphan processes
-    re being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+  ENCODE_TOKEN: HTTP 204
+  API_BASE: HTTP 204
+  TG_API_ID: HTTP 204
+  TG_API_HASH: HTTP 204
+  TURSO_URL: HTTP 204
+  TURSO_TOKEN: HTTP 204
+  DRIVE_CLIENT_ID: HTTP 204
+  DRIVE_CLIENT_SECRET: HTTP 204
