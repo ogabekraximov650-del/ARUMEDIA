@@ -5976,6 +5976,20 @@ if __name__ == "__main__":
                     c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/runs/{x['id']}/cancel",
                                   method="POST", body={}, headers=H)
                     print(f"  cancel {x['id']} ({age} daq) -> HTTP {c2}")
+    elif mode == "ghcancel":
+        # a1 = "id,id" — run'larni bekor qiladi (navbatni bo'shatish uchun).
+        import subprocess
+        k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
+        r0 = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                             "-pass", "env:K", "-in", "tool/encode/gh_token.enc"],
+                            env={**os.environ, "K": k}, capture_output=True)
+        T = r0.stdout.decode().strip()
+        H = {"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json"}
+        repo = "uzcoders0001/avtoencode"
+        for rid in [x.strip() for x in (a1 or "").replace(" ", ",").split(",") if x.strip().isdigit()]:
+            c, t = http(f"https://api.github.com/repos/{repo}/actions/runs/{rid}/cancel",
+                        method="POST", body={}, headers=H)
+            print(f"cancel {rid} -> HTTP {c}")
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
