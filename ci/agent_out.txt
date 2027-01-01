@@ -1,9 +1,4 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 15:36 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 15:38 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-tugamagan run'lar: 5
-  53159513432 pending        1 daq  VD — R2 -> Telegram (18 MiB bo'laklar)
-  53159085271 in_progress    5 daq  Avto-kodlash 1080p (H.265)
-  53159080200 in_progress    5 daq  Avto-kodlash 720p (H.265)
-  53159076324 in_progress    5 daq  Avto-kodlash 480p (H.265)
-  53159072608 in_progress    5 daq  Avto-kodlash 360p (H.265)
+cancel 53159072608 -> HTTP 202
