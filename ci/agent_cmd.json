@@ -1,1 +1,1 @@
-{"mode": "kickinfo", "arg1": "", "arg2": "", "arg3": "", "ts": 1798498000}
+{"mode": "sqlall", "arg1": "[\"SELECT state, COUNT(*) AS n FROM r2_files GROUP BY state LIMIT 20\", \"SELECT id,file,state,lease_until FROM r2_files WHERE state<>'done' ORDER BY id ASC LIMIT 10\", \"SELECT state, COUNT(*) AS n FROM anibla_jobs GROUP BY state LIMIT 10\", \"SELECT state, COUNT(*) AS n FROM encode_jobs GROUP BY state LIMIT 10\"]", "arg2": "", "arg3": "", "ts": 1798499000}
