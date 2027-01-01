@@ -1,57 +1,65 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 13:51 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 13:53 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-run=53145181897 R2 -> Telegram yuklovchi completed success created=2027-01-01T13:29:15Z event=schedule
-  job upload success
+run=53133006434 Avto-kodlash 1080p (H.265) in_progress - created=2027-01-01T11:37:16Z event=workflow_dispatch
+  job encode in_progress
     1. Set up job -> success
-    2. Run actions/checkout@v4 -> success
-    3. Run actions/setup-python@v5 -> success
-    4. Python paketlari -> success
-    5. Telegram sessiyalari -> success
-    6. R2 -> Telegram -> success
-    7. Sessiyani o'chirish -> success
-    8. Davom ettirish -> skipped
-    15. Post Run actions/setup-python@v5 -> success
-    16. Post Run actions/checkout@v4 -> success
-    17. Complete job -> success
-    ---- log dumi (40) ----
-    2027-01-01T13:29:39.7087681Z 13:29:39 Run tugadi. Yuklandi: 0
-    2027-01-01T13:29:42.7480812Z ##[group]Run rm -f tool/upload/pool_*.session
-    2027-01-01T13:29:42.7481028Z [36;1mrm -f tool/upload/pool_*.session[0m
-    2027-01-01T13:29:42.7515943Z shell: /usr/bin/bash -e {0}
-    2027-01-01T13:29:42.7516086Z env:
-    2027-01-01T13:29:42.7516355Z   API_BASE: ***
-    2027-01-01T13:29:42.7516473Z   UP_JOBS: 1
-    2027-01-01T13:29:42.7516605Z   UPLOAD_TRIES: 4
-    2027-01-01T13:29:42.7516724Z   MIN_MBPS: 1
-    2027-01-01T13:29:42.7517005Z   SPEED_WARMUP: 25
-    2027-01-01T13:29:42.7517130Z   COOL_SLOW: 180
-    2027-01-01T13:29:42.7517243Z   UP_CONN: 2
-    2027-01-01T13:29:42.7517354Z   UP_WORKERS: 4
-    2027-01-01T13:29:42.7517471Z   ONE_FILE: 1
-    2027-01-01T13:29:42.7517626Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T13:29:42.7517868Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
-    2027-01-01T13:29:42.7518107Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T13:29:42.7518322Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T13:29:42.7518568Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
-    2027-01-01T13:29:42.7518785Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
-    2027-01-01T13:29:42.7518977Z ##[endgroup]
-    2027-01-01T13:29:42.7679448Z Post job cleanup.
-    2027-01-01T13:29:42.8503104Z (node:2265) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
-    2027-01-01T13:29:42.8503900Z (Use `node --trace-deprecation ...` to show where the warning was created)
-    2027-01-01T13:29:42.8639091Z Post job cleanup.
-    2027-01-01T13:29:42.9224669Z [command]/usr/bin/git version
-    2027-01-01T13:29:42.9258051Z git version 2.56.1
-    2027-01-01T13:29:42.9283846Z Temporarily overriding HOME='/home/runner/work/_temp/1ba3df88-410e-450e-b76d-c391f02cfab1' before making global git config changes
-    2027-01-01T13:29:42.9284495Z Adding repository directory to the temporary git global config as a safe directory
-    2027-01-01T13:29:42.9287569Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/avtoencode/avtoencode
-    2027-01-01T13:29:42.9327003Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-    01T13:29:42.9360630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-    2027-01-01T13:29:42.9623037Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-    2027-01-01T13:29:42.9653292Z http.https://github.com/.extraheader
-    2027-01-01T13:29:42.9664905Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-    dule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-    2027-01-01T13:29:42.9955934Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-    2027-01-01T13:29:42.9984462Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-    2027-01-01T13:29:43.0321200Z Cleaning up orphan processes
-    re being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+    2. Navbat -> success
+    3. Run actions/checkout@v4 -> success
+    4. ffmpeg -> success
+    5. Run actions/setup-python@v5 -> success
+    6. Python paketlari -> success
+    7. Telegram sessiyasi -> success
+    8. Yuklovchi sessiyalar (asl video uchun) -> success
+    9. Kodlash (1080p) -> None
+    10. Sessiyani o'chirish -> None
+    11. Davom ettirish -> None
+    21. Post Run actions/setup-python@v5 -> None
+    22. Post Run actions/checkout@v4 -> None
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 60, in _job_log
+    with op.open(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 302: Found
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 5793, in <module>
+    c3, t3 = _job_log(H, f"https://api.github.com/repos/{repo}/actions/jobs/{j['id']}/logs")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 66, in _job_log
+    with urllib.request.urlopen(loc, timeout=120) as r2:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: The specified blob does not exist.
