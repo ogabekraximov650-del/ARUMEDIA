@@ -1,10 +1,20 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 07:01 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 07:03 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-  ENCODE_TOKEN: HTTP 204
-  API_BASE: HTTP 204
-  TG_API_ID: HTTP 204
-  TURSO_URL: HTTP 204
-  TURSO_TOKEN: HTTP 204
-  DRIVE_CLIENT_ID: HTTP 204
-  DRIVE_CLIENT_SECRET: HTTP 204
+run'lar: 15
+  2027-01-01T07:00 in_progress -         Avto-kodlash 360p (H.265)
+  2027-01-01T06:59 completed   success   VD — R2 -> Telegram (18 MiB bo'l
+  2027-01-01T06:51 in_progress -         Avto-kodlash 480p (H.265)
+  2027-01-01T06:51 completed   success   VD — R2 -> Telegram (18 MiB bo'l
+  2027-01-01T06:48 completed   success   Avto-kodlash 360p (H.265)
+  2027-01-01T06:48 completed   success   VD — R2 -> Telegram (18 MiB bo'l
+  2027-01-01T06:45 in_progress -         Avto-kodlash 720p (H.265)
+  2027-01-01T06:45 completed   success   R2 -> Telegram yuklovchi
+  2027-01-01T06:40 completed   success   Avto-kodlash 480p (H.265)
+  2027-01-01T06:40 completed   success   VD — R2 -> Telegram (18 MiB bo'l
+  2027-01-01T06:34 completed   success   Avto-kodlash 360p (H.265)
+  2027-01-01T06:29 completed   success   Avto-kodlash 480p (H.265)
+  2027-01-01T06:29 completed   success   R2 -> Telegram yuklovchi
+  2027-01-01T06:24 completed   success   Avto-kodlash 360p (H.265)
+  2027-01-01T06:24 completed   success   R2 -> Telegram yuklovchi
+xato bilan tugagan: 0
