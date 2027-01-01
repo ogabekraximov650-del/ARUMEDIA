@@ -5808,29 +5808,35 @@ if __name__ == "__main__":
             for ln in lines[-40:]:
                 print("    " + ln[-200:])
     elif mode == "epall":
-        # a1 = "5/1" — shu anime/bo'limning navbatdagi (queued) kodlash ishlarini
-        # QISM RAQAMI TARTIBIDA navbat boshiga suradi.
+        # a1 = "5/1/335-450" — shu oraliqdagi qismlarni QISM RAQAMI TARTIBIDA kodlash navbati boshiga.
         parts_ = (a1 or "").split("/")
         a_, s_ = int(parts_[0]), int(parts_[1])
-        rng = ""
+        lo_, hi_ = (0, 10 ** 6)
         if len(parts_) > 2 and "-" in parts_[2]:
-            lo_, _, hi_ = parts_[2].partition("-")
-            rng = f" AND epizod_number BETWEEN {int(lo_)} AND {int(hi_)}"
-            print(f"oraliq: {lo_}..{hi_}")
-        head = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n, MIN(epizod_number) AS lo, MAX(epizod_number) AS hi "
-                                    f"FROM encode_jobs WHERE anime_id={a_} AND season_id={s_} AND state='queued'{rng} LIMIT 1"})
-        print("navbatda:", json.dumps(head.get("rows"), ensure_ascii=False)[:200])
+            l, _, h = parts_[2].partition("-")
+            lo_, hi_ = int(l), int(h)
+        print(f"oraliq: {lo_}..{hi_}")
+        eps = bridge("sqlq", {"q": "SELECT epizod_id, epizod_number FROM epizod_db "
+                                    f"WHERE anime_id={a_} AND season_id={s_} "
+                                    f"AND epizod_number BETWEEN {lo_} AND {hi_} ORDER BY epizod_number ASC LIMIT 300"})
+        rows = eps.get("rows") or []
+        print("bazada topildi:", len(rows), "birinchi/oxirgi:", (rows[0].get("epizod_number") if rows else None,
+                                                                 (rows[-1].get("epizod_number") if rows else None))
         mn = bridge("sqlq", {"q": "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' "
                                   f"AND NOT (anime_id={a_} AND season_id={s_}) LIMIT 1"})
         base = ((mn.get("rows") or [{}])[0] or {}).get("m") or 0
         target = int(base) - 200000 if base else 1
-        up = bridge("sqlq", {"q": f"UPDATE encode_jobs SET queued_at = {target} + epizod_number "
-                                   f"WHERE anime_id={a_} AND season_id={s_} AND state='queued'{rng}"})
+        up = bridge("sqlq", {"q": "UPDATE encode_jobs SET queued_at = "
+                                   f"{target} + (SELECT epizod_number FROM epizod_db d WHERE d.epizod_id = encode_jobs.epizod_id LIMIT 1) "
+                                   f"WHERE anime_id={a_} AND season_id={s_} AND state='queued' AND epizod_id IN "
+                                   f"(SELECT epizod_id FROM epizod_db WHERE anime_id={a_} AND season_id={s_} "
+                                   f"AND epizod_number BETWEEN {lo_} AND {hi_})"})
         print("update:", json.dumps(up, ensure_ascii=False)[:200])
-        d = bridge("sqlq", {"q": "SELECT anime_id,season_id,epizod_id,epizod_number,queued_at,state FROM encode_jobs "
-                                 f"WHERE anime_id={a_} AND season_id={s_} AND state='queued'{rng} "
-                                 "ORDER BY queued_at ASC LIMIT 12"})
-        print("kodlash navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:700])
+        d = bridge("sqlq", {"q": "SELECT e.epizod_id, d.epizod_number, e.queued_at, e.state FROM encode_jobs e "
+                                 "LEFT JOIN epizod_db d ON d.epizod_id = e.epizod_id "
+                                 f"WHERE e.anime_id={a_} AND e.season_id={s_} AND e.state='queued' "
+                                 "ORDER BY e.queued_at ASC LIMIT 10"})
+        print("kodlash navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:600])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
