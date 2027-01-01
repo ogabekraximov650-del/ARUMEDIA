@@ -5717,6 +5717,29 @@ if __name__ == "__main__":
                 print("  ---- log dumi ----")
                 for ln in lines[-25:]:
                     print("  " + ln[-220:])
+    elif mode == "ghwf":
+        # Repo default branch, workflow fayllari va `upload.yml` dispatch sinovi.
+        import subprocess
+        k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
+        r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                            "-pass", "env:K", "-in", "tool/encode/gh_token.enc"],
+                           env={**os.environ, "K": k}, capture_output=True)
+        T = r.stdout.decode().strip()
+        H = {"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json"}
+        repo = "uzcoders0001/avtoencode"
+        c, t = http(f"https://api.github.com/repos/{repo}", headers=H)
+        if c != 200:
+            raise SystemExit(f"repo: {c} {t[:150]}")
+        d = json.loads(t)
+        branch = d.get("default_branch")
+        print(f"default_branch={branch} private={d.get('private')}")
+        c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/workflows", headers=H)
+        wf = json.loads(t2).get("workflows", []) if c2 == 200 else []
+        print("workflow'lar:", [(w.get("path") or "").split("/")[-1] for w in wf][:20])
+        want = (a1 or "upload.yml").strip()
+        c3, t3 = http(f"https://api.github.com/repos/{repo}/actions/workflows/{want}/dispatches",
+                      method="POST", body={"ref": branch}, headers=H)
+        print(f"dispatch {want} -> HTTP {c3} {t3[:150].decode(errors='replace')}")
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
