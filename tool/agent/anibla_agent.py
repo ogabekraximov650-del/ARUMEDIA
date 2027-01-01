@@ -5820,8 +5820,9 @@ if __name__ == "__main__":
                                     f"WHERE anime_id={a_} AND season_id={s_} "
                                     f"AND epizod_number BETWEEN {lo_} AND {hi_} ORDER BY epizod_number ASC LIMIT 300"})
         rows = eps.get("rows") or []
-        print("bazada topildi:", len(rows), "birinchi/oxirgi:", (rows[0].get("epizod_number") if rows else None,
-                                                                 (rows[-1].get("epizod_number") if rows else None))
+        first_n = rows[0].get("epizod_number") if rows else None
+        last_n = rows[-1].get("epizod_number") if rows else None
+        print("bazada topildi:", len(rows), "birinchi/oxirgi:", first_n, last_n)
         mn = bridge("sqlq", {"q": "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' "
                                   f"AND NOT (anime_id={a_} AND season_id={s_}) LIMIT 1"})
         base = ((mn.get("rows") or [{}])[0] or {}).get("m") or 0
