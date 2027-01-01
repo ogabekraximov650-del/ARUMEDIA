@@ -1,7 +1,11 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 11:43 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 12:38 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"n": 116}]}
-== bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": [{"epizod_id": 1586, "queued_at": 335}, {"epizod_id": 1587, "queued_at": 336}, {"epizod_id": 1588, "queued_at": 337}]}
+  ENCODE_TOKEN: HTTP 204
+  API_BASE: HTTP 204
+  TG_API_ID: HTTP 204
+  TG_API_HASH: HTTP 204
+  TURSO_URL: HTTP 204
+  TURSO_TOKEN: HTTP 204
+  DRIVE_CLIENT_ID: HTTP 204
+  DRIVE_CLIENT_SECRET: HTTP 204
