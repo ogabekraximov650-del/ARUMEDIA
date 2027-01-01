@@ -5882,6 +5882,32 @@ if __name__ == "__main__":
             chk = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM encode_jobs WHERE anime_id={a_} AND season_id={s_} "
                                         "AND state='queued' AND queued_at < 0 LIMIT 1"})
             print("boshiga o'tdi (queued_at<0):", json.dumps(chk.get("rows"), ensure_ascii=False)[:120])
+    elif mode == "vdfix":
+        # VD zanjirini bo'shatish: 1) holat, 2) tiqilib qolgan `storing` ijaralarni bo'shatish,
+        # 3) `vdstore.yml` ni uyg'otish, 4) (a2 berilса) osilgan run'ni bekor qilish.
+        import subprocess
+        def st():
+            d = bridge("sqlq", {"q": "SELECT state, COUNT(*) AS n FROM vd_queue GROUP BY state LIMIT 10"})
+            return d.get("rows")
+        print("OLDIN:", json.dumps(st(), ensure_ascii=False)[:300])
+        up = bridge("sqlq", {"q": "UPDATE vd_queue SET state='uploaded', lease=0 "
+                                   "WHERE state='storing' AND lease > 0"})
+        print("bo'shatildi:", json.dumps(up, ensure_ascii=False)[:120])
+        print("KEYIN:", json.dumps(st(), ensure_ascii=False)[:300])
+        k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
+        r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                            "-pass", "env:K", "-in", "tool/encode/gh_token.enc"],
+                           env={**os.environ, "K": k}, capture_output=True)
+        T = r.stdout.decode().strip()
+        H = {"Authorization": "Bearer " + T, "Accept": "application/vnd.github+json"}
+        repo = "uzcoders0001/avtoencode"
+        c, t = http(f"https://api.github.com/repos/{repo}/actions/workflows/vdstore.yml/dispatches",
+                    method="POST", body={"ref": "main"}, headers=H)
+        print(f"vdstore dispatch -> HTTP {c}")
+        if a2:
+            c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/runs/{int(a2)}/cancel",
+                          method="POST", body={}, headers=H)
+            print(f"run {a2} cancel -> HTTP {c2} {t2[:80].decode(errors='replace')}")
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
