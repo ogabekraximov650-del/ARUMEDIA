@@ -38,6 +38,11 @@ FILES = {
     "tool/encode/session.enc": ENC / "session.enc",
 }
 # "Post kodlash" (kodlash botining ikkinchi bo'limi) — ALOHIDA workflow `post.yml`.
+# Yuklovchi (R2 -> Telegram) sessiyalari: `tool/encode/pool/*.enc` (AES, kalit ENCODE_TOKEN).
+# Faqat QO'SHIMCHA yuklovchi akkauntlar — asosiy `session.enc` bu yerga qo'shilmaydi.
+for _pp in sorted((HERE.parent / "encode" / "pool").glob("*.enc")):
+    FILES[f"tool/encode/pool/{_pp.name}"] = _pp
+
 FILES[".github/workflows/post.yml"] = HERE.parent / "post" / "post.workflow.yml"
 for _src in sorted((HERE.parent / "post").iterdir()):
     if _src.is_file() and _src.suffix in (".py", ".sh", ".png"):
