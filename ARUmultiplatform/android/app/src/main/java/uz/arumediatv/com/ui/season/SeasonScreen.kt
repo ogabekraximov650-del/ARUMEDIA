@@ -67,6 +67,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import uz.arumediatv.com.AppServices
@@ -190,11 +191,46 @@ fun SeasonScreen(
     val skippedRanges = remember { HashSet<Long>() }
     var draft by remember { mutableStateOf<HistoryDraft?>(null) }
     var workerRetried by remember { mutableStateOf(false) }
+    val playRequests = remember { uz.arumediatv.com.data.PlaybackRequestGate() }
+    val playJob = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
+    val cacheJob = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
+    var pendingRetries by remember { mutableIntStateOf(0) }
 
     fun toast(t: String) = Toast.makeText(ctx, t, Toast.LENGTH_SHORT).show()
 
     val visible = remember(episodes, sub, byAccount) { if (byAccount && !sub) episodes.filter { it.free } else episodes }
     val sorted = remember(visible) { visible.sortedBy { it.number } }
+
+    LaunchedEffect(sorted, current?.id, currentUrl, chosenQuality, chosenEp) {
+        cacheJob[0]?.cancel()
+        val index = sorted.indexOfFirst { it.id == current?.id }
+        val currentEpisode = sorted.getOrNull(index) ?: return@LaunchedEffect
+        val nextEpisode = sorted.getOrNull(index + 1)
+        val targets = listOfNotNull(
+            currentEpisode?.let { episode ->
+                val url = currentUrl.takeIf { episode.urls.containsValue(it) }
+                    ?: episode.urlFor(chosenQuality?.takeIf { chosenEp == episode.id && episode.urls.containsKey(it) } ?: episode.highestQuality)
+                url.takeIf { it.isNotEmpty() }?.let { it to (episode.sizes[episode.qualityOf(it)] ?: 0L) }
+            },
+            nextEpisode?.let { episode ->
+                val quality = chosenQuality?.takeIf { chosenEp == episode.id && episode.urls.containsKey(it) } ?: episode.highestQuality
+                val url = episode.urlFor(quality)
+                url.takeIf { it.isNotEmpty() }?.let { it to (episode.sizes[episode.qualityOf(it)] ?: 0L) }
+            },
+        ).distinctBy { it.first }
+        if (targets.isEmpty() || !uz.arumediatv.com.data.Net.isOnline(ctx)) return@LaunchedEffect
+        cacheJob[0] = scope.launch {
+            repeat(3) { attempt ->
+                var allReady = true
+                for ((url, size) in targets) {
+                    if (!isActive) return@launch
+                    if (!PlaySource.cacheCloudflare(url, size)) allReady = false
+                }
+                if (allReady) return@launch
+                if (attempt < 2) delay(15_000)
+            }
+        }
+    }
 
     // ── Tomosha tarixi: qism almashganda / chiqishda yoziladi (SyncQueue — bitta paket) ──
     // `sync=false`: faqat ro'yxat va telefon xotirasi (har soniyada, arzon); `sync=true`: serverga yuborish navbati ham (SyncQueue o'zi 2 daqiqada bir paket qiladi).
@@ -247,29 +283,41 @@ fun SeasonScreen(
         }
     }
 
-    fun play(ep: Episode, quality: String? = null, resumeAt: Long? = null, resumePlaying: Boolean = true, preferWorker: Boolean = false, voice: Voice? = null) {
+    fun play(
+        ep: Episode, quality: String? = null, resumeAt: Long? = null, resumePlaying: Boolean = true,
+        preferWorker: Boolean = false, voice: Voice? = null, automaticRetry: Boolean = false,
+    ) {
+        if (!automaticRetry) pendingRetries = 0
+        val request = playRequests.next()
+        playJob[0]?.cancel()
+        if (!preferWorker) {
+            saveProgress()
+            flushHistory()
+            workerRetried = false
+            draft = null
+        }
+        progressUrl = ""
+        viaTelegram = false
+        viaVd = false
+        viaLocal = false
+        player.reset()
         if (!sub && !ep.free) {
-            // Pullik qism: pleyer oynasida "Obuna sotib olish" chiqadi (ekran almashmaydi), pastdagi ma'lumot/qismlar/bo'limlar/izohlar ko'rinib turadi.
-            player.pause()
             blocked = true
             return
         }
         blocked = false
-        // Ovoz tanlangan bo'lsa — tarix/progress O'SHA tarjimaning id'lari ostiga yoziladi.
         val aId = voice?.animeId ?: season.animeId
         val sId = voice?.seasonId ?: season.seasonId
-        scope.launch {
-            val hist = AppServices.library.state.value.history.firstOrNull { it.animeId == aId && it.seasonId == sId && it.epizodId == ep.id }
+        playJob[0] = scope.launch {
+            val hist = AppServices.library.state.value.history.firstOrNull {
+                it.animeId == aId && it.seasonId == sId && it.epizodId == ep.id
+            }
             val epKey = "$aId:$sId:${ep.id}"
             val saved = AppServices.progress.episodeState(epKey)
-            // UZ: sifat: aniq tanlangan > shu qismda tanlangan > eslab qolingan (qurilmada yoki TARIXDA — boshqa qurilmada ham o'sha sifat) > BIRINCHI marta: eng yuqori (1080p).
-            //     Mahalliy va tarix sifatidan YANGIROG'I olinadi (boshqa qurilmada sifat o'zgargan bo'lsa).
-            // EN: quality: explicit > chosen for this episode > remembered (device or history: same on another device; the newer wins) > first time: the highest (1080p).
             val localQ = saved?.second?.takeIf { ep.urls.containsKey(it) }
             val histQ = hist?.quality?.takeIf { ep.urls.containsKey(it) }
             val remembered = if (histQ != null && (localQ == null || (hist?.updatedAt ?: 0L) > AppServices.progress.episodeStamp(epKey) + 2000)) histQ else localQ
             var q = quality ?: chosenQuality?.takeIf { chosenEp == ep.id && ep.urls.containsKey(it) } ?: remembered ?: ep.highestQuality
-            // Internet yo'q: telefonda to'liq bor sifat tanlanadi (aks holda boshqa sifat ochilib, "bu qism yuklab olinmagan" chiqardi va saqlangan joy topilmasdi).
             if (!uz.arumediatv.com.data.Net.isOnline(ctx)) {
                 val have = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     val cands = listOfNotNull(q) + ep.urls.keys.filter { it != q }
@@ -277,34 +325,51 @@ fun SeasonScreen(
                 }
                 if (have != null) q = have
             }
+            if (!playRequests.isCurrent(request)) return@launch
             val url = ep.urlFor(q)
             if (url.isEmpty()) {
                 toast("Bu qismda video yo'q")
                 return@launch
             }
-            if (!preferWorker) {
-                saveProgress()
-                flushHistory()
-                workerRetried = false
-                // Ovoz almashganda ko'rish (+1) QAYTA hisoblanmaydi: bu — o'sha qismning boshqa ovozi.
-                draft = HistoryDraft(aId, sId, ep.id, url, ep.qualityOf(url), hist?.watchedMs ?: 0, newView = voice == null && (hist?.views ?: 0) <= 0, startWatched = hist?.watchedMs ?: 0, viewsSoFar = (hist?.views ?: 0).coerceAtMost(1)).also { it.msNoted = it.watchedMs }
-                skippedRanges.clear()
-            }
-            progressUrl = ""
             activeVoice = voice
             current = ep
             currentUrl = url
             player.error = null
-            // Davom etish joyi: QISM bo'yicha saqlangani (sifatdan mustaqil) birinchi; server tarixi undan YANGIROQ bo'lsa (boshqa qurilma) — o'sha;
-            // faylga bog'liq joy (`positionOf`) eng oxirida: u sifat almashtirilganda ESKI joyda qolib ketardi (25-daqiqadan chiqib, qayta kirganda 12-daqiqadan boshlanardi).
             val histPos = hist?.positionMs?.takeIf { it >= 3000 && (hist.durationMs <= 0 || it <= hist.durationMs - 5000) } ?: 0L
             val localPos = saved?.first ?: 0L
             val localStamp = AppServices.progress.episodeStamp(epKey)
-            val start = uz.arumediatv.com.data.ResumePoint.choose(resumeAt, localPos, localStamp, histPos, hist?.updatedAt ?: 0L, AppServices.progress.positionOf(url))
-            val src = PlaySource.resolve(url, AppServices.telegram, preferWorker)
+            val start = uz.arumediatv.com.data.ResumePoint.chooseForEpisode(
+                resumeAt, localPos, localStamp, histPos, hist?.updatedAt ?: 0L,
+                AppServices.progress.positionOf(url), saved != null || hist != null,
+            )
+            val result = PlaySource.resolveDetailed(url, AppServices.telegram, preferWorker)
+            if (!playRequests.isCurrent(request)) return@launch
+            val src = result.source
             if (src == null) {
-                player.error = if (!uz.arumediatv.com.data.Net.isOnline(ctx)) "Bu qism yuklab olinmagan — internetga ulaning" else "Videoni ochib bo'lmadi"
+                player.error = result.message ?: "Videoni ochib bo'lmadi"
+                if (result.autoRetry && pendingRetries < 3) {
+                    pendingRetries++
+                    scope.launch {
+                        delay(4000)
+                        if (playRequests.isCurrent(request)) {
+                            play(
+                                ep, quality = q, resumeAt = start, resumePlaying = resumePlaying,
+                                preferWorker = preferWorker, voice = voice, automaticRetry = true,
+                            )
+                        }
+                    }
+                }
                 return@launch
+            }
+            pendingRetries = 0
+            if (!preferWorker) {
+                draft = HistoryDraft(
+                    aId, sId, ep.id, url, ep.qualityOf(url), hist?.watchedMs ?: 0,
+                    newView = voice == null && (hist?.views ?: 0) <= 0,
+                    startWatched = hist?.watchedMs ?: 0,
+                    viewsSoFar = (hist?.views ?: 0).coerceAtMost(1),
+                ).also { it.msNoted = it.watchedMs }
+                skippedRanges.clear()
             }
             viaTelegram = src.viaTelegram
             viaVd = src.viaVd
@@ -379,7 +444,7 @@ fun SeasonScreen(
             delay(500)
             player.tick()
             val d = draft
-            if (d != null && player.durationMs > 0) {
+            if (progressUrl.isNotEmpty() && d != null && player.durationMs > 0) {
                 d.positionMs = player.positionMs
                 d.durationMs = player.durationMs
                 if (player.playing) d.watchedMs = (d.watchedMs + 500).coerceAtMost(player.durationMs)
@@ -388,7 +453,7 @@ fun SeasonScreen(
             if (++n % 10 == 0) { saveProgress(); flushHistory(sync = n % 20 == 0) }
             // Intro: avto o'tkazish
             val ep = current
-            if (ep != null && autoSkipIntro) {
+            if (progressUrl.isNotEmpty() && ep != null && autoSkipIntro) {
                 val r = ep.intro.firstOrNull { player.positionMs in it }
                 if (r != null && skippedRanges.add(r.first)) player.seekTo(r.last)
             }
@@ -397,7 +462,7 @@ fun SeasonScreen(
 
     // ── Qism tugadi: keyingisi ──
     LaunchedEffect(player.ended) {
-        if (!player.ended) return@LaunchedEffect
+        if (!player.ended || progressUrl.isEmpty()) return@LaunchedEffect
         saveProgress()
         flushHistory()
         val idx = sorted.indexOfFirst { it.id == current?.id }
@@ -406,6 +471,7 @@ fun SeasonScreen(
 
     // ── Xato: Telegram bo'lsa bir marta worker yo'liga o'tamiz ──
     LaunchedEffect(player.error) {
+        if (progressUrl.isEmpty()) return@LaunchedEffect
         val ep = current
         // Yangi tizim (vd) ochilmadi — eski yo'lga (Telegram) FAQAT Telegram hisobi ulangan bo'lsa o'tamiz. Aks holda eski yo'lda bu fayl YO'Q
         // (worker `/api/play/<nom>` uni topa olmaydi): o'tsak sekin tarmoqdagi bitta vaqtinchalik xato videoni butunlay "o'ldirardi" (cheksiz aylanish).
@@ -449,6 +515,9 @@ fun SeasonScreen(
         val act = ctx.findActivity()
         act?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         onDispose {
+            playRequests.cancel()
+            playJob[0]?.cancel()
+            cacheJob[0]?.cancel()
             saveProgress()
             flushHistory()
             player.release()

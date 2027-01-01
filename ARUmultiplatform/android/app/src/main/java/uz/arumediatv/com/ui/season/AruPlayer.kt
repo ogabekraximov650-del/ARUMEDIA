@@ -103,11 +103,14 @@ class AruPlayer(context: Context) {
                 vdRecoveries++
                 val pos = exo.currentPosition.coerceAtLeast(0)
                 val uri = lastUri
+                val generation = openGeneration
                 Thread {
                     Thread.sleep(1_500L * vdRecoveries)
                     uz.arumediatv.com.vd.VdWarm.forget(vn)
                     uz.arumediatv.com.vd.VdApi.warmBlocking(vn, pos / uz.arumediatv.com.vd.VdApi.WARM_WINDOW, force = true)
-                    ui.post { open(uri, pos, true) }
+                    ui.post {
+                        if (generation == openGeneration && lastUri == uri) open(uri, pos, true)
+                    }
                 }.start()
                 return
             }
@@ -129,9 +132,11 @@ class AruPlayer(context: Context) {
     }
 
     private var lastUri = ""
+    private var openGeneration = 0L
     private val reporter = java.util.concurrent.Executors.newSingleThreadExecutor()
 
     fun open(uri: String, startMs: Long, play: Boolean) {
+        openGeneration++
         lastUri = uri
         report(close = true)
         posName = if (uri.startsWith("aru://")) uri.substringAfterLast('/').substringBefore('?') else null
@@ -169,6 +174,30 @@ class AruPlayer(context: Context) {
         exo.setPlaybackSpeed(speed)
         exo.prepare()
         exo.playWhenReady = play
+    }
+
+    fun reset() {
+        openGeneration++
+        report(close = true)
+        posName = null
+        lastUri = ""
+        uz.arumediatv.com.vd.VdAhead.stop(vdName)
+        vdName = null
+        vdKey = null
+        vdSize = 0L
+        vdRecoveries = 0
+        lastRecoveryAt = 0L
+        exo.removeListener(listener)
+        exo.stop()
+        exo.clearMediaItems()
+        error = null
+        playing = false
+        buffering = true
+        ended = false
+        ready = false
+        positionMs = 0L
+        durationMs = 0L
+        exo.addListener(listener)
     }
 
     /** Yuklangan (buferdagi) ulush 0..1. */
@@ -238,6 +267,7 @@ class AruPlayer(context: Context) {
     }
 
     fun release() {
+        openGeneration++
         report(close = true)
         uz.arumediatv.com.vd.VdAhead.stop(vdName)
         reporter.shutdown()

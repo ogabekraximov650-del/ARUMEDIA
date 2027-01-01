@@ -70,6 +70,12 @@ interface RustLib : Library {
     fun rust_video_cache_total(url: String): Long
     fun rust_video_cache_net_bytes(): Long
     fun rust_video_cache_served_bytes(): Long
+    fun rust_video_cache_prepare(url: String): Int
+    fun rust_video_cache_prepare_status(url: String): Int
+    fun rust_video_cache_prepare_reset(url: String): Int
+    fun rust_video_cache_warm_window(url: String, widx: Long): Int
+    fun rust_video_cache_window_status(url: String, widx: Long): Int
+    fun rust_video_cache_worker_window_status(url: String, widx: Long): Int
 
     // ── Ichki hisob ──
     fun rust_set_user_id(id: Long)

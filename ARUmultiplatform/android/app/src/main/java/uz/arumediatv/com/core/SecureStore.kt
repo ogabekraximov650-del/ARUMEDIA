@@ -15,7 +15,7 @@ import javax.crypto.spec.GCMParameterSpec
  * Kichik maxfiy qiymatlar (sessiya tokeni, asosiy kalit) uchun: Android Keystore'dagi AES-GCM kaliti bilan shifrlangan
  * SharedPreferences. Kalit qurilmadan chiqmaydi. Keystore ishlamasa (ba'zi qurilmalarda nosoz) — qiymat saqlanmaydi (xavfsiz tomon).
  */
-class SecureStore(context: Context, name: String = "aru_secure") {
+class SecureStore(context: Context, name: String = "aru_secure", private val allowPlaintextFallback: Boolean = true) {
     private val prefs: SharedPreferences = context.getSharedPreferences(name, Context.MODE_PRIVATE)
 
     /** Qiymat umuman yozilganmi (o'qib bo'lmasa ham) — asosiy kalitni ustidan yozib yubormaslik uchun. */
@@ -23,8 +23,7 @@ class SecureStore(context: Context, name: String = "aru_secure") {
 
     fun getString(key: String): String? {
         val raw = prefs.getString(key, null) ?: return null
-        // Keystore ishlamagan qurilmada qiymat ochiq saqlanadi (Flutterdagidek: "shifrlashsiz davom etamiz") — sessiya yo'qolmasin.
-        if (raw.startsWith(PLAIN)) return raw.removePrefix(PLAIN)
+        if (raw.startsWith(PLAIN)) return raw.removePrefix(PLAIN).takeIf { allowPlaintextFallback }
         return try {
             open(Base64.decode(raw, Base64.NO_WRAP)).toString(Charsets.UTF_8)
         } catch (_: Exception) {
@@ -37,8 +36,13 @@ class SecureStore(context: Context, name: String = "aru_secure") {
             prefs.edit().putString(key, Base64.encodeToString(seal(value.toByteArray(Charsets.UTF_8)), Base64.NO_WRAP)).apply()
             true
         } catch (_: Exception) {
-            prefs.edit().putString(key, PLAIN + value).apply()
-            true
+            if (allowPlaintextFallback) {
+                prefs.edit().putString(key, PLAIN + value).apply()
+                true
+            } else {
+                prefs.edit().remove(key).apply()
+                false
+            }
         }
 
     fun remove(key: String) {

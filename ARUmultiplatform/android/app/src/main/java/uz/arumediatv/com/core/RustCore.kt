@@ -113,6 +113,12 @@ object RustCore {
     fun videoWipe() = guard(Unit) { it.rust_video_cache_wipe(); Unit }
     fun videoTotal(url: String): Long = guard(0L) { it.rust_video_cache_total(url) }
     fun videoNetBytes(): Long = guard(0L) { it.rust_video_cache_net_bytes() }
+    fun videoPrepare(url: String): Int = guard(0) { it.rust_video_cache_prepare(url) }
+    fun videoPrepareStatus(url: String): Int = guard(2) { it.rust_video_cache_prepare_status(url) }
+    fun videoPrepareReset(url: String): Int = guard(0) { it.rust_video_cache_prepare_reset(url) }
+    fun videoWarmWindow(url: String, window: Long): Int = guard(0) { it.rust_video_cache_warm_window(url, window) }
+    fun videoWindowStatus(url: String, window: Long): Int = guard(2) { it.rust_video_cache_window_status(url, window) }
+    fun videoWorkerWindowStatus(url: String, window: Long): Int = guard(2) { it.rust_video_cache_worker_window_status(url, window) }
 
     // ── Telegram ──
     fun tgSetDevice(model: String, system: String, app: String) = guard(Unit) { it.rust_tg_set_device(model, system, app) }

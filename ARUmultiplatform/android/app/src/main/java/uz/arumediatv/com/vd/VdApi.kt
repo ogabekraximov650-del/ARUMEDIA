@@ -7,6 +7,7 @@ import org.json.JSONObject
 import uz.arumediatv.com.BuildConfig
 import uz.arumediatv.com.core.RustCore
 import uz.arumediatv.com.core.SecureStore
+import uz.arumediatv.com.data.ApiResult
 import uz.arumediatv.com.data.Http
 import uz.arumediatv.com.data.callJson
 import java.util.concurrent.ConcurrentHashMap
@@ -35,43 +36,58 @@ object VdApi {
         val playable: Boolean get() = size > 0 && (key.length == 32 || key.length == 64) && (ready || stored > 0)
     }
 
-    private fun store(ctx: Context) = SecureStore(ctx.applicationContext, "aru_vdinfo")
+    enum class LookupState { PLAYABLE, PENDING, MISSING, ERROR }
+
+    data class LookupResult(val state: LookupState, val info: Info? = null)
+
+    private fun store(ctx: Context) = SecureStore(ctx.applicationContext, "aru_vdinfo", allowPlaintextFallback = false)
 
     fun cached(name: String): Info? = mem[name]
 
-    /** Fayl haqida ma'lumot: avval tarmoqdan (yangi holat), tarmoq yo'q bo'lsa saqlangan nusxadan. `null` — yangi tizimda yo'q (eski yo'l bilan ochiladi). */
-    fun lookup(ctx: Context, name: String, bearer: String?): Info? {
-        mem[name]?.takeIf { it.ready && it.fresh }?.let { return it }
-        // Tayyor ("ready") fayl o'zgarmaydi (hajm va kalit qat'iy): telefonda saqlangan bo'lsa serverga bormaymiz.
-        stored(ctx, name)?.takeIf { it.ready && it.fresh }?.let { return it }
-        val body = JSONObject().put("names", JSONArray().put(name))
+    private fun parseInfo(name: String, f: JSONObject): Info = Info(
+        name, f.optLong("size"), f.optString("key"), f.optString("state"),
+        f.optInt("chunks"), f.optInt("stored"), gated = f.optBoolean("gated"),
+    )
+
+    private fun rememberInfo(ctx: Context, info: Info) {
+        mem[info.name] = info
+        noInfo.remove(info.name)
+        if (info.gated) store(ctx).remove(info.name)
+        else store(ctx).putString(info.name, "${info.size}|${info.key}|${info.state}|${info.chunks}|${info.stored}|1")
+    }
+
+    private fun requestInfo(body: JSONObject, bearer: String?): ApiResult {
         var r = Http.client.callJson("$base/api/vd/info", "POST", body, bearer)
-        // Server vaqtincha xato bersa (5xx / 429: band, cheklov) qayta uriniladi. Ilgari bitta xato "yangi tizimda yo'q" deb hisoblanib, video
-        // eski worker yo'liga o'tardi va u yerda fayl YO'Q (503) — ketma-ket qismlarda video ochilmay qolardi (ilovadan chiqib kirish kerak edi).
         var attempt = 0
         while (!r.ok && r.code != 0 && (r.code >= 500 || r.code == 429) && attempt < 3) {
             attempt++
             try { Thread.sleep(600L * attempt) } catch (_: InterruptedException) { break }
             r = Http.client.callJson("$base/api/vd/info", "POST", body, bearer)
         }
-        if (r.ok) {
-            val f = r.json?.optJSONObject("files")?.optJSONObject(name) ?: return null
-            val i = Info(name, f.optLong("size"), f.optString("key"), f.optString("state"), f.optInt("chunks"), f.optInt("stored"), gated = f.optBoolean("gated"))
-            if (i.playable) {
-                mem[name] = i
-                noInfo.remove(name)
-                // Pullik bo'lim qismi kaliti diskka yozilmaydi (obuna tugagach telefondan ochilmasin).
-                if (i.gated) store(ctx).remove(name) else store(ctx).putString(name, "${i.size}|${i.key}|${i.state}|${i.chunks}|${i.stored}|1")
-            }
-            return i.takeIf { it.playable }
-        }
-        if (r.code == 0) { // tarmoq yo'q — saqlangan nusxa
-            val p = store(ctx).getString(name)?.split('|') ?: return null
-            if (!validRecord(name, p)) return null
-            return Info(name, p[0].toLongOrNull() ?: 0, p[1], p[2], p[3].toIntOrNull() ?: 0, p[4].toIntOrNull() ?: 0).takeIf { it.playable }?.also { mem[name] = it }
-        }
-        return null
+        return r
     }
+
+    fun lookupDetailed(ctx: Context, name: String, bearer: String?): LookupResult {
+        mem[name]?.takeIf { it.ready && it.fresh }?.let { return LookupResult(LookupState.PLAYABLE, it) }
+        stored(ctx, name)?.takeIf { it.ready && it.fresh }?.let { return LookupResult(LookupState.PLAYABLE, it) }
+        val body = JSONObject().put("names", JSONArray().put(name))
+        val r = requestInfo(body, bearer)
+        if (r.ok) {
+            val f = r.json?.optJSONObject("files")?.optJSONObject(name) ?: return LookupResult(LookupState.MISSING)
+            val info = parseInfo(name, f)
+            if (!info.playable) return LookupResult(LookupState.PENDING, info)
+            rememberInfo(ctx, info)
+            return LookupResult(LookupState.PLAYABLE, info)
+        }
+        if (r.code == 0) {
+            val info = stored(ctx, name)
+            return if (info == null) LookupResult(LookupState.ERROR) else LookupResult(LookupState.PLAYABLE, info)
+        }
+        return LookupResult(LookupState.ERROR)
+    }
+
+    fun lookup(ctx: Context, name: String, bearer: String?): Info? =
+        lookupDetailed(ctx, name, bearer).info?.takeIf { it.playable }
 
     /** Tarmoqsiz: xotiradagi yoki telefonda saqlangan ma'lumot (yuklab olingan faylni oflayn ochish va hajmini bilish uchun). */
     fun stored(ctx: Context, name: String): Info? {

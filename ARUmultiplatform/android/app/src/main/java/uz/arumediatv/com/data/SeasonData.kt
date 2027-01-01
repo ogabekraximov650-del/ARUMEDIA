@@ -372,6 +372,14 @@ object ResumePoint {
         val pick = if (histPos > 0 && (localPos <= 0 || histUpdatedAt > localStamp + 2000)) histPos else localPos
         return if (pick > 0) pick else urlPos
     }
+
+    fun chooseForEpisode(
+        resumeAt: Long?, localPos: Long, localStamp: Long, histPos: Long, histUpdatedAt: Long,
+        urlPos: Long, hasEpisodeSave: Boolean,
+    ): Long = choose(
+        resumeAt, localPos, localStamp, histPos, histUpdatedAt,
+        if (hasEpisodeSave) urlPos else 0L,
+    )
 }
 
 /** Qayerda to'xtagani (qism fayli nomi bo'yicha) — keyingi safar shu joydan davom etadi. */
@@ -439,6 +447,7 @@ class WatchProgress(context: Context) {
 /** Pleyer manbasi: avval Telegram (mahalliy server), bo'lmasa worker `/api/play/...` (Cloudflare keshidan oqim). */
 object PlaySource {
     data class Source(val uri: String, val viaTelegram: Boolean, val local: Boolean = false, val viaVd: Boolean = false)
+    data class ResolveResult(val source: Source?, val message: String? = null, val autoRetry: Boolean = false)
 
     /** Yangi tizimda (vd) ochilmagan fayllar: shu ishga tushishda eski yo'l (Telegram) bilan ochiladi. */
     val vdFailed: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
@@ -447,37 +456,111 @@ object PlaySource {
      * Qoida: fayl telefonda TO'LIQ bor -> mahalliy kesh serveri (internet kerak emas); aks holda internet bor bo'lsa
      * Telegram, bo'lmasa (yoki xato) worker keshi; internet ham yo'q bo'lsa — `null`.
      */
-    suspend fun resolve(url: String, tg: TelegramService, preferWorker: Boolean = false): Source? {
+    suspend fun prepareWorker(url: String): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        if (uz.arumediatv.com.AppServices.videoCache.ensureStarted() <= 0) return@withContext false
+        for (attempt in 0 until 2) {
+            if (attempt > 0) uz.arumediatv.com.core.RustCore.videoPrepareReset(url)
+            if (uz.arumediatv.com.core.RustCore.videoPrepare(url) <= 0) return@withContext false
+            val deadline = System.currentTimeMillis() + 16 * 60_000L
+            while (true) {
+                when (uz.arumediatv.com.core.RustCore.videoPrepareStatus(url)) {
+                    1 -> return@withContext true
+                    2 -> break
+                }
+                if (System.currentTimeMillis() >= deadline) break
+                kotlinx.coroutines.delay(300)
+            }
+        }
+        false
+    }
+
+    suspend fun cacheCloudflare(url: String, expectedSize: Long): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val name = Names.fileNameOf(url)
+        if (name.isNotEmpty()) {
+            val result = uz.arumediatv.com.vd.VdApi.lookupDetailed(
+                uz.arumediatv.com.AppServices.appContext, name, uz.arumediatv.com.AppServices.auth.sessionToken,
+            )
+            val info = result.info
+            if (info?.playable == true) {
+                val windows = if (info.chunks > 0) info.chunks else ((info.size + uz.arumediatv.com.vd.VdApi.WARM_WINDOW - 1) / uz.arumediatv.com.vd.VdApi.WARM_WINDOW).toInt()
+                for (window in 0 until windows) {
+                    if (uz.arumediatv.com.vd.VdWarm.isWarm(name, window.toLong())) continue
+                    if (!uz.arumediatv.com.vd.VdApi.warmBlocking(name, window.toLong())) return@withContext false
+                    uz.arumediatv.com.vd.VdWarm.markWarm(name, window.toLong())
+                }
+                return@withContext true
+            }
+            if (result.state == uz.arumediatv.com.vd.VdApi.LookupState.PENDING) return@withContext false
+        }
+        if (!url.contains("/api/image/")) return@withContext false
+        if (uz.arumediatv.com.AppServices.videoCache.ensureStarted() <= 0) return@withContext false
+        if (expectedSize <= 0 && !prepareWorker(url)) return@withContext false
+        val total = uz.arumediatv.com.core.RustCore.videoTotal(url).takeIf { it > 0 } ?: expectedSize
+        if (total <= 0) return@withContext false
+        val windowSize = 480L * 1024 * 1024
+        val windows = (total + windowSize - 1) / windowSize
+        for (window in 0 until windows) {
+            val status = uz.arumediatv.com.core.RustCore.videoWorkerWindowStatus(url, window)
+            if (status == 1) continue
+            if (status != 0 && uz.arumediatv.com.core.RustCore.videoWarmWindow(url, window) <= 0) return@withContext false
+            val deadline = System.currentTimeMillis() + 16 * 60_000L
+            var ready = false
+            while (!ready) {
+                when (uz.arumediatv.com.core.RustCore.videoWorkerWindowStatus(url, window)) {
+                    1 -> ready = true
+                    2 -> return@withContext false
+                }
+                if (!ready) {
+                    if (System.currentTimeMillis() >= deadline) return@withContext false
+                    kotlinx.coroutines.delay(300)
+                }
+            }
+        }
+        true
+    }
+
+    suspend fun resolve(url: String, tg: TelegramService, preferWorker: Boolean = false): Source? =
+        resolveDetailed(url, tg, preferWorker).source
+
+    suspend fun resolveDetailed(url: String, tg: TelegramService, preferWorker: Boolean = false): ResolveResult {
         val cache = uz.arumediatv.com.AppServices.videoCache
-        if (!preferWorker && cache.isComplete(url)) cache.proxyUri(url)?.let { return Source(it, false, local = true) }
-        // YANGI TIZIM (vd, ARUDRIVE uslubi): fayl 18 MiB shifrlangan bo'laklarda (Telegram -> Cloudflare kesh), shifrni ilova ochadi;
-        // Telegram hisobi kerak emas, ko'rilgan joy telefonda shifrlangan holda qoladi. Yangi tizimda bo'lmasa — eski yo'l.
-        // `preferWorker` (qayta urinish / kesh tozalangach qayta ochish) yangi tizimni CHETLAB O'TMAYDI: vd fayli eski worker yo'lida YO'Q —
-        // ilgari tozalash yoki «Qayta urinish» bosilganda video "ochilmadi" bo'lib qolardi.
+        if (!preferWorker && cache.isComplete(url)) cache.proxyUri(url)?.let {
+            return ResolveResult(Source(it, false, local = true))
+        }
         run {
             val vname = Names.fileNameOf(url)
             if (vname.isNotEmpty() && (vname !in vdFailed || !tg.state.value.authorized)) {
-                // To'liq yuklab olingan fayl: tarmoqsiz, darhol (kalit va hajm telefonda saqlangan).
                 val appCtx = uz.arumediatv.com.AppServices.appContext
                 val local = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                     uz.arumediatv.com.vd.VdDownloads.isComplete(appCtx, vname) && uz.arumediatv.com.vd.VdApi.stored(appCtx, vname) != null
                 }
-                if (local) return Source("vd://$vname", false, local = true, viaVd = true)
-                val info = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                    uz.arumediatv.com.vd.VdApi.lookup(uz.arumediatv.com.AppServices.appContext, vname, uz.arumediatv.com.AppServices.auth.sessionToken)
+                if (local) return ResolveResult(Source("vd://$vname", false, local = true, viaVd = true))
+                val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    uz.arumediatv.com.vd.VdApi.lookupDetailed(appCtx, vname, uz.arumediatv.com.AppServices.auth.sessionToken)
                 }
-                if (info != null) return Source("vd://$vname", false, viaVd = true)
+                if (result.info?.playable == true) return ResolveResult(Source("vd://$vname", false, viaVd = true))
+                when (result.state) {
+                    uz.arumediatv.com.vd.VdApi.LookupState.PENDING -> return ResolveResult(
+                        null, "Video hali tayyorlanmoqda. Birozdan keyin avtomatik qayta uriniladi.", autoRetry = true,
+                    )
+                    else -> Unit
+                }
             }
         }
-        if (!Net.isOnline(uz.arumediatv.com.AppServices.appContext)) return null
-        // Telegram: pleyer Rust yadrosidan (AruDataSource) o'qiydi — bo'laklar shifrlanib diskka yoziladi (Flutterdagidek),
-        // shuning uchun ko'rilgan joy "Yuklanmalar" va Xotirada hisoblanadi.
+        if (!Net.isOnline(uz.arumediatv.com.AppServices.appContext)) {
+            return ResolveResult(null, "Bu qism yuklab olinmagan — internetga ulaning")
+        }
         if (!preferWorker) tg.playUrl(url)?.let {
             val name = Names.fileNameOf(url)
-            if (cache.ensureStarted() > 0 && name.isNotEmpty()) return Source("aru://file/$name", true)
-            return Source(it, true)
+            if (cache.ensureStarted() > 0 && name.isNotEmpty()) return ResolveResult(Source("aru://file/$name", true))
+            return ResolveResult(Source(it, true))
         }
-        return worker(url)?.let { Source(it, false) }
+        val workerUrl = worker(url) ?: return ResolveResult(null, "Videoni ochib bo'lmadi")
+        if (!url.contains("/api/image/")) return ResolveResult(Source(workerUrl, false))
+        if (!prepareWorker(url)) {
+            return ResolveResult(null, "Video Cloudflare keshiga tayyorlanmadi. Qayta urinishing.", autoRetry = true)
+        }
+        return ResolveResult(Source(workerUrl, false))
     }
 
     fun worker(url: String): String? {

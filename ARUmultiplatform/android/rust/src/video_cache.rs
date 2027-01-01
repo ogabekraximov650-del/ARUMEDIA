@@ -4393,6 +4393,23 @@ pub extern "C" fn rust_video_cache_window_status(url_ptr: *const c_char, widx: u
     }
 }
 
+#[unsafe(no_mangle)]
+pub extern "C" fn rust_video_cache_worker_window_status(url_ptr: *const c_char, widx: u64) -> i32 {
+    let Some(url) = (unsafe { cstr_to_str(url_ptr) }) else {
+        return 3;
+    };
+    if url.is_empty() {
+        return 3;
+    }
+    let key = cache_key(url);
+    match window_state_of(&key, widx) {
+        Some(WarmState::Running) => 0,
+        Some(WarmState::Done) => 1,
+        Some(WarmState::Failed) => 2,
+        None => 3,
+    }
+}
+
 /// Faylning umumiy hajmi (bayt). 0 — hali noma'lum.
 ///
 /// Ilova shu son orqali "pleyer hozir qaysi oynada" degan savolga

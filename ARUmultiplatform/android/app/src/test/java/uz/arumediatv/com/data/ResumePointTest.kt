@@ -31,4 +31,14 @@ class ResumePointTest {
     fun hechNarsaYoqBoLsaFaylJoyi() {
         assertEquals(5 * min, ResumePoint.choose(null, 0, 0, 0, 0, 5 * min))
     }
+
+    @Test
+    fun yangiQismFaylJoyiBilanBoshlanmaydi() {
+        assertEquals(0L, ResumePoint.chooseForEpisode(null, 0, 0, 0, 0, 5 * min, false))
+    }
+
+    @Test
+    fun saqlanganQismEskiFaylJoyiDanDavomEtadi() {
+        assertEquals(5 * min, ResumePoint.chooseForEpisode(null, 0, 0, 0, 0, 5 * min, true))
+    }
 }
