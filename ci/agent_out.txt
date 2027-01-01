@@ -1,4 +1,18 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 14:08 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 15:29 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-run=53149368076 VD — R2 -> Telegram (18 MiB bo'laklar) pending - created=2027-01-01T14:06:48Z event=workflow_dispatch
+== 18 MiB: run=53149368076 pending - 2027-01-01T14:06:48Z
+== yuklovchi: run=53157607763 completed success 2027-01-01T15:18:09Z
+   qadamlar: [('Davom ettirish', 'skipped'), ('Post Run actions/setup-python@v5', 'success'), ('Post Run actions/checkout@v4', 'success'), ('Complete job', 'success')]
+   2027-01-01T15:18:44.6224948Z Adding repository directory to the temporary git global config as a safe directory
+   2027-01-01T15:18:44.6228559Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/avtoencode/avtoencode
+   2027-01-01T15:18:44.6269961Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+   4.6307287Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+   2027-01-01T15:18:44.6627446Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+   2027-01-01T15:18:44.6667980Z http.https://github.com/.extraheader
+   2027-01-01T15:18:44.6690702Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+   ch --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+   2027-01-01T15:18:44.7047663Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+   2027-01-01T15:18:44.7092850Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+   2027-01-01T15:18:44.7552680Z Cleaning up orphan processes
+   orced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
