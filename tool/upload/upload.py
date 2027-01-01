@@ -30,7 +30,9 @@ START_BUDGET = int(float(os.environ.get("START_BUDGET_MIN", "300")) * 60)
 # KETMA-KET urinish (foydalanuvchi talabi): avval 1-account; tezlik past bo'lsa yoki
 # FloodWait kelsa — keyingi accountga o'tiladi (urinishlar soni — `UPLOAD_TRIES`).
 # Eng kam qabul qilinadigan tezlik (MB/s) va o'lchov uchun "isish" vaqti (soniya).
-MIN_MBPS = float(os.environ.get("MIN_MBPS", "6"))
+# 1 MB/s: cheklangan (throttled) account odatda 0.4 MB/s atrofida qolib ketadi —
+# undan pastda bo'lsa boshqa accountga o'tish foydali.
+MIN_MBPS = float(os.environ.get("MIN_MBPS", "1"))
 SPEED_WARMUP = float(os.environ.get("SPEED_WARMUP", "25"))
 # Sekin chiqqan account shuncha soniya "dam oladi" (boshqa fayllarda ham qayta urinilmasin).
 COOL_SLOW = int(os.environ.get("COOL_SLOW", "180"))

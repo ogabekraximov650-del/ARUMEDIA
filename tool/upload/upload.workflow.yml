@@ -29,7 +29,7 @@ jobs:
       # KETMA-KET: 1-account bilan boshlanadi; tezlik `MIN_MBPS` dan past bo'lsa yoki
       # FloodWait kelsa — keyingi accountga o'tiladi. Nechta account sinaladi:
       UPLOAD_TRIES: '4'
-      MIN_MBPS: '6'
+      MIN_MBPS: '1'
       SPEED_WARMUP: '25'
       COOL_SLOW: '180'
       # Bitta fayl ichidagi ulanishlar soni (Telegram'ga parallel so'rovlar).
