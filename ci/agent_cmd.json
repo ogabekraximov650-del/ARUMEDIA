@@ -1,1 +1,1 @@
-{"mode": "sqlall", "arg1": "[\"SELECT anime_id,season_id,epizod_id,queued_at,state FROM encode_jobs WHERE anime_id=5 AND season_id=1 ORDER BY queued_at ASC LIMIT 4\", \"SELECT * FROM epizod_db WHERE anime_id=5 AND season_id=1 AND epizod_number=335 LIMIT 2\", \"SELECT MIN(epizod_id) AS lo, MAX(epizod_id) AS hi, COUNT(*) AS n FROM epizod_db WHERE anime_id=5 AND season_id=1 LIMIT 1\"]", "arg2": "", "arg3": "", "ts": 1798515000}
+{"mode": "epfix", "arg1": "5/1/335-450", "arg2": "", "arg3": "", "ts": 1798516000}

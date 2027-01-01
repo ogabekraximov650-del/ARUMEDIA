@@ -5838,6 +5838,51 @@ if __name__ == "__main__":
                                  f"WHERE e.anime_id={a_} AND e.season_id={s_} AND e.state='queued' "
                                  "ORDER BY e.queued_at ASC LIMIT 10"})
         print("kodlash navbat boshi:", json.dumps(d.get("rows"), ensure_ascii=False)[:600])
+    elif mode == "epfix":
+        # a1 = "5/1/335-450" — kodlash navbatidagi qismlarni RAQAM bo'yicha boshiga suradi.
+        # `encode_jobs` da raqam yo'q: epizod_db bilan mos kalitni AVTOMATIK topamiz.
+        parts_ = (a1 or "").split("/")
+        a_, s_ = int(parts_[0]), int(parts_[1])
+        lo_, hi_ = 0, 10 ** 6
+        if len(parts_) > 2 and "-" in parts_[2]:
+            l, _, h = parts_[2].partition("-")
+            lo_, hi_ = int(l), int(h)
+        jobs = (bridge("sqlq", {"q": "SELECT epizod_id FROM encode_jobs "
+                                     f"WHERE anime_id={a_} AND season_id={s_} AND state='queued' LIMIT 500"}).get("rows") or [])
+        eps = (bridge("sqlq", {"q": "SELECT * FROM epizod_db "
+                                     f"WHERE anime_id={a_} AND season_id={s_} LIMIT 600"}).get("rows") or [])
+        print("encode_jobs:", len(jobs), "epizod_db:", len(eps))
+        num = {}
+        for e in eps:
+            n = e.get("epizod_number")
+            if n is None:
+                continue
+            for k in ("epizod_id", "id", "epizod"):
+                v = e.get(k)
+                if v is not None:
+                    num[str(v)] = int(n)
+        pairs = []
+        for j in jobs:
+            n = num.get(str(j.get("epizod_id")))
+            if n is not None and lo_ <= n <= hi_:
+                pairs.append((int(j["epizod_id"]), n))
+        print("mos qismlar:", len(pairs), "namuna:", pairs[:3], "oxiri:", (pairs[-3:] if pairs else None))
+        if not pairs:
+            print("epizod_db kalitlari:", (list(eps[0].keys())[:12] if eps else None))
+            print("encode_jobs ids:", [j.get("epizod_id") for j in jobs[:10]])
+        else:
+            mn = bridge("sqlq", {"q": "SELECT MIN(queued_at) AS m FROM encode_jobs WHERE state='queued' "
+                                      f"AND NOT (anime_id={a_} AND season_id={s_}) LIMIT 1"})
+            base = ((mn.get("rows") or [{}])[0] or {}).get("m") or 0
+            tgt = (int(base) - 500000) if base else 1
+            case = " ".join(f"WHEN {eid} THEN {n}" for eid, n in pairs)
+            ids = ",".join(str(eid) for eid, _ in pairs)
+            up = bridge("sqlq", {"q": f"UPDATE encode_jobs SET queued_at = {tgt} + CASE epizod_id {case} END "
+                                       f"WHERE anime_id={a_} AND season_id={s_} AND state='queued' AND epizod_id IN ({ids})"})
+            print("update:", json.dumps(up, ensure_ascii=False)[:200])
+            chk = bridge("sqlq", {"q": f"SELECT COUNT(*) AS n FROM encode_jobs WHERE anime_id={a_} AND season_id={s_} "
+                                        "AND state='queued' AND queued_at < 0 LIMIT 1"})
+            print("boshiga o'tdi (queued_at<0):", json.dumps(chk.get("rows"), ensure_ascii=False)[:120])
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:
