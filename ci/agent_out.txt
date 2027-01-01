@@ -1,11 +1,9 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 15:34 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 15:36 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-OLDIN: [{"n": 1, "state": "cup"}, {"n": 1, "state": "failed"}, {"n": 126, "state": "ready"}, {"n": 2, "state": "staging"}, {"n": 1, "state": "storing"}, {"n": 37, "state": "uploaded"}]
-== bridge sqlq -> HTTP 200
-bo'shatildi: {"ok": true}
-== bridge sqlq -> HTTP 200
-KEYIN: [{"n": 1, "state": "cup"}, {"n": 1, "state": "failed"}, {"n": 126, "state": "ready"}, {"n": 2, "state": "staging"}, {"n": 38, "state": "uploaded"}]
-vdstore dispatch -> HTTP 204
-run 53149368076 cancel -> HTTP 202 {}
+tugamagan run'lar: 5
+  53159513432 pending        1 daq  VD — R2 -> Telegram (18 MiB bo'laklar)
+  53159085271 in_progress    5 daq  Avto-kodlash 1080p (H.265)
+  53159080200 in_progress    5 daq  Avto-kodlash 720p (H.265)
+  53159076324 in_progress    5 daq  Avto-kodlash 480p (H.265)
+  53159072608 in_progress    5 daq  Avto-kodlash 360p (H.265)
