@@ -5583,6 +5583,66 @@ if __name__ == "__main__":
         print((r.stdout or "")[-3000:])
         if r.returncode != 0:
             print("STDERR:", (r.stderr or "")[-1500:])
+    elif mode == "secset":
+        # `uzcoders0001/avtoencode` repo sirlarini o'rnatadi. Qiymatlar: ENCODE_TOKEN (env),
+        # API_BASE (env), TG_API_ID (session.enc dan), Turso va Drive (shifrlangan fayllardan).
+        # Ochiq matn hech qayerda ko'rinmaydi — faqat nom natijasi chop etiladi.
+        import subprocess
+        try:
+            import nacl.public, nacl.encoding  # noqa: F401
+        except ImportError:
+            subprocess.run(["pip", "install", "-q", "pynacl"], check=False)
+        import nacl.public
+        import nacl.encoding
+        import base64
+
+        k = "".join(os.environ.get("ENCODE_TOKEN", "").split())
+        repo = "uzcoders0001/avtoencode"
+
+        def dec(path):
+            r = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000",
+                                "-pass", "env:K", "-in", path],
+                               env={**os.environ, "K": k}, capture_output=True)
+            return r.stdout
+
+        vals = {"ENCODE_TOKEN": k, "API_BASE": API_BASE.rstrip("/")}
+        try:
+            db = dec("tool/encode/session.enc")
+            open("/tmp/s_enc.sqlite", "wb").write(db)
+            import sqlite3
+            c = sqlite3.connect("/tmp/s_enc.sqlite")
+            vals["TG_API_ID"] = str(c.execute("SELECT api_id FROM sessions").fetchone()[0])
+        except Exception as ex:  # noqa: BLE001
+            print("api_id olinmadi:", ex)
+        try:
+            t = json.loads(dec("tool/migrate/new_turso.enc").decode())
+            vals["TURSO_URL"] = t.get("url", "")
+            vals["TURSO_TOKEN"] = t.get("token", "")
+        except Exception as ex:  # noqa: BLE001
+            print("turso olinmadi:", ex)
+        try:
+            d = json.loads(dec("tool/drive/creds.enc").decode())
+            vals["DRIVE_CLIENT_ID"] = d.get("client_id", "")
+            vals["DRIVE_CLIENT_SECRET"] = d.get("client_secret", "")
+        except Exception as ex:  # noqa: BLE001
+            print("drive olinmadi:", ex)
+
+        enc_tok = dec("tool/encode/gh_token.enc").decode().strip()
+        H = {"Authorization": "Bearer " + enc_tok, "Accept": "application/vnd.github+json"}
+        c, tb = http(f"https://api.github.com/repos/{repo}/actions/secrets/public-key", headers=H)
+        if c != 200:
+            raise SystemExit(f"public-key olinmadi: {c} {tb[:200]}")
+        pk = json.loads(tb)
+        key = nacl.public.PublicKey(base64.b64decode(pk["key"]), nacl.encoding.RawEncoder)
+        for name, val in vals.items():
+            if not val:
+                print(f"  {name}: qiymat yo'q — o'tkazib yuborildi")
+                continue
+            sealed = nacl.public.SealedBox(key).encrypt(str(val).encode())
+            body = {"encrypted_value": base64.b64encode(sealed).decode(), "key_id": pk["key_id"]}
+            c2, t2 = http(f"https://api.github.com/repos/{repo}/actions/secrets/{name}",
+                          method="PUT", body=body, headers=H)
+            print(f"  {name}: HTTP {c2}" + ("" if c2 in (201, 204) else f" {t2[:120]}"))
     elif mode == "queue":
         cmd_queue(jwt, a1)
     else:

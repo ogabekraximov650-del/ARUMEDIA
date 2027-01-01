@@ -197,6 +197,21 @@ jobs:
           # Uchalasi ham qo'yilmasa ilova odatdagidek B2'dan ishlaydi.
           put TG_API_ID "${{ secrets.TG_API_ID }}"
           put TG_API_HASH "${{ secrets.TG_API_HASH }}"
+          # ── GitHub (cron/dispatch uchun) ──────────────────────────────
+          # Yangi akkauntga o'tildi (`aniraxuzuser` bloklangan): worker navbatni
+          # `uzcoders0001/avtoencode` da uyg'otadi. Token — `tool/encode/gh_token.enc`
+          # (ENCODE_TOKEN bilan shifrlangan, akkaunt almashsa faqat shu fayl yangilanadi).
+          put GH_REPO "uzcoders0001/avtoencode"
+          if [ -f ../tool/encode/gh_token.enc ]; then
+            K2=$(printf '%s' "${{ secrets.ENCODE_TOKEN }}" | tr -d '[:space:]')
+            GHT=$(K="$K2" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:K \
+              -in ../tool/encode/gh_token.enc | tr -d '[:space:]')
+            put GH_ACTIONS_TOKEN "$GHT"
+            put GH_READ_TOKEN "$GHT"
+            unset GHT
+          else
+            echo "⚠️  gh_token.enc yo'q — GH tokenlari o'zgartirilmadi"
+          fi
           put TG_CHANNEL_ID "${{ secrets.TG_CHANNEL_ID }}"
           # Eski kanaldan bot chiqarib yuborilgan (2026-11) — hamma yo'l (bot nusxalash, Anibla/Post yetkazish) YANGI kanalga yozadi:
           # `ci/TG_CHANNEL_ID` (kanal ID raqami, maxfiy emas) bo'lsa u GitHub Secret'dan USTUN turadi.
