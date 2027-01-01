@@ -1,12 +1,22 @@
--rw-r--r-- 1 runner runner 5120 Jan  1 09:07 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  1 09:09 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
+== bridge sqlq -> HTTP 200
+[0] {"ok": true, "rows": [{"n": 6, "state": "ready"}]}
+HTTP 500 https://arumediatv.uzcom.workers.dev/api/bridge
+{"error":"SQLite failure: `no such column: id`","ok":false}
 Traceback (most recent call last):
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 4916, in <module>
-    cmd_kickinfo(a1)
-  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 3951, in cmd_kickinfo
-    with urllib.request.urlopen(req, timeout=120) as r:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 4931, in <module>
+    cmd_sqlall(a1)
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 1821, in cmd_sqlall
+    d = bridge("sqlq", {"q": q})
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 50, in bridge
+    c, t = http(BRIDGE, "POST", {"act": act, **payload}, {"X-Encode-Token": ET})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ARUMEDIA/ARUMEDIA/tool/agent/anibla_agent.py", line 41, in http
+    with urllib.request.urlopen(req, timeout=90) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
     return opener.open(url, data, timeout)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -24,4 +34,4 @@ Traceback (most recent call last):
              ^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
     raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 403: Forbidden
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
