@@ -186,6 +186,18 @@ jobs:
           else
             printf 'y\n' | wrangler secret delete AMPLE_URL --env production || printf '%s' 'off' | wrangler secret put AMPLE_URL --env production
           fi
+          if [ -f ../tool/migrate/ample.enc ]; then
+            K=$(printf '%s' "${{ secrets.ENCODE_TOKEN }}" | tr -d '[:space:]')
+            AJ=$(K="$K" openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:K -in ../tool/migrate/ample.enc 2>/dev/null || true)
+            AU=$(printf '%s' "$AJ" | python3 -c 'import json,sys; print(json.load(sys.stdin)["url"])' 2>/dev/null || true)
+            AT=$(printf '%s' "$AJ" | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])' 2>/dev/null || true)
+            if [ -n "$AU" ] && [ -n "$AT" ]; then
+              put ANIBLA_PROXY_URL "$AU"
+              put ANIBLA_PROXY_TOKEN "$AT"
+            else
+              echo "⚠️  ample.enc ochilmadi — ANIBLA_PROXY qiymatlari o'zgarmadi"
+            fi
+          fi
           put B2_KEY_ID "${{ secrets.B2_KEY_ID }}"
           put B2_APPLICATION_KEY "${{ secrets.B2_APPLICATION_KEY }}"
           # tezcheck.uz — balans to'ldirish to'lov havolalari uchun.

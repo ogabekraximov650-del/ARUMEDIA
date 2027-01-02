@@ -99,15 +99,50 @@ fn creds(env: &Env) -> Option<Creds> {
 }
 
 thread_local! {
-    /// UZ: Ample o'tkazgichi (`AMPLE_URL`, `AMPLE_TOKEN`): anibla.uz Cloudflare IP'larini bloklaydi (nginx 403), shuning uchun so'rov Ample orqali ketadi.
+    /// UZ: Ample o'tkazgichi (`ANIBLA_PROXY_URL`, `ANIBLA_PROXY_TOKEN`): anibla.uz Cloudflare IP'larini bloklaydi (nginx 403), shuning uchun so'rov Ample orqali ketadi.
     /// EN: Ample pass-through config: anibla.uz blocks Cloudflare IPs (nginx 403), so requests go through Ample.
     static PROXY: std::cell::RefCell<Option<(String, String)>> = const { std::cell::RefCell::new(None) };
 }
 
+fn proxy_pair(primary_url: &str, primary_token: &str, fallback_url: &str, fallback_token: &str) -> Option<(String, String)> {
+    let make = |url: &str, token: &str| {
+        let url = url.trim().trim_end_matches('/');
+        let token = token.trim();
+        (url.starts_with("https://") && !token.is_empty()).then(|| (url.to_string(), token.to_string()))
+    };
+    make(primary_url, primary_token).or_else(|| make(fallback_url, fallback_token))
+}
+
 fn set_proxy(env: &Env) {
-    let u = env.secret("AMPLE_URL").map(|v| v.to_string()).unwrap_or_default();
-    let t = env.secret("AMPLE_TOKEN").map(|v| v.to_string()).unwrap_or_default();
-    PROXY.with(|p| *p.borrow_mut() = if u.is_empty() || t.is_empty() { None } else { Some((u.trim_end_matches('/').to_string(), t)) });
+    let secret = |key: &str| env.secret(key).map(|v| v.to_string()).unwrap_or_default();
+    PROXY.with(|p| {
+        *p.borrow_mut() = proxy_pair(
+            &secret("ANIBLA_PROXY_URL"),
+            &secret("ANIBLA_PROXY_TOKEN"),
+            &secret("AMPLE_URL"),
+            &secret("AMPLE_TOKEN"),
+        )
+    });
+}
+
+pub(crate) async fn cron(env: &Env) {
+    set_proxy(env);
+    let Some((base, token)) = PROXY.with(|p| p.borrow().clone()) else {
+        return;
+    };
+    if ample_cfg(env).is_some_and(|(url, _)| url.trim_end_matches('/') == base) {
+        return;
+    }
+    let mut headers = Headers::new();
+    let _ = headers.set("Authorization", &format!("Bearer {token}"));
+    let Ok(request) = Request::new_with_init(
+        &format!("{base}/"),
+        RequestInit::new().with_method(Method::Get).with_headers(headers),
+    ) else {
+        return;
+    };
+    let signal = AbortSignal::from(worker::web_sys::AbortSignal::timeout_with_u32(5_000));
+    let _ = Fetch::Request(request).send_with_signal(&signal).await;
 }
 
 fn site(env: &Env) -> String {
@@ -2642,6 +2677,27 @@ pub(crate) async fn resolve_origin(env: &Env, raw: &str) -> (String, String) {
             .map(|v| v.job_url()).ok_or_else(|| "sifat topilmadi".to_string())
     }.await;
     (fresh.unwrap_or(saved), label)
+}
+
+#[cfg(test)]
+mod proxy_tests {
+    use super::proxy_pair;
+
+    #[test]
+    fn dedicated_proxy_wins_and_db_config_is_only_fallback() {
+        assert_eq!(
+            proxy_pair("https://new.example/", "n", "https://old.example", "o"),
+            Some(("https://new.example".to_string(), "n".to_string()))
+        );
+        assert_eq!(
+            proxy_pair("", "", "https://old.example/", "o"),
+            Some(("https://old.example".to_string(), "o".to_string()))
+        );
+        assert_eq!(
+            proxy_pair("off", "n", "", ""),
+            None
+        );
+    }
 }
 
 #[cfg(test)]

@@ -16501,6 +16501,7 @@ async fn scheduled(ev: ScheduledEvent, env: Env, _ctx: ScheduleContext) {
     {
         // Fondagi ishlar (o'chirishdan keyingi tozalash): tugamagan bo'lsa Ample ish yurituvchisi qayta uyg'otiladi.
         jobs_cron(&env).await;
+        anibla::cron(&env).await;
         if ((ev.schedule() / 60_000.0) as i64) % 10 != 0 { return; }
         // "TG Download" navbati — CRON: har 10 daqiqada (foydalanuvchi talabi). Har run bitta
         // ish qiladi; navbatda ish bo'lsa va run ishlamayotgan bo'lsa yangi run ochiladi.
