@@ -1,11 +1,7 @@
--rw-r--r-- 1 runner runner 5120 Jan  2 02:30 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  2 07:15 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
 == bridge sqlq -> HTTP 200
-[0] {"ok": true, "rows": [{"q1080_vd_chunks": 8, "q1080_vd_msgs": "26894,26895,26897,26899,26900,26901,26902,26903", "q720_vd_chunks": 6, "q720_vd_msgs": "26800,26801,26802,26803,26804,26805", "ready_at": 1798733416115, "size_1080p": 137462801, "size_720p": 97532705, "url_1080p": "ep_5_1_1590_1080p_339.mp4", "url_720p": "ep_5_1_1590_720p_339.mp4"}]}
 == bridge sqlq -> HTTP 200
-[1] {"ok": true, "rows": []}
-== bridge sqlq -> HTTP 200
-[2] {"ok": true, "rows": []}
-== bridge sqlq -> HTTP 200
-[3] {"ok": true, "rows": []}
+prefetchdiag ready_windows=16 offset=15 uid=874142
+prefetchdiag HTTP 200: {"error":"HTTP 404","next_offset":null,"ok":false,"processed":0}
