@@ -78,6 +78,7 @@ import uz.arumediatv.com.data.PlaySource
 import uz.arumediatv.com.data.Season
 import uz.arumediatv.com.data.SeasonInfo
 import uz.arumediatv.com.data.Voice
+import uz.arumediatv.com.data.playbackCacheIdentity
 import uz.arumediatv.com.ui.theme.AruColors
 
 private fun Context.findActivity(): Activity? {
@@ -200,8 +201,9 @@ fun SeasonScreen(
 
     val visible = remember(episodes, sub, byAccount) { if (byAccount && !sub) episodes.filter { it.free } else episodes }
     val sorted = remember(visible) { visible.sortedBy { it.number } }
+    val cacheIdentity = remember(sorted) { sorted.playbackCacheIdentity() }
 
-    LaunchedEffect(sorted, current?.id, currentUrl, chosenQuality, chosenEp) {
+    LaunchedEffect(cacheIdentity, current?.id, currentUrl, chosenQuality, chosenEp) {
         cacheJob[0]?.cancel()
         val index = sorted.indexOfFirst { it.id == current?.id }
         val currentEpisode = sorted.getOrNull(index) ?: return@LaunchedEffect

@@ -2,6 +2,8 @@ package uz.arumediatv.com.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -143,6 +145,8 @@ data class Episode(
         }
     }
 }
+
+fun List<Episode>.playbackCacheIdentity(): List<Pair<Long, Map<String, String>>> = map { it.id to it.urls }
 
 /** Bo'lim ma'lumoti (`GET /api/season/:anime/:season`). */
 data class SeasonInfo(
@@ -484,6 +488,7 @@ object PlaySource {
             if (info?.playable == true) {
                 val windows = if (info.chunks > 0) info.chunks else ((info.size + uz.arumediatv.com.vd.VdApi.WARM_WINDOW - 1) / uz.arumediatv.com.vd.VdApi.WARM_WINDOW).toInt()
                 for (window in 0 until windows) {
+                    if (!currentCoroutineContext().isActive) return@withContext false
                     if (uz.arumediatv.com.vd.VdWarm.isWarm(name, window.toLong())) continue
                     if (!uz.arumediatv.com.vd.VdApi.warmBlocking(name, window.toLong())) return@withContext false
                     uz.arumediatv.com.vd.VdWarm.markWarm(name, window.toLong())
@@ -500,6 +505,7 @@ object PlaySource {
         val windowSize = 480L * 1024 * 1024
         val windows = (total + windowSize - 1) / windowSize
         for (window in 0 until windows) {
+            if (!currentCoroutineContext().isActive) return@withContext false
             val status = uz.arumediatv.com.core.RustCore.videoWorkerWindowStatus(url, window)
             if (status == 1) continue
             if (status != 0 && uz.arumediatv.com.core.RustCore.videoWarmWindow(url, window) <= 0) return@withContext false
