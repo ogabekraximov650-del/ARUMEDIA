@@ -1,7 +1,25 @@
--rw-r--r-- 1 runner runner 5120 Jan  2 07:15 tool/agent/tg_session.session
+-rw-r--r-- 1 runner runner 5120 Jan  2 17:08 tool/agent/tg_session.session
 == bridge sqlq -> HTTP 200
 JWT manba: baza (exp=1799337997)
-== bridge sqlq -> HTTP 200
-== bridge sqlq -> HTTP 200
-prefetchdiag ready_windows=16 offset=15 uid=874142
-prefetchdiag HTTP 200: {"error":"HTTP 404","next_offset":null,"ok":false,"processed":0}
+== Faqat SELECT so'rovlari; hech qanday yozuv bajarilmaydi ==
+Turso-hozirgi: so'rovlar bajarildi
+Turso-oldingi: so'rov xatosi — HTTP Error 404: Not Found
+Supabase: so'rovlar bajarildi
+Ample: so'rovlar bajarildi
+Barcha qismlar: Turso-hozirgi=1721 | Turso-oldingi=o'qilmadi | Supabase=1721 | Ample=1721
+Barcha tarix yozuvlari: Turso-hozirgi=105 | Turso-oldingi=o'qilmadi | Supabase=106 | Ample=105
+Foydalanuvchilar: Turso-hozirgi=9 | Turso-oldingi=o'qilmadi | Supabase=9 | Ample=9
+Sessiyalar: Turso-hozirgi=12 | Turso-oldingi=o'qilmadi | Supabase=12 | Ample=12
+One Piece qismlari: Turso-hozirgi=450 | Turso-oldingi=o'qilmadi | Supabase=450 | Ample=450
+One Piece tarix yozuvlari: Turso-hozirgi=86 | Turso-oldingi=o'qilmadi | Supabase=87 | Ample=86
+One Piece eng katta qism raqami: Turso-hozirgi=450 | Turso-oldingi=o'qilmadi | Supabase=450 | Ample=450
+One Piece 360p: Turso-hozirgi=348 | Turso-oldingi=o'qilmadi | Supabase=348 | Ample=348
+One Piece 480p: Turso-hozirgi=390 | Turso-oldingi=o'qilmadi | Supabase=390 | Ample=390
+One Piece 720p: Turso-hozirgi=335 | Turso-oldingi=o'qilmadi | Supabase=335 | Ample=335
+One Piece 1080p: Turso-hozirgi=229 | Turso-oldingi=o'qilmadi | Supabase=229 | Ample=229
+One Piece qism raqamlari ittifoqi: 450 ta (1-450)
+Turso-hozirgi: ittifoqqa nisbatan yetishmayotgan 0 ta — -
+Turso-oldingi: ittifoqqa nisbatan yetishmayotgan 450 ta — 1-450
+Supabase: ittifoqqa nisbatan yetishmayotgan 0 ta — -
+Ample: ittifoqqa nisbatan yetishmayotgan 0 ta — -
+Diagnostika tugadi; baza ma'lumotlari o'zgartirilmadi.
