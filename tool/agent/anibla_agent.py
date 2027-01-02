@@ -4985,6 +4985,9 @@ if __name__ == "__main__":
         cmd_search(a1)
     elif mode == "sqlall":
         cmd_sqlall(a1)
+    elif mode == "dbcompare":
+        from dbcompare import main as dbcompare_main
+        dbcompare_main()
     elif mode == "prefetchdiag":
         cmd_prefetchdiag(a1)
     elif mode == "fixanime":
