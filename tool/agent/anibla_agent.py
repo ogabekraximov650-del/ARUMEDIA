@@ -1839,6 +1839,42 @@ def cmd_sqlall(raw):
         print(f"[{i}] {json.dumps(d, ensure_ascii=False)[:8000]}")
 
 
+def cmd_prefetchdiag(name):
+    m = re.fullmatch(r"ep_(\d+)_(\d+)_(\d+)_(360p|480p|720p|1080p)_(\d+)\.mp4", name)
+    if not m:
+        raise SystemExit("noto'g'ri episode fayl nomi")
+    a, s, e, q, _ = m.groups()
+    short = q[:-1]
+    cols = f"epizod_number,url_{q},q{short}_vd_chunks,q{short}_vd_msgs"
+
+    def ready_chunks(row, expected=None):
+        file_name = row.get(f"url_{q}") or ""
+        if not file_name or (expected is not None and file_name != expected):
+            return 0
+        if not (row.get(f"q{short}_vd_msgs") or ""):
+            return 0
+        return int(row.get(f"q{short}_vd_chunks") or 0)
+
+    current = bridge("sqlq", {"q": f"SELECT {cols} FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_id={e} LIMIT 1"})
+    rows = current.get("rows") or []
+    if not rows:
+        raise SystemExit("qism topilmadi")
+    row = rows[0]
+    total = ready_chunks(row, name)
+    if total <= 0:
+        raise SystemExit("joriy sifat hali VD-ready emas")
+    number = int(row.get("epizod_number") or 0)
+    following = bridge("sqlq", {"q": f"SELECT {cols} FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number>{number} ORDER BY epizod_number ASC, epizod_id ASC LIMIT 1"})
+    for next_row in following.get("rows") or []:
+        total += ready_chunks(next_row)
+    offset = max(total - 1, 0)
+    uid = int(time.time() % 1_000_000) + 1
+    query = urllib.parse.urlencode({"name": name, "offset": offset, "uid": uid, "admin": "1"})
+    print(f"prefetchdiag ready_windows={total} offset={offset} uid={uid}")
+    c, t = http(f"{API_BASE.rstrip('/')}/api/vd/prefetch?{query}", "POST", headers={"X-Encode-Token": ET})
+    print(f"prefetchdiag HTTP {c}: {t[:2000].decode(errors='replace')}")
+
+
 def cmd_fixanime(aid):
     # Anime 13: tarjimon + poster tashxisi va tuzatish.
     aid = int(aid)
@@ -4946,6 +4982,8 @@ if __name__ == "__main__":
         cmd_search(a1)
     elif mode == "sqlall":
         cmd_sqlall(a1)
+    elif mode == "prefetchdiag":
+        cmd_prefetchdiag(a1)
     elif mode == "fixanime":
         cmd_fixanime(a1)
     elif mode == "posterfix":
