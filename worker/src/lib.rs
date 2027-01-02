@@ -2963,24 +2963,46 @@ async fn b2_warm(env: &Env, file_name: &str, widx: u64, force: bool) -> Result<R
     reply("error kesh tasdiqlanmadi", total)
 }
 
+fn legacy_warm_window(range: Option<&str>, reason: &str) -> Option<u64> {
+    if reason != "no-window" && reason != "slice-miss" {
+        return None;
+    }
+    match range {
+        None => Some(0),
+        Some(raw) => {
+            let (start, _) = parse_range(raw)?;
+            let end = raw
+                .strip_prefix("bytes=")?
+                .splitn(2, '-')
+                .nth(1)
+                .unwrap_or("")
+                .trim();
+            if !end.is_empty() && end.parse::<u64>().is_err() {
+                return None;
+            }
+            Some(start / WARM_WINDOW)
+        }
+    }
+}
+
+fn warm_status_ok(status: &str) -> bool {
+    status == "cached" || status == "warmed"
+}
+
 /// ═══════════════════════════════════════════════════════════════
 ///  GET /api/play/:filename  — PLEYER SHU YERDAN OQIM OLADI
 /// ═══════════════════════════════════════════════════════════════
 ///
-/// ── QAT'IY QOIDA: BU YERDAN B2'GA UMUMAN CHIQILMAYDI ───────────
+/// ── QOIDA: IJRO KESHDAN; MISS'DA OYNA ISITILADI ───────────────
 ///
-/// Javob FAQAT Cloudflare keshidagi "isitilgan oyna"dan beriladi
-/// (`X-Cache: HIT-WINDOW`). Kesh tekin, B2'ning har bir so'rovi esa
-/// pul — shu sabab ijro oqimi B2'ga HECH QACHON tegmaydi.
+/// Javob Cloudflare keshidagi "isitilgan oyna"dan beriladi
+/// (`X-Cache: HIT-WINDOW`). B2'ga murojaat faqat `b2_warm` ichida
+/// bo'ladi: oyna (480 MiB) B2'dan keshga ko'chiriladi.
+/// Kesh miss'da `b2_play` ham shu isitishni chaqiradi, muvaffaqiyat
+/// bo'lsa o'qishni bir marta qayta urinib ko'riladi.
 ///
-/// B2'ga murojaat butun ijro yo'lida ATIGI BITTA joyda bo'ladi:
-/// `/api/warm/...` oynani (480 MiB) B2'dan keshga ko'chirganda.
-/// Ilova pleyerni ochishdan OLDIN aynan o'sha isitishni chaqiradi
-/// va HAQIQATAN tugashini kutadi.
-///
-/// Kesh tayyor bo'lmasa bu yerda 503 qaytadi va javobda
-/// `X-Warm-Window` sarlavhasi bo'ladi — ilova AYNAN o'sha oynani
-/// isitib, qaytadan uriniladi.
+/// Isitish ham muvaffaqiyatli bo'lmasa 503 qaytadi va javobda
+/// `X-Warm-Window` sarlavhasi bo'ladi.
 ///
 /// ── NEGA ALOHIDA MANZIL KERAK BO'LDI ────────────────────────────
 ///
@@ -3004,7 +3026,7 @@ async fn b2_warm(env: &Env, file_name: &str, widx: u64, force: bool) -> Result<R
 /// o'zgarishsiz qoladi — undan endi FAQAT "yuklab olish" tugmasi
 /// foydalanadi.
 async fn b2_play(
-    _env: &Env,
+    env: &Env,
     ctx: &Context,
     file_name: &str,
     range: Option<String>,
@@ -3018,17 +3040,33 @@ async fn b2_play(
         return Ok(resp);
     }
 
-    // ── KESH TAYYOR EMAS: 503, B2'GA CHIQILMAYDI ─────────────
-    //
-    // Ilova buni xato deb emas, "oynani isitish kerak" deb
-    // tushunadi: `X-Warm-Window` qaysi oynani isitish kerakligini
-    // aytadi (480 MiB'dan katta fayllarda bu 0 dan katta bo'ladi).
-    //
-    // MUHIM: bu yerda B2'ga chiqib "shunchaki ishlab ketsin" deyish
-    // MUMKIN EMAS. Har bir bayt B2'dan qayta-qayta olinsa, bu
-    // to'g'ridan-to'g'ri pul; kesh esa tekin. Shu sabab yechim
-    // "B2'ga chiqish" emas, ISITISHNI ISHONCHLI QILISH — buning
-    // uchun `b2_warm` endi haqiqatan kutadi va natijani tekshiradi.
+    if let Some(widx) = legacy_warm_window(range.as_deref(), &reason) {
+        match b2_warm(env, file_name, widx, false).await {
+            Ok(mut warm) => {
+                let body: Value = warm.json().await.unwrap_or(json!({}));
+                let status = body["status"].as_str().unwrap_or("").to_string();
+                if warm_status_ok(&status) {
+                    reason.clear();
+                    if let Some(resp) =
+                        play_from_warm_cache(ctx, file_name, range.as_deref(), &mut reason).await?
+                    {
+                        return Ok(resp);
+                    }
+                } else {
+                    reason = format!(
+                        "warm-{}",
+                        status
+                            .chars()
+                            .filter(|c| c.is_ascii_alphanumeric() || *c == '-')
+                            .take(80)
+                            .collect::<String>()
+                    );
+                }
+            }
+            Err(_) => reason = "warm-error".into(),
+        }
+    }
+
     let widx = range
         .as_deref()
         .and_then(parse_range)
@@ -18291,5 +18329,37 @@ mod app_gate_tests {
                   "/api/favorites", "/api/admin/users", "/api/history/x"] {
             assert!(!anon_capable_path(p), "{p} sessiyali bo'lishi kerak");
         }
+    }
+}
+
+#[cfg(test)]
+mod legacy_warm_tests {
+    use super::*;
+
+    #[test]
+    fn valid_cache_miss_selects_requested_window() {
+        assert_eq!(legacy_warm_window(None, "no-window"), Some(0));
+        assert_eq!(legacy_warm_window(Some("bytes=0-"), "no-window"), Some(0));
+        assert_eq!(
+            legacy_warm_window(Some(&format!("bytes={}-", WARM_WINDOW + 15)), "slice-miss"),
+            Some(1)
+        );
+    }
+
+    #[test]
+    fn invalid_range_and_non_miss_never_warm() {
+        assert_eq!(legacy_warm_window(Some("bytes=-20"), "bad-range"), None);
+        assert_eq!(legacy_warm_window(Some("bytes=0-bad"), "no-window"), None);
+        assert_eq!(legacy_warm_window(Some("bytes=0-"), "start-past-end"), None);
+        assert_eq!(legacy_warm_window(Some("bytes=10-5"), "bad-end"), None);
+        assert_eq!(legacy_warm_window(None, "bad-range"), None);
+    }
+
+    #[test]
+    fn only_confirmed_warm_status_is_success() {
+        assert!(warm_status_ok("cached"));
+        assert!(warm_status_ok("warmed"));
+        assert!(!warm_status_ok("error kesh tasdiqlanmadi"));
+        assert!(!warm_status_ok(""));
     }
 }

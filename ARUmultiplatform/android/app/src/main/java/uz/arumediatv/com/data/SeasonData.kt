@@ -2,10 +2,13 @@ package uz.arumediatv.com.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import okhttp3.OkHttpClient
+import okhttp3.Request
 import org.json.JSONArray
 import org.json.JSONObject
 import uz.arumediatv.com.BuildConfig
@@ -444,6 +447,12 @@ class WatchProgress(context: Context) {
     }
 }
 
+fun warmWindowCount(total: Long, windowSize: Long, firstOnly: Boolean): Int {
+    if (total <= 0L || windowSize <= 0L) return 0
+    if (firstOnly) return 1
+    return ((total - 1L) / windowSize + 1L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+}
+
 /** Pleyer manbasi: avval Telegram (mahalliy server), bo'lmasa worker `/api/play/...` (Cloudflare keshidan oqim). */
 object PlaySource {
     data class Source(val uri: String, val viaTelegram: Boolean, val local: Boolean = false, val viaVd: Boolean = false)
@@ -451,6 +460,70 @@ object PlaySource {
 
     /** Yangi tizimda (vd) ochilmagan fayllar: shu ishga tushishda eski yo'l (Telegram) bilan ochiladi. */
     val vdFailed: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()
+
+    private const val LEGACY_WARM_WINDOW = 480L * 1024L * 1024L
+    private val warmHttp by lazy {
+        Http.client.newBuilder()
+            .readTimeout(15, java.util.concurrent.TimeUnit.MINUTES)
+            .callTimeout(0, java.util.concurrent.TimeUnit.SECONDS)
+            .build()
+    }
+
+    private data class LegacyWarm(val ok: Boolean, val total: Long)
+
+    private fun warmLegacyWindow(url: String, name: String, window: Int): LegacyWarm {
+        val mark = "/api/image/"
+        val i = url.indexOf(mark)
+        if (i < 0) return LegacyWarm(false, 0L)
+        val host = url.substring(0, i).ifEmpty { BuildConfig.API_BASE }
+        val request = Request.Builder().url("$host/api/warm/$name?w=$window").build()
+        return try {
+            warmHttp.newCall(request).execute().use { response ->
+                val body = response.body?.string().orEmpty()
+                val json = runCatching { JSONObject(body) }.getOrNull()
+                val status = json?.optString("status").orEmpty()
+                LegacyWarm(
+                    response.isSuccessful && (status == "cached" || status == "warmed"),
+                    json?.optLong("total") ?: 0L,
+                )
+            }
+        } catch (_: Exception) {
+            LegacyWarm(false, 0L)
+        }
+    }
+
+    suspend fun warmCloudflare(url: String, expectedSize: Long, firstOnly: Boolean): Boolean =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            val name = Names.fileNameOf(url)
+            if (name.isEmpty()) return@withContext false
+            val result = uz.arumediatv.com.vd.VdApi.lookupDetailed(
+                uz.arumediatv.com.AppServices.appContext, name, uz.arumediatv.com.AppServices.auth.sessionToken,
+            )
+            val info = result.info
+            if (info?.playable == true) {
+                val windows = if (firstOnly) 1 else if (info.chunks > 0) info.chunks
+                else warmWindowCount(info.size, uz.arumediatv.com.vd.VdApi.WARM_WINDOW, false)
+                for (window in 0 until windows) {
+                    if (!currentCoroutineContext().isActive) return@withContext false
+                    if (uz.arumediatv.com.vd.VdWarm.isWarm(name, window.toLong())) continue
+                    if (!uz.arumediatv.com.vd.VdApi.warmDetailed(name, window.toLong()).ok) return@withContext false
+                    uz.arumediatv.com.vd.VdWarm.markWarm(name, window.toLong())
+                }
+                return@withContext true
+            }
+            if (result.state == uz.arumediatv.com.vd.VdApi.LookupState.PENDING) return@withContext false
+            if (!url.contains("/api/image/")) return@withContext false
+            val first = warmLegacyWindow(url, name, 0)
+            if (!first.ok) return@withContext false
+            val total = first.total.takeIf { it > 0L } ?: expectedSize
+            val windows = warmWindowCount(total, LEGACY_WARM_WINDOW, firstOnly)
+            if (windows == 0) return@withContext false
+            for (window in 1 until windows) {
+                if (!currentCoroutineContext().isActive) return@withContext false
+                if (!warmLegacyWindow(url, name, window).ok) return@withContext false
+            }
+            true
+        }
 
     /**
      * Qoida: fayl telefonda TO'LIQ bor -> mahalliy kesh serveri (internet kerak emas); aks holda internet bor bo'lsa

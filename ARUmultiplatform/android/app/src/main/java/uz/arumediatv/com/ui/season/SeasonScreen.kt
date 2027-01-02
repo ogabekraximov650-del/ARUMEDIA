@@ -67,6 +67,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import uz.arumediatv.com.AppServices
@@ -198,6 +199,45 @@ fun SeasonScreen(
 
     val visible = remember(episodes, sub, byAccount) { if (byAccount && !sub) episodes.filter { it.free } else episodes }
     val sorted = remember(visible) { visible.sortedBy { it.number } }
+    val cacheIdentity = remember(sorted) { sorted.map { it.id to it.urls } }
+
+    LaunchedEffect(cacheIdentity, current?.id, currentUrl, chosenQuality, chosenEp) {
+        val currentEpisode = current ?: return@LaunchedEffect
+        val index = sorted.indexOfFirst { it.id == currentEpisode.id }
+        val nextEpisode = (if (index >= 0) sorted.getOrNull(index + 1) else null)
+            ?.takeIf { sub || it.free }
+        val quality = currentEpisode.qualityOf(currentUrl).ifEmpty {
+            chosenQuality?.takeIf { chosenEp == currentEpisode.id && currentEpisode.urls.containsKey(it) }
+                ?: currentEpisode.highestQuality.orEmpty()
+        }
+        val currentTarget = currentUrl.takeIf { it.isNotEmpty() } ?: currentEpisode.urlFor(quality)
+        val nextQuality = quality.takeIf { nextEpisode?.urls?.containsKey(it) == true }
+            ?: nextEpisode?.highestQuality
+        val targets = listOfNotNull(
+            currentTarget.takeIf { it.isNotEmpty() }?.let {
+                Triple(it, currentEpisode.sizes[currentEpisode.qualityOf(it)] ?: 0L, false)
+            },
+            nextEpisode?.let { episode ->
+                episode.urlFor(nextQuality).takeIf { it.isNotEmpty() }?.let {
+                    Triple(it, episode.sizes[episode.qualityOf(it)] ?: 0L, true)
+                }
+            },
+        ).distinctBy { it.first }
+        if (targets.isEmpty() || !uz.arumediatv.com.data.Net.isOnline(ctx)) return@LaunchedEffect
+        repeat(3) { attempt ->
+            var allReady = true
+            for ((url, size, firstOnly) in targets) {
+                if (!isActive) return@LaunchedEffect
+                if (!PlaySource.warmCloudflare(url, size, firstOnly)) {
+                    allReady = false
+                    break
+                }
+            }
+            if (allReady) return@LaunchedEffect
+            if (attempt < 2) delay(15_000)
+        }
+    }
+
     // ── Tomosha tarixi: qism almashganda / chiqishda yoziladi (SyncQueue — bitta paket) ──
     // `sync=false`: faqat ro'yxat va telefon xotirasi (har soniyada, arzon); `sync=true`: serverga yuborish navbati ham (SyncQueue o'zi 2 daqiqada bir paket qiladi).
     fun flushHistory(sync: Boolean = true) {

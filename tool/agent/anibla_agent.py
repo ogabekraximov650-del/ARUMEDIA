@@ -1865,12 +1865,15 @@ def cmd_prefetchdiag(name):
         raise SystemExit("joriy sifat hali VD-ready emas")
     number = int(row.get("epizod_number") or 0)
     following = bridge("sqlq", {"q": f"SELECT {cols} FROM epizod_db WHERE anime_id={a} AND season_id={s} AND epizod_number>{number} ORDER BY epizod_number ASC, epizod_id ASC LIMIT 1"})
+    target = name
+    window = max(total - 1, 0)
     for next_row in following.get("rows") or []:
-        total += ready_chunks(next_row)
-    offset = max(total - 1, 0)
-    uid = int(time.time() % 1_000_000) + 1
-    query = urllib.parse.urlencode({"name": name, "offset": offset, "uid": uid, "admin": "1"})
-    print(f"prefetchdiag ready_windows={total} offset={offset} uid={uid}")
+        if ready_chunks(next_row) > 0:
+            total += 1
+            target = next_row.get(f"url_{q}") or name
+            window = 0
+    query = urllib.parse.urlencode({"name": target, "w": window})
+    print(f"prefetchdiag ready_windows={total} window={window}")
     c, t = http(f"{API_BASE.rstrip('/')}/api/vd/prefetch?{query}", "POST", headers={"X-Encode-Token": ET})
     print(f"prefetchdiag HTTP {c}: {t[:2000].decode(errors='replace')}")
 
