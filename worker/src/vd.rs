@@ -1203,7 +1203,7 @@ fn clean_names(body: &Value) -> Vec<String> {
 }
 
 /// `info` + RUXSAT (kalit faqat egasiga): `orig_` — admin; `chat_<id>_` — egasi, admin yoki shu suhbatdagi xabar ishtirokchisi; `pki_<id>_` va `frame_<id>_` — egasi yoki admin.
-pub(crate) async fn info_for(env: &Env, user: &Value, me: i64, admin: bool, body: &Value) -> Result<Response> {
+pub(crate) async fn info_for(env: &Env, user: &Value, me: i64, admin: bool, body: &Value, ctx: &Context) -> Result<Response> {
     let mut names = clean_names(body);
     names.retain(|n| {
         if admin { return true }
@@ -1231,6 +1231,9 @@ pub(crate) async fn info_for(env: &Env, user: &Value, me: i64, admin: bool, body
     names.retain(|n| !denied.contains(n));
     if names.is_empty() {
         return ok_nostore(json!({"files": {}, "denied": denied}));
+    }
+    if let Some(name) = names.iter().find(|name| name.starts_with("ep_")) {
+        super::prefetch::schedule(env, ctx, name, me, admin);
     }
     let m = meta_many(env, &names).await?;
     attach_sweep(env).await;

@@ -67,7 +67,6 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import uz.arumediatv.com.AppServices
@@ -78,7 +77,6 @@ import uz.arumediatv.com.data.PlaySource
 import uz.arumediatv.com.data.Season
 import uz.arumediatv.com.data.SeasonInfo
 import uz.arumediatv.com.data.Voice
-import uz.arumediatv.com.data.playbackCacheIdentity
 import uz.arumediatv.com.ui.theme.AruColors
 
 private fun Context.findActivity(): Activity? {
@@ -194,46 +192,12 @@ fun SeasonScreen(
     var workerRetried by remember { mutableStateOf(false) }
     val playRequests = remember { uz.arumediatv.com.data.PlaybackRequestGate() }
     val playJob = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
-    val cacheJob = remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
     var pendingRetries by remember { mutableIntStateOf(0) }
 
     fun toast(t: String) = Toast.makeText(ctx, t, Toast.LENGTH_SHORT).show()
 
     val visible = remember(episodes, sub, byAccount) { if (byAccount && !sub) episodes.filter { it.free } else episodes }
     val sorted = remember(visible) { visible.sortedBy { it.number } }
-    val cacheIdentity = remember(sorted) { sorted.playbackCacheIdentity() }
-
-    LaunchedEffect(cacheIdentity, current?.id, currentUrl, chosenQuality, chosenEp) {
-        cacheJob[0]?.cancel()
-        val index = sorted.indexOfFirst { it.id == current?.id }
-        val currentEpisode = sorted.getOrNull(index) ?: return@LaunchedEffect
-        val nextEpisode = sorted.getOrNull(index + 1)
-        val targets = listOfNotNull(
-            currentEpisode?.let { episode ->
-                val url = currentUrl.takeIf { episode.urls.containsValue(it) }
-                    ?: episode.urlFor(chosenQuality?.takeIf { chosenEp == episode.id && episode.urls.containsKey(it) } ?: episode.highestQuality)
-                url.takeIf { it.isNotEmpty() }?.let { it to (episode.sizes[episode.qualityOf(it)] ?: 0L) }
-            },
-            nextEpisode?.let { episode ->
-                val quality = chosenQuality?.takeIf { chosenEp == episode.id && episode.urls.containsKey(it) } ?: episode.highestQuality
-                val url = episode.urlFor(quality)
-                url.takeIf { it.isNotEmpty() }?.let { it to (episode.sizes[episode.qualityOf(it)] ?: 0L) }
-            },
-        ).distinctBy { it.first }
-        if (targets.isEmpty() || !uz.arumediatv.com.data.Net.isOnline(ctx)) return@LaunchedEffect
-        cacheJob[0] = scope.launch {
-            repeat(3) { attempt ->
-                var allReady = true
-                for ((url, size) in targets) {
-                    if (!isActive) return@launch
-                    if (!PlaySource.cacheCloudflare(url, size)) allReady = false
-                }
-                if (allReady) return@launch
-                if (attempt < 2) delay(15_000)
-            }
-        }
-    }
-
     // ── Tomosha tarixi: qism almashganda / chiqishda yoziladi (SyncQueue — bitta paket) ──
     // `sync=false`: faqat ro'yxat va telefon xotirasi (har soniyada, arzon); `sync=true`: serverga yuborish navbati ham (SyncQueue o'zi 2 daqiqada bir paket qiladi).
     fun flushHistory(sync: Boolean = true) {
@@ -523,7 +487,6 @@ fun SeasonScreen(
         onDispose {
             playRequests.cancel()
             playJob[0]?.cancel()
-            cacheJob[0]?.cancel()
             saveProgress()
             flushHistory()
             player.release()

@@ -57,6 +57,7 @@ mod admins;
 mod r2;
 mod vcache;
 mod vd;
+mod prefetch;
 mod appapk;
 // anibla.uz dan qidirib yuklash (kodlash botining uchinchi bo'limi).
 mod anibla;
@@ -12060,6 +12061,9 @@ fn needs_app_check(path: &str) -> bool {
     if path == "/api/bridge" {
         return false;
     }
+    if path == "/api/vd/prefetch" {
+        return false;
+    }
     // ── VIDEO VA RASM YO'LLARI ENDI OCHIQ EMAS ───────────────
     //
     // TALAB (foydalanuvchi): "worker faqat yangi xavfsiz ilovaga
@@ -16529,7 +16533,7 @@ async fn scheduled(ev: ScheduledEvent, env: Env, _ctx: ScheduleContext) {
 
 /// Video ombori (`vd`) foydalanuvchi yo'llari (sessiya bilan): `info`, kichik fayl (`small`), katta fayl yuklashi (`up/init`, `up/complete`).
 /// DIQQAT: bular `/api/vd/` ostida — `tg_route` (`/api/tg/`) ga TUSHMAYDI, shu sabab alohida yo'naltiriladi.
-async fn vd_user_route(mut req: Request, env: &Env, path: &str, method: Method) -> Result<Response> {
+async fn vd_user_route(mut req: Request, env: &Env, path: &str, method: Method, ctx: &Context) -> Result<Response> {
     let Some(u) = session_user(env, &bearer(&req)).await? else {
         return json_resp(&json!({"error": "unauthorized"}), 401);
     };
@@ -16538,7 +16542,7 @@ async fn vd_user_route(mut req: Request, env: &Env, path: &str, method: Method) 
     match (method, path) {
         (Method::Post, "/api/vd/info") => {
             let body: Value = req.json().await.unwrap_or(json!({}));
-            vd::info_for(env, &u, me, admin, &body).await
+            vd::info_for(env, &u, me, admin, &body, ctx).await
         }
         // Kichik fayl (<= 18 MiB): worker o'zi shifrlab Telegram'ga saqlaydi (R2/Actions kerak emas).
         (Method::Put, "/api/vd/small") => {
@@ -17035,6 +17039,12 @@ async fn route(mut req: Request, env: Env, ctx: Context) -> Result<Response> {
         let body: Value = req.json().await.unwrap_or(json!({}));
         return appapk::register(&env, &body).await;
     }
+    if method == Method::Post && path == "/api/vd/prefetch" {
+        if !encode_token_ok(&req, &env) {
+            return json_resp(&json!({"error": "forbidden"}), 403);
+        }
+        return prefetch::route(req, &env, &ctx).await;
+    }
     if path.starts_with("/api/r2/") {
         let p = path.to_string();
         return r2::route(req, &env, &p).await;
@@ -17134,7 +17144,7 @@ async fn route(mut req: Request, env: Env, ctx: Context) -> Result<Response> {
     }
 
     if path.starts_with("/api/vd/") {
-        return vd_user_route(req, &env, path, method.clone()).await;
+        return vd_user_route(req, &env, path, method.clone(), &ctx).await;
     }
 
     if path.starts_with("/api/tg/") {

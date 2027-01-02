@@ -2,8 +2,6 @@ package uz.arumediatv.com.data
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -145,8 +143,6 @@ data class Episode(
         }
     }
 }
-
-fun List<Episode>.playbackCacheIdentity(): List<Pair<Long, Map<String, String>>> = map { it.id to it.urls }
 
 /** Bo'lim ma'lumoti (`GET /api/season/:anime/:season`). */
 data class SeasonInfo(
@@ -460,71 +456,6 @@ object PlaySource {
      * Qoida: fayl telefonda TO'LIQ bor -> mahalliy kesh serveri (internet kerak emas); aks holda internet bor bo'lsa
      * Telegram, bo'lmasa (yoki xato) worker keshi; internet ham yo'q bo'lsa — `null`.
      */
-    suspend fun prepareWorker(url: String): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        if (uz.arumediatv.com.AppServices.videoCache.ensureStarted() <= 0) return@withContext false
-        for (attempt in 0 until 2) {
-            if (attempt > 0) uz.arumediatv.com.core.RustCore.videoPrepareReset(url)
-            if (uz.arumediatv.com.core.RustCore.videoPrepare(url) <= 0) return@withContext false
-            val deadline = System.currentTimeMillis() + 16 * 60_000L
-            while (true) {
-                when (uz.arumediatv.com.core.RustCore.videoPrepareStatus(url)) {
-                    1 -> return@withContext true
-                    2 -> break
-                }
-                if (System.currentTimeMillis() >= deadline) break
-                kotlinx.coroutines.delay(300)
-            }
-        }
-        false
-    }
-
-    suspend fun cacheCloudflare(url: String, expectedSize: Long): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        val name = Names.fileNameOf(url)
-        if (name.isNotEmpty()) {
-            val result = uz.arumediatv.com.vd.VdApi.lookupDetailed(
-                uz.arumediatv.com.AppServices.appContext, name, uz.arumediatv.com.AppServices.auth.sessionToken,
-            )
-            val info = result.info
-            if (info?.playable == true) {
-                val windows = if (info.chunks > 0) info.chunks else ((info.size + uz.arumediatv.com.vd.VdApi.WARM_WINDOW - 1) / uz.arumediatv.com.vd.VdApi.WARM_WINDOW).toInt()
-                for (window in 0 until windows) {
-                    if (!currentCoroutineContext().isActive) return@withContext false
-                    if (uz.arumediatv.com.vd.VdWarm.isWarm(name, window.toLong())) continue
-                    if (!uz.arumediatv.com.vd.VdApi.warmBlocking(name, window.toLong())) return@withContext false
-                    uz.arumediatv.com.vd.VdWarm.markWarm(name, window.toLong())
-                }
-                return@withContext true
-            }
-            if (result.state == uz.arumediatv.com.vd.VdApi.LookupState.PENDING) return@withContext false
-        }
-        if (!url.contains("/api/image/")) return@withContext false
-        if (uz.arumediatv.com.AppServices.videoCache.ensureStarted() <= 0) return@withContext false
-        if (expectedSize <= 0 && !prepareWorker(url)) return@withContext false
-        val total = uz.arumediatv.com.core.RustCore.videoTotal(url).takeIf { it > 0 } ?: expectedSize
-        if (total <= 0) return@withContext false
-        val windowSize = 480L * 1024 * 1024
-        val windows = (total + windowSize - 1) / windowSize
-        for (window in 0 until windows) {
-            if (!currentCoroutineContext().isActive) return@withContext false
-            val status = uz.arumediatv.com.core.RustCore.videoWorkerWindowStatus(url, window)
-            if (status == 1) continue
-            if (status != 0 && uz.arumediatv.com.core.RustCore.videoWarmWindow(url, window) <= 0) return@withContext false
-            val deadline = System.currentTimeMillis() + 16 * 60_000L
-            var ready = false
-            while (!ready) {
-                when (uz.arumediatv.com.core.RustCore.videoWorkerWindowStatus(url, window)) {
-                    1 -> ready = true
-                    2 -> return@withContext false
-                }
-                if (!ready) {
-                    if (System.currentTimeMillis() >= deadline) return@withContext false
-                    kotlinx.coroutines.delay(300)
-                }
-            }
-        }
-        true
-    }
-
     suspend fun resolve(url: String, tg: TelegramService, preferWorker: Boolean = false): Source? =
         resolveDetailed(url, tg, preferWorker).source
 
@@ -562,10 +493,6 @@ object PlaySource {
             return ResolveResult(Source(it, true))
         }
         val workerUrl = worker(url) ?: return ResolveResult(null, "Videoni ochib bo'lmadi")
-        if (!url.contains("/api/image/")) return ResolveResult(Source(workerUrl, false))
-        if (!prepareWorker(url)) {
-            return ResolveResult(null, "Video Cloudflare keshiga tayyorlanmadi. Qayta urinishing.", autoRetry = true)
-        }
         return ResolveResult(Source(workerUrl, false))
     }
 
